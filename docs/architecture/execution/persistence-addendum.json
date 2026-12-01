@@ -1,0 +1,252 @@
+{
+  "status": "Documentation-only clarification of existing records; no new table/migration",
+  "date": "2026-11-30",
+  "reason": "Persist frozen file allowance and safe progress/reconciliation without hiding provider state in generic source fields.",
+  "fields": [
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "upload_policy_revision",
+        "type": "text",
+        "nullable": false,
+        "required": "R",
+        "rule": "Immutable digest/revision of the approved typed upload allowance used for this session; never a client-selected policy bypass.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Immutable digest/revision of the approved typed upload allowance used for this session; never a client-selected policy bypass."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "upload_policy_version_id",
+        "type": "uuid",
+        "nullable": false,
+        "required": "R",
+        "rule": "Published applicable file policy material; current authority checked at initiation and completion.",
+        "reference": "iam.authority_policy_versions",
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Published applicable file policy material; current authority checked at initiation and completion."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "purpose_code",
+        "type": "text",
+        "nullable": false,
+        "required": "R",
+        "rule": "Governed allowed file/evidence purpose within the permitted context.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Governed allowed file/evidence purpose within the permitted context."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "purpose_code_version_id",
+        "type": "uuid",
+        "nullable": false,
+        "required": "R",
+        "rule": "Pinned file_purpose option version, resolved from a public option reference server-side.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Pinned file_purpose option version, resolved from a public option reference server-side."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "display_filename",
+        "type": "text",
+        "nullable": false,
+        "required": "R",
+        "rule": "Safe display basename up to 180 characters; sensitive metadata, not storage path/log text.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Safe display basename up to 180 characters; sensitive metadata, not storage path/log text."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "max_byte_length",
+        "type": "bigint",
+        "nullable": false,
+        "required": "R",
+        "rule": "Frozen server-authorised ceiling, positive and at most the reviewed technical/provider cap.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Frozen server-authorised ceiling, positive and at most the reviewed technical/provider cap."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "allowed_media_types",
+        "type": "text[]",
+        "nullable": false,
+        "required": "R",
+        "rule": "Frozen approved allowlist; only parser-supported media types, no executable types.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Frozen approved allowlist; only parser-supported media types, no executable types."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "received_byte_length",
+        "type": "bigint",
+        "nullable": false,
+        "required": "R",
+        "rule": "Confirmed owned byte progress >=0 and <=max_byte_length; initial local progress zero, not browser-trusted completion.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Confirmed owned byte progress >=0 and <=max_byte_length; initial local progress zero, not browser-trusted completion."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "last_activity_at",
+        "type": "timestamptz(6)",
+        "nullable": false,
+        "required": "R",
+        "rule": "Actual progress/lease activity; not source clinical time.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Actual progress/lease activity; not source clinical time."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "provider_upload_reference",
+        "type": "text",
+        "nullable": true,
+        "required": "C",
+        "rule": "Server/broker-only opaque multipart/transport identity when resumable mode is active; not an API input/output.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Server/broker-only opaque multipart/transport identity when resumable mode is active; not an API input/output."
+      }
+    },
+    {
+      "table": "records.upload_sessions",
+      "field": {
+        "name": "completion_digest",
+        "type": "bytea",
+        "nullable": true,
+        "required": "C",
+        "rule": "Server-computed complete SHA-256, exactly 32 bytes; required before a selected final object can be clean.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Server-computed complete SHA-256, exactly 32 bytes; required before a selected final object can be clean."
+      }
+    },
+    {
+      "table": "records.file_objects",
+      "field": {
+        "name": "display_filename",
+        "type": "text",
+        "nullable": false,
+        "required": "R",
+        "rule": "Approved sensitive display basename; inherited from checked session, never provider key.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Approved sensitive display basename; inherited from checked session, never provider key."
+      }
+    },
+    {
+      "table": "records.file_checks",
+      "field": {
+        "name": "check_policy_revision",
+        "type": "text",
+        "nullable": false,
+        "required": "R",
+        "rule": "Exact required scanner/type/integrity policy revision.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Exact required scanner/type/integrity policy revision."
+      }
+    },
+    {
+      "table": "records.file_checks",
+      "field": {
+        "name": "completed_at",
+        "type": "timestamptz(6)",
+        "nullable": true,
+        "required": "C",
+        "rule": "Required for actual completed local check; source-only timing never invented.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Required for actual completed local check; source-only timing never invented."
+      }
+    },
+    {
+      "table": "records.file_checks",
+      "field": {
+        "name": "safe_failure_code",
+        "type": "text",
+        "nullable": true,
+        "required": "O",
+        "rule": "Registered safe failure category only, no raw parser/body/credential diagnostics.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Registered safe failure category only, no raw parser/body/credential diagnostics."
+      }
+    },
+    {
+      "table": "integration.operation_attempts",
+      "field": {
+        "name": "provider_request_reference",
+        "type": "text",
+        "nullable": true,
+        "required": "O",
+        "rule": "Broker-only source request/transport reference; no secret/value in operational logs.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Broker-only source request/transport reference; no secret/value in operational logs."
+      }
+    },
+    {
+      "table": "integration.operation_attempts",
+      "field": {
+        "name": "acknowledged_byte_length",
+        "type": "bigint",
+        "nullable": true,
+        "required": "C",
+        "rule": "Known confirmed transport byte count, never inferred from a lost response.",
+        "reference": null,
+        "origin": "execution-contract-clarification",
+        "default": null,
+        "meaning": "Known confirmed transport byte count, never inferred from a lost response."
+      }
+    }
+  ],
+  "selected_constraints": [
+    "records.upload_sessions byte-progress/completion/lease guards",
+    "records.file_objects one selected final object per session",
+    "upload expiry queue index",
+    "pinned file purpose/policy FKs"
+  ],
+  "no_runtime_proof": true
+}

@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { hospitalSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const dayCareOccurrences = hospitalSchema.table("day_care_occurrences", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  planned_start: timestamp("planned_start", { withTimezone: true, precision: 6, mode: "string" }),
+  actual_start: text("actual_start"),
+  actual_end: text("actual_end"),
+  completion_context: text("completion_context"),
+  patient_record_id: uuid("patient_record_id"),
+  contact_id: uuid("contact_id"),
+  subject_basis_code: text("subject_basis_code").notNull(),
+  source_subject_ref: text("source_subject_ref"),
+  source_subject_issuer: text("source_subject_issuer"),
+  subject_description: text("subject_description"),
+  subject_evidence_version_id: uuid("subject_evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  subject_basis_code_version_id: uuid("subject_basis_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_a43dbee75e825ae51a_ck", columns: [t.id] }),
+  uniqueIndex("p_f93f5c88a2b81e2d03_ix").on(t.public_id),
+  uniqueIndex("p_bfd77d256795e2e879_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_a7a06224cfa83fd0ca_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_4381a9c1350e327876_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_f6e9b0ac40400e5912_ix").on(t.record_reference_id),
+  index("p_55a9dc2ac5e25210c3_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_109b8ab7425cf5788b_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_227131cfbb59587059_ix").on(t.data_space_id, t.contact_id, t.id).where(sql.raw("contact_id IS NOT NULL")),
+  index("p_e0647e69a012830618_ix").on(t.data_space_id, t.subject_evidence_version_id, t.id).where(sql.raw("subject_evidence_version_id IS NOT NULL")),
+  index("p_b7d39c303a38d20919_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_6bece30748c2e1d6d1_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_42ea6cc12e74f4d9b7_ck", sql.raw("reference_kind_key = 'hospital.day_care_occurrences'")),
+  check("p_df7fc6765b5e39c72b_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_6a70a25e23045e9702_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_8c9b9854316fd33f7f_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_f70e784210a5d39cf6_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_c7952d58e8d1eb32a2_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_d31810cb51c1d34cfe_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_b758bd2395ce2361b2_ck", sql.raw("\"planned_start\" IS NULL OR isfinite(\"planned_start\")")),
+  check("p_b9f5baa8be07b6e673_ck", sql.raw("\"actual_start\" IS NULL OR btrim(\"actual_start\") <> ''")),
+  check("p_d82ad701415c73f80c_ck", sql.raw("\"actual_end\" IS NULL OR btrim(\"actual_end\") <> ''")),
+  check("p_828755f94fcf0bf18d_ck", sql.raw("\"completion_context\" IS NULL OR btrim(\"completion_context\") <> ''")),
+  check("p_8da6768d55bec5bbfc_ck", sql.raw("\"subject_basis_code\" IS NULL OR btrim(\"subject_basis_code\") <> ''")),
+  check("p_6606c1d59a92394b0a_ck", sql.raw("\"source_subject_ref\" IS NULL OR btrim(\"source_subject_ref\") <> ''")),
+  check("p_2995fcc12fe7093107_ck", sql.raw("\"source_subject_issuer\" IS NULL OR btrim(\"source_subject_issuer\") <> ''")),
+  check("p_5af92d4c35502f0762_ck", sql.raw("\"subject_description\" IS NULL OR btrim(\"subject_description\") <> ''")),
+  check("p_59723019fe07ea654e_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_c315572414e0c97789_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_65e588790cd5e564fd_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_c593eccac9f95fa65c_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_0536e6f1c80828b76e_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_2897debbcefb4a9098_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_54ed336c34e9b1dd88_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_49775a582d0f7b0129_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_3a6b74568df0048352_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_c3c9140c99de307cff_fk","columns":["data_space_id","contact_id"],"target":"clinical.clinical_contacts","targetColumns":["data_space_id","id"]},{"name":"p_b7cd6ffb9af1cac7aa_fk","columns":["data_space_id","subject_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_9377a123fa5332dc09_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_3769469d083bbc16dc_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_823677dcbdae65f65e_fk","columns":["subject_basis_code_version_id","subject_basis_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("hospital.day_care_occurrences", dayCareOccurrences);

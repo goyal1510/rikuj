@@ -1,0 +1,98 @@
+{
+  "phase": "Structural baseline plus common native guards; business activation pending",
+  "source_sha256": "18f07ebc843267daab7eadc0a8c0261de33c07c7a5a5ced370d2e2cc0a92c149",
+  "tables": 438,
+  "columns": 12189,
+  "indexes": 4601,
+  "foreign_keys": 4934,
+  "native_checks": 7170,
+  "pending_semantic_guards": 3705,
+  "migrationOwner": "Drizzle",
+  "legacy_migrations": [
+    {
+      "file": "20261201083928_application_structure.sql",
+      "sha256": "5bf6bdfece7fa819fef207a22c140b44c8196c97ca57ecce962e96bd8688e265"
+    },
+    {
+      "file": "20261201084236_indexes_checks_01_foundation.sql",
+      "sha256": "e3304aab0f5223413cb658de14ea31d91ea3ed1f9bd1492cdf5ef11b95daba06"
+    },
+    {
+      "file": "20261201084237_indexes_checks_02_patient_access.sql",
+      "sha256": "8f3323130271317b0ada22fdb3dc007bda72c5c7a6f04a2d22afc554aa01fa12"
+    },
+    {
+      "file": "20261201084238_indexes_checks_03_clinical.sql",
+      "sha256": "820d1306473e70f1a93bd378a43c5df1a4452f21fceef303708b7947b3709ba7"
+    },
+    {
+      "file": "20261201084239_indexes_checks_04_hospital.sql",
+      "sha256": "0be18ef333eeb1fa3fe6f7e63bce902a3d4a953da852ddaee3718913de9c1860"
+    },
+    {
+      "file": "20261201084240_indexes_checks_05_diagnostics.sql",
+      "sha256": "60ab0083b7b5106f8bed6a75863f09d4a4d64badeddaf134f0d39771a32b5fb9"
+    },
+    {
+      "file": "20261201084241_indexes_checks_06_supply.sql",
+      "sha256": "8849133e2186f15677c0c5b9c1b02ff437537f794e795d628904818bc70d62a7"
+    },
+    {
+      "file": "20261201084242_indexes_checks_07_finance.sql",
+      "sha256": "deea8b3741f142f1b4608f7b754fce6b927fdf820e4b88ceeae40d16a47c1652"
+    },
+    {
+      "file": "20261201084243_indexes_checks_08_funding.sql",
+      "sha256": "46ba075d10c01a557601df56dfa39e0d28f0aae5e522ee011d4801ac6bff8de8"
+    },
+    {
+      "file": "20261201084244_indexes_checks_09_connected_support.sql",
+      "sha256": "0f485cf16475e73857410a9b300853ea032cedb76e5389cca194661d03528b15"
+    },
+    {
+      "file": "20261201084245_indexes_checks_10_platform.sql",
+      "sha256": "f08607a1747bab6c55c80af0906db2a738df2d07df8ad92c6d4d4ba612cd70cf"
+    },
+    {
+      "file": "20261201084246_relationships_01_foundation.sql",
+      "sha256": "d79db77d1f1c7767c75b4d52d0df0a5f2392a63eaadb12d039e60c7aa1c42624"
+    },
+    {
+      "file": "20261201084247_relationships_02_patient_access.sql",
+      "sha256": "f9ed422f1608bcdf9e61f9fc8686401e2920948f03a9aab3bbbee2118d3fe55e"
+    },
+    {
+      "file": "20261201084248_relationships_03_clinical.sql",
+      "sha256": "4f0772214b201da7b4002d00cf5ffcae6ac8a81a3d655144574803de90912b19"
+    },
+    {
+      "file": "20261201084249_relationships_04_hospital.sql",
+      "sha256": "b92b55cd893143cd87c0e9a20c7e7ccc1d0e9c4ad61758c86e1f309165f9c5fb"
+    },
+    {
+      "file": "20261201084250_relationships_05_diagnostics.sql",
+      "sha256": "7fcd6727de912ad9acf8eb4893bd89a36977ea1aca2ac8f6b9984a268e2eee7c"
+    },
+    {
+      "file": "20261201084251_relationships_06_supply.sql",
+      "sha256": "88d8f297488e3c67d445f968f9a1d21be1a8046e7fc250c7f2c1df4dbaef95d6"
+    },
+    {
+      "file": "20261201084252_relationships_07_finance.sql",
+      "sha256": "8e9508d66a9f1aeafe11f9a4c69cf0ca358e3cbc9944a9ad37a22a0ee476c477"
+    },
+    {
+      "file": "20261201084253_relationships_08_funding.sql",
+      "sha256": "7f446b21aa3b16e41626847b291041deddcdc6fa4f6fcea9f29b0eea14af4405"
+    },
+    {
+      "file": "20261201084254_relationships_09_connected_support.sql",
+      "sha256": "78b815f464d9b270cc7c56c722f10d53a339e0021c654de10d7f1fca82316941"
+    },
+    {
+      "file": "20261201084255_relationships_10_platform.sql",
+      "sha256": "e4b346420eb421622d7fc416bb1d1cae3ade58f14c077b0f7c848273c342e70b"
+    }
+  ],
+  "active_journal": "drizzle/meta/_journal.json"
+}

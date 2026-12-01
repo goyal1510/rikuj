@@ -1,0 +1,2366 @@
+{
+  "date": "2026-12-01",
+  "status": "Selected documentation resolution; not implemented or runtime verified",
+  "physical_contract_sha256": "18f07ebc843267daab7eadc0a8c0261de33c07c7a5a5ced370d2e2cc0a92c149",
+  "gaps": {
+    "G01": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G02": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G03": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G04": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G05": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G06": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G07": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G08": {
+      "status": "design-resolved; implementation proof pending"
+    },
+    "G10": {
+      "status": "design-resolved; implementation proof pending"
+    }
+  },
+  "ai_gate": {
+    "gap": "G09",
+    "status": "deferred; optional AI disabled until task/provider evaluation contract",
+    "manual_path_depends_on_ai": false
+  },
+  "shapes": {
+    "patient.summary": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "patient.patient_records.public_id"
+          ],
+          "policy": "registration",
+          "target": "patient.patient_records"
+        },
+        {
+          "wire": "recorded_name",
+          "type": "text",
+          "sources": [
+            "patient.patient_records.recorded_name"
+          ],
+          "policy": "registration"
+        },
+        {
+          "wire": "identity_description",
+          "type": "text",
+          "sources": [
+            "patient.patient_records.identity_description"
+          ],
+          "policy": "registration"
+        },
+        {
+          "wire": "reported_age_value",
+          "type": "decimal_string",
+          "sources": [
+            "patient.patient_records.reported_age_value"
+          ],
+          "policy": "demographics"
+        },
+        {
+          "wire": "reported_age_unit_code",
+          "type": "published_choice",
+          "sources": [
+            "patient.patient_records.reported_age_unit_code"
+          ],
+          "policy": "demographics",
+          "version_source": "patient.patient_records.reported_age_unit_code_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        },
+        {
+          "wire": "age_as_of_date",
+          "type": "iso_date",
+          "sources": [
+            "patient.patient_records.age_as_of_date"
+          ],
+          "policy": "demographics"
+        }
+      ]
+    },
+    "patient.contact": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "identity.contact_uses.public_id"
+          ],
+          "policy": "contact",
+          "target": "identity.contact_uses"
+        },
+        {
+          "wire": "channel_code",
+          "type": "published_choice",
+          "sources": [
+            "identity.contact_points.channel_code"
+          ],
+          "policy": "contact",
+          "version_source": "identity.contact_points.channel_code_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        },
+        {
+          "wire": "contact_value",
+          "type": "text",
+          "sources": [
+            "identity.contact_points.contact_value"
+          ],
+          "policy": "contact"
+        },
+        {
+          "wire": "use_purpose_code",
+          "type": "published_choice",
+          "sources": [
+            "identity.contact_uses.use_purpose_code"
+          ],
+          "policy": "contact",
+          "version_source": "identity.contact_uses.use_purpose_code_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        },
+        {
+          "wire": "message_preference_code",
+          "type": "published_choice",
+          "sources": [
+            "identity.contact_uses.message_preference_code"
+          ],
+          "policy": "contact",
+          "version_source": "identity.contact_uses.message_preference_code_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        }
+      ]
+    },
+    "patient.address": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "identity.address_uses.public_id"
+          ],
+          "policy": "address",
+          "target": "identity.address_uses"
+        },
+        {
+          "wire": "address_line_1",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.address_line_1"
+          ],
+          "policy": "address"
+        },
+        {
+          "wire": "address_line_2",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.address_line_2"
+          ],
+          "policy": "address"
+        },
+        {
+          "wire": "locality",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.locality"
+          ],
+          "policy": "address"
+        },
+        {
+          "wire": "district",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.district"
+          ],
+          "policy": "address"
+        },
+        {
+          "wire": "state_region",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.state_region"
+          ],
+          "policy": "address"
+        },
+        {
+          "wire": "postal_code",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.postal_code"
+          ],
+          "policy": "address"
+        },
+        {
+          "wire": "country_context",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.country_context"
+          ],
+          "policy": "address"
+        },
+        {
+          "wire": "original_address_text",
+          "type": "text",
+          "sources": [
+            "identity.address_sources.original_address_text"
+          ],
+          "policy": "address"
+        }
+      ]
+    },
+    "patient.registration_view": {
+      "fields": [
+        {
+          "wire": "patient",
+          "type": "object",
+          "sources": [],
+          "policy": "registration",
+          "shape": "patient.summary"
+        },
+        {
+          "wire": "contacts",
+          "type": "array",
+          "sources": [],
+          "policy": "contact",
+          "shape": "patient.contact",
+          "max_items": 20
+        },
+        {
+          "wire": "addresses",
+          "type": "array",
+          "sources": [],
+          "policy": "address",
+          "shape": "patient.address",
+          "max_items": 10
+        },
+        {
+          "wire": "last_attendance_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.attendances.event_started_at"
+          ],
+          "policy": "attendance_summary"
+        }
+      ]
+    },
+    "appointment.summary": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.appointments.public_id"
+          ],
+          "policy": "booking",
+          "target": "scheduling.appointments"
+        },
+        {
+          "wire": "patient",
+          "type": "object",
+          "sources": [],
+          "policy": "registration",
+          "shape": "patient.summary"
+        },
+        {
+          "wire": "scheduled_start_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.appointments.scheduled_start_at"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "scheduled_end_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.appointments.scheduled_end_at"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "scheduled_local_date",
+          "type": "iso_date",
+          "sources": [
+            "scheduling.appointments.scheduled_local_date"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "arrangement_state_code",
+          "type": "published_choice",
+          "sources": [
+            "scheduling.appointments.arrangement_state_code"
+          ],
+          "policy": "booking",
+          "version_source": "scheduling.appointments.arrangement_state_code_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        },
+        {
+          "wire": "intended_service_description",
+          "type": "text",
+          "sources": [
+            "scheduling.appointments.intended_service_description"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "source_timing_text",
+          "type": "text",
+          "sources": [
+            "scheduling.appointments.source_timing_text"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "scheduled_clinician_ref",
+          "type": "public_ref",
+          "sources": [
+            "identity.persons.public_id"
+          ],
+          "policy": "booking",
+          "target": "identity.persons"
+        },
+        {
+          "wire": "service_offer_ref",
+          "type": "public_ref",
+          "sources": [
+            "organisation.service_offers.public_id"
+          ],
+          "policy": "booking",
+          "target": "organisation.service_offers"
+        },
+        {
+          "wire": "site_label",
+          "type": "text",
+          "sources": [
+            "organisation.sites.site_label"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "time_zone",
+          "type": "time_zone",
+          "sources": [
+            "organisation.sites.time_zone_name"
+          ],
+          "policy": "booking"
+        }
+      ]
+    },
+    "appointment.request": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.appointment_requests.public_id"
+          ],
+          "policy": "booking",
+          "target": "scheduling.appointment_requests"
+        },
+        {
+          "wire": "patient",
+          "type": "object",
+          "sources": [],
+          "policy": "registration",
+          "shape": "patient.summary"
+        },
+        {
+          "wire": "requested_service",
+          "type": "text",
+          "sources": [
+            "scheduling.appointment_requests.requested_service"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "requested_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.appointment_requests.requested_at"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "preferred_dates",
+          "type": "iso_date_array",
+          "sources": [
+            "scheduling.appointment_date_preferences.preferred_date"
+          ],
+          "policy": "booking",
+          "max_items": 10
+        }
+      ]
+    },
+    "appointment.availability": {
+      "fields": [
+        {
+          "wire": "session_ref",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.service_sessions.public_id"
+          ],
+          "policy": "booking",
+          "target": "scheduling.service_sessions"
+        },
+        {
+          "wire": "calendar_ref",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.resource_calendars.public_id"
+          ],
+          "policy": "booking",
+          "target": "scheduling.resource_calendars"
+        },
+        {
+          "wire": "service_description",
+          "type": "text",
+          "sources": [
+            "scheduling.service_sessions.service_description"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "starts_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.service_sessions.scheduled_start_at"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "ends_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.service_sessions.scheduled_end_at"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "time_zone",
+          "type": "time_zone",
+          "sources": [
+            "organisation.sites.time_zone_name"
+          ],
+          "policy": "booking"
+        },
+        {
+          "wire": "availability_result",
+          "type": "computed_code",
+          "sources": [
+            "scheduling.availability_intervals.interval_kind",
+            "scheduling.reservations.reservation_state"
+          ],
+          "policy": "booking",
+          "derivation": "Available only under exact active session/calendar/assignment/service/site/time match and overlap guard; response is not a reservation",
+          "display_family": "ui_scheduling_availability"
+        }
+      ]
+    },
+    "reception.queue": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.queue_entries.public_id"
+          ],
+          "policy": "queue",
+          "target": "scheduling.queue_entries"
+        },
+        {
+          "wire": "attendance_ref",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.attendances.public_id"
+          ],
+          "policy": "queue",
+          "target": "scheduling.attendances"
+        },
+        {
+          "wire": "queue_ref",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.queue_definitions.public_id"
+          ],
+          "policy": "queue",
+          "target": "scheduling.queue_definitions"
+        },
+        {
+          "wire": "token_reference",
+          "type": "text",
+          "sources": [
+            "scheduling.queue_entries.token_reference"
+          ],
+          "policy": "queue"
+        },
+        {
+          "wire": "entered_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.queue_entries.entered_at"
+          ],
+          "policy": "queue"
+        },
+        {
+          "wire": "routing_state",
+          "type": "published_choice",
+          "sources": [
+            "scheduling.queue_entries.current_routing_state"
+          ],
+          "policy": "queue",
+          "version_source": "scheduling.queue_entries.current_routing_state_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        },
+        {
+          "wire": "patient",
+          "type": "object",
+          "sources": [],
+          "policy": "registration",
+          "shape": "patient.summary"
+        }
+      ]
+    },
+    "reception.attendance": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.attendances.public_id"
+          ],
+          "policy": "attendance",
+          "target": "scheduling.attendances"
+        },
+        {
+          "wire": "patient",
+          "type": "object",
+          "sources": [],
+          "policy": "registration",
+          "shape": "patient.summary"
+        },
+        {
+          "wire": "event_started_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "scheduling.attendances.event_started_at"
+          ],
+          "policy": "attendance"
+        },
+        {
+          "wire": "entry_route_code",
+          "type": "published_choice",
+          "sources": [
+            "scheduling.attendances.entry_route_code"
+          ],
+          "policy": "attendance",
+          "version_source": "scheduling.attendances.entry_route_code_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        },
+        {
+          "wire": "queue_entries",
+          "type": "array",
+          "sources": [],
+          "policy": "queue",
+          "shape": "reception.queue",
+          "max_items": 10
+        },
+        {
+          "wire": "routing_needed",
+          "type": "computed_boolean",
+          "sources": [
+            "scheduling.attendances.public_id",
+            "scheduling.queue_entries.current_routing_state"
+          ],
+          "policy": "attendance",
+          "derivation": "Requires configured destination routing; no applicable active entry for that intended destination after successful attendance. Read only permitted queue projection; do not leak hidden queues."
+        }
+      ]
+    },
+    "clinical.participant": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "clinical.clinical_participations.public_id"
+          ],
+          "policy": "clinical",
+          "target": "clinical.clinical_participations"
+        },
+        {
+          "wire": "name",
+          "type": "text",
+          "sources": [
+            "identity.persons.display_name",
+            "clinical.clinical_participations.source_person_label"
+          ],
+          "policy": "clinical"
+        },
+        {
+          "wire": "role",
+          "type": "published_choice",
+          "sources": [
+            "clinical.clinical_participations.participation_role_code"
+          ],
+          "policy": "clinical",
+          "version_source": "clinical.clinical_participations.participation_role_code_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        }
+      ]
+    },
+    "clinical.note": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "clinical.note_versions.public_id"
+          ],
+          "policy": "clinical",
+          "target": "clinical.note_versions"
+        },
+        {
+          "wire": "note_kind",
+          "type": "published_choice",
+          "sources": [
+            "clinical.note_versions.note_kind"
+          ],
+          "policy": "clinical",
+          "version_source": "clinical.note_versions.note_kind_version_id",
+          "choice_fields": [
+            "code",
+            "version_ref",
+            "label",
+            "chip_color_key",
+            "sort_order"
+          ],
+          "version_target": "reference.code_set_versions"
+        },
+        {
+          "wire": "body_text",
+          "type": "text",
+          "sources": [
+            "clinical.note_versions.body_text"
+          ],
+          "policy": "clinical"
+        },
+        {
+          "wire": "authored_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "clinical.note_versions.authored_at"
+          ],
+          "policy": "clinical"
+        },
+        {
+          "wire": "author",
+          "type": "object",
+          "sources": [],
+          "policy": "clinical",
+          "shape": "clinical.participant"
+        },
+        {
+          "wire": "etag",
+          "type": "opaque_etag",
+          "sources": [
+            "clinical.note_versions.row_version"
+          ],
+          "policy": "clinical",
+          "derivation": "Strong opaque material/version/context/projection validator, never raw row_version"
+        },
+        {
+          "wire": "previous_version_ref",
+          "type": "public_ref",
+          "sources": [
+            "clinical.note_versions.public_id"
+          ],
+          "policy": "clinical",
+          "target": "clinical.note_versions"
+        },
+        {
+          "wire": "attestations",
+          "type": "array",
+          "shape": "clinical.attestation",
+          "max_items": 20,
+          "sources": [],
+          "policy": "clinical"
+        }
+      ]
+    },
+    "clinical.attestation": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "clinical.attestations.public_id"
+          ],
+          "policy": "clinical",
+          "target": "clinical.attestations"
+        },
+        {
+          "wire": "note_ref",
+          "type": "public_ref",
+          "sources": [
+            "clinical.note_versions.public_id"
+          ],
+          "policy": "clinical",
+          "target": "clinical.note_versions"
+        },
+        {
+          "wire": "attested_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "clinical.attestations.attested_at"
+          ],
+          "policy": "clinical"
+        },
+        {
+          "wire": "signer",
+          "type": "object",
+          "sources": [],
+          "policy": "clinical",
+          "shape": "clinical.participant"
+        }
+      ]
+    },
+    "clinical.contact": {
+      "fields": [
+        {
+          "wire": "public_id",
+          "type": "public_ref",
+          "sources": [
+            "clinical.clinical_contacts.public_id"
+          ],
+          "policy": "clinical",
+          "target": "clinical.clinical_contacts"
+        },
+        {
+          "wire": "patient",
+          "type": "object",
+          "sources": [],
+          "policy": "registration",
+          "shape": "patient.summary"
+        },
+        {
+          "wire": "attendance_ref",
+          "type": "public_ref",
+          "sources": [
+            "scheduling.attendances.public_id"
+          ],
+          "policy": "attendance_summary",
+          "target": "scheduling.attendances"
+        },
+        {
+          "wire": "event_started_at",
+          "type": "rfc3339_instant",
+          "sources": [
+            "clinical.clinical_contacts.event_started_at"
+          ],
+          "policy": "clinical"
+        },
+        {
+          "wire": "participants",
+          "type": "array",
+          "sources": [],
+          "policy": "clinical",
+          "shape": "clinical.participant",
+          "max_items": 20
+        },
+        {
+          "wire": "latest_note",
+          "type": "object",
+          "sources": [],
+          "policy": "clinical",
+          "shape": "clinical.note"
+        },
+        {
+          "wire": "attestations",
+          "type": "array",
+          "sources": [],
+          "policy": "clinical",
+          "shape": "clinical.attestation",
+          "max_items": 20
+        },
+        {
+          "wire": "note_state",
+          "type": "computed_code",
+          "sources": [
+            "clinical.note_versions.public_id",
+            "clinical.attestations.note_version_id"
+          ],
+          "policy": "clinical",
+          "derivation": "No note, unsigned draft, or exact attested version; missing forbidden/unavailable note projection is not no-note",
+          "display_family": "ui_clinical_note_display_state"
+        }
+      ]
+    },
+    "context.choice": {
+      "fields": [
+        {
+          "wire": "facility_ref",
+          "type": "public_ref",
+          "sources": [
+            "organisation.facilities.public_id"
+          ],
+          "policy": "own_context",
+          "target": "organisation.facilities"
+        },
+        {
+          "wire": "site_ref",
+          "type": "public_ref",
+          "sources": [
+            "organisation.sites.public_id"
+          ],
+          "policy": "own_context",
+          "target": "organisation.sites"
+        },
+        {
+          "wire": "site_label",
+          "type": "text",
+          "sources": [
+            "organisation.sites.site_label"
+          ],
+          "policy": "own_context"
+        },
+        {
+          "wire": "time_zone",
+          "type": "time_zone",
+          "sources": [
+            "organisation.sites.time_zone_name"
+          ],
+          "policy": "own_context"
+        },
+        {
+          "wire": "capacity_ref",
+          "type": "opaque_capacity",
+          "sources": [
+            "iam.scoped_role_assignments.public_id"
+          ],
+          "policy": "own_context",
+          "derivation": "Server opaque complete granted capacity path, not client role override"
+        }
+      ]
+    },
+    "context.selected": {
+      "fields": [
+        {
+          "wire": "context_token",
+          "type": "opaque_token",
+          "sources": [],
+          "policy": "own_context",
+          "derivation": "MAC-protected session/actor/audience/grant-context revision/scopes/expiry; maximum15min, never a grant"
+        },
+        {
+          "wire": "context_revision",
+          "type": "opaque_revision",
+          "sources": [],
+          "policy": "own_context",
+          "derivation": "Current evaluated scope/authority/projection revision"
+        },
+        {
+          "wire": "context",
+          "type": "object",
+          "sources": [],
+          "policy": "own_context",
+          "shape": "context.choice"
+        }
+      ]
+    }
+  },
+  "query_shapes": {
+    "c05.search": "patient.registration_view",
+    "c05.detail": "patient.registration_view",
+    "c06.search": "appointment.summary",
+    "c06.detail": "appointment.summary",
+    "c06.requests_search": "appointment.request",
+    "c06.request_detail": "appointment.request",
+    "c06.availability": "appointment.availability",
+    "c07.search": "reception.attendance",
+    "c07.detail": "reception.attendance",
+    "c07.queue_search": "reception.queue",
+    "c07.queue_detail": "reception.queue",
+    "c09.search": "clinical.contact",
+    "c09.detail": "clinical.contact",
+    "c09.note_detail": "clinical.note",
+    "c09.note_history": "clinical.note"
+  },
+  "operation_contracts": {
+    "c05.contact.record": {
+      "target": "patient.patient_records",
+      "fixed_relationships": {
+        "patient_record_ref": "target_ref"
+      },
+      "new_child": {
+        "part": "new_point",
+        "profile": "identity.contact_points",
+        "bind_to": "contact_point_ref"
+      },
+      "exclusive_existing_or_new": true,
+      "rejected_subject_relationships": [
+        "person_ref",
+        "party_ref",
+        "facility_ref",
+        "site_ref"
+      ],
+      "rules": [
+        "Existing contact point use requires source visibility and subject/purpose permission; no editing existing point used by another context.",
+        "Creation of patient succeeds separately; optional contact action has own result/retry key. UI shows patient registered/contact save pending rather than overall rollback.",
+        "Contactable/checked state is not set by manual capture; verifier requires distinct actual check action.",
+        "A new material child must have channel/value; normalisation is derived without inventing country context and is not a contactability check. New use targets exactly this patient; source/existing reference endpoints independently permitted."
+      ],
+      "new_child_reject_fields": [
+        "normalised_value",
+        "checked_at",
+        "contactability_evidence"
+      ],
+      "server_derives": [
+        "normalised_value",
+        "contactability_state_code"
+      ]
+    },
+    "c05.address.record": {
+      "target": "patient.patient_records",
+      "fixed_relationships": {
+        "patient_record_ref": "target_ref"
+      },
+      "new_child": {
+        "part": "new_address",
+        "profile": "identity.address_sources",
+        "bind_to": "address_source_ref"
+      },
+      "exclusive_existing_or_new": true,
+      "rejected_subject_relationships": [
+        "person_ref",
+        "party_ref",
+        "facility_ref",
+        "site_ref"
+      ],
+      "rules": [
+        "New source plus exact patient use commit together; partial/original source text preserved.",
+        "Optional follow-on to patient registration, independently recoverable and labelled.",
+        "Reject an entirely empty new address source; retain at least actual source text/address component or meaningful actual uncertainty context. No forced universal postcode/country completeness."
+      ]
+    },
+    "c06.appointment.confirm": {
+      "local_required_controls": [
+        "calendar_ref"
+      ],
+      "server_derives": [
+        "arrangement_state_code",
+        "reservation_state",
+        "change_kind"
+      ],
+      "rules": [
+        "Enabled local path requires exact starts/ends, matched session/offer/calendar and site timezone.",
+        "Lock calendar roots before checking active overlaps and reservation; initial resource kind exclusive one simultaneous booking, not group capacity.",
+        "Commit appointment/session association/reservation/history together. Source-only partial arrangements do not reserve local capacity."
+      ]
+    },
+    "c06.appointment.reschedule": {
+      "local_required_controls": [
+        "desired_start_at",
+        "desired_end_at",
+        "service_session_ref",
+        "calendar_ref"
+      ],
+      "server_derives": [
+        "arrangement_state_code",
+        "reservation_state",
+        "change_kind"
+      ],
+      "rules": [
+        "Expected appointment and material versions; lock old/new calendars in stable order.",
+        "Check actual same-scope new session/service/clinician/calendar, append history, release old reservation and reserve new interval in same transaction. No orphan history-only action."
+      ]
+    },
+    "c06.appointment.cancel": {
+      "server_derives": [
+        "arrangement_state_code",
+        "reservation_state",
+        "change_kind"
+      ],
+      "rules": [
+        "Append cancellation evidence/history, mark appointment cancelled and release only its active reservation atomically; preserve arrivals and signed care."
+      ]
+    },
+    "c06.resource.reserve": {
+      "rules": [
+        "Same exclusive-calendar lock/overlap/quantity guard as confirm/reschedule; standalone reservation cannot bypass scheduling invariant. Unknown/group capacity calendars not enabled in first local slice."
+      ]
+    },
+    "c07.queue.enter": {
+      "server_derives": [
+        "entered_at",
+        "current_routing_state",
+        "event_kind"
+      ],
+      "rules": [
+        "Existing permitted queue required; no queue-definition part. Exact attendance/destination/idempotent attempt; entry plus entered event atomic."
+      ]
+    },
+    "c07.queue.configure": {
+      "rules": [
+        "Independent setup/operations capability, no reception role inheritance; exact site/service/effective interval and versions."
+      ]
+    },
+    "c07.queue.redirect": {
+      "local_required_controls": [
+        "destination_queue_ref"
+      ],
+      "server_derives": [
+        "current_routing_state",
+        "event_kind"
+      ],
+      "rules": [
+        "Target source entry, lock current source and permitted destination. New destination entry/event references same attendance and retains old entry/history."
+      ]
+    },
+    "c07.queue.call": {
+      "server_derives": [
+        "current_routing_state",
+        "event_kind"
+      ],
+      "rules": [
+        "Target existing active entry with expected version; append call event and derive called state. No clinical severity assignment."
+      ]
+    },
+    "c09.note.draft": {
+      "server_derives": [
+        "author_participation_id",
+        "record_origin_code"
+      ],
+      "rules": [
+        "Current real author/actor/person plus work and clinical-scope records; resolve/create participation under same contact and current authority. No caller chooses clinical writer by label.",
+        "Stored document is note_kind/body_text; five UI headings are not five new DB columns. No attested body patch.",
+        "Local manual path cannot relabel the actor as an outside source author. Outside-history capture needs its separate trusted source/intake contract."
+      ],
+      "local_mode_reject_fields": [
+        "source_author_label",
+        "source_issuer_label",
+        "source_record_ref"
+      ]
+    },
+    "c09.note.addendum": {
+      "server_derives": [
+        "author_participation_id",
+        "record_origin_code"
+      ],
+      "rules": [
+        "Link exact original note version and actual correction author; preserve signed body. Actor-written correction does not create a new clinical fact without source.",
+        "Local manual path cannot relabel the actor as an outside source author. Outside-history capture needs its separate trusted source/intake contract."
+      ],
+      "local_mode_reject_fields": [
+        "source_author_label",
+        "source_issuer_label",
+        "source_record_ref"
+      ]
+    },
+    "c09.note.sign": {
+      "server_derives": [
+        "signer_participation_id",
+        "attested_at",
+        "signed_material_digest"
+      ],
+      "rules": [
+        "Target exact saved note; lock note/material and applicable clinical authority; compute digest of actual saved material and link actual local signer participation.",
+        "No body/actor/signature timestamp input. Return exact note/attestation refs; idempotent same signature effect. No default separate generic approval effect object, billing closure or release."
+      ]
+    }
+  },
+  "field_policies": {
+    "registration": {
+      "rule": "Current scoped patient registration read plus child subject checks."
+    },
+    "demographics": {
+      "rule": "Explicit demographics field projection; deny omits fields not null/zero."
+    },
+    "contact": {
+      "rule": "Purpose-specific contact read/search capability; masks/omits values under current policy; no same-phone identity grant."
+    },
+    "address": {
+      "rule": "Address-purpose projection, independent from name read."
+    },
+    "attendance_summary": {
+      "rule": "Permitted operational attendance summary, no clinical narrative."
+    },
+    "booking": {
+      "rule": "Current booking/session scope including required sites and exact resource/subject."
+    },
+    "queue": {
+      "rule": "Current queue read projection; clinical start does not itself imply queue read."
+    },
+    "attendance": {
+      "rule": "Permitted local attendance projection and current site scope."
+    },
+    "clinical": {
+      "rule": "Current clinical relationship/work scope and explicit note/source/attestation field projection."
+    },
+    "own_context": {
+      "rule": "Only verified current principal complete granted contexts, no discovery of ungranted scopes."
+    }
+  },
+  "option_families": {
+    "arrangement_state": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "confirmed",
+          "label": "Confirmed",
+          "chip_color_key": "info"
+        },
+        {
+          "code": "cancelled",
+          "label": "Cancelled",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "entry_route": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "booked",
+          "label": "Booked appointment",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "walk_in",
+          "label": "Walk-in",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "scheduling_queue_entries_current_routing_state": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "waiting",
+          "label": "Waiting",
+          "chip_color_key": "attention"
+        },
+        {
+          "code": "called",
+          "label": "Called",
+          "chip_color_key": "info"
+        },
+        {
+          "code": "redirected",
+          "label": "Redirected",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "scheduling_queue_events_event_kind": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "entered",
+          "label": "Entered",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "called",
+          "label": "Called",
+          "chip_color_key": "info"
+        },
+        {
+          "code": "redirected",
+          "label": "Redirected",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "scheduling_booking_changes_change_kind": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "confirmed",
+          "label": "Confirmed",
+          "chip_color_key": "info"
+        },
+        {
+          "code": "rescheduled",
+          "label": "Rescheduled",
+          "chip_color_key": "info"
+        },
+        {
+          "code": "cancelled",
+          "label": "Cancelled",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "scheduling_reservations_reservation_state": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "active",
+          "label": "Reserved",
+          "chip_color_key": "info"
+        },
+        {
+          "code": "released",
+          "label": "Released",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "scheduling_reservations_unit_code": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "slot",
+          "label": "Slot",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "scheduling_availability_intervals_interval_kind": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "available",
+          "label": "Available",
+          "chip_color_key": "positive"
+        },
+        {
+          "code": "unavailable",
+          "label": "Unavailable",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "clinical_note_versions_note_kind": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "consultation_note",
+          "label": "Consultation note",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "consultation_addendum",
+          "label": "Consultation addendum",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows atomically; runtime resolves published public version refs. No SQL/seed executed; unknown/retired/extra string cannot create a backend action."
+    },
+    "scheduling_resource_calendars_resource_kind": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "individual_clinician",
+          "label": "Individual clinician",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows; no seed or SQL executed. Runtime pins published public refs; no new action from data string."
+    },
+    "clinical_participation_role": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "consulting_clinician",
+          "label": "Consulting clinician",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "note_author",
+          "label": "Note author",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "note_signer",
+          "label": "Note signer",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows; no seed or SQL executed. Runtime pins published public refs; no new action from data string."
+    },
+    "care_setting": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "opd",
+          "label": "OPD",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows; no seed or SQL executed. Runtime pins published public refs; no new action from data string."
+    },
+    "identity_state": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "recorded",
+          "label": "Recorded",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "needs_clarification",
+          "label": "Needs clarification",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows; no seed or SQL executed. Runtime pins published public refs; no new action from data string."
+    },
+    "contactability_state": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "not_checked",
+          "label": "Not checked",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows; no seed or SQL executed. Runtime pins published public refs; no new action from data string."
+    },
+    "ui_clinical_note_display_state": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "no_note",
+          "label": "Note not started",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "draft",
+          "label": "Draft",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "signed",
+          "label": "Signed",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows; no seed or SQL executed. Runtime pins published public refs; no new action from data string."
+    },
+    "ui_scheduling_availability": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "available",
+          "label": "Available",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "unavailable",
+          "label": "Unavailable",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Reviewed local setup publishes existing code_set/version/value rows; no seed or SQL executed. Runtime pins published public refs; no new action from data string."
+    },
+    "record_origin": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "local_entry",
+          "label": "Local entry",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "subject_basis": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "local_linked",
+          "label": "Linked local patient",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "unidentified",
+          "label": "Unidentified source",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "association_pending",
+          "label": "Association pending",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "source_only",
+          "label": "Source-only subject",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "event_time_kind": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "instant",
+          "label": "Exact time",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "interval",
+          "label": "Time range",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "date_only",
+          "label": "Date only",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "reported",
+          "label": "Reported time",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "unknown",
+          "label": "Unknown time",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "age_unit": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "years",
+          "label": "Years",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "months",
+          "label": "Months",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "weeks",
+          "label": "Weeks",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "days",
+          "label": "Days",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "contact_channel": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "phone",
+          "label": "Phone",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "email",
+          "label": "Email",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "contact_use_purpose": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "patient_contact",
+          "label": "Patient contact",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "booking_contact",
+          "label": "Booking contact",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "emergency_contact",
+          "label": "Emergency contact",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "communication_preference": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "not_recorded",
+          "label": "Not recorded",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "requested",
+          "label": "Requested channel",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "declined",
+          "label": "Declined channel",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "address_use_purpose": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "residence",
+          "label": "Residential address",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "postal",
+          "label": "Postal address",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "source_recorded",
+          "label": "Source-recorded address",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "patient_relationship_purpose": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "booker",
+          "label": "Booker",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "emergency_contact",
+          "label": "Emergency contact",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "stated_guardian",
+          "label": "Stated guardian",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "payer_contact",
+          "label": "Payer contact",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    },
+    "appointment_attendance_basis": {
+      "initial_version": "1",
+      "values": [
+        {
+          "code": "associated",
+          "label": "Associated",
+          "chip_color_key": "neutral"
+        },
+        {
+          "code": "needs_clarification",
+          "label": "Needs clarification",
+          "chip_color_key": "neutral"
+        }
+      ],
+      "publication": "Selected initial local values only; supported source and future values remain separately versioned. Reviewed publication in existing reference tables; no SQL executed. A captured relationship or communication choice does not establish representation/sharing consent."
+    }
+  },
+  "semantic_capabilities": {
+    "patient.registration.read": [
+      "care.patients.search",
+      "care.patients.detail"
+    ],
+    "patient.registration.create": [
+      "care.registration.create"
+    ],
+    "patient.demographics.update": [
+      "care.registration.correct"
+    ],
+    "patient.contact.manage": [
+      "care.contact.record",
+      "care.address.record",
+      "care.contact.set_preference"
+    ],
+    "appointments.booking.read": [
+      "care.appointments.search",
+      "care.appointments.detail",
+      "care.appointment.availability",
+      "care.appointment.requests.search",
+      "care.appointment.request.detail"
+    ],
+    "appointments.booking.manage": [
+      "care.appointment.request",
+      "care.appointment.confirm",
+      "care.appointment.reschedule",
+      "care.appointment.cancel"
+    ],
+    "patient.arrival.record": [
+      "care.attendance.register"
+    ],
+    "clinical.consultation.start": [
+      "care.consultation.start"
+    ],
+    "clinical.note.sign": [
+      "care.note.sign"
+    ]
+  },
+  "auth_transport": {
+    "auth.sign_in": {
+      "method": "POST",
+      "path": "/api/v1/auth/sign-in",
+      "inputs": [
+        "email",
+        "password",
+        "csrf",
+        "validated_return_to"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "required": [
+          "email",
+          "password",
+          "csrf"
+        ],
+        "optional": [
+          "validated_return_to"
+        ]
+      }
+    },
+    "auth.password_recovery.request": {
+      "method": "POST",
+      "path": "/api/v1/auth/password-recovery",
+      "inputs": [
+        "email",
+        "csrf"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "required": [
+          "email",
+          "csrf"
+        ],
+        "optional": []
+      }
+    },
+    "auth.callback": {
+      "method": "GET",
+      "path": "/api/v1/auth/callback",
+      "inputs": [
+        "code",
+        "state"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "required": [
+          "code"
+        ],
+        "conditional": [
+          "state: when selected provider echoes app state"
+        ]
+      }
+    },
+    "auth.password_recovery.finish": {
+      "method": "POST",
+      "path": "/api/v1/auth/password-recovery/complete",
+      "inputs": [
+        "new_password",
+        "recovery_transaction",
+        "csrf"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "required": [
+          "new_password",
+          "csrf"
+        ],
+        "conditional": [
+          "recovery_transaction: own verified server pending recovery state, not an arbitrary client flag"
+        ]
+      }
+    },
+    "auth.mfa.challenge": {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/challenge",
+      "inputs": [
+        "factor_ref",
+        "csrf"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "required": [
+          "factor_ref",
+          "csrf"
+        ]
+      }
+    },
+    "auth.mfa.verify": {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/verify",
+      "inputs": [
+        "challenge_ref",
+        "code",
+        "csrf"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "required": [
+          "challenge_ref",
+          "code",
+          "csrf"
+        ]
+      }
+    },
+    "auth.contexts": {
+      "method": "POST",
+      "path": "/api/v1/auth/contexts/search",
+      "inputs": [
+        "cursor",
+        "page_size"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "optional": [
+          "cursor",
+          "page_size"
+        ]
+      }
+    },
+    "auth.context.select": {
+      "method": "POST",
+      "path": "/api/v1/auth/context",
+      "inputs": [
+        "facility_ref",
+        "site_ref",
+        "capacity_ref",
+        "csrf"
+      ],
+      "body": "Strict per-route fields, no extra metadata/actor/grant; credentials/challenge values never logged or returned.",
+      "authority": "Own identity protocol or current verified own contexts only; no domain writes",
+      "requiredness": {
+        "required": [
+          "facility_ref",
+          "site_ref",
+          "csrf"
+        ],
+        "conditional": [
+          "capacity_ref: if more than one complete permitted capacity path"
+        ]
+      }
+    },
+    "auth.mfa.factors": {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/factors/search",
+      "inputs": [],
+      "body": "Own verified first-factor session only; no grant/clinical writes; factor enrollment secret is shown only in own enrolment response, never logged/cached.",
+      "authority": "Provider own-session factor operation, never another user factor.",
+      "requiredness": {
+        "required": []
+      }
+    },
+    "auth.mfa.enrol": {
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/enrol",
+      "inputs": [
+        "friendly_name",
+        "csrf"
+      ],
+      "body": "Own verified first-factor session only; no grant/clinical writes; factor enrollment secret is shown only in own enrolment response, never logged/cached.",
+      "authority": "Provider own-session factor operation, never another user factor.",
+      "requiredness": {
+        "required": [
+          "csrf"
+        ],
+        "optional": [
+          "friendly_name"
+        ]
+      }
+    }
+  },
+  "join_graph": [
+    {
+      "table": "identity.contact_uses",
+      "column": "patient_record_id",
+      "target": "patient.patient_records",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "identity.contact_uses",
+      "column": "contact_point_id",
+      "target": "identity.contact_points",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "identity.address_uses",
+      "column": "patient_record_id",
+      "target": "patient.patient_records",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "identity.address_uses",
+      "column": "address_source_id",
+      "target": "identity.address_sources",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.attendances",
+      "column": "patient_record_id",
+      "target": "patient.patient_records",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.attendances",
+      "column": "site_id",
+      "target": "organisation.sites",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointments",
+      "column": "patient_record_id",
+      "target": "patient.patient_records",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointments",
+      "column": "scheduled_person_id",
+      "target": "identity.persons",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointments",
+      "column": "scheduled_service_offer_id",
+      "target": "organisation.service_offers",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointment_session_links",
+      "column": "appointment_id",
+      "target": "scheduling.appointments",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointment_session_links",
+      "column": "service_session_id",
+      "target": "scheduling.service_sessions",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.service_sessions",
+      "column": "site_id",
+      "target": "organisation.sites",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.session_offer_links",
+      "column": "service_session_id",
+      "target": "scheduling.service_sessions",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.session_offer_links",
+      "column": "service_offer_id",
+      "target": "organisation.service_offers",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.resource_calendars",
+      "column": "assignment_id",
+      "target": "organisation.work_assignments",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.availability_intervals",
+      "column": "calendar_id",
+      "target": "scheduling.resource_calendars",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.reservations",
+      "column": "calendar_id",
+      "target": "scheduling.resource_calendars",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.reservations",
+      "column": "appointment_id",
+      "target": "scheduling.appointments",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointment_requests",
+      "column": "patient_record_id",
+      "target": "patient.patient_records",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointment_date_preferences",
+      "column": "appointment_request_id",
+      "target": "scheduling.appointment_requests",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointment_attendance_links",
+      "column": "appointment_id",
+      "target": "scheduling.appointments",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.appointment_attendance_links",
+      "column": "attendance_id",
+      "target": "scheduling.attendances",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.queue_entries",
+      "column": "attendance_id",
+      "target": "scheduling.attendances",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "scheduling.queue_entries",
+      "column": "queue_id",
+      "target": "scheduling.queue_definitions",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.clinical_contacts",
+      "column": "patient_record_id",
+      "target": "patient.patient_records",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.clinical_contacts",
+      "column": "primary_attendance_id",
+      "target": "scheduling.attendances",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.note_versions",
+      "column": "contact_id",
+      "target": "clinical.clinical_contacts",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.note_versions",
+      "column": "author_participation_id",
+      "target": "clinical.clinical_participations",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.attestations",
+      "column": "note_version_id",
+      "target": "clinical.note_versions",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.attestations",
+      "column": "signer_participation_id",
+      "target": "clinical.clinical_participations",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.clinical_participations",
+      "column": "person_id",
+      "target": "identity.persons",
+      "rule": "Exact FK endpoints, same data-space/subject/site/version rules plus independent child projection authority; no arbitrary dynamic join"
+    },
+    {
+      "table": "clinical.note_versions",
+      "column": "previous_version_id",
+      "target": "clinical.note_versions",
+      "rule": "Exact FK, active/effective context and separately scoped source projection. No static assumption site belongs to one facility or everyone sees related work."
+    },
+    {
+      "table": "clinical.clinical_participations",
+      "column": "clinical_contact_id",
+      "target": "clinical.clinical_contacts",
+      "rule": "Exact FK, active/effective context and separately scoped source projection. No static assumption site belongs to one facility or everyone sees related work."
+    },
+    {
+      "table": "organisation.facility_site_uses",
+      "column": "facility_id",
+      "target": "organisation.facilities",
+      "rule": "Exact FK, active/effective context and separately scoped source projection. No static assumption site belongs to one facility or everyone sees related work."
+    },
+    {
+      "table": "organisation.facility_site_uses",
+      "column": "site_id",
+      "target": "organisation.sites",
+      "rule": "Exact FK, active/effective context and separately scoped source projection. No static assumption site belongs to one facility or everyone sees related work."
+    },
+    {
+      "table": "organisation.work_assignments",
+      "column": "service_offer_id",
+      "target": "organisation.service_offers",
+      "rule": "Exact FK, active/effective context and separately scoped source projection. No static assumption site belongs to one facility or everyone sees related work."
+    },
+    {
+      "table": "organisation.work_assignments",
+      "column": "person_id",
+      "target": "identity.persons",
+      "rule": "Exact FK, active/effective context and separately scoped source projection. No static assumption site belongs to one facility or everyone sees related work."
+    },
+    {
+      "table": "scheduling.queue_definitions",
+      "column": "site_id",
+      "target": "organisation.sites",
+      "rule": "Exact FK, active/effective context and separately scoped source projection. No static assumption site belongs to one facility or everyone sees related work."
+    }
+  ],
+  "registered_filters": {
+    "c05.search": {
+      "text": {
+        "sources": [
+          "patient.patient_records.recorded_name",
+          "patient.patient_records.public_id"
+        ],
+        "mode": "bounded_literal_prefix"
+      },
+      "contact": {
+        "sources": [
+          "identity.contact_points.normalised_value"
+        ],
+        "mode": "exact_normalised_with_contact_policy"
+      },
+      "age": {
+        "sources": [
+          "patient.patient_records.reported_age_value",
+          "patient.patient_records.reported_age_unit_code",
+          "patient.patient_records.age_as_of_date"
+        ],
+        "mode": "not_enabled_in_initial_slice"
+      }
+    },
+    "c06.search": {
+      "date_window": {
+        "sources": [
+          "scheduling.appointments.scheduled_start_at",
+          "scheduling.appointments.scheduled_end_at"
+        ],
+        "mode": "bounded_site_zone_half_open_interval"
+      },
+      "service_ref": {
+        "sources": [
+          "scheduling.appointments.scheduled_service_offer_id"
+        ],
+        "mode": "resolved_public_reference"
+      },
+      "clinician_ref": {
+        "sources": [
+          "scheduling.appointments.scheduled_person_id"
+        ],
+        "mode": "resolved_public_reference"
+      }
+    },
+    "c07.queue_search": {
+      "queue_ref": {
+        "sources": [
+          "scheduling.queue_entries.queue_id"
+        ],
+        "mode": "resolved_public_reference"
+      },
+      "state": {
+        "sources": [
+          "scheduling.queue_entries.current_routing_state"
+        ],
+        "mode": "published_option_selection"
+      }
+    }
+  },
+  "paging": {
+    "default_size": 25,
+    "allowed_sizes": [
+      10,
+      25,
+      50
+    ],
+    "maximum_size": 200,
+    "tie_breaker": "public_id",
+    "search_text_max": 128,
+    "calendar_window_days_max": 31,
+    "child_arrays": "Never silently truncate; has_more and independently scoped cursor detail. Bounded batch per page, not per-row network requests.",
+    "counts": "Only countable authorised filtered population, separate count permission; otherwise omit total not zero; no derived total from page length.",
+    "sorts": "Finite declared root/shape-source maps only. No arbitrary client SQL/column strings. No grouping initially. Contact filter does not entitle contact value display.",
+    "query_plans": "Before activation prove scoped root indexes and join FK paths, bounded literals/parameterization, current-policy predicates before limit; add reviewed index only if measured local plan needs it. No global unscoped scan/client filtering."
+  },
+  "display_state_derivations": {
+    "rescheduled": "Latest booking_changes.change_kind=rescheduled while arrangement_state remains confirmed; no universal revised/submitted visit enum.",
+    "checked_in": "Actual local attendance has check_in_at/event; no claim of clinical review.",
+    "routing_needed": "No applicable intended destination entry after successful check-in; queue facts remain independent.",
+    "unsigned_draft": "A permitted saved note without applicable attestation; missing projection never means missing note.",
+    "signed_note": "Exact note version has valid applicable attestation; not attendance departure/billing-ready/released."
+  },
+  "capability_rule": "Descriptive duties document a set of distinct capability definitions, never runtime aliases or OR-union grants. Require the exact query/command capability in a complete applicable assignment plus field/relationship/clinical/state checks. A role template deliberately chooses its supported subset; no prefix/role-name implication.",
+  "auth_contract": {
+    "initial_protocol": "Existing commissioned users: server-managed email/password, optional configured TOTP; no public signup, anonymous clinical user, enterprise SSO promise or unproved recovery codes.",
+    "cookies": "Host-only Secure/HttpOnly SameSite=Lax, server-only Auth adapter, trusted HTTPS origin; explicit localhost exception. No browser Auth SDK/JS-readable tokens.",
+    "session_validity": "Verify signed issuer/audience/expiry plus actual supported provider session_id/user and live-session validity port; current actor/binding/authority on every protected request. Fail closed if session verifier unavailable; getClaims or getUser alone not universal logout proof.",
+    "refresh": "Initial single Node process only: session-keyed server single-flight, secrets in process memory only, shared refreshed result to concurrent response cookie writers; no browser SDK refresh. Multi-instance deployment requires separately proven shared coordinator/rotation semantics, remains hosting gate.",
+    "recovery": "Generic response independent of account existence; bounded rate limits; PKCE state/verifier bound to actual initiating transaction and exact return. Recovered identity can change password only in verified recovery context; no grant provisioning. No actual email/SMS sent in this work.",
+    "mfa": "Own-session TOTP factors/enrol/challenge/verify endpoints explicit. Enrollment is allowed only after verified first factor, not a clinical grant; privileged operations remain denied until actual required assurance. Factor/challenge handles purpose/session-bound; provisioning secret only in own enrol response. No assumed app-user recovery codes; lost-factor recovery is governed identity administration, never public self-reset of grants.",
+    "context": "Verified own permitted contexts only; selection returns 15min max signed session/actor/audience/context revision token, current DB grants still checked. Working selection per-tab in-memory; another tab cannot silently change this page context.",
+    "source_urls": [
+      "https://supabase.com/docs/guides/auth/sessions",
+      "https://supabase.com/docs/guides/auth/auth-mfa/totp",
+      "https://supabase.com/docs/guides/auth/server-side/advanced-guide"
+    ],
+    "limits": "Provider configuration, verifier role, actual email/reset/MFA and refresh behaviour require disposable local proof. Cross-app SSO and mobile remain separate gates.",
+    "pending_protocol_storage": "Host-only Secure/HttpOnly purpose-bound encrypted protocol cookie for PKCE verifier/state/validated return, maximum10min or earlier provider expiry. Exchange consumes provider one-use code and clears transaction cookie. No DB token table selected; different-browser/missing-verifier recovery safely restarts. Provider factor/challenge refs wrapped in signed own-session expiring handles; UI never submits another user identity.",
+    "response_types": {
+      "sign_in": "Own session established or explicit mfa_required with own challenge flow; no domain grants in auth response.",
+      "recovery_request": "Generic202 whether account exists or not; actual mail delivery not asserted.",
+      "callback": "303 to registered safe recovery/entry destination after verified one-use exchange, stripping code/state; no tokens in URL.",
+      "recovery_finish": "Success only in verified pending recovery transaction; normal context session must reverify after configured provider reset policy.",
+      "factors": "Own factor handles/type/verified state, not secret values; metadata bounded.",
+      "enrol": "Own pending factor handle plus provider enrollment challenge material; secret masked/revealed only in own setup surface, private/no-store.",
+      "challenge": "Own session-bound challenge handle and provider expiry; no clinical authority.",
+      "verify": "Verified own assurance/session result with current cookies; grants still evaluated live.",
+      "contexts": "Bounded current permitted context choices with cursor; never ungranted site names.",
+      "context_select": "context.selected shape; no context grant persisted from selection."
+    },
+    "input_bounds": {
+      "email_max": 254,
+      "password_max": 1024,
+      "callback_code_max": 4096,
+      "initial_totp": "six decimal digits for the configured supported initial factor; actual provider rejects invalid/expired codes",
+      "provider_password_policy": "Provider/current configured password policy, not a new hardcoded complexity rule",
+      "rate_limit": "Bounded application and provider throttles per protocol/session/network account-safe bucket; deployment limits configured before activation; no account-existence oracle",
+      "token_logging": "Redact all credentials/challenge/state/verifier/reset tokens, no request-body logging"
+    },
+    "context_relation": "The selected site must have an effective organisation.facility_site_uses relation to the selected facility under current permitted scope; no fixed site.facility_id hierarchy is invented.",
+    "local_proof_status": "Not executed: feature/plan/runtime/verifier configuration and exact provider responses remain activation tests, not open UI vocabulary decisions. Unsupported mandatory assurance or session proof denies protected actions.",
+    "callback_state": "code required; state is conditional when the actual selected provider flow echoes app state. Always require the browser-bound pending PKCE verifier/flow transaction and fixed safe return; reject missing verifier/wrong purpose/replay. Do not invent mandatory provider state support. Cross-app OAuth/OIDC maintains its own standard state/nonce gate."
+  },
+  "protocol_inputs": {
+    "state": {
+      "type": "opaque_token",
+      "logging": "redact"
+    },
+    "cursor": {
+      "type": "opaque_cursor",
+      "logging": "redact"
+    },
+    "facility_ref": {
+      "type": "public_ref",
+      "logging": "redact"
+    },
+    "factor_ref": {
+      "type": "opaque_token",
+      "logging": "redact"
+    },
+    "capacity_ref": {
+      "type": "opaque_token",
+      "logging": "redact"
+    },
+    "new_password": {
+      "type": "secret_text",
+      "logging": "redact"
+    },
+    "email": {
+      "type": "email",
+      "logging": "redact"
+    },
+    "challenge_ref": {
+      "type": "opaque_token",
+      "logging": "redact"
+    },
+    "page_size": {
+      "type": "integer_1_50",
+      "logging": "aggregate only"
+    },
+    "site_ref": {
+      "type": "public_ref",
+      "logging": "redact"
+    },
+    "csrf": {
+      "type": "opaque_token",
+      "logging": "redact"
+    },
+    "code": {
+      "type": "secret_text",
+      "logging": "redact"
+    },
+    "password": {
+      "type": "secret_text",
+      "logging": "redact"
+    },
+    "recovery_transaction": {
+      "type": "opaque_token",
+      "logging": "redact"
+    },
+    "validated_return_to": {
+      "type": "validated_relative_path",
+      "logging": "redact"
+    },
+    "friendly_name": {
+      "type": "bounded_text_1_80",
+      "logging": "redact"
+    }
+  },
+  "activation_checks": [
+    "No raw UUID/token in domain DTOs; auth protocol IDs kept opaque and own-session-bound.",
+    "Every manual-path route/control maps to exact typed source and operation; no unbound fields or speculative API path.",
+    "Current context/session/clinical authority and field restrictions tested through actual app/runtime DB roles.",
+    "Contact/address optional saves recover without duplicate patient.",
+    "Calendar/session availability and exclusive overlap, cancellation/reschedule locking pass concurrency.",
+    "Attendance/queue separate typed refs; routing failure retry cannot duplicate check-in.",
+    "Exact note/author/attestation/version and addendum immutability pass.",
+    "Only reviewed published options/role versions enable actions; no unconfigured clinical/legal completion policy invented.",
+    "AI may stay disabled; no hosted configuration, credential, migration, SQL or runtime changed."
+  ],
+  "option_transitions": [
+    {
+      "operation": "c06.appointment.confirm",
+      "family": "arrangement_state",
+      "from": [
+        "new"
+      ],
+      "to": "confirmed"
+    },
+    {
+      "operation": "c06.appointment.reschedule",
+      "family": "arrangement_state",
+      "from": [
+        "confirmed"
+      ],
+      "to": "confirmed",
+      "history_family": "scheduling_booking_changes_change_kind",
+      "history_to": "rescheduled"
+    },
+    {
+      "operation": "c06.appointment.cancel",
+      "family": "arrangement_state",
+      "from": [
+        "confirmed"
+      ],
+      "to": "cancelled",
+      "history_family": "scheduling_booking_changes_change_kind",
+      "history_to": "cancelled"
+    },
+    {
+      "operation": "c07.queue.enter",
+      "family": "scheduling_queue_entries_current_routing_state",
+      "from": [
+        "new"
+      ],
+      "to": "waiting",
+      "history_family": "scheduling_queue_events_event_kind",
+      "history_to": "entered"
+    },
+    {
+      "operation": "c07.queue.call",
+      "family": "scheduling_queue_entries_current_routing_state",
+      "from": [
+        "waiting",
+        "called"
+      ],
+      "to": "called",
+      "history_family": "scheduling_queue_events_event_kind",
+      "history_to": "called"
+    },
+    {
+      "operation": "c07.queue.redirect",
+      "family": "scheduling_queue_entries_current_routing_state",
+      "from": [
+        "waiting",
+        "called"
+      ],
+      "to": "redirected",
+      "history_family": "scheduling_queue_events_event_kind",
+      "history_to": "redirected"
+    }
+  ],
+  "option_rule": "Initial local slice publishes a reviewed finite catalogue; supported semantics remain code/command guarded. Colours/labels/order are approved database metadata from code_values, mapped to allowlisted presentation tokens, never arbitrary CSS. Existing historical pinned versions and unsupported unknown source values remain preserved separately; no import, status migration or legal completion rule selected. Record-origin and source modes are server-established from actual capture; publishing source vocabulary does not enable unreviewed external-intake routes.",
+  "read_contract": "Every typed shape field has exact physical source or declared derivation/nested shape. Never return FK UUIDs; public_ref resolves exact target public_id. Published choices return code plus public version ref and field-authorised label/colour/order metadata. Forbidden omitted versus known-null distinct. Child arrays have explicit has_more/cursor, not silent truncation; root summaries count only independently permitted populations.",
+  "availability_rule": "First local activation only: individual_clinician resource calendar with actual work assignment/person/site/service_offer matching active session_offer_links and facility_site_uses. Exact interval inside configured available intervals and not overlapping unavailable intervals/other active reservation under the same calendar lock. Reservation quantity1 and published slot unit. Group capacity, unbound calendar/service and unknown timing remain unavailable for local confirmation rather than invented capacity.",
+  "registration_recovery": "Register patient commits the patient/revision/required particulars graph. Optional contact/address commands use that returned patient ref and separate idempotency keys; present each step result explicitly. Failure in optional save leaves patient registered with contact/address pending; preserve unsubmitted values safely under current session and retry only failed child. No patient recreation. No party command from patient capture.",
+  "clinical_worklist": "Waiting tab uses c07.queue_search under its explicit queue projection capability; Started tab uses c09.search under clinical scope. Not a fake combined globally ordered count or one contact per patient per day. Child note/history queries independently authorised; a forbidden/missing note projection is not empty clinical history."
+}

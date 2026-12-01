@@ -1,0 +1,60 @@
+import { uuid, text, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { clinicalSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const prescriptionItems = clinicalSchema.table("prescription_items", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  medicine_text: text("medicine_text").notNull(),
+  strength_text: text("strength_text"),
+  form_text: text("form_text"),
+  intended_dose_text: text("intended_dose_text"),
+  route_text: text("route_text"),
+  frequency_text: text("frequency_text"),
+  duration_text: text("duration_text"),
+  intended_quantity: numeric("intended_quantity", { precision: 24, scale: 8 }),
+  quantity_unit: text("quantity_unit"),
+  prescription_version_id: uuid("prescription_version_id").notNull(),
+  product_id: uuid("product_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+}, t => [
+  primaryKey({ name: "p_ad289e50c751437c2b_ck", columns: [t.id] }),
+  uniqueIndex("p_2850ebb29b67413ceb_ix").on(t.public_id),
+  uniqueIndex("p_e368e8e624fcfd8548_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_557b133986664cc63c_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_385ae76113305e0702_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_f1da382dba0a68a56a_ix").on(t.record_reference_id),
+  index("p_02dd9756b4c91f62f0_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_a9c61ab6d638a3fdc6_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_72c20de6720f3e2d35_ix").on(t.data_space_id, t.prescription_version_id, t.id),
+  index("p_d065a5bf51e709599f_ix").on(t.data_space_id, t.product_id, t.id).where(sql.raw("product_id IS NOT NULL")),
+  index("p_d046d5fef2d1147930_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_329174d12cef0ce84e_ck", sql.raw("reference_kind_key = 'clinical.prescription_items'")),
+  check("p_00c84fa369ebddb0b6_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_9d5a1f6f9c391429bd_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_432ed86cbc5b22ba6a_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_1124fafaaec1d578ac_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_11cbeb0bd44ef341ea_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_39e09fd963bec93f79_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_cadf484fee50d3fd93_ck", sql.raw("\"medicine_text\" IS NULL OR btrim(\"medicine_text\") <> ''")),
+  check("p_c06612f3f6f014c1de_ck", sql.raw("\"strength_text\" IS NULL OR btrim(\"strength_text\") <> ''")),
+  check("p_366a03b74aa87746b8_ck", sql.raw("\"form_text\" IS NULL OR btrim(\"form_text\") <> ''")),
+  check("p_414abb3b3b500097d9_ck", sql.raw("\"intended_dose_text\" IS NULL OR btrim(\"intended_dose_text\") <> ''")),
+  check("p_278eb55274035b357f_ck", sql.raw("\"route_text\" IS NULL OR btrim(\"route_text\") <> ''")),
+  check("p_8e6b72f4c2202ae9d4_ck", sql.raw("\"frequency_text\" IS NULL OR btrim(\"frequency_text\") <> ''")),
+  check("p_c1d638c753fa320410_ck", sql.raw("\"duration_text\" IS NULL OR btrim(\"duration_text\") <> ''")),
+  check("p_cc4845633483f9de0d_ck", sql.raw("\"intended_quantity\" IS NULL OR \"intended_quantity\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_c552e307be9d7c3e31_ck", sql.raw("\"quantity_unit\" IS NULL OR btrim(\"quantity_unit\") <> ''")),
+  check("p_0e6579a5d59c0da2b2_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_07208495d0f99c9351_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_84b055e41486207dd1_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_d9efeff8b6f97c9696_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_7c833a1e3d9c9aa0f7_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_1fd7c9dd98e44a4b6a_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_774928ce9e098119a0_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_f474e20f447219b826_fk","columns":["data_space_id","prescription_version_id"],"target":"clinical.prescription_versions","targetColumns":["data_space_id","id"]},{"name":"p_8fd1b29826973d2410_fk","columns":["data_space_id","product_id"],"target":"catalogue.product_definitions","targetColumns":["data_space_id","id"]},{"name":"p_e7db444de3bfed625c_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_fa5882266b5428e790_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("clinical.prescription_items", prescriptionItems);

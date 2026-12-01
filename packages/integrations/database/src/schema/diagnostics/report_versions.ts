@@ -1,0 +1,61 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { diagnosticsSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const reportVersions = diagnosticsSchema.table("report_versions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  report_kind: text("report_kind").notNull(),
+  report_reference: text("report_reference"),
+  authored_at: timestamp("authored_at", { withTimezone: true, precision: 6, mode: "string" }),
+  verified_at: timestamp("verified_at", { withTimezone: true, precision: 6, mode: "string" }),
+  released_at: timestamp("released_at", { withTimezone: true, precision: 6, mode: "string" }),
+  amendment_reason: text("amendment_reason"),
+  evidence_version_id: uuid("evidence_version_id").notNull(),
+  previous_report_id: uuid("previous_report_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  report_kind_version_id: uuid("report_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  author_actor_id: uuid("author_actor_id"),
+  verifier_actor_id: uuid("verifier_actor_id"),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_488412edfc43a641c3_ck", columns: [t.id] }),
+  uniqueIndex("p_bea1f03494f1010bb4_ix").on(t.public_id),
+  uniqueIndex("p_1d96d672b970787e82_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_eb76304616f4642b1d_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_36c8a400fd8ddb8a2e_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_d853334116302d2ba0_ix").on(t.record_reference_id),
+  index("p_280636f0ac9ed78351_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_33d9a5e8053641a9fa_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_31cf9e7254744ebe7a_ix").on(t.data_space_id, t.evidence_version_id, t.id),
+  index("p_9b8be4f23e3d7ed956_ix").on(t.data_space_id, t.previous_report_id, t.id).where(sql.raw("previous_report_id IS NOT NULL")),
+  index("p_3ee79dd9e47f104774_ix").on(t.data_space_id, t.author_actor_id, t.id).where(sql.raw("author_actor_id IS NOT NULL")),
+  index("p_d49d12b3ff88b926ab_ix").on(t.data_space_id, t.verifier_actor_id, t.id).where(sql.raw("verifier_actor_id IS NOT NULL")),
+  index("p_94443237ff0b17a6d4_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_8460e2bd52a1e179a4_ck", sql.raw("reference_kind_key = 'diagnostics.report_versions'")),
+  check("p_e54e491fefd0a45e4c_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_06c1de45cb6633ddc4_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_704277f00fce34ea09_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_692440a6819f834b38_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_8d917683400cd7461f_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_8dc61d64f6c81837c1_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_aba656688fe1b0ec4c_ck", sql.raw("\"report_kind\" IS NULL OR btrim(\"report_kind\") <> ''")),
+  check("p_d6401d2de8ccd5513c_ck", sql.raw("\"report_reference\" IS NULL OR btrim(\"report_reference\") <> ''")),
+  check("p_1c8a6d34b98996cd9e_ck", sql.raw("\"authored_at\" IS NULL OR isfinite(\"authored_at\")")),
+  check("p_d99da07134911d82be_ck", sql.raw("\"verified_at\" IS NULL OR isfinite(\"verified_at\")")),
+  check("p_e423ed707082b654d3_ck", sql.raw("\"released_at\" IS NULL OR isfinite(\"released_at\")")),
+  check("p_dbc870f142afb30cdd_ck", sql.raw("\"amendment_reason\" IS NULL OR btrim(\"amendment_reason\") <> ''")),
+  check("p_86066aea8548eec8e0_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_9d8715e1b103f47eba_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_b3f06c1b9fe5cf8755_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_3ae015a5693e9f5bc7_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_fcddf75056597a39c1_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_c8a93dd836a8f12af6_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_34507d6db63521e073_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_2525876221c5386b98_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_9da7f6a50d2089c5b7_fk","columns":["data_space_id","evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_803c659d339eb6143e_fk","columns":["data_space_id","previous_report_id"],"target":"diagnostics.report_versions","targetColumns":["data_space_id","id"]},{"name":"p_dbac15f402b181dcaa_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_7e17ecc9902ceebe7f_fk","columns":["author_actor_id"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_248dc8ad6807ee8152_fk","columns":["verifier_actor_id"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_411301e8f8642c2c75_fk","columns":["report_kind_version_id","report_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_5576b1b65bba65e006_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("diagnostics.report_versions", reportVersions);

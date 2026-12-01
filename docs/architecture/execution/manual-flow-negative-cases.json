@@ -1,0 +1,50 @@
+[
+  {
+    "case": "unknown-source",
+    "rejected": true
+  },
+  {
+    "case": "raw-uuid",
+    "rejected": true
+  },
+  {
+    "case": "wrong-join",
+    "rejected": true
+  },
+  {
+    "case": "shape-cycle",
+    "rejected": true
+  },
+  {
+    "case": "foreign-patient",
+    "rejected": true
+  },
+  {
+    "case": "reception-config",
+    "rejected": true
+  },
+  {
+    "case": "orphan-reschedule",
+    "rejected": true
+  },
+  {
+    "case": "mutable-sign",
+    "rejected": true
+  },
+  {
+    "case": "fake-capability",
+    "rejected": true
+  },
+  {
+    "case": "attendance-queue-confusion",
+    "rejected": true
+  },
+  {
+    "case": "auth-grant-write",
+    "rejected": true
+  },
+  {
+    "case": "ai-required",
+    "rejected": true
+  }
+]

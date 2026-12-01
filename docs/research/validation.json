@@ -1,0 +1,22 @@
+{
+  "markdown_files": 346,
+  "local_links_checked": 7735,
+  "transferred_source_documents": 211,
+  "source_sections": 2257,
+  "imported_destination_documents": 282,
+  "clinical_definitions": 68,
+  "clinical_specific_fields": 437,
+  "foundation_definitions": 54,
+  "foundation_specific_fields": 417,
+  "common_columns": [
+    "id",
+    "created_at",
+    "created_by",
+    "updated_at",
+    "updated_by",
+    "public_id"
+  ],
+  "original_input_hashes_checked": 0,
+  "errors": [],
+  "limits": "No external URL checks, clinical/source semantic certification, Mermaid rendering, dependency/build tests, SQL or runtime authorisation verification."
+}

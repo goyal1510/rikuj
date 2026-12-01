@@ -1,0 +1,6 @@
+{
+  "extends": "@rikuj/typescript-config/base.json",
+  "include": [
+    "src/**/*.ts"
+  ]
+}

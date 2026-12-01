@@ -1,0 +1,20 @@
+{
+  "name": "@rikuj/values",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./civil-date": "./src/civil-date.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --max-warnings 0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@rikuj/typescript-config": "workspace:*",
+    "@rikuj/eslint-config": "workspace:*",
+    "typescript": "catalog:",
+    "eslint": "catalog:"
+  }
+}

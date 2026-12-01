@@ -1,0 +1,60 @@
+import { uuid, text, date, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { fundingSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const planVersions = fundingSchema.table("plan_versions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  plan_reference: text("plan_reference"),
+  plan_name: text("plan_name").notNull(),
+  route_kind: text("route_kind").notNull(),
+  jurisdiction_text: text("jurisdiction_text"),
+  effective_from: date("effective_from", { mode: "string" }),
+  effective_until: date("effective_until", { mode: "string" }),
+  source_terms: text("source_terms"),
+  payer_id: uuid("payer_id").notNull(),
+  evidence_version_id: uuid("evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  route_kind_version_id: uuid("route_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_1fe3d0e0f3d949c409_ck", columns: [t.id] }),
+  uniqueIndex("p_62dc3db59af5c2dc15_ix").on(t.public_id),
+  uniqueIndex("p_0a4503e97578ccdca5_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_12a5fd5689318d9065_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_7a03624bacaf8c8e1b_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_32e84b69346d5fe0dc_ix").on(t.record_reference_id),
+  index("p_8718327cdd4849fe84_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_7a9ff9d95357b5baff_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_fa974db3ebe58b4ae2_ix").on(t.data_space_id, t.payer_id, t.id),
+  index("p_beeeb6d5a8940dcfac_ix").on(t.data_space_id, t.evidence_version_id, t.id).where(sql.raw("evidence_version_id IS NOT NULL")),
+  index("p_4d4eb02d173ae6ccca_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_5131b8f34bd0c81012_ck", sql.raw("reference_kind_key = 'funding.plan_versions'")),
+  check("p_1f7480245638efbd5c_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_b09916ea028e925a09_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_2bdc788449901eca34_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_6e0c8271ce7f05136b_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_5dc5033647d5c2f1a4_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_2e77a7e3300ad82d1a_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_97e839b98d014d3d71_ck", sql.raw("\"plan_reference\" IS NULL OR btrim(\"plan_reference\") <> ''")),
+  check("p_040f5d4697f94672f9_ck", sql.raw("\"plan_name\" IS NULL OR btrim(\"plan_name\") <> ''")),
+  check("p_a94077fd762d476576_ck", sql.raw("\"route_kind\" IS NULL OR btrim(\"route_kind\") <> ''")),
+  check("p_4e7b746a6b52d21e45_ck", sql.raw("\"jurisdiction_text\" IS NULL OR btrim(\"jurisdiction_text\") <> ''")),
+  check("p_702aeb234ba44e7a77_ck", sql.raw("\"effective_from\" IS NULL OR isfinite(\"effective_from\")")),
+  check("p_8a4c202b2911cc9e4d_ck", sql.raw("\"effective_until\" IS NULL OR isfinite(\"effective_until\")")),
+  check("p_46f827dc8418829ae5_ck", sql.raw("\"source_terms\" IS NULL OR btrim(\"source_terms\") <> ''")),
+  check("p_8add88108aa45edd69_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_17f7ec90a59d5394d1_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_7e5fe14ce353098a3c_ck", sql.raw("\"effective_until\" IS NULL OR \"effective_from\" IS NULL OR \"effective_until\" > \"effective_from\"")),
+  ...foreignKeys(t, [{"name":"p_46cd9319ba6a99fc4d_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_033ca8997987acff65_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_cf43c0eb398b15365b_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_96197725b5fb958098_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_8171fef6bc2ee03b7b_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_b482e1ea087944e77d_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_f477992265276d01dd_fk","columns":["data_space_id","payer_id"],"target":"funding.payer_registry","targetColumns":["data_space_id","id"]},{"name":"p_d8fed465174bd11ad1_fk","columns":["data_space_id","evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_b8ecef934e0b2a2c52_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_79875c53f21dcb980e_fk","columns":["route_kind_version_id","route_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_4a1505bce9fe326a3b_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("funding.plan_versions", planVersions);

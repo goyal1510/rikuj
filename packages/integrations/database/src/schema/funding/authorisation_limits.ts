@@ -1,0 +1,63 @@
+import { uuid, text, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { fundingSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const authorisationLimits = fundingSchema.table("authorisation_limits", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  limit_scope: text("limit_scope").notNull(),
+  approved_units: numeric("approved_units", { precision: 24, scale: 8 }),
+  unit_code: text("unit_code"),
+  approved_amount: numeric("approved_amount", { precision: 24, scale: 6 }),
+  currency_code: text("currency_code"),
+  scope_context: text("scope_context").notNull(),
+  outcome_id: uuid("outcome_id").notNull(),
+  order_item_id: uuid("order_item_id"),
+  package_version_id: uuid("package_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  unit_code_version_id: uuid("unit_code_version_id"),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  site_id: uuid("site_id"),
+  service_offer_id: uuid("service_offer_id"),
+  professional_person_id: uuid("professional_person_id"),
+}, t => [
+  primaryKey({ name: "p_0bc6285e5d0c43cac8_ck", columns: [t.id] }),
+  uniqueIndex("p_84e83c041250e9431d_ix").on(t.public_id),
+  uniqueIndex("p_5beae30ae938529cf5_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_0fe6b680ee1b49dc4a_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_760e27f9c0834e304d_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_7e79b0b33c9b162d62_ix").on(t.record_reference_id),
+  index("p_1324838d617f09f557_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_3d719283d7c2a3455b_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_9efa8840957c36b86f_ix").on(t.data_space_id, t.outcome_id, t.id),
+  index("p_36efff6d1b319e92a3_ix").on(t.data_space_id, t.order_item_id, t.id).where(sql.raw("order_item_id IS NOT NULL")),
+  index("p_52472560d897c77bf2_ix").on(t.data_space_id, t.package_version_id, t.id).where(sql.raw("package_version_id IS NOT NULL")),
+  index("p_3a263013823a232ea2_ix").on(t.data_space_id, t.site_id, t.id).where(sql.raw("site_id IS NOT NULL")),
+  index("p_3c7fcf2b4873769031_ix").on(t.data_space_id, t.service_offer_id, t.id).where(sql.raw("service_offer_id IS NOT NULL")),
+  index("p_3661a58d6c65923d48_ix").on(t.data_space_id, t.professional_person_id, t.id).where(sql.raw("professional_person_id IS NOT NULL")),
+  index("p_b11c816d7151947bf0_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_f64cd4780c64a070b7_ck", sql.raw("reference_kind_key = 'funding.authorisation_limits'")),
+  check("p_7de8bed200e13233d6_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_1552fd50c56c661e09_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_5391f21a169ab26277_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_0f6fa296b65f2043ce_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_ec3f424538ae058810_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_b4defb186b84506265_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_a9d6dcc85a4d12e80e_ck", sql.raw("\"limit_scope\" IS NULL OR btrim(\"limit_scope\") <> ''")),
+  check("p_2278d6d7d67cfc74d7_ck", sql.raw("\"approved_units\" IS NULL OR \"approved_units\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_934fff03954ffdbb39_ck", sql.raw("\"unit_code\" IS NULL OR btrim(\"unit_code\") <> ''")),
+  check("p_84e6d88b9ba89ed867_ck", sql.raw("\"approved_amount\" IS NULL OR \"approved_amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_72944ac5460a15b004_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_c0fd1504ebfcdc8ec5_ck", sql.raw("\"scope_context\" IS NULL OR btrim(\"scope_context\") <> ''")),
+  check("p_142311a71f3978c5e2_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_21ff6d4373b8c9c38f_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_2ae21c33881de66dc5_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_d4691d0b4f561d1c25_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_e1e6d8a29c602e609d_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_7ada5e87e549e32f5c_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_4ea9b4c81a28071cbf_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_971dcccb3a81acde0a_fk","columns":["data_space_id","outcome_id"],"target":"funding.authorisation_outcomes","targetColumns":["data_space_id","id"]},{"name":"p_073b1bec32f0410702_fk","columns":["data_space_id","order_item_id"],"target":"clinical.order_items","targetColumns":["data_space_id","id"]},{"name":"p_23a7148709a51580af_fk","columns":["data_space_id","package_version_id"],"target":"finance.package_versions","targetColumns":["data_space_id","id"]},{"name":"p_7f72c15ec2d58aae87_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_8ffd5dfc283ec222f1_fk","columns":["data_space_id","site_id"],"target":"organisation.sites","targetColumns":["data_space_id","id"]},{"name":"p_5ff7c933e924cf4f8a_fk","columns":["data_space_id","service_offer_id"],"target":"organisation.service_offers","targetColumns":["data_space_id","id"]},{"name":"p_301d86ed5d63d66bc0_fk","columns":["data_space_id","professional_person_id"],"target":"identity.persons","targetColumns":["data_space_id","id"]},{"name":"p_c6f660f9393bba31d8_fk","columns":["unit_code_version_id","unit_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_2fe98eb8b8c971669f_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("funding.authorisation_limits", authorisationLimits);

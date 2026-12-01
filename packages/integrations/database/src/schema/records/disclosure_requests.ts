@@ -1,0 +1,60 @@
+import { uuid, text, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { recordsSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const disclosureRequests = recordsSchema.table("disclosure_requests", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  source_issuer_party_id: uuid("source_issuer_party_id"),
+  source_author_label: text("source_author_label"),
+  requestor_actor_id: uuid("requestor_actor_id"),
+  source_requestor_label: text("source_requestor_label"),
+  patient_record_id: uuid("patient_record_id"),
+  subject_evidence_version_id: uuid("subject_evidence_version_id"),
+  request_purpose: text("request_purpose").notNull(),
+  intended_recipient_label: text("intended_recipient_label").notNull(),
+  recipient_contact_use_id: uuid("recipient_contact_use_id"),
+  claimed_authority_basis: text("claimed_authority_basis").notNull(),
+  authority_request_id: uuid("authority_request_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+}, t => [
+  primaryKey({ name: "p_ecf2d45d44bca82d3c_ck", columns: [t.id] }),
+  uniqueIndex("p_785109822747b3514b_ix").on(t.public_id),
+  uniqueIndex("p_e30c1470675a10eb64_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_717bc35831749c1dee_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_527526243f202679f4_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_eb5148e52965d51a17_ix").on(t.record_reference_id),
+  index("p_2e42ef29488790e06e_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_a0882783fb631dc543_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_3cc9b4ab5d3248b8df_ix").on(t.data_space_id, t.source_issuer_party_id, t.id).where(sql.raw("source_issuer_party_id IS NOT NULL")),
+  index("p_513e42278c342a93a6_ix").on(t.data_space_id, t.requestor_actor_id, t.id).where(sql.raw("requestor_actor_id IS NOT NULL")),
+  index("p_37aba965f72f3a82b3_ix").on(t.data_space_id, t.subject_evidence_version_id, t.id).where(sql.raw("subject_evidence_version_id IS NOT NULL")),
+  index("p_9a0393ed479bc53fda_ix").on(t.data_space_id, t.recipient_contact_use_id, t.id).where(sql.raw("recipient_contact_use_id IS NOT NULL")),
+  index("p_96633df988031c7db6_ix").on(t.data_space_id, t.authority_request_id, t.id).where(sql.raw("authority_request_id IS NOT NULL")),
+  index("p_974ce2761fffe0e628_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_50439c9b093bff7b69_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_8df240f7b77c0a8df4_ck", sql.raw("reference_kind_key = 'records.disclosure_requests'")),
+  check("p_89d664b525e09e1027_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_3430a5d6cb4566ff69_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_8386de1af3a0cc5e70_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_a9a954117c222c99ff_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_577acad1db081ae9ef_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_1fc1df5e92766ae172_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_ce0e9b68f671e934da_ck", sql.raw("\"source_author_label\" IS NULL OR btrim(\"source_author_label\") <> ''")),
+  check("p_b4e7f5ecbbf55aab5a_ck", sql.raw("\"source_requestor_label\" IS NULL OR btrim(\"source_requestor_label\") <> ''")),
+  check("p_5c0cbe4ecf19d7816e_ck", sql.raw("\"request_purpose\" IS NULL OR btrim(\"request_purpose\") <> ''")),
+  check("p_f720958393cff582ac_ck", sql.raw("\"intended_recipient_label\" IS NULL OR btrim(\"intended_recipient_label\") <> ''")),
+  check("p_de426dca669ed6b804_ck", sql.raw("\"claimed_authority_basis\" IS NULL OR btrim(\"claimed_authority_basis\") <> ''")),
+  check("p_cfab882db697901445_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_cfa8000414acf46f44_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_ae0ab1c1fe32a12ca2_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_ed7d0973c03ff042d2_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_cec07bb661ce71a969_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_219e177d853746ba82_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_9db2b1243c0eac56ff_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_e3a7ac9009afc622b2_fk","columns":["data_space_id","source_issuer_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_06c493c5736c93a36f_fk","columns":["requestor_actor_id"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_6847cb6cfb5c29ecd2_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_184f6f890f7929f569_fk","columns":["data_space_id","subject_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_11ae6f784de46ec3ef_fk","columns":["data_space_id","recipient_contact_use_id"],"target":"identity.contact_uses","targetColumns":["data_space_id","id"]},{"name":"p_0825011a765c84b0b0_fk","columns":["data_space_id","authority_request_id"],"target":"iam.authority_requests","targetColumns":["data_space_id","id"]},{"name":"p_9479a00a1a4933570c_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_6370c4e0c0fbd9eea2_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("records.disclosure_requests", disclosureRequests);

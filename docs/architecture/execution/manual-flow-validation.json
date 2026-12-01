@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01",
+  "status": "pass",
+  "shapes": 15,
+  "query_shapes": 15,
+  "operation_contracts": 13,
+  "auth_transports": 10,
+  "option_families": 26,
+  "negative_cases_rejected": 12,
+  "errors": [],
+  "limits": "Static metadata only. No runtime, SQL, provider session, API, UI, capacity, clinical or access proof."
+}

@@ -1,0 +1,26 @@
+# iam table index
+
+[Specification home](../README.md). Full definitions are grouped by responsibility:
+
+- [`iam.actors`](iam/actors.md#iam-actors)
+- [`iam.auth_identity_bindings`](iam/actors.md#iam-auth_identity_bindings)
+- [`iam.capability_definitions`](iam/actors.md#iam-capability_definitions)
+- [`iam.role_templates`](iam/roles-and-policies.md#iam-role_templates)
+- [`iam.role_template_versions`](iam/roles-and-policies.md#iam-role_template_versions)
+- [`iam.role_capability_bindings`](iam/roles-and-policies.md#iam-role_capability_bindings)
+- [`iam.authority_policy_versions`](iam/roles-and-policies.md#iam-authority_policy_versions)
+- [`iam.field_projection_versions`](iam/roles-and-policies.md#iam-field_projection_versions)
+- [`iam.access_scopes`](iam/scopes-and-assignments.md#iam-access_scopes)
+- [`iam.access_scope_members`](iam/scopes-and-assignments.md#iam-access_scope_members)
+- [`iam.scoped_role_assignments`](iam/scopes-and-assignments.md#iam-scoped_role_assignments)
+- [`iam.bounded_delegations`](iam/scopes-and-assignments.md#iam-bounded_delegations)
+- [`iam.delegation_capabilities`](iam/scopes-and-assignments.md#iam-delegation_capabilities)
+- [`iam.individual_clinical_scopes`](iam/clinical-authority-and-restrictions.md#iam-individual_clinical_scopes)
+- [`iam.clinical_scope_credential_links`](iam/clinical-authority-and-restrictions.md#iam-clinical_scope_credential_links)
+- [`iam.access_restrictions`](iam/clinical-authority-and-restrictions.md#iam-access_restrictions)
+- [`iam.authority_requests`](iam/approvals-and-audit.md#iam-authority_requests)
+- [`iam.authority_decisions`](iam/approvals-and-audit.md#iam-authority_decisions)
+- [`iam.approved_execution_events`](iam/approvals-and-audit.md#iam-approved_execution_events)
+- [`iam.action_audit_events`](iam/approvals-and-audit.md#iam-action_audit_events)
+- [`iam.bootstrap_authority_events`](iam/approvals-and-audit.md#iam-bootstrap_authority_events)
+- [`iam.authority_effect_revisions`](iam/approvals-and-audit.md#iam-authority_effect_revisions)

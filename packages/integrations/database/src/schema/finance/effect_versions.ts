@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { financeSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns, bigintString, bytea } from "../common.ts";
+
+export const effectVersions = financeSchema.table("effect_versions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  effect_kind: text("effect_kind").notNull(),
+  amount: numeric("amount", { precision: 24, scale: 6 }),
+  currency_code: text("currency_code"),
+  payee_context: text("payee_context"),
+  source_revision: text("source_revision"),
+  effect_digest: bytea("effect_digest").notNull(),
+  proposed_at: timestamp("proposed_at", { withTimezone: true, precision: 6, mode: "string" }),
+  authority_period_id: uuid("authority_period_id").notNull(),
+  source_reference_id: uuid("source_reference_id"),
+  target_revision: bigintString("target_revision").notNull(),
+  recipient_party_id: uuid("recipient_party_id"),
+  recipient_context: text("recipient_context"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  effect_kind_version_id: uuid("effect_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_b11fdf6fc74fc4dc8d_ck", columns: [t.id] }),
+  uniqueIndex("p_ecbc096b5eef7ce4c3_ix").on(t.public_id),
+  uniqueIndex("p_0aadccc1c093dbdb87_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_82cdd4c2beeeb7e686_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_ffe0a8850c57fe2946_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_b76fffa1cf48335953_ix").on(t.record_reference_id),
+  index("p_e07275765c1a81c7ff_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_64616092f2cab04ac5_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_2c1fbbebd2d7237a08_ix").on(t.data_space_id, t.authority_period_id, t.id),
+  index("p_82885ede2a92d9b8e8_ix").on(t.data_space_id, t.source_reference_id, t.id).where(sql.raw("source_reference_id IS NOT NULL")),
+  index("p_7015898508020dd6cc_ix").on(t.data_space_id, t.recipient_party_id, t.id).where(sql.raw("recipient_party_id IS NOT NULL")),
+  index("p_ae013c8cd6c85ea457_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_a7d9a9ce9f036d4d74_ck", sql.raw("reference_kind_key = 'finance.effect_versions'")),
+  check("p_ddc372c7b004e9747a_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_5c015a5d120abbdd76_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_9aca7d36a936dd3def_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_9acb640d99f46ab5e2_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_ef21fb77c4084d3d0e_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_c9cf819ffd4361b5ba_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_961ac8d917ebc7810c_ck", sql.raw("\"effect_kind\" IS NULL OR btrim(\"effect_kind\") <> ''")),
+  check("p_3495ecd9db8859729f_ck", sql.raw("\"amount\" IS NULL OR \"amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_ba58ffcd2d6d5ffaa3_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_af7d1676cf6d6fc518_ck", sql.raw("\"payee_context\" IS NULL OR btrim(\"payee_context\") <> ''")),
+  check("p_c2c206458797bf1dd7_ck", sql.raw("\"source_revision\" IS NULL OR btrim(\"source_revision\") <> ''")),
+  check("p_16a9f90507b7b85b76_ck", sql.raw("\"proposed_at\" IS NULL OR isfinite(\"proposed_at\")")),
+  check("p_dcd0d3d3f8cd591c88_ck", sql.raw("\"recipient_context\" IS NULL OR btrim(\"recipient_context\") <> ''")),
+  check("p_be37335429303dd82c_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_f1e39754c29ddff330_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_f7bc6d573d3c07105d_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_22d890c983dd21bfa8_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_5714ea5cb3f42c149e_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_edb9d840345a6d5bf0_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_eaecae3fb413aa9ff2_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_8266bda2dd50540646_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_41948fe711cc21ccd6_fk","columns":["data_space_id","authority_period_id"],"target":"finance.authority_periods","targetColumns":["data_space_id","id"]},{"name":"p_1528fd6b2f04496923_fk","columns":["source_reference_id"],"target":"platform.record_references","targetColumns":["id"]},{"name":"p_3df54479c052fa0a33_fk","columns":["data_space_id","recipient_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_d4fb4a4ac3422bd73b_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_6801aed76bd2dfd192_fk","columns":["effect_kind_version_id","effect_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_0b5f50b7c12cb1f93a_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("finance.effect_versions", effectVersions);

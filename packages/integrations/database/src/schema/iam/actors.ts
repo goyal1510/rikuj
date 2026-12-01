@@ -1,0 +1,61 @@
+import { uuid, text, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { iamSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const actors = iamSchema.table("actors", {
+  ...commonColumns(),
+  record_origin_code: text("record_origin_code").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_issuer_party_id: uuid("source_issuer_party_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_author_label: text("source_author_label"),
+  actor_kind_code: text("actor_kind_code").notNull(),
+  actor_kind_code_version_id: uuid("actor_kind_code_version_id").notNull(),
+  actor_label: text("actor_label").notNull(),
+  actor_state_code: text("actor_state_code").notNull(),
+  actor_state_code_version_id: uuid("actor_state_code_version_id").notNull(),
+  service_identity_ref: text("service_identity_ref"),
+  bootstrap_basis_note: text("bootstrap_basis_note"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+}, t => [
+  primaryKey({ name: "p_4027a3e2b04093ea90_ck", columns: [t.id] }),
+  uniqueIndex("p_f75b87db476273bcdc_ix").on(t.public_id),
+  uniqueIndex("p_4d3239d359cdee934f_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_4fd11377059b4c68cf_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_d7b731f22f8322e871_ix").on(t.record_reference_id),
+  index("p_b2b2ba0e9ef905ab2a_ix").on(t.source_issuer_party_id, t.id).where(sql.raw("source_issuer_party_id IS NOT NULL")),
+  index("p_1df58a75e8e6400e7d_ix").on(t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  check("p_693e603832d386a39a_ck", sql.raw("(get_byte(uuid_send(id), 6) >> 4) = 7 AND (get_byte(uuid_send(id), 8) & 192) = 128")),
+  check("p_123d5975964f1f84bf_ck", sql.raw("public_sequence > 0 AND row_version > 0 AND updated_at >= created_at")),
+  check("p_484e89cabdb80c554c_ck", sql.raw("(record_origin_code IS NULL) = (record_origin_code_version_id IS NULL)")),
+  check("p_f93e3b35a0166f806e_ck", sql.raw("(actor_kind_code IS NULL) = (actor_kind_code_version_id IS NULL)")),
+  check("p_37245d9370d36e44da_ck", sql.raw("(actor_state_code IS NULL) = (actor_state_code_version_id IS NULL)")),
+  check("p_524858b1d9bb511343_ck", sql.raw("btrim(\"public_id\") <> ''")),
+  check("p_3f3d7bdc2bbbc92861_ck", sql.raw("btrim(\"record_origin_code\") <> ''")),
+  check("p_86b9a40d16cca00fd2_ck", sql.raw("btrim(\"actor_kind_code\") <> ''")),
+  check("p_a66abdde17b3d77e1c_ck", sql.raw("btrim(\"actor_label\") <> ''")),
+  check("p_dd21fd8e11abd600d7_ck", sql.raw("btrim(\"actor_state_code\") <> ''")),
+  check("p_37db69dabdd0e8062a_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_078cdfe7a806f7129c_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_a6d46b41fda482365f_ck", sql.raw("reference_kind_key = 'iam.actors'")),
+  check("p_6c16f2834aaf90c94c_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_06e814b5e210ebf881_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_22c8fac81b51492e4e_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_c3e011dc4fa174c4a4_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_237133cad6e5a59685_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_5b298ff91de6afe587_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_559638385c6e5d9bab_ck", sql.raw("\"source_author_label\" IS NULL OR btrim(\"source_author_label\") <> ''")),
+  check("p_83fd5baa2d9379178a_ck", sql.raw("\"actor_kind_code\" IS NULL OR btrim(\"actor_kind_code\") <> ''")),
+  check("p_18d3336fb7a93f0449_ck", sql.raw("\"actor_label\" IS NULL OR btrim(\"actor_label\") <> ''")),
+  check("p_d21e9175620c4b3c46_ck", sql.raw("\"actor_state_code\" IS NULL OR btrim(\"actor_state_code\") <> ''")),
+  check("p_ee3bb39a6d95430c59_ck", sql.raw("\"service_identity_ref\" IS NULL OR btrim(\"service_identity_ref\") <> ''")),
+  check("p_9422ec5007dc348236_ck", sql.raw("\"bootstrap_basis_note\" IS NULL OR btrim(\"bootstrap_basis_note\") <> ''")),
+  check("p_fb574b73fb017b1a7f_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_871b00cb8a80f380af_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_cfb3e1e8965655d733_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_1774a8d66d98f2c6aa_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_da76eef5ac70b30bda_fk","columns":["source_issuer_party_id"],"target":"organisation.parties","targetColumns":["id"]},{"name":"p_1f00aca87fd6622d86_fk","columns":["source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["id"]},{"name":"p_dd2249de6a4eb6021b_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_faaf25b127a0eb17cd_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_6d227c1cb11c331091_fk","columns":["actor_kind_code_version_id","actor_kind_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_fc9bdc5c0e158d62ba_fk","columns":["actor_state_code_version_id","actor_state_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("iam.actors", actors);

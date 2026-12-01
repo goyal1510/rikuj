@@ -1,0 +1,17 @@
+# What the five relationship online cycle improved
+
+> Imported research and proposed design, organised on 30 November 2026. Original observation dates, source limits and unresolved choices remain applicable. Historical next-step instructions below are context, not the active work queue; use the [implementation checklist](../product/implementation-checklist.md). No implementation or regulatory certification is implied.
+
+<a id="what-the-five-relationship-online-cycle-improved"></a>
+
+## What the five-relationship online cycle improved
+
+The cycle improved the distinctions and the evidence behind questions, **not a verified organisation's day**. [PHC team review](../domains/support-operations/workforce/team-responsibility-and-record-coordination-study.md) adds selected empirical uptake/coordination and contrary trajectories for rank1/3. [Outpatient-paper review](../platform/records/outpatient-paper-handover-study.md) adds assessed possession/content versus recalled communication for rank2/3. Rank4 adds only an accepted limited composite bed-clearance definition/access outcome; the accepted limited rank5 audit adds historical stated-versus-reported close controls. Evidence depth therefore remains unequal.
+
+Specifically authorised local evidence is still needed for actual qualified availability/accepted cover reaching reception and clinician; correct person/OPD-attendance/stay and source/version/correction; actual recipient review and accepted unresolved work; departure through verified usable capacity and next patient/team receipt; and correctly allocated resources, received custody/external credit and competent accepted close or carried-forward exception. No published arrow, paper, total or timestamp substitutes for those joins. No local observation/private records, product selection, intervention test or value established. **Five-relationship cycle review accepted at this scope; all37 U.** It improves questions/evidence depth, without proving organisation-wide execution, an intervention or paid demand.
+
+**Setting/receiving-work bounded review accepted:** the [RD Gardi diagnostic navigation study](../domains/diagnostics/laboratory/caregiver-diagnostic-completion-and-return-study.md) adds one historical charitable paediatric OPD's observed/logged pathway and caregiver accounts. Completion/recorded return do not prove report-version receipt, authorised review or accepted next work; S2 unavailable, no new flow or field contract. Five-link cycle acceptance and ranking unchanged.
+
+**Software buying/use bounded report review accepted:** [Sattva2022 small-facility report](../research/software/small-facility-digital-readiness-report.md) adds selected private-facility self-reports of hybrid use, changing products and support/cost concerns, not verified buying/accepted rollout or a current complete day. Its sample/chart/advocacy limits remain in one owner; no product/AI target selected.
+
+**Before-opening/expansion bounded funding candidates accepted:** [one Jupiter Dombivli disclosure family](../domains/finance/accounting/commercial-project-funding-and-commissioning-candidates.md) links named project planning, company borrowing/security and later reported phased commissioning, with the project-level cash-use/acceptance gap explicit. Neither company-wide CWIP nor fitted-out beds establish project payments or fully ready staffed service; no investment/budget benchmark or new operational flow.

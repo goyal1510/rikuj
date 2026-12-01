@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "status": "pass",
+  "phase": "structural baseline only",
+  "tables": 438,
+  "schemas": 28,
+  "columns": 12189,
+  "indexes": 4601,
+  "foreignKeys": 4934,
+  "nativeChecks": 7170,
+  "primaryKeys": 438,
+  "migrations": 6,
+  "migrationOwner": "Drizzle",
+  "migrationHashes": [
+    "22ffde75b7b685f7c817134bca73aa7d2380b731361da9e679002ae8f1ed48b2",
+    "b8e64c1e0afdd0327264850dffe2a846d3bacee5bc19695961612f3fe85ac52c",
+    "7cda976e541b9978a5ff3305b2fdf1f6c08a2b75c9ba95f3cce3b50f37db4933",
+    "8f71fa35e097edfa8ab653caee668b579921c8fec6c7b4bde6f7ae975d5d317a",
+    "83faaaca8906b18b513f0aea945bbcae1248acd46a0b5b8cec7376dfe9857d1f",
+    "2fb551e0e7d2a5c1ac7d8de6ac2ad3911503820b83f7c1d58471246dd5128ed4"
+  ],
+  "drizzleMappings": 438,
+  "readDenials": 3,
+  "schemaRoleDenials": 6,
+  "physicalProbes": {
+    "invalidValueRejections": 4,
+    "actorForeignKeyRejection": true,
+    "defaultDenyRlsWithUncommittedRow": true,
+    "rollbackPreservedPrivileges": true
+  },
+  "emptyReplayFingerprint": "f17863d7bf6975fd77e8b42429ed7526a38f7f1cf105555777c729d9781848a9",
+  "mechanismFingerprint": "a6e4e423506429978cfd608e667a0ee054dfd3b9ed18fbf87a3f97304e379e0f",
+  "guardTriggers": 1752,
+  "invokerGuardFunctions": 6,
+  "elapsedMs": 7146,
+  "pendingSemanticGuardDeclarations": 3705,
+  "runtimeWritesEnabled": false,
+  "hostedChanges": false,
+  "limits": "Common guards/allocator have separate bounded local proof. No positive business policies, verified real actor bootstrap, full domain guards or workload certification. Native constraint/RLS probes run before common guards in a fresh staged replay; complete structural and native mechanism fingerprints then match all migrations. Original local data retained."
+}

@@ -1,0 +1,60 @@
+import { uuid, text, timestamp, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { automationSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const runs = automationSchema.table("runs", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  started_at: timestamp("started_at", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  ended_at: timestamp("ended_at", { withTimezone: true, precision: 6, mode: "string" }),
+  run_state: text("run_state").notNull(),
+  failure_context: text("failure_context"),
+  cost_amount: numeric("cost_amount", { precision: 24, scale: 6 }),
+  cost_currency: text("cost_currency"),
+  definition_version_id: uuid("definition_version_id").notNull(),
+  operation_id: uuid("operation_id").notNull(),
+  context_reference_id: uuid("context_reference_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  run_state_version_id: uuid("run_state_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_6b603692f828267d3b_ck", columns: [t.id] }),
+  uniqueIndex("p_14a6c55c96d625bc6d_ix").on(t.public_id),
+  uniqueIndex("p_1a37d3cd145ab9d671_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_b75391544ccc559385_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_36a5f62684ba24ebe8_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_3a353c97fc72a7d057_ix").on(t.record_reference_id),
+  index("p_e980d917afa9203cad_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_26eb0cb279f69f9647_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_192883baeea36dcb6f_ix").on(t.data_space_id, t.definition_version_id, t.id),
+  index("p_32c7843d42396209d4_ix").on(t.data_space_id, t.operation_id, t.id),
+  index("p_1f4b05de015d3ac2af_ix").on(t.data_space_id, t.context_reference_id, t.id).where(sql.raw("context_reference_id IS NOT NULL")),
+  index("p_78522ef687a65657c5_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_d8810df16734346d2d_ix").on(t.data_space_id, t.run_state, t.created_at, t.id),
+  check("p_4b0f507c57e598fcc4_ck", sql.raw("reference_kind_key = 'automation.runs'")),
+  check("p_599b20d25578d73260_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_7b0305936a23fdd4e6_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_54aa281dba94b2a322_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_be973d96ec8035bb07_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_fba407841bda0c63f6_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_4eb863ccdc4b0be505_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_809eef1f115371beb4_ck", sql.raw("\"started_at\" IS NULL OR isfinite(\"started_at\")")),
+  check("p_70794d744c30a2466c_ck", sql.raw("\"ended_at\" IS NULL OR isfinite(\"ended_at\")")),
+  check("p_4491cf19440ed91c54_ck", sql.raw("\"run_state\" IS NULL OR btrim(\"run_state\") <> ''")),
+  check("p_412ff9c0ff078e7223_ck", sql.raw("\"failure_context\" IS NULL OR btrim(\"failure_context\") <> ''")),
+  check("p_e1f187287123005403_ck", sql.raw("\"cost_amount\" IS NULL OR \"cost_amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_cd121980ae7894e7e9_ck", sql.raw("\"cost_currency\" IS NULL OR btrim(\"cost_currency\") <> ''")),
+  check("p_5f45a709de8b7a9833_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_6af4dae930e01907ef_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_19cd0f535e9dad3e66_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_82fe25d28b69eb643d_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_8b882beda95f9076fa_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_e7236caa92edc3aaa4_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_5737a9d9f5991b8ef3_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_b7e29cb14e3561be8a_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_699d95746ad0086ae4_fk","columns":["data_space_id","definition_version_id"],"target":"automation.definition_versions","targetColumns":["data_space_id","id"]},{"name":"p_9cb4479edacb4d2a26_fk","columns":["operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_cbc6f159945f6b0c34_fk","columns":["context_reference_id"],"target":"platform.record_references","targetColumns":["id"]},{"name":"p_88aa440ffbc1ccb1bc_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_e033d273033d72d7ca_fk","columns":["run_state_version_id","run_state"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_5a64724def44a6b394_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("automation.runs", runs);

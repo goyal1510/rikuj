@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { clinicalSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const medicineReconciliations = clinicalSchema.table("medicine_reconciliations", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  reviewed_at: timestamp("reviewed_at", { withTimezone: true, precision: 6, mode: "string" }),
+  discrepancy_note: text("discrepancy_note"),
+  review_result: text("review_result").notNull(),
+  contact_id: uuid("contact_id"),
+  reviewer_participation_id: uuid("reviewer_participation_id"),
+  patient_record_id: uuid("patient_record_id"),
+  subject_basis_code: text("subject_basis_code").notNull(),
+  source_subject_ref: text("source_subject_ref"),
+  source_subject_issuer: text("source_subject_issuer"),
+  subject_description: text("subject_description"),
+  subject_evidence_version_id: uuid("subject_evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  subject_basis_code_version_id: uuid("subject_basis_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_77d64fa1795a1d3413_ck", columns: [t.id] }),
+  uniqueIndex("p_81a749407db087839f_ix").on(t.public_id),
+  uniqueIndex("p_a9863ca0d65d5dec72_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_47f493e4d30f06dd94_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_4698b9fefd67c87d0d_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_bb7f3117290785ef87_ix").on(t.record_reference_id),
+  index("p_a6ad7367d7a5ce7a0c_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_31d0bb4f4b68623172_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_15ddc52613edd0d5b4_ix").on(t.data_space_id, t.contact_id, t.id).where(sql.raw("contact_id IS NOT NULL")),
+  index("p_5fbd65cceb7f793078_ix").on(t.data_space_id, t.reviewer_participation_id, t.id).where(sql.raw("reviewer_participation_id IS NOT NULL")),
+  index("p_1b2d6aebea2d7a2dae_ix").on(t.data_space_id, t.subject_evidence_version_id, t.id).where(sql.raw("subject_evidence_version_id IS NOT NULL")),
+  index("p_037738f61ab46acd1e_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_8339ffc50d54e0ac48_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_9780183aa922832e95_ck", sql.raw("reference_kind_key = 'clinical.medicine_reconciliations'")),
+  check("p_52e0b4d9d2f81ab004_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_b570b2a059961ceda4_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_ee9a3b2f57bf667220_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_64954a169820201ae3_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_0b26026fb8aa196e29_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_779b53371ddd1ec0f5_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_dd984e1a687e9ee68f_ck", sql.raw("\"reviewed_at\" IS NULL OR isfinite(\"reviewed_at\")")),
+  check("p_f05c1dda94b69c563c_ck", sql.raw("\"discrepancy_note\" IS NULL OR btrim(\"discrepancy_note\") <> ''")),
+  check("p_c35205324396895e2c_ck", sql.raw("\"review_result\" IS NULL OR btrim(\"review_result\") <> ''")),
+  check("p_63ceb513e15e3db147_ck", sql.raw("\"subject_basis_code\" IS NULL OR btrim(\"subject_basis_code\") <> ''")),
+  check("p_501f6517f353e23068_ck", sql.raw("\"source_subject_ref\" IS NULL OR btrim(\"source_subject_ref\") <> ''")),
+  check("p_79f74b913d4ddd0abf_ck", sql.raw("\"source_subject_issuer\" IS NULL OR btrim(\"source_subject_issuer\") <> ''")),
+  check("p_ceacf4681fbcce32ec_ck", sql.raw("\"subject_description\" IS NULL OR btrim(\"subject_description\") <> ''")),
+  check("p_27f4e3b93fca03f183_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_1d4c2d02d5eb35795c_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_4a2d9c56650666dcd8_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_af7d25115ba9ad74db_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_7b56eadab49f5e2162_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_f1f8e94c6f4c0e9ebf_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_d3d3344eb36b2941a9_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_a259f27ee47061fe65_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_c6ed730e2201285013_fk","columns":["data_space_id","contact_id"],"target":"clinical.clinical_contacts","targetColumns":["data_space_id","id"]},{"name":"p_97183b8cef58870eda_fk","columns":["data_space_id","reviewer_participation_id"],"target":"clinical.clinical_participations","targetColumns":["data_space_id","id"]},{"name":"p_8cb5a271618d4f4123_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_678f3c172a9ebe9cdc_fk","columns":["data_space_id","subject_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_09d1fe7603c1732f68_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_54a82c497e3ba0f362_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_99ed265a3ffa97e8ee_fk","columns":["subject_basis_code_version_id","subject_basis_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("clinical.medicine_reconciliations", medicineReconciliations);

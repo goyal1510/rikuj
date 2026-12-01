@@ -1,0 +1,3068 @@
+{
+  "date": "2026-12-01",
+  "status": "Manual contract bindings reconciled; full-size visual review and runtime proof pending",
+  "registry_sha256": "8158ef31f37b0196f9878e7543a5553eba9613d7a7dc49cce962df99303b2cb1",
+  "physical_sha256": "2138c1a242f94360a2a120f4b1925b9b91c5ff90ebb84f64f22beaf0d8abed73",
+  "pages": [
+    {
+      "key": "access.login",
+      "route": "/login",
+      "owner": "docs/applications/pages/access-and-personal-work.md",
+      "queries": [],
+      "operations": [
+        "auth.sign_in",
+        "auth.sign_out",
+        "auth.password_recovery.request",
+        "auth.callback",
+        "auth.password_recovery.finish",
+        "auth.mfa.challenge",
+        "auth.mfa.verify",
+        "auth.mfa.factors",
+        "auth.mfa.enrol"
+      ],
+      "tables": [],
+      "binding_gaps": [
+        "G01"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "access.context",
+      "route": "/context",
+      "owner": "docs/applications/pages/access-and-personal-work.md",
+      "queries": [],
+      "operations": [
+        "auth.contexts",
+        "auth.context.select"
+      ],
+      "tables": [],
+      "binding_gaps": [
+        "G01"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "patient.list",
+      "route": "/patients",
+      "owner": "docs/applications/pages/patients-and-contextual-patient-pages.md",
+      "queries": [
+        "c05.search"
+      ],
+      "operations": [],
+      "tables": [
+        "patient.patient_records"
+      ],
+      "binding_gaps": [
+        "G02"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "patient.new",
+      "route": "/patients/new",
+      "owner": "docs/applications/pages/patients-and-contextual-patient-pages.md",
+      "queries": [
+        "c05.search"
+      ],
+      "operations": [
+        "c05.registration.create",
+        "c05.contact.record",
+        "c05.address.record"
+      ],
+      "tables": [
+        "patient.patient_records",
+        "patient.patient_particulars",
+        "patient.patient_related_persons",
+        "patient.registration_revisions",
+        "identity.contact_points",
+        "identity.contact_uses",
+        "identity.address_sources",
+        "identity.address_uses"
+      ],
+      "binding_gaps": [
+        "G03"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "patient.detail",
+      "route": "/patients/{patient}/detail",
+      "owner": "docs/applications/pages/patients-and-contextual-patient-pages.md",
+      "queries": [
+        "c05.detail"
+      ],
+      "operations": [],
+      "tables": [
+        "patient.patient_records"
+      ],
+      "binding_gaps": [
+        "G02"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "schedule.calendar",
+      "route": "/appointments",
+      "owner": "docs/applications/pages/appointments-and-arrival.md",
+      "queries": [
+        "c06.search",
+        "c06.availability"
+      ],
+      "operations": [],
+      "tables": [
+        "scheduling.appointments"
+      ],
+      "binding_gaps": [
+        "G04"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "schedule.new",
+      "route": "/appointments/new",
+      "owner": "docs/applications/pages/appointments-and-arrival.md",
+      "queries": [
+        "c06.search",
+        "c06.availability",
+        "c06.requests_search",
+        "c06.request_detail"
+      ],
+      "operations": [
+        "c06.appointment.request",
+        "c06.appointment.confirm"
+      ],
+      "tables": [
+        "scheduling.appointment_requests",
+        "scheduling.appointment_date_preferences",
+        "scheduling.appointments",
+        "scheduling.appointment_session_links"
+      ],
+      "binding_gaps": [
+        "G04",
+        "G07"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "schedule.detail",
+      "route": "/appointments/{appointment}/detail",
+      "owner": "docs/applications/pages/appointments-and-arrival.md",
+      "queries": [
+        "c06.detail"
+      ],
+      "operations": [],
+      "tables": [
+        "scheduling.appointments"
+      ],
+      "binding_gaps": [
+        "G04"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "schedule.change",
+      "route": "/appointments/{appointment}/edit",
+      "owner": "docs/applications/pages/appointments-and-arrival.md",
+      "queries": [
+        "c06.detail"
+      ],
+      "operations": [
+        "c06.appointment.reschedule",
+        "c06.appointment.cancel"
+      ],
+      "tables": [
+        "scheduling.appointments",
+        "scheduling.booking_changes"
+      ],
+      "binding_gaps": [
+        "G04",
+        "G07"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "schedule.arrivals",
+      "route": "/arrivals",
+      "owner": "docs/applications/pages/appointments-and-arrival.md",
+      "queries": [
+        "c07.search",
+        "c07.queue_search",
+        "c07.queue_detail"
+      ],
+      "operations": [
+        "c07.attendance.register",
+        "c07.queue.enter",
+        "c07.queue.call",
+        "c07.queue.redirect"
+      ],
+      "tables": [
+        "scheduling.attendances",
+        "scheduling.appointment_attendance_links",
+        "scheduling.queue_entries",
+        "scheduling.queue_events"
+      ],
+      "binding_gaps": [
+        "G05",
+        "G07"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "schedule.attendance",
+      "route": "/attendances/{attendance}/detail",
+      "owner": "docs/applications/pages/appointments-and-arrival.md",
+      "queries": [
+        "c07.detail",
+        "c07.queue_search"
+      ],
+      "operations": [
+        "c07.attendance.register",
+        "c07.attendance.record_departure"
+      ],
+      "tables": [
+        "scheduling.attendances"
+      ],
+      "binding_gaps": [
+        "G05"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "clinical.work",
+      "route": "/clinical/consultations",
+      "owner": "docs/applications/pages/clinical-care-and-specialist-context.md",
+      "queries": [
+        "c09.search",
+        "c07.queue_search"
+      ],
+      "operations": [
+        "c09.consultation.start"
+      ],
+      "tables": [
+        "clinical.clinical_contacts",
+        "clinical.clinical_participations"
+      ],
+      "binding_gaps": [
+        "G06",
+        "G07"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "clinical.edit",
+      "route": "/clinical/consultations/{consultation}/edit",
+      "owner": "docs/applications/pages/clinical-care-and-specialist-context.md",
+      "queries": [
+        "c09.detail",
+        "c09.note_detail",
+        "c09.note_history"
+      ],
+      "operations": [
+        "c09.note.draft",
+        "c09.note.sign"
+      ],
+      "tables": [
+        "clinical.clinical_contacts",
+        "clinical.note_versions",
+        "clinical.attestations",
+        "clinical.clinical_participations"
+      ],
+      "binding_gaps": [
+        "G06",
+        "G08"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "clinical.detail",
+      "route": "/clinical/consultations/{consultation}/detail",
+      "owner": "docs/applications/pages/clinical-care-and-specialist-context.md",
+      "queries": [
+        "c09.detail",
+        "c09.note_detail",
+        "c09.note_history"
+      ],
+      "operations": [],
+      "tables": [
+        "clinical.clinical_contacts",
+        "clinical.note_versions",
+        "clinical.attestations"
+      ],
+      "binding_gaps": [
+        "G06"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    },
+    {
+      "key": "clinical.amend",
+      "route": "/clinical/consultations/{consultation}/addendum",
+      "owner": "docs/applications/pages/clinical-care-and-specialist-context.md",
+      "queries": [
+        "c09.detail",
+        "c09.note_detail",
+        "c09.note_history"
+      ],
+      "operations": [
+        "c09.note.addendum",
+        "c09.note.sign"
+      ],
+      "tables": [
+        "clinical.note_versions",
+        "clinical.attestations"
+      ],
+      "binding_gaps": [
+        "G06",
+        "G08"
+      ],
+      "state_review": "saved-image review and seven state requirements documented; visual corrections and runtime proof pending"
+    }
+  ],
+  "field_profiles": {
+    "patient.patient_records": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "local_reference",
+          "column": "local_reference",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "reference_kind",
+          "column": "reference_kind",
+          "type": "PublishedCodeSelection<patient_patient_records_reference_kind>",
+          "required": "C",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Required with local_reference; UHID/IP/CR are not interchangeable."
+        },
+        {
+          "wire": "recorded_name",
+          "column": "recorded_name",
+          "type": "text",
+          "required": "C",
+          "condition": "Required if known; otherwise identity_description."
+        },
+        {
+          "wire": "identity_description",
+          "column": "identity_description",
+          "type": "text",
+          "required": "C",
+          "condition": "Required when no recorded name known."
+        },
+        {
+          "wire": "date_of_birth",
+          "column": "date_of_birth",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "reported_age_value",
+          "column": "reported_age_value",
+          "type": "decimal_string",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "reported_age_unit_code",
+          "column": "reported_age_unit_code",
+          "type": "PublishedCodeSelection<age_unit>",
+          "required": "C",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Required with reported_age_value."
+        },
+        {
+          "wire": "age_as_of_date",
+          "column": "age_as_of_date",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "With reported_age_value require this date or age_source_text explicitly retaining the missing/uncertain age-reference date. If no age/value/statement is supplied, age fields can all be null."
+        },
+        {
+          "wire": "age_source_text",
+          "column": "age_source_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Required only when a reported age value exists but age_as_of_date is absent, or to retain an actual supplied age statement. No age supplied means this field is optional/null; do not fabricate age content."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "issuing_facility_ref",
+          "column": "issuing_facility_id",
+          "target": "organisation.facilities",
+          "type": "PublicRef<organisation.facilities>",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "person_ref",
+          "column": "person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "Optional: do not require a global person for provisional care."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "patient.patient_particulars": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "preferred_name",
+          "column": "preferred_name",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "source_sex_text",
+          "column": "source_sex_text",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "source_gender_text",
+          "column": "source_gender_text",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "preferred_language_text",
+          "column": "preferred_language_text",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "communication_assistance_note",
+          "column": "communication_assistance_note",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "recorded_as_of_on",
+          "column": "recorded_as_of_on",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "R",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "supersedes_particulars_ref",
+          "column": "supersedes_particulars_id",
+          "target": "patient.patient_particulars",
+          "type": "PublicRef<patient.patient_particulars>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "patient.patient_related_persons": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "source_person_label",
+          "column": "source_person_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required if no related_person_id; no fake person."
+        },
+        {
+          "wire": "relationship_purpose_code",
+          "column": "relationship_purpose_code",
+          "type": "PublishedCodeSelection<patient_relationship_purpose>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "stated_relationship",
+          "column": "stated_relationship",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "effective_from_on",
+          "column": "effective_from_on",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "effective_until_on",
+          "column": "effective_until_on",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "association_limits",
+          "column": "association_limits",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "R",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "related_person_ref",
+          "column": "related_person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "contact_use_ref",
+          "column": "contact_use_id",
+          "target": "identity.contact_uses",
+          "type": "PublicRef<identity.contact_uses>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "identity.contact_points": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "channel_code",
+          "column": "channel_code",
+          "type": "PublishedCodeSelection<contact_channel>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "contact_value",
+          "column": "contact_value",
+          "type": "text",
+          "required": "R",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "normalised_value",
+          "column": "normalised_value",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "checked_at",
+          "column": "checked_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "Required only for locally claimed completed check."
+        },
+        {
+          "wire": "contactability_evidence",
+          "column": "contactability_evidence",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for a locally completed contactability claim: actual method/source and checked value context. Do not record OTP/password/token secrets."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "identity.contact_uses": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "use_purpose_code",
+          "column": "use_purpose_code",
+          "type": "PublishedCodeSelection<contact_use_purpose>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "stated_relationship",
+          "column": "stated_relationship",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "message_preference_code",
+          "column": "message_preference_code",
+          "type": "PublishedCodeSelection<communication_preference>",
+          "required": "C",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "effective_from_on",
+          "column": "effective_from_on",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "effective_until_on",
+          "column": "effective_until_on",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "person_ref",
+          "column": "person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "party_ref",
+          "column": "party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "facility_ref",
+          "column": "facility_id",
+          "target": "organisation.facilities",
+          "type": "PublicRef<organisation.facilities>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "site_ref",
+          "column": "site_id",
+          "target": "organisation.sites",
+          "type": "PublicRef<organisation.sites>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "contact_point_ref",
+          "column": "contact_point_id",
+          "target": "identity.contact_points",
+          "type": "PublicRef<identity.contact_points>",
+          "required": "R",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "contact_person_ref",
+          "column": "contact_person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "identity.address_sources": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "address_line_1",
+          "column": "address_line_1",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "address_line_2",
+          "column": "address_line_2",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "locality",
+          "column": "locality",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "district",
+          "column": "district",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "state_region",
+          "column": "state_region",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "postal_code",
+          "column": "postal_code",
+          "type": "PublishedCodeSelection<identity_address_sources_postal_code>",
+          "required": "C",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "country_context",
+          "column": "country_context",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "original_address_text",
+          "column": "original_address_text",
+          "type": "text",
+          "required": "C",
+          "condition": "At least one meaningful structured component or original description; do not invent absent components."
+        },
+        {
+          "wire": "address_uncertainty_note",
+          "column": "address_uncertainty_note",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "identity.address_uses": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "use_purpose_code",
+          "column": "use_purpose_code",
+          "type": "PublishedCodeSelection<address_use_purpose>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "effective_from_on",
+          "column": "effective_from_on",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "effective_until_on",
+          "column": "effective_until_on",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "use_source_note",
+          "column": "use_source_note",
+          "type": "text",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "person_ref",
+          "column": "person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "party_ref",
+          "column": "party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "facility_ref",
+          "column": "facility_id",
+          "target": "organisation.facilities",
+          "type": "PublicRef<organisation.facilities>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "site_ref",
+          "column": "site_id",
+          "target": "organisation.sites",
+          "type": "PublicRef<organisation.sites>",
+          "required": "C",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        },
+        {
+          "wire": "address_source_ref",
+          "column": "address_source_id",
+          "target": "identity.address_sources",
+          "type": "PublicRef<identity.address_sources>",
+          "required": "R",
+          "condition": "No extra condition; preserve actual source/uncertainty and record rule below."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.appointment_requests": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "subject_basis_code",
+          "column": "subject_basis_code",
+          "type": "PublishedCodeSelection<subject_basis>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Draft values: local_linked, source_only, association_pending, unidentified."
+        },
+        {
+          "wire": "source_subject_ref",
+          "column": "source_subject_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "Required only when that original subject reference actually exists; source_only may instead use a meaningful description with issuer or exact source evidence. Never invent a patient number."
+        },
+        {
+          "wire": "source_subject_issuer",
+          "column": "source_subject_issuer",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_subject_ref. For description-only source_only context, require issuer or exact subject evidence/source locator; preserve unknown issuer rather than fabricate it."
+        },
+        {
+          "wire": "subject_description",
+          "column": "subject_description",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for unidentified, source_only without an original subject reference, or pending association lacking the issuer/reference pair. A named source subject is not thereby unidentified."
+        },
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "requested_service",
+          "column": "requested_service",
+          "type": "text",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "requester_name",
+          "column": "requester_name",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "request_channel_code",
+          "column": "request_channel_code",
+          "type": "PublishedCodeSelection<request_channel>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "requested_at",
+          "column": "requested_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "C",
+          "condition": "Required for basis local_linked; may be absent for source-only/unidentified context."
+        },
+        {
+          "wire": "subject_evidence_version_ref",
+          "column": "subject_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "For description-only source_only require issuer or this exact evidence basis. An evidence_version record can use its own storage_object_id/source_locator/narrative source instead of a self-link. Optional otherwise."
+        },
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "requested_facility_ref",
+          "column": "requested_facility_id",
+          "target": "organisation.facilities",
+          "type": "PublicRef<organisation.facilities>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "requested_person_ref",
+          "column": "requested_person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "requester_person_ref",
+          "column": "requester_person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.appointment_date_preferences": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "preference_rank",
+          "column": "preference_rank",
+          "type": "integer",
+          "required": "R",
+          "condition": "Positive rank; 1 is the logical preferred_date"
+        },
+        {
+          "wire": "preferred_date",
+          "column": "preferred_date",
+          "type": "iso_date",
+          "required": "R",
+          "condition": "Actual requested civil date; no UTC midnight conversion"
+        },
+        {
+          "wire": "preference_note",
+          "column": "preference_note",
+          "type": "text",
+          "required": "C",
+          "condition": "Actual preference qualifiers"
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "appointment_request_ref",
+          "column": "appointment_request_id",
+          "target": "scheduling.appointment_requests",
+          "type": "PublicRef<scheduling.appointment_requests>",
+          "required": "R",
+          "condition": "Owning request"
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.appointments": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "subject_basis_code",
+          "column": "subject_basis_code",
+          "type": "PublishedCodeSelection<subject_basis>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Draft values: local_linked, source_only, association_pending, unidentified."
+        },
+        {
+          "wire": "source_subject_ref",
+          "column": "source_subject_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "Required only when that original subject reference actually exists; source_only may instead use a meaningful description with issuer or exact source evidence. Never invent a patient number."
+        },
+        {
+          "wire": "source_subject_issuer",
+          "column": "source_subject_issuer",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_subject_ref. For description-only source_only context, require issuer or exact subject evidence/source locator; preserve unknown issuer rather than fabricate it."
+        },
+        {
+          "wire": "subject_description",
+          "column": "subject_description",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for unidentified, source_only without an original subject reference, or pending association lacking the issuer/reference pair. A named source subject is not thereby unidentified."
+        },
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "scheduled_start_at",
+          "column": "scheduled_start_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "Required only for a source arrangement actually specifying an exact start; confirmed source can instead have actual date/session timing or original source_timing_text. Do not manufacture an instant."
+        },
+        {
+          "wire": "scheduled_end_at",
+          "column": "scheduled_end_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "scheduled_local_date",
+          "column": "scheduled_local_date",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "Required for a confirmed date-only arrangement only when its actual date is supplied and no exact start is recorded. Confirmed source with only supported session timing or source_timing_text does not require a fabricated date."
+        },
+        {
+          "wire": "change_reason",
+          "column": "change_reason",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for changed/cancelled where actually known; original source uncertainty retained."
+        },
+        {
+          "wire": "confirmation_evidence",
+          "column": "confirmation_evidence",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "intended_service_description",
+          "column": "intended_service_description",
+          "type": "text",
+          "required": "C",
+          "condition": "For confirmed source require supported service-session scope, this source description or source_arrangement_note explicitly preserving what is known/unknown."
+        },
+        {
+          "wire": "intended_site_description",
+          "column": "intended_site_description",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_arrangement_note",
+          "column": "source_arrangement_note",
+          "type": "text",
+          "required": "C",
+          "condition": "Required when a confirmed source has no supported service-session or meaningful intended-service description; must preserve actual source uncertainty, not fabricate missing service/site."
+        },
+        {
+          "wire": "source_timing_text",
+          "column": "source_timing_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for source-confirmed arrangement without an actual exact start/date or supported session timing. A source-confirmed label does not establish an exact locally bookable slot."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "C",
+          "condition": "Required for basis local_linked; may be absent for source-only/unidentified context."
+        },
+        {
+          "wire": "subject_evidence_version_ref",
+          "column": "subject_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "For description-only source_only require issuer or this exact evidence basis. An evidence_version record can use its own storage_object_id/source_locator/narrative source instead of a self-link. Optional otherwise."
+        },
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "appointment_request_ref",
+          "column": "appointment_request_id",
+          "target": "scheduling.appointment_requests",
+          "type": "PublicRef<scheduling.appointment_requests>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "prior_appointment_ref",
+          "column": "prior_appointment_id",
+          "target": "scheduling.appointments",
+          "type": "PublicRef<scheduling.appointments>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "scheduled_person_ref",
+          "column": "scheduled_person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "Arranged clinician when actually known; not the requested doctor or actual performer"
+        },
+        {
+          "wire": "scheduled_service_offer_ref",
+          "column": "scheduled_service_offer_id",
+          "target": "organisation.service_offers",
+          "type": "PublicRef<organisation.service_offers>",
+          "required": "C",
+          "condition": "Known agreed service offer; source-only arrangements can retain text"
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.appointment_session_links": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "association_basis",
+          "column": "association_basis",
+          "type": "text",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "intended_scope_note",
+          "column": "intended_scope_note",
+          "type": "text",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "appointment_ref",
+          "column": "appointment_id",
+          "target": "scheduling.appointments",
+          "type": "PublicRef<scheduling.appointments>",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "service_session_ref",
+          "column": "service_session_id",
+          "target": "scheduling.service_sessions",
+          "type": "PublicRef<scheduling.service_sessions>",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.booking_changes": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "O",
+          "condition": "Source issuer label if not associated; not verified identity."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "O",
+          "condition": "Original external reference within its issuer context."
+        },
+        {
+          "wire": "change_kind",
+          "column": "change_kind",
+          "type": "PublishedCodeSelection<scheduling_booking_changes_change_kind>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "original_timing_context",
+          "column": "original_timing_context",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "revised_timing_context",
+          "column": "revised_timing_context",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "reason_code",
+          "column": "reason_code",
+          "type": "PublishedCodeSelection<scheduling_booking_changes_reason_code>",
+          "required": "C",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "occurred_at",
+          "column": "occurred_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "source_timing_text",
+          "column": "source_timing_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve original partial/unknown milestone timing when exact source date/instant cannot be established; identify which milestone it describes. Never derive from audit time."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "O",
+          "condition": "Exact supplied source; absence does not create a fake document."
+        },
+        {
+          "wire": "appointment_ref",
+          "column": "appointment_id",
+          "target": "scheduling.appointments",
+          "type": "PublicRef<scheduling.appointments>",
+          "required": "R",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        },
+        {
+          "wire": "evidence_version_ref",
+          "column": "evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "O",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.attendances": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "subject_basis_code",
+          "column": "subject_basis_code",
+          "type": "PublishedCodeSelection<subject_basis>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Draft values: local_linked, source_only, association_pending, unidentified."
+        },
+        {
+          "wire": "source_subject_ref",
+          "column": "source_subject_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "Required only when that original subject reference actually exists; source_only may instead use a meaningful description with issuer or exact source evidence. Never invent a patient number."
+        },
+        {
+          "wire": "source_subject_issuer",
+          "column": "source_subject_issuer",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_subject_ref. For description-only source_only context, require issuer or exact subject evidence/source locator; preserve unknown issuer rather than fabricate it."
+        },
+        {
+          "wire": "subject_description",
+          "column": "subject_description",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for unidentified, source_only without an original subject reference, or pending association lacking the issuer/reference pair. A named source subject is not thereby unidentified."
+        },
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "event_time_kind_code",
+          "column": "event_time_kind_code",
+          "type": "PublishedCodeSelection<event_time_kind>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Draft: instant, interval, date_only, reported, unknown."
+        },
+        {
+          "wire": "event_started_at",
+          "column": "event_started_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "Required for instant/interval; do not invent an instant from a date-only record."
+        },
+        {
+          "wire": "event_ended_at",
+          "column": "event_ended_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "If known, not before start; absent end can mean ongoing/unknown, not zero duration."
+        },
+        {
+          "wire": "event_local_date",
+          "column": "event_local_date",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "Required for date_only; no invented midnight or time-zone conversion."
+        },
+        {
+          "wire": "event_time_zone",
+          "column": "event_time_zone",
+          "type": "text",
+          "required": "C",
+          "condition": "UTC instant and original local date remain distinct; no India/US assumption. Guard: a supplied value resolves in pg_timezone_names; source unknown stays null."
+        },
+        {
+          "wire": "reported_event_text",
+          "column": "reported_event_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for reported; no fabricated DOB/event timestamp."
+        },
+        {
+          "wire": "event_time_unknown_reason",
+          "column": "event_time_unknown_reason",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for unknown; audit timestamps do not fill this gap."
+        },
+        {
+          "wire": "check_in_at",
+          "column": "check_in_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "entry_route_code",
+          "column": "entry_route_code",
+          "type": "PublishedCodeSelection<entry_route>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "routing_description",
+          "column": "routing_description",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "departure_without_care_note",
+          "column": "departure_without_care_note",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "C",
+          "condition": "Required for basis local_linked; may be absent for source-only/unidentified context."
+        },
+        {
+          "wire": "subject_evidence_version_ref",
+          "column": "subject_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "For description-only source_only require issuer or this exact evidence basis. An evidence_version record can use its own storage_object_id/source_locator/narrative source instead of a self-link. Optional otherwise."
+        },
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "facility_ref",
+          "column": "facility_id",
+          "target": "organisation.facilities",
+          "type": "PublicRef<organisation.facilities>",
+          "required": "C",
+          "condition": "Required for locally entered attendance; outside source records may lack a resolved local facility but retain provenance and actual source context."
+        },
+        {
+          "wire": "site_ref",
+          "column": "site_id",
+          "target": "organisation.sites",
+          "type": "PublicRef<organisation.sites>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.appointment_attendance_links": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "association_basis",
+          "column": "association_basis",
+          "type": "text",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "association_result_code",
+          "column": "association_result_code",
+          "type": "PublishedCodeSelection<appointment_attendance_basis>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "appointment_ref",
+          "column": "appointment_id",
+          "target": "scheduling.appointments",
+          "type": "PublicRef<scheduling.appointments>",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "attendance_ref",
+          "column": "attendance_id",
+          "target": "scheduling.attendances",
+          "type": "PublicRef<scheduling.attendances>",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.queue_entries": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "O",
+          "condition": "Source issuer label if not associated; not verified identity."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "O",
+          "condition": "Original external reference within its issuer context."
+        },
+        {
+          "wire": "token_reference",
+          "column": "token_reference",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "requested_priority_context",
+          "column": "requested_priority_context",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "source_timing_text",
+          "column": "source_timing_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve original partial/unknown milestone timing when exact source date/instant cannot be established; identify which milestone it describes. Never derive from audit time."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "O",
+          "condition": "Exact supplied source; absence does not create a fake document."
+        },
+        {
+          "wire": "queue_ref",
+          "column": "queue_id",
+          "target": "scheduling.queue_definitions",
+          "type": "PublicRef<scheduling.queue_definitions>",
+          "required": "R",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        },
+        {
+          "wire": "attendance_ref",
+          "column": "attendance_id",
+          "target": "scheduling.attendances",
+          "type": "PublicRef<scheduling.attendances>",
+          "required": "R",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "scheduling.queue_events": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "O",
+          "condition": "Source issuer label if not associated; not verified identity."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "O",
+          "condition": "Original external reference within its issuer context."
+        },
+        {
+          "wire": "event_kind",
+          "column": "event_kind",
+          "type": "PublishedCodeSelection<scheduling_queue_events_event_kind>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "occurred_at",
+          "column": "occurred_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "reason_text",
+          "column": "reason_text",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "source_context",
+          "column": "source_context",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "source_timing_text",
+          "column": "source_timing_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve original partial/unknown milestone timing when exact source date/instant cannot be established; identify which milestone it describes. Never derive from audit time."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "O",
+          "condition": "Exact supplied source; absence does not create a fake document."
+        },
+        {
+          "wire": "entry_ref",
+          "column": "entry_id",
+          "target": "scheduling.queue_entries",
+          "type": "PublicRef<scheduling.queue_entries>",
+          "required": "R",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        },
+        {
+          "wire": "next_entry_ref",
+          "column": "next_entry_id",
+          "target": "scheduling.queue_entries",
+          "type": "PublicRef<scheduling.queue_entries>",
+          "required": "O",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "clinical.clinical_contacts": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "subject_basis_code",
+          "column": "subject_basis_code",
+          "type": "PublishedCodeSelection<subject_basis>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Draft values: local_linked, source_only, association_pending, unidentified."
+        },
+        {
+          "wire": "source_subject_ref",
+          "column": "source_subject_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "Required only when that original subject reference actually exists; source_only may instead use a meaningful description with issuer or exact source evidence. Never invent a patient number."
+        },
+        {
+          "wire": "source_subject_issuer",
+          "column": "source_subject_issuer",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_subject_ref. For description-only source_only context, require issuer or exact subject evidence/source locator; preserve unknown issuer rather than fabricate it."
+        },
+        {
+          "wire": "subject_description",
+          "column": "subject_description",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for unidentified, source_only without an original subject reference, or pending association lacking the issuer/reference pair. A named source subject is not thereby unidentified."
+        },
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "event_time_kind_code",
+          "column": "event_time_kind_code",
+          "type": "PublishedCodeSelection<event_time_kind>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Draft: instant, interval, date_only, reported, unknown."
+        },
+        {
+          "wire": "event_started_at",
+          "column": "event_started_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "Required for instant/interval; do not invent an instant from a date-only record."
+        },
+        {
+          "wire": "event_ended_at",
+          "column": "event_ended_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "If known, not before start; absent end can mean ongoing/unknown, not zero duration."
+        },
+        {
+          "wire": "event_local_date",
+          "column": "event_local_date",
+          "type": "iso_date",
+          "required": "C",
+          "condition": "Required for date_only; no invented midnight or time-zone conversion."
+        },
+        {
+          "wire": "event_time_zone",
+          "column": "event_time_zone",
+          "type": "text",
+          "required": "C",
+          "condition": "UTC instant and original local date remain distinct; no India/US assumption. Guard: a supplied value resolves in pg_timezone_names; source unknown stays null."
+        },
+        {
+          "wire": "reported_event_text",
+          "column": "reported_event_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for reported; no fabricated DOB/event timestamp."
+        },
+        {
+          "wire": "event_time_unknown_reason",
+          "column": "event_time_unknown_reason",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for unknown; audit timestamps do not fill this gap."
+        },
+        {
+          "wire": "care_setting_code",
+          "column": "care_setting_code",
+          "type": "PublishedCodeSelection<care_setting>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "contact_purpose",
+          "column": "contact_purpose",
+          "type": "text",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "recorded_summary",
+          "column": "recorded_summary",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "C",
+          "condition": "Required for basis local_linked; may be absent for source-only/unidentified context."
+        },
+        {
+          "wire": "subject_evidence_version_ref",
+          "column": "subject_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "For description-only source_only require issuer or this exact evidence basis. An evidence_version record can use its own storage_object_id/source_locator/narrative source instead of a self-link. Optional otherwise."
+        },
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "primary_attendance_ref",
+          "column": "primary_attendance_id",
+          "target": "scheduling.attendances",
+          "type": "PublicRef<scheduling.attendances>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "primary_stay_ref",
+          "column": "primary_stay_id",
+          "target": "clinical.inpatient_stays",
+          "type": "PublicRef<clinical.inpatient_stays>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "facility_ref",
+          "column": "facility_id",
+          "target": "organisation.facilities",
+          "type": "PublicRef<organisation.facilities>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "site_ref",
+          "column": "site_id",
+          "target": "organisation.sites",
+          "type": "PublicRef<organisation.sites>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "clinical.clinical_participations": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_record_ref if source_issuer_party_id is absent."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve exact attribution/uncertainty; not created_by."
+        },
+        {
+          "wire": "source_person_label",
+          "column": "source_person_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Require person_id, source_person_label or explicit contributor_unknown_reason."
+        },
+        {
+          "wire": "contributor_unknown_reason",
+          "column": "contributor_unknown_reason",
+          "type": "text",
+          "required": "C",
+          "condition": "Required when both person_id and source_person_label are absent; describes actual source uncertainty, not a fake named actor."
+        },
+        {
+          "wire": "participation_role_code",
+          "column": "participation_role_code",
+          "type": "PublishedCodeSelection<clinical_participation_role>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "participation_started_at",
+          "column": "participation_started_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "participation_ended_at",
+          "column": "participation_ended_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_issuer_party_ref",
+          "column": "source_issuer_party_id",
+          "target": "organisation.parties",
+          "type": "PublicRef<organisation.parties>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "May be unknown; do not create a fake document. Evidence revision cycles/self-source are not allowed."
+        },
+        {
+          "wire": "clinical_contact_ref",
+          "column": "clinical_contact_id",
+          "target": "clinical.clinical_contacts",
+          "type": "PublicRef<clinical.clinical_contacts>",
+          "required": "R",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "person_ref",
+          "column": "person_id",
+          "target": "identity.persons",
+          "type": "PublicRef<identity.persons>",
+          "required": "C",
+          "condition": "No additional requiredness condition; preserve actual source meaning."
+        },
+        {
+          "wire": "work_assignment_ref",
+          "column": "work_assignment_id",
+          "target": "organisation.work_assignments",
+          "type": "PublicRef<organisation.work_assignments>",
+          "required": "C",
+          "condition": "Actual applicable local work assignment"
+        },
+        {
+          "wire": "individual_clinical_scope_ref",
+          "column": "individual_clinical_scope_id",
+          "target": "iam.individual_clinical_scopes",
+          "type": "PublicRef<iam.individual_clinical_scopes>",
+          "required": "C",
+          "condition": "Actual clinical scope used for local action"
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "clinical.note_versions": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "O",
+          "condition": "Source issuer label if not associated; not verified identity."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "O",
+          "condition": "Original external reference within its issuer context."
+        },
+        {
+          "wire": "note_kind",
+          "column": "note_kind",
+          "type": "PublishedCodeSelection<clinical_note_versions_note_kind>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "body_text",
+          "column": "body_text",
+          "type": "text",
+          "required": "R",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "authored_at",
+          "column": "authored_at",
+          "type": "rfc3339_instant",
+          "required": "C",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "amendment_reason",
+          "column": "amendment_reason",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "source_context",
+          "column": "source_context",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "subject_basis_code",
+          "column": "subject_basis_code",
+          "type": "PublishedCodeSelection<subject_basis>",
+          "required": "R",
+          "condition": "Supply exact permitted value and option version public ref; expected family is server fixed. Draft values: local_linked, source_only, association_pending, unidentified."
+        },
+        {
+          "wire": "source_subject_ref",
+          "column": "source_subject_ref",
+          "type": "text",
+          "required": "C",
+          "condition": "Required only when that original subject reference actually exists; source_only may instead use a meaningful description with issuer or exact source evidence. Never invent a patient number."
+        },
+        {
+          "wire": "source_subject_issuer",
+          "column": "source_subject_issuer",
+          "type": "text",
+          "required": "C",
+          "condition": "Required with source_subject_ref. For description-only source_only context, require issuer or exact subject evidence/source locator; preserve unknown issuer rather than fabricate it."
+        },
+        {
+          "wire": "subject_description",
+          "column": "subject_description",
+          "type": "text",
+          "required": "C",
+          "condition": "Required for unidentified, source_only without an original subject reference, or pending association lacking the issuer/reference pair. A named source subject is not thereby unidentified."
+        },
+        {
+          "wire": "source_author_label",
+          "column": "source_author_label",
+          "type": "text",
+          "required": "C",
+          "condition": "Outside/source-described author when no local contributor is known; not the audit writer."
+        },
+        {
+          "wire": "source_timing_text",
+          "column": "source_timing_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve original partial/unknown milestone timing when exact source date/instant cannot be established; identify which milestone it describes. Never derive from audit time."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "O",
+          "condition": "Exact supplied source; absence does not create a fake document."
+        },
+        {
+          "wire": "contact_ref",
+          "column": "contact_id",
+          "target": "clinical.clinical_contacts",
+          "type": "PublicRef<clinical.clinical_contacts>",
+          "required": "O",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        },
+        {
+          "wire": "previous_version_ref",
+          "column": "previous_version_id",
+          "target": "clinical.note_versions",
+          "type": "PublicRef<clinical.note_versions>",
+          "required": "O",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        },
+        {
+          "wire": "evidence_version_ref",
+          "column": "evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "O",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        },
+        {
+          "wire": "patient_record_ref",
+          "column": "patient_record_id",
+          "target": "patient.patient_records",
+          "type": "PublicRef<patient.patient_records>",
+          "required": "C",
+          "condition": "Required for local_linked subject; source-only/pending/unidentified retains source and uncertainty, not a fabricated local patient."
+        },
+        {
+          "wire": "subject_evidence_version_ref",
+          "column": "subject_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "C",
+          "condition": "For description-only source_only require issuer or this exact evidence basis. An evidence_version record can use its own storage_object_id/source_locator/narrative source instead of a self-link. Optional otherwise."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    },
+    "clinical.attestations": {
+      "source": "docs/architecture/execution/registry.json",
+      "attributes": [
+        {
+          "wire": "source_issuer_label",
+          "column": "source_issuer_label",
+          "type": "text",
+          "required": "O",
+          "condition": "Source issuer label if not associated; not verified identity."
+        },
+        {
+          "wire": "source_record_ref",
+          "column": "source_record_ref",
+          "type": "text",
+          "required": "O",
+          "condition": "Original external reference within its issuer context."
+        },
+        {
+          "wire": "attestation_purpose",
+          "column": "attestation_purpose",
+          "type": "text",
+          "required": "R",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "recorded_signer_name",
+          "column": "recorded_signer_name",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "source_signature_context",
+          "column": "source_signature_context",
+          "type": "text",
+          "required": "O",
+          "condition": "Known source/event value only; if absent retain source uncertainty. Local activation must satisfy the exact table rules."
+        },
+        {
+          "wire": "source_timing_text",
+          "column": "source_timing_text",
+          "type": "text",
+          "required": "C",
+          "condition": "Preserve original partial/unknown milestone timing when exact source date/instant cannot be established; identify which milestone it describes. Never derive from audit time."
+        }
+      ],
+      "relationships": [
+        {
+          "wire": "source_evidence_version_ref",
+          "column": "source_evidence_version_id",
+          "target": "records.evidence_versions",
+          "type": "PublicRef<records.evidence_versions>",
+          "required": "O",
+          "condition": "Exact supplied source; absence does not create a fake document."
+        },
+        {
+          "wire": "note_version_ref",
+          "column": "note_version_id",
+          "target": "clinical.note_versions",
+          "type": "PublicRef<clinical.note_versions>",
+          "required": "R",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        },
+        {
+          "wire": "signer_participation_ref",
+          "column": "signer_participation_id",
+          "target": "clinical.clinical_participations",
+          "type": "PublicRef<clinical.clinical_participations>",
+          "required": "O",
+          "condition": "Conditional exact relationship; see mandatory parent, subject and action rules. Do not fabricate outside-history links."
+        }
+      ],
+      "rule": "Exact input vocabulary for the named draft/source aggregate only; not a general public table-create endpoint. Actual domain capability/field projection/source meaning and per-command required child set apply. Code input includes pinned published option version, resolved server-side; no raw version UUID.",
+      "note": "Copied contract reference; not new API/schema. R/C/O apply only when that exact child/source is created; server/context-owned values are not free form input."
+    }
+  },
+  "gaps": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10"
+  ],
+  "manual_flow_contract": "docs/architecture/execution/manual-flow-contract.json",
+  "gap_status": {
+    "G01": "design resolved; runtime proof pending",
+    "G02": "design resolved; runtime proof pending",
+    "G03": "design resolved; runtime proof pending",
+    "G04": "design resolved; runtime proof pending",
+    "G05": "design resolved; runtime proof pending",
+    "G06": "design resolved; runtime proof pending",
+    "G07": "design resolved; runtime proof pending",
+    "G08": "design resolved; runtime proof pending",
+    "G09": "deferred; optional AI disabled",
+    "G10": "design resolved; runtime proof pending"
+  },
+  "state_review": {
+    "date": "2026-12-01",
+    "scope": "Saved-image concept review and normative state packet; no live product/browser audit",
+    "visual_status": "corrections required; full-size per-page state images not yet complete",
+    "runtime_status": "not implemented or tested",
+    "asset_evidence": {
+      "entry-and-setup-refined": {
+        "path": "docs/applications/assets/web-design/entry-and-setup-refined.png",
+        "sha256": "a79874c4a77a9a8469e0ab8d83e0a29d25ebb0b407a89aa0a2d8e7d09f03998f",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      },
+      "patient-access": {
+        "path": "docs/applications/assets/web-design/patient-access.png",
+        "sha256": "df47fdbab2349e992e14b17f1a65ea860c8d59728e6338a6950f18ca838538a8",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      },
+      "remaining-03": {
+        "path": "docs/applications/assets/web-design/remaining-03.png",
+        "sha256": "597f2da7ca302ffe182c57f20b13300e319dee415673c2e4738b275740a9b87b",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      },
+      "remaining-07": {
+        "path": "docs/applications/assets/web-design/remaining-07.png",
+        "sha256": "120437a17fb4ad3afcdef799c8e5a35305460f5b45c350ee761aad9b59c9ce15",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      },
+      "remaining-08": {
+        "path": "docs/applications/assets/web-design/remaining-08.png",
+        "sha256": "f84ed5280ae12dcc8513daad0a8c7da50414cebe7227d14c461a504e44b92ceb",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      },
+      "consultation-manual": {
+        "path": "docs/applications/assets/web-design/consultation-manual.png",
+        "sha256": "38f173d642e620caff35746111bce0634abe1396112382675cfb36a36fc63fd4",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      },
+      "consultation-assistance": {
+        "path": "docs/applications/assets/web-design/consultation-assistance.png",
+        "sha256": "0e8c86754a5617068a8fa0cb00db50f3890b7b0f0d17480ec44d9f42909598fc",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      },
+      "remaining-38": {
+        "path": "docs/applications/assets/web-design/remaining-38.png",
+        "sha256": "80fc93853b4395a843ed8c477bdd10713c53a7a97be1ba21ead13ebf138c3a60",
+        "inspected": "Original saved bitmap at native resolution; boards remain multi-panel concepts, not full-size single-page states"
+      }
+    },
+    "findings": [
+      {
+        "id": "V01",
+        "severity": "High",
+        "source": "entry-and-setup-refined, top right",
+        "pages": "access.login",
+        "observed": "\u201cUse a recovery code\u201d is pictured although app-user recovery codes are not selected.",
+        "selected_correction": "Remove it. Use only configured TOTP and the governed lost-factor support path. Password reset does not reset MFA or grant access.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V02",
+        "severity": "High",
+        "source": "entry-and-setup-refined, bottom left",
+        "pages": "access.context",
+        "observed": "Context names are shown without explicitly distinguishing facility from site.",
+        "selected_correction": "Render permitted organisation and facility/site context together; no directory browsing. Where labels coincide, add actual distinguishing location text. Never let a site selector change the issuing facility by name matching.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V03",
+        "severity": "High",
+        "source": "patient-access, bottom left",
+        "pages": "patient.new",
+        "observed": "Name, gender and mobile carry stars; DOB and calculated age are populated; an Aadhaar attachment is shown.",
+        "selected_correction": "Use known name OR meaningful identity description. DOB, phone, sex/gender and government documents are not universal requirements. Fixture uses reported age 34 years as of 01 Dec 2026 with DOB unknown. Do not infer DOB.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V04",
+        "severity": "High",
+        "source": "patient-access, bottom left",
+        "pages": "patient.new",
+        "observed": "\u201cLast saved draft\u201d suggests persistence before Create patient, and contacts appear part of one aggregate save.",
+        "selected_correction": "Do not promise pre-registration autosave. Create patient commits registration, then optional patient-targeted contact/address commands. Show Patient registered \u2014 contact details pending on child failure; retry only that child.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V05",
+        "severity": "Medium",
+        "source": "patient-access, top right; remaining-38, top left",
+        "pages": "patient.list",
+        "observed": "List concepts contain different public-ID formats, age-range/visit-reason filters and generic registration states not selected for this slice.",
+        "selected_correction": "Use canonical public references and typed patient query. Offer name/public-ID and independently allowed exact contact lookup. Remove unsupported age-range, visit-reason, grouping and registration-state filters. Use permitted columns/sort and 10/25/50 page sizes, default 25 unless saved preference.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V06",
+        "severity": "High",
+        "source": "remaining-03, bottom right",
+        "pages": "patient.detail",
+        "observed": "Clinical, financial and last-visit cards appear together; the image does not demonstrate independent restrictions or differing freshness.",
+        "selected_correction": "Request independently allowed summaries; omit inaccessible facts/counts. Distinguish unavailable, not recorded and no activity. Scope and freshness accompany permitted summaries; registration access is not chart or account access.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V07",
+        "severity": "High",
+        "source": "remaining-07, top left and bottom left",
+        "pages": "schedule.new / schedule.change",
+        "observed": "A room is labelled Session link (optional), no end time is visible, and estimated fee appears beside booking.",
+        "selected_correction": "Local confirm/change requires actual clinician calendar/session/service/site and exact interval. Display end/duration and site timezone; a room is not a calendar or service session. Hide unsupported fee estimate; booking neither bills nor reserves money. Partial source arrangements use their separate source context.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V08",
+        "severity": "High",
+        "source": "remaining-07, top right",
+        "pages": "schedule.detail",
+        "observed": "Communication history asserts a confirmation email was sent.",
+        "selected_correction": "Display only actual communication evidence, separately from booking. For the fixture no message is stipulated; omit the sent assertion. Requested time, confirmed time, booking source and history retain their meanings.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V09",
+        "severity": "High",
+        "source": "remaining-07, bottom right",
+        "pages": "schedule.arrivals",
+        "observed": "Attendance/token/service states share one table and Save arrival appears to include routing atomically.",
+        "selected_correction": "Separate attendance reference from queue-entry reference and counter token from service token. Explicitly show Checked in \u2014 routing needed after partial failure. Use one attendance and retry only the intended routing command.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V10",
+        "severity": "High",
+        "source": "remaining-08, top left",
+        "pages": "schedule.attendance",
+        "observed": "Generic correction controls imply arbitrary arrival, routing and departure editing.",
+        "selected_correction": "Use registered queue actions and actual departure command only. Hide unsupported arrival-correction/save-update controls. A later authorised correction needs its own material and permission contract; do not route it through departure or queue entry.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V11",
+        "severity": "High",
+        "source": "remaining-08, top right",
+        "pages": "clinical.work",
+        "observed": "All work / Pending capture / Completed today mix attendance, consultation and note states, with a single count.",
+        "selected_correction": "Use Waiting (queue query) and Started (clinical query), separately counted only when supported. Show actual clinician independently from booked clinician. Signed note is not Completed attendance. No fabricated combined total or bulk start.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V12",
+        "severity": "High",
+        "source": "remaining-08, bottom left/right; remaining-38, top right",
+        "pages": "clinical.detail / clinical.amend / clinical.edit",
+        "observed": "Signed detail still offers Capture consultation, addendum has an editable Attribution doctor selector, conflict screen says Sign and release.",
+        "selected_correction": "Signed body is read-only. Use Add addendum and exact version history. Derive actual author/signer on server, show read-only attribution. Save draft \u2192 review exact version \u2192 Sign note; no release, departure or billing side effect.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V13",
+        "severity": "Medium",
+        "source": "consultation-manual; consultation-assistance",
+        "pages": "clinical.edit",
+        "observed": "Audio/assistance controls are prominent although G09 is deferred; summary and open assistance create competing right-hand regions.",
+        "selected_correction": "Keep manual editor complete. In the initial slice hide unactivated audio/AI actions. Use one utility rail and one active contextual panel; assistance replaces that panel rather than adding another. Typed body remains independent from optional source proposals.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V14",
+        "severity": "High",
+        "source": "remaining-38, top right and bottom right",
+        "pages": "shared states",
+        "observed": "Conflict screen includes signing; expired-session illustration retains operational shell/context and asserts inactivity as cause.",
+        "selected_correction": "Resolve conflict before signing; compare current version without overwrite. Expiry clears protected page/preview content; show generic reauthentication unless the reason is actually known. Return path contains no patient content and rechecks current access.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V15",
+        "severity": "Medium",
+        "source": "patient-access; remaining-07; remaining-08; consultation-manual",
+        "pages": "shared shell",
+        "observed": "Titles repeat, sidebar groups differ across boards and a global Search Rikuj field appears without a selected global query.",
+        "selected_correction": "One page heading, concise breadcrumb; sidebar organisation/site and central route metadata remain stable. Use Reception for appointment/arrival links, Clinical for consultation links and Patients for registration. Hide global search until a bounded cross-domain search is specified; no decorative working controls.",
+        "status": "documented; image/runtime correction pending"
+      },
+      {
+        "id": "V16",
+        "severity": "Medium",
+        "source": "entry-and-setup-refined; patient-access; remaining-38",
+        "pages": "accessibility / tables",
+        "observed": "Login labels appear inside controls; OTP uses six boxes; tiny icon-only rail/actions and muted text cannot prove accessible interaction.",
+        "selected_correction": "Persistent labels, grouped paste-friendly OTP, visible focus, named icon controls/tooltips, text plus colour, error summary and associated inline errors. Verify actual focus order, contrast, zoom and target size later; do not certify these from bitmaps.",
+        "status": "documented; image/runtime correction pending"
+      }
+    ],
+    "pages": [
+      {
+        "key": "access.login",
+        "image_evidence": "entry-and-setup-refined, top left/right",
+        "finding_ids": [
+          "V01",
+          "V14",
+          "V16"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Password form; conditional TOTP; password recovery stays inside entry flow. No protected shell.",
+          "empty_or_partial": "No empty-account search. Recovery uses a generic acknowledgement; unsupported factor methods are absent.",
+          "validation": "Persistent email/password labels; clear invalid input. Expired/invalid challenge allows a new current authenticator code, not SMS resend.",
+          "failure_and_retry": "Provider failure preserves safe fields only; no password, OTP or reset token persisted. Callback failure returns safely to entry.",
+          "concurrency_and_change": "Disable duplicate submission; reconcile session response. Expired/used recovery links cannot change credentials.",
+          "access": "No organisation names, patient menus or avatar before verified session; validated return is reauthorised.",
+          "keyboard_and_layout": "Tab through labelled controls; reveal password named; one logical pasteable OTP field/group; error announced without account enumeration."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "access.context",
+        "image_evidence": "entry-and-setup-refined, bottom left",
+        "finding_ids": [
+          "V02",
+          "V14"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Show only current permitted complete context paths; Continue obtains current context result.",
+          "empty_or_partial": "No permitted context: safe support/sign-out route, not empty dashboard or new-site creation.",
+          "validation": "Choose a complete permitted context; display selected facility/site distinctly when necessary.",
+          "failure_and_retry": "Load/select failure retains no protected chart; retry reads current contexts.",
+          "concurrency_and_change": "If grant changes before Continue, refresh safe choices; no optimistic context or role impersonation.",
+          "access": "Cross-site direct references remain independently checked; one visible site is not a grant to another.",
+          "keyboard_and_layout": "Radio/list labels name actual context; keyboard selection and visible focus; Continue progress announced."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "patient.list",
+        "image_evidence": "patient-access, top right; remaining-38, top left",
+        "finding_ids": [
+          "V05",
+          "V15",
+          "V16"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Patient ID first, name/description next; optional age/contact/last-attendance columns only when allowed.",
+          "empty_or_partial": "No local records versus no filtered matches are distinct; reset filters or register if allowed.",
+          "validation": "Reject unsupported filters; exact permitted contact mode separate from literal name/public-ID search.",
+          "failure_and_retry": "Search failure is not zero patients. Retain applied filters; retry without stale old-context results.",
+          "concurrency_and_change": "New filter/site resets page and selection. Late query response cannot replace newer results.",
+          "access": "Field restrictions apply to result, filter, sort and count; shared phone is not identity or authority.",
+          "keyboard_and_layout": "Sheet focus/return; accessible sortable headers with direction; page controls labelled; no bulk checkboxes without an enabled action."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "patient.new",
+        "image_evidence": "patient-access, bottom left",
+        "finding_ids": [
+          "V03",
+          "V04",
+          "V16"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Optional patient data sections; explicit Create patient, then recoverable contact/address follow-ons.",
+          "empty_or_partial": "No DOB/phone/name known: meaningful identity description permitted. No age statement means no invented age source.",
+          "validation": "Show exact conditional errors: known name or description; supplied age requires unit and date/source context; empty address rejected only if added.",
+          "failure_and_retry": "Registration uncertain: reconcile original intent. Contact error after success: keep patient reference, retry contact only.",
+          "concurrency_and_change": "Similar name/shared phone prompts deliberate review, never automatic merge. Lost response must not allocate a second patient.",
+          "access": "Issuing facility fixed from context; related-person purpose is not blanket consent. No raw author/audit/internal ID inputs.",
+          "keyboard_and_layout": "Section headings and logical order; focus summary/first error; dirty-leave choice; no hidden required controls or mandatory document."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "patient.detail",
+        "image_evidence": "remaining-03, bottom right",
+        "finding_ids": [
+          "V06",
+          "V15"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Minimum patient identity plus separately permitted appointment/clinical/financial summaries and contextual links.",
+          "empty_or_partial": "Not recorded, no activity, withheld and failed load have distinct safe renderings; restricted facts not shown as zero.",
+          "validation": "No edit by generic summary save; use actual authorised destination.",
+          "failure_and_retry": "Failed section leaves other permitted sections usable; no false empty clinical history.",
+          "concurrency_and_change": "Refresh current permitted snapshot on changed particulars; never rewrite historical source records.",
+          "access": "Direct clinical/account/document link rechecks access; no hidden card counts.",
+          "keyboard_and_layout": "Single patient heading/ID; semantic sections, named links, narrow/zoom stacking without losing patient identity."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "schedule.calendar",
+        "image_evidence": "patient-access, bottom right",
+        "finding_ids": [
+          "V07",
+          "V15"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Day/list views from appointment query with explicit local timezone and clinician/service filters; availability separate.",
+          "empty_or_partial": "No bookings is not available capacity; empty offered-session range has no selectable fake slot.",
+          "validation": "Bound date range; choose permitted clinician/service/site; do not submit room labels as sessions.",
+          "failure_and_retry": "Read failure shows unavailable calendar, not free slots.",
+          "concurrency_and_change": "Advisory availability can change; current confirm guard decides. Stale events refresh without duplicate booking.",
+          "access": "Scope applies to each booking and count; clinic switch clears previous patient/event selection.",
+          "keyboard_and_layout": "Provide keyboard/list alternative to grid; labelled previous/next/date, event time interval in text."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "schedule.new",
+        "image_evidence": "remaining-07, top left",
+        "finding_ids": [
+          "V07",
+          "V08"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Request mode stores preference; local arrange mode selects actual eligible session/calendar and exact start/end.",
+          "empty_or_partial": "No offering: keep request or change allowed date/service. No invented clinician or interval.",
+          "validation": "Confirm requires actual interval and match; booker optional and purpose-specific; no invented estimated fee.",
+          "failure_and_retry": "Uncertain confirm reconciles intent before retry; request can remain saved without a booking.",
+          "concurrency_and_change": "Capacity conflict retains user request and shows refreshed permitted alternatives; never silently substitute.",
+          "access": "Patient and session refs are independently permitted; no grant from a source-confirmed arrangement.",
+          "keyboard_and_layout": "Clearly labelled mutually exclusive modes; conditional errors/focus; keyboard date/time selection with readable zone."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "schedule.detail",
+        "image_evidence": "remaining-07, top right",
+        "finding_ids": [
+          "V08",
+          "V15"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Show actual request versus confirmed interval/service/site/clinician; change/cancel only when permitted.",
+          "empty_or_partial": "No communication recorded is not confirmation failed; unknown external timing retains source text.",
+          "validation": "No generic state picker; action has current preconditions.",
+          "failure_and_retry": "Detail load failure offers retry; no edit from stale unseen material.",
+          "concurrency_and_change": "Changed appointment refreshes current version; historical request and attendance remain visible only when permitted.",
+          "access": "Hide unrelated chart and communication details; record URL alone gives no access.",
+          "keyboard_and_layout": "Meaningful heading and interval; history reading order, labelled edit/action menu and focus return."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "schedule.change",
+        "image_evidence": "remaining-07, bottom left",
+        "finding_ids": [
+          "V07",
+          "V08"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Show current interval and proposed interval side by side; Reschedule or Cancel exact appointment.",
+          "empty_or_partial": "No alternative capacity: retain current booking; cancel is separate explicit choice.",
+          "validation": "Require real desired interval/session/calendar for local reschedule; reason only where applicable.",
+          "failure_and_retry": "Timeout reconciles operation; failure cannot show changed slot while old reservation remains.",
+          "concurrency_and_change": "Version/capacity conflict preserves proposed input, refreshes current material; all history/reservation effects atomic.",
+          "access": "Only own authorised target/reservation effects; cannot edit actual attendance through booking.",
+          "keyboard_and_layout": "Explicit action labels and cancel confirmation; keyboard compare, error focus; returning to detail preserves actual state."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "schedule.arrivals",
+        "image_evidence": "remaining-07, bottom right",
+        "finding_ids": [
+          "V09",
+          "V15"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Find patient; actual booked/walk-in arrival creates attendance, then optional queue entry with distinct refs.",
+          "empty_or_partial": "No arrivals today versus filtered none; walk-in does not need a fake appointment.",
+          "validation": "Actual arrival/context required as applicable; token may be absent, never patient identifier.",
+          "failure_and_retry": "Attendance succeeds / routing fails: Checked in \u2014 routing needed with retry on same attendance.",
+          "concurrency_and_change": "Same intended retry gives same attendance/queue result; genuine later return is not automatically suppressed.",
+          "access": "Only permitted destination queues; no queue setup side effect or sensitive clinical reason columns by default.",
+          "keyboard_and_layout": "Named Check in/Route actions; safe status announcement; table/list controls and drawer focus return."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "schedule.attendance",
+        "image_evidence": "remaining-08, top left",
+        "finding_ids": [
+          "V09",
+          "V10"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Show actual attendance, linked appointment if any, separate queue history and actual departure.",
+          "empty_or_partial": "No routing yet and no departure are meaningful open facts; not failed attendance.",
+          "validation": "Actual departure is its own command; remove unsupported generic correction/editor controls.",
+          "failure_and_retry": "Load/route/departure failure retains known committed attendance; uncertain response reconciles intent.",
+          "concurrency_and_change": "Concurrent route/departure rechecks current version; no optimistic overwritten arrival.",
+          "access": "Attendance ref never resolves a queue entry; related clinical contact separately checked.",
+          "keyboard_and_layout": "Semantic event chronology and actual time labels; named actions, errors associated, no colour-only routing state."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "clinical.work",
+        "image_evidence": "remaining-08, top right",
+        "finding_ids": [
+          "V11",
+          "V15"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Waiting uses queue query; Started uses clinical query; actual clinician independent of scheduled clinician.",
+          "empty_or_partial": "No waiting versus no started work; separate permitted counts or no count if unsupported.",
+          "validation": "Start actual consultation only from authorised current patient/attendance context.",
+          "failure_and_retry": "Worklist failure not empty. Failed start offers reconcile/retry on original intent.",
+          "concurrency_and_change": "Another clinician starts or scope changes: refresh actual work, no duplicated contact from double-click.",
+          "access": "Booked clinician is not signing privilege; current clinical scope checked on direct action.",
+          "keyboard_and_layout": "Tabs have explicit labels/selected state; row action named for patient; no bulk-start checkbox or fabricated combined total."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "clinical.edit",
+        "image_evidence": "consultation-manual; remaining-38, top right",
+        "finding_ids": [
+          "V12",
+          "V13",
+          "V14",
+          "V16"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Manual one-version body with five visible headings; explicit Save draft then review exact saved version and Sign note.",
+          "empty_or_partial": "Empty sections remain unknown/not recorded; no generated normal findings. No accessible note response is not a blank editable note.",
+          "validation": "Nonempty meaningful body plus actual published completion policy; read-only actual author/subject; no arbitrary signature input.",
+          "failure_and_retry": "Unsaved/Saving/Saved/Error distinct; uncertain save/sign reconciled; no optimistic Signed. Manual path works with AI disabled.",
+          "concurrency_and_change": "Own draft vs current version comparison; explicit discard/reapply on fresh version. Resolve conflict before sign; no silent merge.",
+          "access": "Current author/clinical authority and exact version rechecked server-side; side panel does not grant source access.",
+          "keyboard_and_layout": "Editor labels/toolbar names; predictable heading navigation, sticky actions never cover focused text; close utility panel returns focus."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "clinical.detail",
+        "image_evidence": "remaining-08, bottom left",
+        "finding_ids": [
+          "V12",
+          "V15"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Exact signed version read-only with actual author, signer, time and permitted sources/history.",
+          "empty_or_partial": "No signed version is distinct from unavailable/restricted note; no invented attestation.",
+          "validation": "No Capture consultation over signed material. Offer Add addendum only with current authority.",
+          "failure_and_retry": "Failed exact-version load shows unavailable; never silently substitute latest draft as signed.",
+          "concurrency_and_change": "New unsigned addendum coexists with original signed version; show both without relabelling whole consultation Signed/Completed.",
+          "access": "Sign is not record-sharing, actual departure or billing-ready authority; separate source links recheck permissions.",
+          "keyboard_and_layout": "Version selector/links named; readable long content and provenance; keyboard history order and scroll focus stable."
+        },
+        "behaviour_proof": "not executed"
+      },
+      {
+        "key": "clinical.amend",
+        "image_evidence": "remaining-08, bottom right",
+        "finding_ids": [
+          "V12",
+          "V14"
+        ],
+        "normal_image_status": "shown concept; corrections required",
+        "exception_image_status": "not shown per page; shared-state examples do not prove coverage",
+        "state_requirements": {
+          "normal": "Read-only original version context with attributable new addendum draft; Save \u2192 review exact addendum \u2192 Sign note.",
+          "empty_or_partial": "No signed base or base unavailable: do not fabricate an original; safe return to permitted record.",
+          "validation": "Meaningful new text/reason where applicable; actual author read-only. Source receipt is not clinical review.",
+          "failure_and_retry": "Failure preserves manual text in current session only; no false Add to record success or automatic release.",
+          "concurrency_and_change": "Original remains unchanged; stale base/changed draft triggers comparison, no unlock-and-overwrite.",
+          "access": "Actual actor/author/signing scope, exact source version and restricted evidence checked independently.",
+          "keyboard_and_layout": "Compare original/addendum without forced narrow columns; labelled controls, no editable doctor impersonation; focus restored on close."
+        },
+        "behaviour_proof": "not executed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "case": "unbound-record",
+    "rejected": true
+  },
+  {
+    "case": "mutable-execution",
+    "rejected": true
+  },
+  {
+    "case": "browser-worker",
+    "rejected": true
+  },
+  {
+    "case": "writable-approver",
+    "rejected": true
+  },
+  {
+    "case": "floating-amount",
+    "rejected": true
+  },
+  {
+    "case": "duplicate-route",
+    "rejected": true
+  }
+]

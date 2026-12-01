@@ -1,0 +1,17 @@
+{
+  "name": "@rikuj/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./typescript": "./typescript.mjs",
+    "./next": "./next.mjs"
+  },
+  "dependencies": {
+    "eslint-config-next": "catalog:"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "typescript": "^5.9.0"
+  }
+}

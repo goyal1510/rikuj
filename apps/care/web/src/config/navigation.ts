@@ -1,0 +1,365 @@
+/** One owner for routes/titles/breadcrumbs and presentation capabilities. Never server authorisation. */
+export const navigationGroups = [
+  { key: "patients", title: "Patients", icon: "patients" },
+  { key: "reception", title: "Reception", icon: "calendar" },
+  { key: "clinical", title: "Clinical", icon: "clinical" },
+  { key: "hospital", title: "Hospital", icon: "hospital" },
+  { key: "diagnostics", title: "Diagnostics", icon: "lab" },
+  { key: "pharmacy", title: "Pharmacy & stock", icon: "pharmacy" },
+  { key: "finance", title: "Finance", icon: "finance" },
+  { key: "records", title: "Records", icon: "records" },
+  { key: "people", title: "Operations", icon: "people" },
+  { key: "reports", title: "Reports", icon: "reports" },
+  { key: "directories", title: "Directories", icon: "directories" },
+  { key: "administration", title: "Administration", icon: "settings" },
+] as const;
+export type GroupKey = (typeof navigationGroups)[number]["key"];
+export type PageDefinition = {
+  key: string;
+  title: string;
+  path: string;
+  group: GroupKey | null;
+  capability: string;
+  availability: "preview" | "planned";
+};
+export const pages: readonly PageDefinition[] = [
+  {
+    key: "start.day",
+    title: "My day",
+    path: "/my-day",
+    group: null,
+    capability: "care.work.items.search",
+    availability: "preview",
+  },
+  {
+    key: "start.work",
+    title: "My work",
+    path: "/my-work",
+    group: null,
+    capability: "care.work.items.search",
+    availability: "planned",
+  },
+  {
+    key: "patient.list",
+    title: "Patient directory",
+    path: "/patients",
+    group: "patients",
+    capability: "care.patients.search",
+    availability: "planned",
+  },
+  {
+    key: "patient.new",
+    title: "Register patient",
+    path: "/patients/new",
+    group: "patients",
+    capability: "care.registration.create",
+    availability: "planned",
+  },
+  {
+    key: "patient.uncertainty",
+    title: "Registration review",
+    path: "/patients/registration-review",
+    group: "patients",
+    capability: "care.patients.search",
+    availability: "planned",
+  },
+  {
+    key: "schedule.calendar",
+    title: "Appointments",
+    path: "/appointments",
+    group: "reception",
+    capability: "care.appointments.search",
+    availability: "planned",
+  },
+  {
+    key: "schedule.requests",
+    title: "Appointment requests",
+    path: "/appointments/requests",
+    group: "reception",
+    capability: "care.appointments.search",
+    availability: "planned",
+  },
+  {
+    key: "schedule.arrivals",
+    title: "Arrivals & waiting",
+    path: "/arrivals",
+    group: "reception",
+    capability: "care.reception.attendance.search",
+    availability: "planned",
+  },
+  {
+    key: "clinical.work",
+    title: "Consultations",
+    path: "/clinical/consultations",
+    group: "clinical",
+    capability: "care.clinical.consultations.search",
+    availability: "planned",
+  },
+  {
+    key: "clinical.results",
+    title: "Results to review",
+    path: "/clinical/results-review",
+    group: "clinical",
+    capability: "care.diagnostics.reports.search",
+    availability: "planned",
+  },
+  {
+    key: "clinical.followup",
+    title: "Follow-up work",
+    path: "/clinical/follow-up",
+    group: "clinical",
+    capability: "care.clinical.consultations.search",
+    availability: "planned",
+  },
+  {
+    key: "hospital.admissions",
+    title: "Admissions",
+    path: "/hospital/admissions",
+    group: "hospital",
+    capability: "care.hospital.stays.search",
+    availability: "planned",
+  },
+  {
+    key: "hospital.wards",
+    title: "Wards & beds",
+    path: "/hospital/wards",
+    group: "hospital",
+    capability: "care.hospital.stays.search",
+    availability: "planned",
+  },
+  {
+    key: "hospital.nursing",
+    title: "Nursing work",
+    path: "/hospital/nursing",
+    group: "hospital",
+    capability: "care.hospital.nursing.search",
+    availability: "planned",
+  },
+  {
+    key: "hospital.dischargework",
+    title: "Discharges",
+    path: "/hospital/discharges",
+    group: "hospital",
+    capability: "care.hospital.discharges.search",
+    availability: "planned",
+  },
+  {
+    key: "lab.processing",
+    title: "Laboratory work",
+    path: "/diagnostics/laboratory/work",
+    group: "diagnostics",
+    capability: "care.diagnostics.laboratory.accessions.search",
+    availability: "planned",
+  },
+  {
+    key: "imaging.requests",
+    title: "Imaging requests",
+    path: "/diagnostics/imaging/requests",
+    group: "diagnostics",
+    capability: "care.diagnostics.imaging.studies.search",
+    availability: "planned",
+  },
+  {
+    key: "pharmacy.work",
+    title: "Dispensing",
+    path: "/pharmacy/dispensing",
+    group: "pharmacy",
+    capability: "care.pharmacy.dispensing.search",
+    availability: "planned",
+  },
+  {
+    key: "stock.balance",
+    title: "Stock",
+    path: "/stock",
+    group: "pharmacy",
+    capability: "care.stock.movements.search",
+    availability: "planned",
+  },
+  {
+    key: "purchase.orders",
+    title: "Purchase orders",
+    path: "/purchasing/orders",
+    group: "pharmacy",
+    capability: "care.purchasing.orders.search",
+    availability: "planned",
+  },
+  {
+    key: "finance.bills",
+    title: "Bills",
+    path: "/billing/bills",
+    group: "finance",
+    capability: "care.billing.bills.search",
+    availability: "planned",
+  },
+  {
+    key: "finance.claims",
+    title: "Claims & payer queries",
+    path: "/billing/claims",
+    group: "finance",
+    capability: "care.funding.claims.search",
+    availability: "planned",
+  },
+  {
+    key: "finance.collections",
+    title: "Collections & advances",
+    path: "/billing/collections",
+    group: "finance",
+    capability: "care.finance.collections.search",
+    availability: "planned",
+  },
+  {
+    key: "finance.receivables",
+    title: "Receivables",
+    path: "/accounts/receivables",
+    group: "finance",
+    capability: "care.finance.receivables.search",
+    availability: "planned",
+  },
+  {
+    key: "records.documents",
+    title: "Document work",
+    path: "/records/documents",
+    group: "records",
+    capability: "care.records.evidence.search",
+    availability: "planned",
+  },
+  {
+    key: "records.referrals",
+    title: "Referrals & transfers",
+    path: "/coordination/referrals",
+    group: "records",
+    capability: "care.referrals.search",
+    availability: "planned",
+  },
+  {
+    key: "records.requests",
+    title: "Information requests",
+    path: "/coordination/requests",
+    group: "records",
+    capability: "care.work.items.search",
+    availability: "planned",
+  },
+  {
+    key: "people.staff",
+    title: "People directory",
+    path: "/people/staff",
+    group: "people",
+    capability: "care.people.workforce.search",
+    availability: "planned",
+  },
+  {
+    key: "start.team",
+    title: "Team work",
+    path: "/team-work",
+    group: "people",
+    capability: "care.work.items.search",
+    availability: "planned",
+  },
+  {
+    key: "support.equipment",
+    title: "Equipment",
+    path: "/support/equipment",
+    group: "people",
+    capability: "care.assets.maintenance.search",
+    availability: "planned",
+  },
+  {
+    key: "management.overview",
+    title: "Management overview",
+    path: "/reports/overview",
+    group: "reports",
+    capability: "care.reports.runs.search",
+    availability: "planned",
+  },
+  {
+    key: "management.flow",
+    title: "Patient-flow reports",
+    path: "/reports/patient-flow",
+    group: "reports",
+    capability: "care.reports.runs.search",
+    availability: "planned",
+  },
+  {
+    key: "management.finance",
+    title: "Financial reports",
+    path: "/reports/finance",
+    group: "reports",
+    capability: "care.reports.runs.search",
+    availability: "planned",
+  },
+  {
+    key: "directory.organisations",
+    title: "Organisations & facilities",
+    path: "/directories/facilities",
+    group: "directories",
+    capability: "care.directory.facilities.search",
+    availability: "planned",
+  },
+  {
+    key: "directory.doctors",
+    title: "Doctors & professionals",
+    path: "/directories/professionals",
+    group: "directories",
+    capability: "care.people.professionals.search",
+    availability: "planned",
+  },
+  {
+    key: "directory.services",
+    title: "Services & procedures",
+    path: "/directories/services",
+    group: "directories",
+    capability: "care.directories.terminology.search",
+    availability: "planned",
+  },
+  {
+    key: "admin.facility",
+    title: "Organisation setup",
+    path: "/administration/facility",
+    group: "administration",
+    capability: "care.directory.facilities.search",
+    availability: "planned",
+  },
+  {
+    key: "admin.users",
+    title: "Users & access",
+    path: "/administration/access",
+    group: "administration",
+    capability: "care.access.authority.search",
+    availability: "planned",
+  },
+  {
+    key: "admin.templates",
+    title: "Templates & options",
+    path: "/administration/templates",
+    group: "administration",
+    capability: "care.settings.views.search",
+    availability: "planned",
+  },
+];
+export function pageForPath(path: string) {
+  return pages.find((page) => page.path === path);
+}
+export function pageByKey(key: string) {
+  const page = pages.find((page) => page.key === key);
+  if (!page) throw new Error("Unregistered page");
+  return page;
+}
+export function visiblePages(
+  capabilities: ReadonlySet<string>,
+  modules: ReadonlySet<string>,
+) {
+  return pages.filter(
+    (page) =>
+      capabilities.has(page.capability) &&
+      (!page.group || modules.has(page.group)),
+  );
+}
+
+export const entryPages = {
+  login: { key: "access.login", path: "/login", title: "Sign in" },
+  context: {
+    key: "access.context",
+    path: "/context",
+    title: "Choose working context",
+  },
+} as const;

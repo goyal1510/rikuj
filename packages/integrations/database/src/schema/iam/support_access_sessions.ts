@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { iamSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const supportAccessSessions = iamSchema.table("support_access_sessions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  source_issuer_party_id: uuid("source_issuer_party_id"),
+  source_author_label: text("source_author_label"),
+  support_actor_id: uuid("support_actor_id").notNull(),
+  scoped_role_assignment_id: uuid("scoped_role_assignment_id").notNull(),
+  authority_decision_id: uuid("authority_decision_id").notNull(),
+  support_request_reference: text("support_request_reference").notNull(),
+  starts_at: timestamp("starts_at", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  ends_at: timestamp("ends_at", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  activated_at: timestamp("activated_at", { withTimezone: true, precision: 6, mode: "string" }),
+  terminated_at: timestamp("terminated_at", { withTimezone: true, precision: 6, mode: "string" }),
+  assistance_purpose: text("assistance_purpose").notNull(),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_7bcbe90e7e6b503a78_ck", columns: [t.id] }),
+  uniqueIndex("p_1ed812c4c84255ce81_ix").on(t.public_id),
+  uniqueIndex("p_67dfd9878a43dd938b_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_f0734cbc5003089165_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_c8505405c3d50caa68_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_61cc9c5abd9d995b7c_ix").on(t.record_reference_id),
+  index("p_b88a5ff191f831ccdc_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_1bb7573a4d8be3ae33_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_5fb4b89585b5043098_ix").on(t.data_space_id, t.source_issuer_party_id, t.id).where(sql.raw("source_issuer_party_id IS NOT NULL")),
+  index("p_5ab2650ff03997af10_ix").on(t.data_space_id, t.support_actor_id, t.id),
+  index("p_574177459e8fe56a1c_ix").on(t.data_space_id, t.scoped_role_assignment_id, t.id),
+  index("p_1fc780da90eac81b65_ix").on(t.data_space_id, t.authority_decision_id, t.id),
+  index("p_92a67597bfd3060716_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_96de4e44600af06bbd_ck", sql.raw("reference_kind_key = 'iam.support_access_sessions'")),
+  check("p_b942dd7dd4a359163f_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_8900a18b9d933369af_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_a321b423bf7edb2cd3_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_7164b9b7736b383e64_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_d317e70f0027dee9ca_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_d0dec599f230c32a3b_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_933b3dfa61122afa7c_ck", sql.raw("\"source_author_label\" IS NULL OR btrim(\"source_author_label\") <> ''")),
+  check("p_f69554f28b716d3c3c_ck", sql.raw("\"support_request_reference\" IS NULL OR btrim(\"support_request_reference\") <> ''")),
+  check("p_9e64f4359b26b7c96e_ck", sql.raw("\"starts_at\" IS NULL OR isfinite(\"starts_at\")")),
+  check("p_ac7925bd54d774a5e3_ck", sql.raw("\"ends_at\" IS NULL OR isfinite(\"ends_at\")")),
+  check("p_dc0fc21a95eab04a7e_ck", sql.raw("\"activated_at\" IS NULL OR isfinite(\"activated_at\")")),
+  check("p_49b772b3d5d3b95a91_ck", sql.raw("\"terminated_at\" IS NULL OR isfinite(\"terminated_at\")")),
+  check("p_d5b94d323636e52739_ck", sql.raw("\"assistance_purpose\" IS NULL OR btrim(\"assistance_purpose\") <> ''")),
+  check("p_db1f0eff9ecbb973ec_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_46eef09fb3765f9093_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_edfdd89cfe4e7fe6d4_ck", sql.raw("\"ends_at\" IS NULL OR \"starts_at\" IS NULL OR \"ends_at\" > \"starts_at\"")),
+  ...foreignKeys(t, [{"name":"p_29278b2ec92f4124bc_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_f4dd8835cecb61b12a_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_1ab18e91a4619bb071_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_f2de29e17fd422bc8d_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_922184a63125d68fe3_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_8dfd5f0832509a1699_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_d69a2e89ef0b9a5657_fk","columns":["data_space_id","source_issuer_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_28ef856ec737bd02fd_fk","columns":["support_actor_id"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_4ddaadf9b6fdcf433c_fk","columns":["data_space_id","scoped_role_assignment_id"],"target":"iam.scoped_role_assignments","targetColumns":["data_space_id","id"]},{"name":"p_8c4d398574d6975b76_fk","columns":["data_space_id","authority_decision_id"],"target":"iam.authority_decisions","targetColumns":["data_space_id","id"]},{"name":"p_7c56cfa865ce0d011f_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_6ad1d14fc6c1481830_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("iam.support_access_sessions", supportAccessSessions);

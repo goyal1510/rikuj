@@ -1,0 +1,21 @@
+{
+  "scope": "Ephemeral metadata copies only; no repository input mutation, SQL or database execution. This checks validator rejection, not a runtime constraint.",
+  "cases": {
+    "dangling_fk": {
+      "rejected": true,
+      "finding_count": 1
+    },
+    "unknown_index_column": {
+      "rejected": true,
+      "finding_count": 1
+    },
+    "nullable_common_actor": {
+      "rejected": true,
+      "finding_count": 1
+    },
+    "lost_patient_field_mapping": {
+      "rejected": true,
+      "finding_count": 1
+    }
+  }
+}

@@ -1,0 +1,61 @@
+import { uuid, text, date, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { financeSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const authorityPeriods = financeSchema.table("authority_periods", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  financial_scope: text("financial_scope").notNull(),
+  effective_from: date("effective_from", { mode: "string" }),
+  effective_until: date("effective_until", { mode: "string" }),
+  authority_kind: text("authority_kind").notNull(),
+  cutover_basis: text("cutover_basis"),
+  agreement_service_id: uuid("agreement_service_id").notNull(),
+  authority_scope_reference_id: uuid("authority_scope_reference_id").notNull(),
+  event_family_code: text("event_family_code").notNull(),
+  currency_code: text("currency_code").notNull(),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  authority_kind_version_id: uuid("authority_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  event_family_code_version_id: uuid("event_family_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_a92c7f23070a69c18f_ck", columns: [t.id] }),
+  uniqueIndex("p_ec8be7d707d39eecf3_ix").on(t.public_id),
+  uniqueIndex("p_acf36cd7a7715001d7_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_439e3fa9641464f47c_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_6d93ee43e01a390dc3_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_3781429ad3c09af145_ix").on(t.record_reference_id),
+  index("p_1ed31a78fffd76686e_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_193f37a2e6ea85dc76_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_28e52f2269b0ec40f1_ix").on(t.data_space_id, t.agreement_service_id, t.id),
+  index("p_6515099b1595312185_ix").on(t.data_space_id, t.authority_scope_reference_id, t.id),
+  index("p_6c61ba062b9fcacd05_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_69c930b78934c2e3dc_ck", sql.raw("reference_kind_key = 'finance.authority_periods'")),
+  check("p_8248f7c46c03c0bc1e_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_43bcd146e450faebda_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_a3cee58e24c9ada029_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_1499431b2f0b8a0e0f_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_6c92beeddf89261b16_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_2f41bafe16efa6458f_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_87f1e89804cf1464ab_ck", sql.raw("\"financial_scope\" IS NULL OR btrim(\"financial_scope\") <> ''")),
+  check("p_c88cf07e0ce95cd7e7_ck", sql.raw("\"effective_from\" IS NULL OR isfinite(\"effective_from\")")),
+  check("p_7346385e75571e8b37_ck", sql.raw("\"effective_until\" IS NULL OR isfinite(\"effective_until\")")),
+  check("p_8b49206f717bfd5048_ck", sql.raw("\"authority_kind\" IS NULL OR btrim(\"authority_kind\") <> ''")),
+  check("p_67b2bcf71bbaed8a41_ck", sql.raw("\"cutover_basis\" IS NULL OR btrim(\"cutover_basis\") <> ''")),
+  check("p_a85531c6038e74618d_ck", sql.raw("\"event_family_code\" IS NULL OR btrim(\"event_family_code\") <> ''")),
+  check("p_f7529bc6832411fccb_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_cb15301684b8afa29d_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_4fa97211e806116c54_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_ec2e9bfcdd348d9935_ck", sql.raw("\"effective_until\" IS NULL OR \"effective_from\" IS NULL OR \"effective_until\" > \"effective_from\"")),
+  ...foreignKeys(t, [{"name":"p_ace505d9fcb2144d2b_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_e65bf47bed7b3ea2a6_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_2028c90534666ee207_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_e2c9c5516ae308e087_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_fbf51efafb94b72b3e_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_a4684f78f7c93a0c1f_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_3888b3305e38b08eac_fk","columns":["data_space_id","agreement_service_id"],"target":"commercial.agreement_services","targetColumns":["data_space_id","id"]},{"name":"p_7f3d277ae2e2446a4a_fk","columns":["authority_scope_reference_id"],"target":"platform.record_references","targetColumns":["id"]},{"name":"p_eb14b65f70d77cde2e_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_089b336dceb59a95a0_fk","columns":["authority_kind_version_id","authority_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_2d27d5461b9223a7ef_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_1de625d87309d26a55_fk","columns":["event_family_code_version_id","event_family_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("finance.authority_periods", authorityPeriods);

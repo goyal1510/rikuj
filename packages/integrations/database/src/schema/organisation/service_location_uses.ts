@@ -1,0 +1,62 @@
+import { uuid, text, date, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { organisationSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const serviceLocationUses = organisationSchema.table("service_location_uses", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_issuer_party_id: uuid("source_issuer_party_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_author_label: text("source_author_label"),
+  service_offer_id: uuid("service_offer_id").notNull(),
+  site_id: uuid("site_id").notNull(),
+  location_id: uuid("location_id"),
+  effective_from_on: date("effective_from_on", { mode: "string" }),
+  effective_until_on: date("effective_until_on", { mode: "string" }),
+  delivery_scope_note: text("delivery_scope_note").notNull(),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+}, t => [
+  primaryKey({ name: "p_06950ae130a793ea0a_ck", columns: [t.id] }),
+  uniqueIndex("p_1b44eac2699005c7ff_ix").on(t.public_id),
+  uniqueIndex("p_f0a878a90bc1d6c8d6_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_fe9fbb301f80afa8ec_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_c3114301d41a0d79f8_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_d7a72c7fafb394df54_ix").on(t.record_reference_id),
+  index("p_5b1771434d9370c63b_ix").on(t.data_space_id, t.source_issuer_party_id, t.id).where(sql.raw("source_issuer_party_id IS NOT NULL")),
+  index("p_dadda4219c23662435_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_9abab932d4651eabf1_ix").on(t.data_space_id, t.service_offer_id, t.id),
+  index("p_d6521fbb81dfa2e6bc_ix").on(t.data_space_id, t.site_id, t.id),
+  index("p_21ce242dddf615bee2_ix").on(t.data_space_id, t.location_id, t.id).where(sql.raw("location_id IS NOT NULL")),
+  index("p_4f2094721ca851150f_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_3c06d18cf912df4d55_ck", sql.raw("(get_byte(uuid_send(id), 6) >> 4) = 7 AND (get_byte(uuid_send(id), 8) & 192) = 128")),
+  check("p_2c826ec4bc90c6b08e_ck", sql.raw("public_sequence > 0 AND row_version > 0 AND updated_at >= created_at")),
+  check("p_d0dd72ce41c1cdddf1_ck", sql.raw("(record_origin_code IS NULL) = (record_origin_code_version_id IS NULL)")),
+  check("p_a5a4080eb6abd6ce55_ck", sql.raw("btrim(\"public_id\") <> ''")),
+  check("p_a4332dc54a0ef5ec15_ck", sql.raw("btrim(\"record_origin_code\") <> ''")),
+  check("p_d0c19a666945432ffd_ck", sql.raw("btrim(\"delivery_scope_note\") <> ''")),
+  check("p_7843741c8e837616fc_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_b2c49abc8940176e95_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_4e3b69ed6c12230495_ck", sql.raw("\"effective_from_on\" IS NULL OR isfinite(\"effective_from_on\")")),
+  check("p_42f20facc60f5074d2_ck", sql.raw("\"effective_until_on\" IS NULL OR isfinite(\"effective_until_on\")")),
+  check("p_5912bc78927405cf2f_ck", sql.raw("reference_kind_key = 'organisation.service_location_uses'")),
+  check("p_c2eb05f402801650c1_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_66d1a444f89b045c07_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_2a250db7590c632448_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_61158047512c2aefbd_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_1133beb92ce0c71fed_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_5dbd45d009c51f5256_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_9f4120473f486579b4_ck", sql.raw("\"source_author_label\" IS NULL OR btrim(\"source_author_label\") <> ''")),
+  check("p_1ec1db1a525ab1f748_ck", sql.raw("\"effective_from_on\" IS NULL OR isfinite(\"effective_from_on\")")),
+  check("p_c0c4966a77a770192e_ck", sql.raw("\"effective_until_on\" IS NULL OR isfinite(\"effective_until_on\")")),
+  check("p_ff97ed0768a9f2f193_ck", sql.raw("\"delivery_scope_note\" IS NULL OR btrim(\"delivery_scope_note\") <> ''")),
+  check("p_10430d733be2993c4f_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_2dfa7a2129df394e27_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_8f6e3d4baacbee3e3d_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_c9f1fb299da4a0208c_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_a615df6b9690a8a41b_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_8dda6c4380bffed528_fk","columns":["data_space_id","source_issuer_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_a22953c4884f9bf81f_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_dee79d9c7d03c0f65c_fk","columns":["data_space_id","service_offer_id"],"target":"organisation.service_offers","targetColumns":["data_space_id","id"]},{"name":"p_10b398c3cd043a170f_fk","columns":["data_space_id","site_id"],"target":"organisation.sites","targetColumns":["data_space_id","id"]},{"name":"p_758b2bee8ff68901d2_fk","columns":["data_space_id","location_id"],"target":"organisation.locations","targetColumns":["data_space_id","id"]},{"name":"p_d16a7d12482bf81758_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_b20f42a077f1f4a2f8_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("organisation.service_location_uses", serviceLocationUses);

@@ -1,0 +1,62 @@
+import { uuid, text, date, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { financeSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const responsibilityPortions = financeSchema.table("responsibility_portions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  responsibility_kind: text("responsibility_kind").notNull(),
+  amount: numeric("amount", { precision: 24, scale: 6 }).notNull(),
+  currency_code: text("currency_code").notNull(),
+  effective_from: date("effective_from", { mode: "string" }),
+  effective_until: date("effective_until", { mode: "string" }),
+  accepted_basis: text("accepted_basis").notNull(),
+  bill_id: uuid("bill_id").notNull(),
+  bill_item_id: uuid("bill_item_id"),
+  responsible_party_id: uuid("responsible_party_id").notNull(),
+  coverage_id: uuid("coverage_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  responsibility_kind_version_id: uuid("responsibility_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_1e1616a81e1e60582b_ck", columns: [t.id] }),
+  uniqueIndex("p_d5fcc070eb8bc65822_ix").on(t.public_id),
+  uniqueIndex("p_b3e2bd21608ae48047_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_27891577f3e5073f41_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_c531641ac66021800c_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_82441d6b2d480c7e1a_ix").on(t.record_reference_id),
+  index("p_df41570c8eeeb3fedc_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_ce8ed45b23ed4e52e9_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_e7c58943ab2a809ab9_ix").on(t.data_space_id, t.bill_id, t.id),
+  index("p_545eef8f7b4f49bc9b_ix").on(t.data_space_id, t.bill_item_id, t.id).where(sql.raw("bill_item_id IS NOT NULL")),
+  index("p_eac57014b3814d1a6a_ix").on(t.data_space_id, t.responsible_party_id, t.id),
+  index("p_0ed51b3091d9cddc82_ix").on(t.data_space_id, t.coverage_id, t.id).where(sql.raw("coverage_id IS NOT NULL")),
+  index("p_bd90abdf313a9a15f2_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_ee70d6d8f5f9aa1f7d_ck", sql.raw("reference_kind_key = 'finance.responsibility_portions'")),
+  check("p_e786ed7ff788c1d28e_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_a435589e73f1f63b2c_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_72fb36ca334dacc70b_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_c9b121148d8f227635_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_8ad846d674e4960404_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_35351b6b290e77a79d_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_59deb13edc43333e01_ck", sql.raw("\"responsibility_kind\" IS NULL OR btrim(\"responsibility_kind\") <> ''")),
+  check("p_6b0422ec5e2765e078_ck", sql.raw("\"amount\" IS NULL OR \"amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_8ede25c56037b2b9a5_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_085030c4d453b53cad_ck", sql.raw("\"effective_from\" IS NULL OR isfinite(\"effective_from\")")),
+  check("p_5fcd795390fab88929_ck", sql.raw("\"effective_until\" IS NULL OR isfinite(\"effective_until\")")),
+  check("p_cf31fb595d4a1990b4_ck", sql.raw("\"accepted_basis\" IS NULL OR btrim(\"accepted_basis\") <> ''")),
+  check("p_814962db16b36a90ef_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_94d05e01407a0dbe3e_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_880aec27bbecb51207_ck", sql.raw("\"effective_until\" IS NULL OR \"effective_from\" IS NULL OR \"effective_until\" > \"effective_from\"")),
+  ...foreignKeys(t, [{"name":"p_898c730015ba6ec955_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_c76857f1df15f41f68_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_ad93399b2a01061408_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_f77f893dcedd754ad7_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_6eb67b39811a966207_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_63395e798f430cfde6_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_5a0bf260b08331bd94_fk","columns":["data_space_id","bill_id"],"target":"finance.bills","targetColumns":["data_space_id","id"]},{"name":"p_d8f42cff72dcbab3b5_fk","columns":["data_space_id","bill_item_id"],"target":"finance.bill_items","targetColumns":["data_space_id","id"]},{"name":"p_158c4970c6bc1814d4_fk","columns":["data_space_id","responsible_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_d908bcca8bda070a3e_fk","columns":["data_space_id","coverage_id"],"target":"funding.coverages","targetColumns":["data_space_id","id"]},{"name":"p_0627fccf43793f1a20_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_ae9c94ffaa191a2bfb_fk","columns":["responsibility_kind_version_id","responsibility_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_79003c7bc4a7a49f3d_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("finance.responsibility_portions", responsibilityPortions);

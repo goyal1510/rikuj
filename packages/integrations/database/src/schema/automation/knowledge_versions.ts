@@ -1,0 +1,61 @@
+import { uuid, text, date, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { automationSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const knowledgeVersions = automationSchema.table("knowledge_versions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  knowledge_kind: text("knowledge_kind").notNull(),
+  title: text("title").notNull(),
+  content_text: text("content_text").notNull(),
+  valid_from: date("valid_from", { mode: "string" }),
+  valid_until: date("valid_until", { mode: "string" }),
+  source_scope: text("source_scope").notNull(),
+  review_state: text("review_state").notNull(),
+  evidence_version_id: uuid("evidence_version_id"),
+  previous_version_id: uuid("previous_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  knowledge_kind_version_id: uuid("knowledge_kind_version_id").notNull(),
+  review_state_version_id: uuid("review_state_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_346effa468c6d1653b_ck", columns: [t.id] }),
+  uniqueIndex("p_5bd38e5ff4c09bd0dc_ix").on(t.public_id),
+  uniqueIndex("p_039ed4d0bcfc1dd207_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_043e81323490decf6d_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_0aa2b0e642577c0176_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_00b01891c9f4617dfe_ix").on(t.record_reference_id),
+  index("p_c1b11bfa30daa0199d_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_7bc67a0cdfbb3f2545_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_251f310f016a201de7_ix").on(t.data_space_id, t.evidence_version_id, t.id).where(sql.raw("evidence_version_id IS NOT NULL")),
+  index("p_48f8457c82afc34780_ix").on(t.data_space_id, t.previous_version_id, t.id).where(sql.raw("previous_version_id IS NOT NULL")),
+  index("p_e61d28c7a66ce28680_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_31154ad051168e728a_ck", sql.raw("reference_kind_key = 'automation.knowledge_versions'")),
+  check("p_60a35976a96d3f7524_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_f632908be78f7728cd_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_3b6d1ba87b55fbda90_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_26afa0b8a9ce0fe4a9_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_0dae5d00ef936a775c_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_980c6c5f02b80a78b7_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_4f8a83782bb1bfd1c7_ck", sql.raw("\"knowledge_kind\" IS NULL OR btrim(\"knowledge_kind\") <> ''")),
+  check("p_e4f43ab5f29a1e9620_ck", sql.raw("\"title\" IS NULL OR btrim(\"title\") <> ''")),
+  check("p_837cf16e7d4b5fb564_ck", sql.raw("\"content_text\" IS NULL OR btrim(\"content_text\") <> ''")),
+  check("p_866e14d0bb45008c44_ck", sql.raw("\"valid_from\" IS NULL OR isfinite(\"valid_from\")")),
+  check("p_f6a7004b121de911a3_ck", sql.raw("\"valid_until\" IS NULL OR isfinite(\"valid_until\")")),
+  check("p_0b82f83d42fba4982b_ck", sql.raw("\"source_scope\" IS NULL OR btrim(\"source_scope\") <> ''")),
+  check("p_fbd09b9073c9053548_ck", sql.raw("\"review_state\" IS NULL OR btrim(\"review_state\") <> ''")),
+  check("p_24faf5630f3d9b1130_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_0fa7138394b4245c16_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_0b8059ad2ea3be3654_ck", sql.raw("\"valid_until\" IS NULL OR \"valid_from\" IS NULL OR \"valid_until\" > \"valid_from\"")),
+  ...foreignKeys(t, [{"name":"p_2e6d8e70b000f02876_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_2138ed75f470a9dc6a_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_a4f480a0e8b2ebd83f_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_50280604e324eb6101_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_d9351d2dc3d5c01a21_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_6413768e2438f875cc_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_98687725f103c0b27a_fk","columns":["data_space_id","evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_1b97982d3610a210b6_fk","columns":["data_space_id","previous_version_id"],"target":"automation.knowledge_versions","targetColumns":["data_space_id","id"]},{"name":"p_325e71a25abb5c6d16_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_7a65408b641e28614b_fk","columns":["knowledge_kind_version_id","knowledge_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_22285c996557323e30_fk","columns":["review_state_version_id","review_state"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_9ca3fbc60adcc9f52c_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("automation.knowledge_versions", knowledgeVersions);

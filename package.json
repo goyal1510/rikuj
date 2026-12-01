@@ -1,0 +1,46 @@
+{
+  "name": "rikuj",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.13.1 <27",
+    "pnpm": "12.23.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test:unit": "vitest run",
+    "boundaries:check": "node scripts/quality/check-boundaries.mjs",
+    "docs:check": "python3 scripts/docs/check_docs.py",
+    "contracts:check": "python3 scripts/docs/check_execution_contracts.py --self-test && python3 scripts/docs/check_manual_flow_contracts.py --self-test",
+    "check": "pnpm catalog:check && pnpm boundaries:check && pnpm typecheck && pnpm lint && pnpm test:unit && pnpm docs:check && pnpm contracts:check && pnpm db:structure:check && pnpm db:migrations:files-check && pnpm db:generate --check",
+    "catalog:check": "python3 scripts/quality/check-catalog.py",
+    "db:inspect-local": "node --conditions=react-server scripts/db/inspect-local.mjs",
+    "db:structure:check": "python3 scripts/db/render-structure.py --check",
+    "db:verify-structure-local": "node --conditions=react-server scripts/db/verify-structure.mjs",
+    "db:generate": "node --conditions=react-server scripts/db/generate.mjs",
+    "db:migrations:check": "node --conditions=react-server scripts/db/migrate-local.mjs --check",
+    "db:migrations:apply-local": "node --conditions=react-server scripts/db/migrate-local.mjs --apply",
+    "db:migrations:adopt-local-baseline": "node --conditions=react-server scripts/db/migrate-local.mjs --adopt-local-baseline",
+    "db:migrations:files-check": "node scripts/db/check-migration-files.mjs",
+    "db:migrations:check-hosted": "node --conditions=react-server scripts/db/migrate-hosted.mjs --check",
+    "db:migrations:apply-hosted": "node --conditions=react-server scripts/db/migrate-hosted.mjs --apply",
+    "db:verify-common-local": "node --conditions=react-server scripts/db/verify-common-guards.mjs",
+    "format:ui": "prettier --write \"apps/care/web/src/config/**/*.ts\" \"apps/care/web/src/features/**/*.{ts,tsx}\" \"apps/care/web/src/app/**/*.tsx\" \"apps/care/web/src/app/login/page.tsx\" \"apps/care/web/src/app/page.tsx\" \"apps/care/web/src/app/globals.css\" \"packages/web/ui/src/components/utility-panel.tsx\" \"tests/unit/navigation.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "supabase": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "@rikuj/database": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "drizzle-kit": "catalog:",
+    "prettier": "catalog:"
+  }
+}

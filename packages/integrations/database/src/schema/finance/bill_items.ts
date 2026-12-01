@@ -1,0 +1,63 @@
+import { uuid, text, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { financeSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const billItems = financeSchema.table("bill_items", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  source_issuer_party_id: uuid("source_issuer_party_id"),
+  source_author_label: text("source_author_label"),
+  amount_state_code: text("amount_state_code").notNull(),
+  amount: numeric("amount", { precision: 24, scale: 6 }),
+  currency_code: text("currency_code"),
+  bill_id: uuid("bill_id").notNull(),
+  description: text("description").notNull(),
+  line_reference: text("line_reference"),
+  quantity: numeric("quantity", { precision: 24, scale: 8 }),
+  quantity_unit: text("quantity_unit"),
+  responsibility_basis: text("responsibility_basis"),
+  responsible_party_id: uuid("responsible_party_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  amount_state_code_version_id: uuid("amount_state_code_version_id").notNull(),
+}, t => [
+  primaryKey({ name: "p_ee2316e0681869689c_ck", columns: [t.id] }),
+  uniqueIndex("p_6ef8e06e516c3be3df_ix").on(t.public_id),
+  uniqueIndex("p_2fde684672cf07fea4_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_ac2732ac07dc43b8b3_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_f659540476dff01399_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_39d5c903e521d60288_ix").on(t.record_reference_id),
+  index("p_78d587ddde3c6197b4_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_b4d2aa797fef1ecd03_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_b87cdcb2ff85151308_ix").on(t.data_space_id, t.source_issuer_party_id, t.id).where(sql.raw("source_issuer_party_id IS NOT NULL")),
+  index("p_e16b72325f669cd450_ix").on(t.data_space_id, t.bill_id, t.id),
+  index("p_eb83b3e35cc5da66f8_ix").on(t.data_space_id, t.responsible_party_id, t.id).where(sql.raw("responsible_party_id IS NOT NULL")),
+  index("p_7b90f4ca905a68e1e8_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_2fe64361af1c601623_ck", sql.raw("reference_kind_key = 'finance.bill_items'")),
+  check("p_7ed6d31bc76f4bd620_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_51d5fe3f0101bbf483_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_cc5190364fe32d7179_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_9a9f15cb6fe54416b2_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_4763717040b9e075a8_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_154042c9ec18bd3c5d_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_e9a7800acafcaf1be9_ck", sql.raw("\"source_author_label\" IS NULL OR btrim(\"source_author_label\") <> ''")),
+  check("p_9e36de8da9b0d630de_ck", sql.raw("\"amount_state_code\" IS NULL OR btrim(\"amount_state_code\") <> ''")),
+  check("p_632ddac5c4796c685c_ck", sql.raw("\"amount\" IS NULL OR \"amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_97224f7e7a796e6d5b_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_acdaa038688b71da5f_ck", sql.raw("\"description\" IS NULL OR btrim(\"description\") <> ''")),
+  check("p_cd17c237e660091cca_ck", sql.raw("\"line_reference\" IS NULL OR btrim(\"line_reference\") <> ''")),
+  check("p_b1cbd290b508b734c4_ck", sql.raw("\"quantity\" IS NULL OR \"quantity\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_209ae4389a0606d916_ck", sql.raw("\"quantity_unit\" IS NULL OR btrim(\"quantity_unit\") <> ''")),
+  check("p_d8701015af3ede5dd5_ck", sql.raw("\"responsibility_basis\" IS NULL OR btrim(\"responsibility_basis\") <> ''")),
+  check("p_82fabe530442fb4243_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_ff0cb90ea352d12686_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_fb6753f598d83819b7_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_efe1a0b9febf400d6f_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_d5f6900b369b1024e3_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_a621a7650ecf8c91ab_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_7a057f1668c4ab636c_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_8604ff273a1f915396_fk","columns":["data_space_id","source_issuer_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_31b839d608ea1f0f99_fk","columns":["data_space_id","bill_id"],"target":"finance.bills","targetColumns":["data_space_id","id"]},{"name":"p_c655b1fc803361f616_fk","columns":["data_space_id","responsible_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_c52ebb5c8d1cb29e5d_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_f3e4e35c547a077fa8_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_6eaf05172302d7bfee_fk","columns":["amount_state_code_version_id","amount_state_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("finance.bill_items", billItems);

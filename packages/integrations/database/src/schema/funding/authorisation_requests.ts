@@ -1,0 +1,61 @@
+import { uuid, text, timestamp, date, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { fundingSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const authorisationRequests = fundingSchema.table("authorisation_requests", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  requested_at: timestamp("requested_at", { withTimezone: true, precision: 6, mode: "string" }),
+  request_reference: text("request_reference"),
+  service_from: date("service_from", { mode: "string" }),
+  service_until: date("service_until", { mode: "string" }),
+  requested_units: numeric("requested_units", { precision: 24, scale: 8 }),
+  requested_amount: numeric("requested_amount", { precision: 24, scale: 6 }),
+  currency_code: text("currency_code"),
+  case_id: uuid("case_id").notNull(),
+  evidence_version_id: uuid("evidence_version_id"),
+  requested_scope: text("requested_scope").notNull(),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_f7c29df6c438b4d445_ck", columns: [t.id] }),
+  uniqueIndex("p_67e9680c8f68db5028_ix").on(t.public_id),
+  uniqueIndex("p_6552cc0d7ecb0f933a_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_2c66f7bf10521d143c_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_c996095d7ac0872fcc_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_7901550628cde3c916_ix").on(t.record_reference_id),
+  index("p_5b7c04963e65db1279_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_392eeeafcf612710d1_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_7139d4b0874797e414_ix").on(t.data_space_id, t.case_id, t.id),
+  index("p_8500029dda52eb9c64_ix").on(t.data_space_id, t.evidence_version_id, t.id).where(sql.raw("evidence_version_id IS NOT NULL")),
+  index("p_cf1c5d7e0351cffaa7_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_bc31ab115d59246502_ck", sql.raw("reference_kind_key = 'funding.authorisation_requests'")),
+  check("p_f0e4457ae99dabfdff_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_f86f003605cfee7476_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_2ce6b8b0971febe1ff_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_5f7f086bd2b99f0688_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_db7131d77f00bd0f1d_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_5d146f110b35a8cc11_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_53350e232caaa0bf4d_ck", sql.raw("\"requested_at\" IS NULL OR isfinite(\"requested_at\")")),
+  check("p_4486d9f46c0762c7c9_ck", sql.raw("\"request_reference\" IS NULL OR btrim(\"request_reference\") <> ''")),
+  check("p_a7838f1d67bd8367d6_ck", sql.raw("\"service_from\" IS NULL OR isfinite(\"service_from\")")),
+  check("p_36f5d3883b4c332ea3_ck", sql.raw("\"service_until\" IS NULL OR isfinite(\"service_until\")")),
+  check("p_0c0fa41371547893ec_ck", sql.raw("\"requested_units\" IS NULL OR \"requested_units\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_db73279cfbb71c4956_ck", sql.raw("\"requested_amount\" IS NULL OR \"requested_amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_339ba8b757eac8d94f_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_081743d55895336a74_ck", sql.raw("\"requested_scope\" IS NULL OR btrim(\"requested_scope\") <> ''")),
+  check("p_df7458dee13c8ab13f_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_940980e0e381e19b81_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_865260d36438f327af_ck", sql.raw("\"service_until\" IS NULL OR \"service_from\" IS NULL OR \"service_until\" > \"service_from\"")),
+  ...foreignKeys(t, [{"name":"p_f21be5c0108afb0a4c_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_f004eabc6c58b91d88_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_5f6c0ce3e33b4f8b9a_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_b0ce1134b254983add_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_db4bbe688eb493c498_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_048d75652a0f34c57e_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_307b4943116c870211_fk","columns":["data_space_id","case_id"],"target":"funding.authorisation_cases","targetColumns":["data_space_id","id"]},{"name":"p_5557eab656cf50c324_fk","columns":["data_space_id","evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_8e11f2b2feb7d74ec7_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_455b2e53d4685e0de9_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("funding.authorisation_requests", authorisationRequests);

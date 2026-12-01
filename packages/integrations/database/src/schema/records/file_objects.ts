@@ -1,0 +1,60 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { recordsSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns, bigintString, bytea } from "../common.ts";
+
+export const fileObjects = recordsSchema.table("file_objects", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  storage_bucket: text("storage_bucket").notNull(),
+  storage_object_key: text("storage_object_key").notNull(),
+  byte_length: bigintString("byte_length").notNull(),
+  media_type: text("media_type").notNull(),
+  content_hash: bytea("content_hash").notNull(),
+  stored_at: timestamp("stored_at", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  lifecycle_state: text("lifecycle_state").notNull(),
+  upload_session_id: uuid("upload_session_id").notNull(),
+  storage_version_reference: text("storage_version_reference").notNull(),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  lifecycle_state_version_id: uuid("lifecycle_state_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+  display_filename: text("display_filename").notNull(),
+}, t => [
+  primaryKey({ name: "p_85206512a2fe22e07d_ck", columns: [t.id] }),
+  uniqueIndex("p_9f7041782e765bee60_ix").on(t.public_id),
+  uniqueIndex("p_c40e90c70057643a9d_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_bd99b452e22f9818fa_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_2eab4e54432a359957_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_85a0317ef304251ceb_ix").on(t.record_reference_id),
+  index("p_3fd8dd2c90d32b3bc8_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_924aa5604f6a8e7019_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_6c243f197565873ef1_ix").on(t.data_space_id, t.upload_session_id, t.id),
+  index("p_71c66b548f458c8516_ix").on(t.data_space_id, t.created_at, t.id),
+  uniqueIndex("p_85dd658cf68075f7a6_ix").on(t.storage_bucket, t.storage_object_key, t.storage_version_reference),
+  uniqueIndex("e_2fd1d0103b5c76a0f6_ix").on(t.data_space_id, t.upload_session_id),
+  check("p_45d0b9713033963bc4_ck", sql.raw("reference_kind_key = 'records.file_objects'")),
+  check("p_4c6c6469d4e3c4072f_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_0b71ac74e51175507d_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_edcc5dce994baa7c28_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_b934e3e5a785b450ca_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_22c37e7970bcfa98d0_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_9c62518bd239aa4e60_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_45ca2b3ca6b9431683_ck", sql.raw("\"storage_bucket\" IS NULL OR btrim(\"storage_bucket\") <> ''")),
+  check("p_67dc9882c664997472_ck", sql.raw("\"storage_object_key\" IS NULL OR btrim(\"storage_object_key\") <> ''")),
+  check("p_78a3d37cad956f1526_ck", sql.raw("\"media_type\" IS NULL OR btrim(\"media_type\") <> ''")),
+  check("p_325c5c951b682d8483_ck", sql.raw("\"stored_at\" IS NULL OR isfinite(\"stored_at\")")),
+  check("p_28416f15d1c1a7d712_ck", sql.raw("\"lifecycle_state\" IS NULL OR btrim(\"lifecycle_state\") <> ''")),
+  check("p_70dc353b7e1079e86a_ck", sql.raw("\"storage_version_reference\" IS NULL OR btrim(\"storage_version_reference\") <> ''")),
+  check("p_04675efca0f84243b6_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_d01b15af8e0fbfc8e9_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_9d9ad4c0c80f7f8919_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_dba2fe513e45becb8e_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_ca284667bf376fc061_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_c602593e91e5d7b335_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_451765ee0f753ee58c_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_9e53f775af6bb72552_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_5e9cc8717e08fa872c_fk","columns":["data_space_id","upload_session_id"],"target":"records.upload_sessions","targetColumns":["data_space_id","id"]},{"name":"p_b122f06be6cfb2aaea_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_6dd719206301be94ec_fk","columns":["lifecycle_state_version_id","lifecycle_state"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_e9dae835174d386b6c_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("records.file_objects", fileObjects);

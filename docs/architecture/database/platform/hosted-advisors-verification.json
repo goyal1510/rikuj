@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01T11:39:05.851Z",
+  "projectRef": "gdmihoalijembbbngkux",
+  "advisorExit": 0,
+  "findingGroups": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 438
+    }
+  ],
+  "limits": "Security advisor only; INFO RLS-without-policy is intentional while application access is disabled. No production readiness or positive-permission claim."
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-01T11:09:46.003Z",
+  "projectRef": "gdmihoalijembbbngkux",
+  "setting": "max_locks_per_transaction",
+  "before": 64,
+  "requested": 256,
+  "replaceOtherOverrides": false,
+  "restartRequested": true,
+  "exit": 0,
+  "signal": null
+}

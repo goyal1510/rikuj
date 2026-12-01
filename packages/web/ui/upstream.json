@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-01",
+  "source": "https://ui.shadcn.com",
+  "style": "new-york-v4",
+  "licence": "LICENSE.shadcn",
+  "files": [
+    {
+      "path": "src/components/button.tsx",
+      "source": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+      "adaptation": "Shared cn import path only; warm styling comes from shared tokens.",
+      "maintained_sha256": "74d9451701a1f79940da9f8c2ebfdc402b71859b3a846306704d44b9de52cc17"
+    },
+    {
+      "path": "src/components/card.tsx",
+      "source": "https://ui.shadcn.com/r/styles/new-york-v4/card.json",
+      "adaptation": "Shared cn import path only; warm styling comes from shared tokens.",
+      "maintained_sha256": "d04ef1a7488ca9436e6330f2e482f27fad45a13123a989929cfd6e53384ee885"
+    }
+  ],
+  "shell_components": [
+    {
+      "component": "sidebar",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/sidebar.json",
+      "upstream_sha256": "2ba1a9b9422f4172373f4cd0587b675d2331a41f4fa68f65dab2b23ca98fd9d2",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "select",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/select.json",
+      "upstream_sha256": "962830436bd0b7ee50e556f0747e277d6a86869ed27d167516346b15f26309d8",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "dropdown-menu",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/dropdown-menu.json",
+      "upstream_sha256": "d954efb735f13734751207ad22cb0cddd7f6ec53c59d16675d103dae08cb61fb",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "sheet",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/sheet.json",
+      "upstream_sha256": "ea473d38a26a9b0b879e5a13139899ad45e9782e896b3fa205c7763a6c506876",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "tooltip",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/tooltip.json",
+      "upstream_sha256": "611e4305879b2773eafe76bf3c5caa69d8e47367fd97887a71634a27828f4433",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "separator",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/separator.json",
+      "upstream_sha256": "ad7d5403fe337160e41dbf04147896e448ae3a747b8d06660d627d74d60021bc",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "input",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/input.json",
+      "upstream_sha256": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "skeleton",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/skeleton.json",
+      "upstream_sha256": "f51ce0fcd31e5c31437382e80ea0af94b4fc3d64221d27091d36824546780a43",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "badge",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/badge.json",
+      "upstream_sha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "collapsible",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/collapsible.json",
+      "upstream_sha256": "c6598e5584f4258b5d9fefadbc5ad6a66888ad58729f4b634a0bb2d9c513188b",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "textarea",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/textarea.json",
+      "upstream_sha256": "5cafcfeeee29534f449387a16b585f5923d2faab1a0cdc50a874416b175f59ce",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "use-mobile",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/use-mobile.json",
+      "upstream_sha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
+      "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    }
+  ],
+  "local_adaptations": [
+    "Workspace/internal import aliases",
+    "Sidebar: optional onMobileCloseAutoFocus callback for external trigger focus restoration; witnessed mobile keyboard correction"
+  ]
+}

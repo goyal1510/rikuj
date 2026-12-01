@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { hospitalSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const emergencyPresentations = hospitalSchema.table("emergency_presentations", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  arrived_at: timestamp("arrived_at", { withTimezone: true, precision: 6, mode: "string" }),
+  route_context: text("route_context"),
+  presenting_information: text("presenting_information"),
+  source_priority_text: text("source_priority_text"),
+  patient_record_id: uuid("patient_record_id"),
+  contact_id: uuid("contact_id"),
+  subject_basis_code: text("subject_basis_code").notNull(),
+  source_subject_ref: text("source_subject_ref"),
+  source_subject_issuer: text("source_subject_issuer"),
+  subject_description: text("subject_description"),
+  subject_evidence_version_id: uuid("subject_evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  subject_basis_code_version_id: uuid("subject_basis_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_e24b0df73f3f6a53c4_ck", columns: [t.id] }),
+  uniqueIndex("p_bccf1d98566b53a598_ix").on(t.public_id),
+  uniqueIndex("p_0be43dce3c60b7de98_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_f89ee8d17365f4a0ef_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_4d4780de26cfdba65a_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_464bb84ab7c2d3216e_ix").on(t.record_reference_id),
+  index("p_48f4e7d60ffe6b36f7_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_9e256e0364ba29019b_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_cc29a94115a3ec87b3_ix").on(t.data_space_id, t.contact_id, t.id).where(sql.raw("contact_id IS NOT NULL")),
+  index("p_002559cf081aa5e002_ix").on(t.data_space_id, t.subject_evidence_version_id, t.id).where(sql.raw("subject_evidence_version_id IS NOT NULL")),
+  index("p_8abefdcf952a856ab8_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_5fc6c92289433f268e_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_c57fe6ff0959f4a040_ck", sql.raw("reference_kind_key = 'hospital.emergency_presentations'")),
+  check("p_3d6d3307214c9f2e86_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_347e60a891afab9e7f_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_033f8ba684a01cc49c_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_d8199072d76e52e71d_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_3de06fa96a9e6a2b91_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_6def1d144c15e20318_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_76cead4ed57a01b2ac_ck", sql.raw("\"arrived_at\" IS NULL OR isfinite(\"arrived_at\")")),
+  check("p_3a5eea3020b05c0ddb_ck", sql.raw("\"route_context\" IS NULL OR btrim(\"route_context\") <> ''")),
+  check("p_717d3db8e742b43edb_ck", sql.raw("\"presenting_information\" IS NULL OR btrim(\"presenting_information\") <> ''")),
+  check("p_9216918dd5a4be1753_ck", sql.raw("\"source_priority_text\" IS NULL OR btrim(\"source_priority_text\") <> ''")),
+  check("p_712d1d21b367a00200_ck", sql.raw("\"subject_basis_code\" IS NULL OR btrim(\"subject_basis_code\") <> ''")),
+  check("p_d96bb2b7b2cf48f132_ck", sql.raw("\"source_subject_ref\" IS NULL OR btrim(\"source_subject_ref\") <> ''")),
+  check("p_aca8939a1616cda79a_ck", sql.raw("\"source_subject_issuer\" IS NULL OR btrim(\"source_subject_issuer\") <> ''")),
+  check("p_c917993054344bb7b9_ck", sql.raw("\"subject_description\" IS NULL OR btrim(\"subject_description\") <> ''")),
+  check("p_1ac69d5f63ca3e4060_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_b177ebb2354e7609a5_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_ab84c7d6c55bcd0759_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_9b4e7b872533a09905_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_8b8787545d906e5e12_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_5c047871200f739b67_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_f26f7d1603c36e3f91_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_e1d5d787b430209c9c_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_0177cd58db2603371a_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_709010350d7f59c923_fk","columns":["data_space_id","contact_id"],"target":"clinical.clinical_contacts","targetColumns":["data_space_id","id"]},{"name":"p_43e07c8a0b826490a1_fk","columns":["data_space_id","subject_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_98b090f33aa1019f61_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_c46d743eff0c743ad7_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_85e31f0e1c085c70b3_fk","columns":["subject_basis_code_version_id","subject_basis_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("hospital.emergency_presentations", emergencyPresentations);

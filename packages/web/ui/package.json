@@ -1,0 +1,53 @@
+{
+  "name": "@rikuj/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "./src/styles.css"
+  ],
+  "exports": {
+    "./button": "./src/components/button.tsx",
+    "./card": "./src/components/card.tsx",
+    "./cn": "./src/lib/cn.ts",
+    "./styles.css": "./src/styles.css",
+    "./sidebar": "./src/components/sidebar.tsx",
+    "./select": "./src/components/select.tsx",
+    "./dropdown-menu": "./src/components/dropdown-menu.tsx",
+    "./sheet": "./src/components/sheet.tsx",
+    "./tooltip": "./src/components/tooltip.tsx",
+    "./separator": "./src/components/separator.tsx",
+    "./input": "./src/components/input.tsx",
+    "./skeleton": "./src/components/skeleton.tsx",
+    "./badge": "./src/components/badge.tsx",
+    "./collapsible": "./src/components/collapsible.tsx",
+    "./textarea": "./src/components/textarea.tsx",
+    "./hooks/use-mobile": "./src/hooks/use-mobile.ts",
+    "./utility-panel": "./src/components/utility-panel.tsx",
+    "./application-user-menu": "./src/components/application-user-menu.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --max-warnings 0"
+  },
+  "dependencies": {
+    "radix-ui": "catalog:",
+    "class-variance-authority": "catalog:",
+    "clsx": "catalog:",
+    "tailwind-merge": "catalog:",
+    "tailwindcss": "catalog:",
+    "lucide-react": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@rikuj/typescript-config": "workspace:*",
+    "@rikuj/eslint-config": "workspace:*",
+    "typescript": "catalog:",
+    "eslint": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
+  }
+}

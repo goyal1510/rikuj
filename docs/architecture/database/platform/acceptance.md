@@ -1,0 +1,34 @@
+# Platform v1 acceptance contract and review cases
+
+Status: design/paper cases plus static metadata validation. No case below represents actual care, a real payment, executed SQL, a working app or a live claim. Fake amounts are arithmetic illustrations only.
+
+[Specification](README.md) · [Validation result](validation.json) · [Checker rejection cases](checker-negative-cases.json)
+
+| Case | Exact record/relationship chain and invariant | What must be proved later |
+| --- | --- | --- |
+| PV01 — typed reference | One `platform.record_references` root, fixed kind and one concrete owner with unique `record_reference_id`; no root target UUID union | Zero/two/wrong-kind owners, scope mismatch, orphan root and concurrent root removal fail at commit under intended invoker/RLS path. |
+| PV02 — registration before booking | Patient/current particulars/revision with authority/site intake bindings, no appointment | Permitted staff can find patient; unrelated site cannot. Shared phone is not unique identity or disclosure authority. |
+| PV03 — requested/actual care | Appointment/request/session, attendance/counter and service queues, clinical contact/actual participation, note | Requested clinician differs from actual author; no fake attendance from reprint, no-show from missing data, or note sign-off from upload. |
+| PV04 — changed dental intent | Original plan/item A1/B1, actual work links to original versions; revised future B2r explicitly replaces B2 | No repeated completed work/charge or rewritten signature. Anatomy code/system/dentition retained; future estimate not additional actual bill. |
+| PV05 — late amended report | Accepted order/test/material/run/result, report v1, report v2, exact evidence/review and later note/addendum | Received/released/downloaded is not reviewed. Original summary remains unchanged and new pending review has an accepted owner. |
+| PV06 — stay and readiness | Admission request/decision/stay → allocation → occupancy/movement → nursing/medicine → discharge decision/summary → departure → vacancy/cleaning/check | One move need not create a new stay; licence/declared capacity differs from census/occupancy. Medication empty cell does not mean missed dose. |
+| PV07 — exact disclosure before approval | Request → sealed `disclosure_proposal_versions/items` → IAM effect binding/decision → approved selection → delivery | Proposal exists without a fabricated decision. Recipient/field/page/version change invalidates approval. Attachment/export content requires independent permission. |
+| PV08 — shared authorisation | Outside approval outcome may have no local case/request; one outcome has multiple limit/work links | No fabricated workflow required for imported final outcome. Actual unit/amount use cannot exceed supported limit, no duplicate use on replay. |
+| PV09 — eligibility reuse | Coverage assertion, each check/run, accepted verification plus `verification_scope_items` | User/automation/source verifier distinguishable; absent scope is not wildcard. Expired/wrong site/service/date window does not clear new work. |
+| PV10 — advance/refund | ₹5,000 confirmed advance; ₹4,000 allocation; ₹1,000 residual; authorised confirmed refund ₹1,000 | 5,000 − 4,000 − 1,000 = 0 remaining advance; net paid 4,000. Request/approval/instruction/bank realisation separate; duplicate operation posts once. |
+| PV11 — payer and patient portions | ₹12,000 actual bill with supported employer ₹8,000 and patient ₹4,000; patient advance as PV10 | Supported portions total bill; gross patient receipt 5,000 − refund 1,000 = 4,000. Employer decision is not cash; denied/unpaid payer portion is not automatic patient debt. |
+| PV12 — bank and ledger | Collection/movement evidence → one authority/effect journal → exact bank matched portion | Bank match is not a second receipt/post. Ledger balanced per currency; wrong allocation can coexist with bank-total agreement and needs its own correction. |
+| PV13 — external authority | Source balance snapshot and cutover/authority effective periods | Overlapping authority scope periods rejected; follow-up-only does not create a parallel ledger. Reconciled opening and effective source basis precede activation. |
+| PV14 — stock/partial supply | 10 packs × 20 units = 200; 2 packs rejected = 40; 8 accepted = 160; explicit lot/unit/location movement | Actual received/accepted stock, dispensed quantity, administered medicine, returned stock and supplier payment stay separate. No direct mutable stock-balance edit. |
+| PV15 — independently received care | Referral request/acceptance/exact packet, recipient-local patient association, actual arrival/review; home-care partial occurrence/equipment custody | Sender cannot grant receiver chart authority; rental delivery is not clinical use, completion or settlement. |
+| PV16 — queues and audiences | Two work items with independent owner queues/assignment histories; context may be patient, claim, stock or equipment | Reassigning/closing one leaves sibling intact. Queue membership does not grant capability/scope. No mandatory universal case or deferred QA/work-round design. |
+| PV17 — source uncertainty/specialty | Unknown source device unit, provisional subject, ART material, radiotherapy fraction, dialysis partial duration, transplant source event | No fake patient/unit/date, guessed source diagnosis, clinical threshold or regimen. Exact material/session/source/version and known units are preserved. |
+| PV18 — reporting/automation | Versioned KPI/run/source watermark and authorised detail; exact selected knowledge/model/tool/run/proposed effect | Missing != zero, no multiplying joins or leaking aggregates. AI failure routes to review/manual fallback; it cannot approve itself or post/sign/share without current authority. |
+
+## Static checks available now
+
+`python3 scripts/docs/check_platform_spec.py --self-test` verifies all selected field/FK/index endpoints, exact unique FK targets, common columns, source/candidate coverage, preserved baseline ownership/uniqueness, typed reference registry, code companion nullability, bounded JSON and six damaged-metadata rejections. `python3 scripts/docs/render_platform_spec.py` renders the exact JSON field/constraint/FK/index chapters without generating SQL.
+
+`python3 scripts/docs/check_database_spec.py` still checks the unchanged historical first-slice baseline. `python3 scripts/docs/check_platform_coverage.py` reconciles the original coverage evidence and pages/KPIs/specialty routes. `python3 scripts/docs/check_docs.py` checks local navigation.
+
+These checks do not evaluate a Postgres guard, constrain a concurrent database transaction, inspect a query plan, validate current legal/clinical/payer rules or prove the hosted free tier can support a workload. Record those actual results later; do not mark these paper cases runtime passed.

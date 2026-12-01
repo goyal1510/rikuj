@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+.turbo/
+.env
+.env.*
+!.env.example
+!.env.*.example
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+__pycache__/
+supabase/.temp/
+supabase/.branches/

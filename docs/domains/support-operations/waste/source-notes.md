@@ -1,0 +1,65 @@
+# Source notes
+
+> Imported research and proposed design, organised on 30 November 2026. Original observation dates, source limits and unresolved choices remain applicable. Historical next-step instructions below are context, not the active work queue; use the [implementation checklist](../../../product/implementation-checklist.md). No implementation or regulatory certification is implied.
+
+<a id="biomedical-waste-source-notes"></a>
+
+# Biomedical-waste source notes
+
+Research checked **18 November 2026** for the [candidate inventory](README.md). Public administrative material only. This source check is bounded to roles, records, contracting and accountability; it is not an operational or legal compliance assessment.
+
+<a id="source-register"></a>
+
+## Source register
+
+| Source | Exact locator and use | Limit |
+|---|---|---|
+| **BMW Rules 2016**, MoEFCC, G.S.R.343(E), 28 March 2016: [official PPCC-hosted Gazette text](https://dste.py.gov.in/ppcc/pdf/waste_management/BMW/Bio-medical_Waste_Management_Rules_2016.pdf) | Rule 3(m) occupier; Rule 4 occupier duties; Rule 5 operator duties; Rules 9–10 authority/authorisation; Rule 13 annual reporting; Rules 14–15 records/accident reports. Rules 13–15 are PDF pp10–11. Existing setup study used the [Rajasthan official copy](https://environment.rajasthan.gov.in/content/dam/environment/RPCB/WasteManagement/Bio-MedicalWasteManagement/Bio-medical_Waste_Management_Rules_2016.pdf). | Original notification must be read with amendments below. Do not repeat historical implementation dates as fresh deadlines. |
+| **2018 amendment**, G.S.R.234(E), 16 March 2018: [official Gazette copy](https://dste.py.gov.in/ppcc/pdf/waste_management/BMW/Amendment_BMWM_Rules2018.pdf) | English PDF pp8–12: changes include barcode guideline/date references in Rules 4(i)/5(c), Rule 13(2) and insertion of Form IVA for authority consolidation. | Form IVA is not the occupier's Form IV. Physical handling changes outside this study are not transcribed. |
+| **February 2019 amendment**, G.S.R.129(E), 19 February 2019: [official Gazette copy](https://dste.py.gov.in/ppcc/pdf/waste_management/BMW/BMW_Amended_19.02.2019.pdf) | English PDF pp2–3; Rule 4(n) daily register/monthly website record and 4(p) annual website provision explicitly concern bedded facilities. | Do not generalise these amended clauses to every non-bedded facility, or interpret the historical transition as permission to delay now. Other reporting duties remain distinct. |
+| **May 2019 second amendment**, G.S.R.360(E), 10 May 2019: [official Gazette copy](https://dste.py.gov.in/ppcc/pdf/waste_management/BMW/BMW_Amended_10.05.2019.pdf) | English PDF p2 checked: explanation under Rule 4(d) and Schedule III numbering correction. | No replacement collection/receipt format or change to Rules 13–15 in this amendment. Handling details outside scope. |
+| **2026 amendment**, G.S.R.293(E), notification 17 April 2026: [official eGazette PDF](https://egazette.gov.in/WriteReadData/2026/271923.pdf) | Two-page Gazette; English p2, operative clauses 1–3. Adds Ayush to Rule 11(1), and a nominated State/UT Ayush representative to Rule 12(6). It takes effect on publication. | No handover-record change in these operative clauses. This notification's footnote identifies the 2016/2018/two 2019 notifications above; it is not a consolidated rules book. |
+| **Official compiled text**, [Goa SPCB Environment and Pollution Laws](https://goaspcb.gov.in/wp-content/uploads/2025/03/Environment-and-Pollution-Laws.pdf) | PDF pp318–328, BMW printed pp1–11; amended Rule 4 at PDF p322, authorisation p326, annual report p327, retention/accident p328. Cross-check of amended wording, including 2019 annotations. | Predates the 2026 amendment; compilation is checked alongside Gazette instruments, not represented as complete through today by itself. |
+| **CPCB Guidelines for Common Bio-medical Waste Treatment and Disposal Facilities**, cover dated **12 April 2025**: [official PDF](https://cpcb.nic.in/openpdffile.php?id=TGF0ZXN0RmlsZS80NDBfMTc0NDgwMDgzMl9tZWRpYXBob3RvMTA1MjUucGRm) | Section 11, printed pp21–22, distinguishes waste acceptance/movement records and operator treatment logs. **Annexure II, printed p36**, is an actual blank collection record for operator/member HCF copies. | Guidance has a different evidential status from law or an adopted hospital procedure. No local implementation, receipt or treatment completion follows from its blank. Only administrative record provisions reviewed here. |
+| **DPCC, The Biomedical Waste Handling Guide 2016**, [PDF hosted by AIIMS New Delhi](https://www.aiims.edu/images/pdf/Departments_Centers/BiomedicalWaste/BMW%20Guide%202016%20-%20Final%20copy%20%281%29.pdf) | Publication page PDF p2 identifies Delhi Pollution Control Committee, 2016. Chapter 9, **printed p58 / PDF p63**, describes department/ward and cumulative endpoint records, category counts/weights, daily recording and operator representative sign-off; refers to Annexures 12/13. | Regulator guidance. Its presence in AIIMS's directory does not prove hospital adoption. Historical guide used only for record-level candidates; no technical chapters used as instructions. |
+| **AIIMS New Delhi, BMW report for June 2026**, [institution-hosted seven-page scanned PDF](https://www.aiims.edu/images/pdf/Departments_Centers/BiomedicalWaste/21-7-26.pdf) | F.No.33/BMW/2023-Estt.(H), **8 July 2026**; PDF pp1, 3, 6, 7 visually inspected. Actual institutional report, reporting route, collection-point/category records, named CBWTF and certification. | File name/upload timestamp is not the reporting period. Monthly institutional record, not a signed individual collection or operator's treatment proof; current contract/authorisation unverified. |
+
+<a id="bounded-legal-record-distinctions"></a>
+
+## Bounded legal record distinctions
+
+In the [compiled rules](https://goaspcb.gov.in/wp-content/uploads/2025/03/Environment-and-Pollution-Laws.pdf), Rule 13(1) requires occupier/operator Form IV by 30 June annually; Rule 14 requires five-year records open to inspection. Rule 15 distinguishes immediate intimation and a written Form I report within 24 hours for a major accident from other accident information in the annual report. Rule 4(q) separately requires immediate prescribed-authority information for a missed agreed/intended collection. These summaries identify record/accountability candidates; the competent facility must establish applicability and any authorisation-specific conditions. An ordinary quantity disagreement does not by itself establish a major accident.
+
+The [February 2019 amendment](https://dste.py.gov.in/ppcc/pdf/waste_management/BMW/BMW_Amended_19.02.2019.pdf) narrows the specified daily/monthly website and annual website clauses to bedded units/facilities. This is why the inventory does not silently impose those precise clauses on every small non-bedded clinic. Broad national rules and local permission conditions remain different sources.
+
+<a id="guidance-and-actual-hospital-record-remain-separate"></a>
+
+## Guidance and actual hospital record remain separate
+
+The [2025 CPCB guidance](https://cpcb.nic.in/openpdffile.php?id=TGF0ZXN0RmlsZS80NDBfMTc0NDgwMDgzMl9tZWRpYXBob3RvMTA1MjUucGRm), section 11(a), specifies daily acknowledgement back to the HCF, including treatment-site receipt information. Its Annexure II is recommended for the next trace; no full field mapping is attempted. The [DPCC guide](https://www.aiims.edu/images/pdf/Departments_Centers/BiomedicalWaste/BMW%20Guide%202016%20-%20Final%20copy%20%281%29.pdf) supplies the earlier department/endpoint recording boundary. Combining them is a research comparison, not proof of AIIMS's own end-to-end route.
+
+The [AIIMS specimen](https://www.aiims.edu/images/pdf/Departments_Centers/BiomedicalWaste/21-7-26.pdf) supplies a dated hospital record and outside party. No filled daily receipt, bag-level scan, local SOP/delegation, dispute record, operator treatment log, acknowledgement of regulatory submission or currently valid contractor permission was obtained. Institutional signatures certify the report at its stated scope; they do not fill these missing documents. The next artifact should be a blank, with current local acceptance asked separately.
+
+<a id="retrieval-and-verification"></a>
+
+## Retrieval and verification
+
+- Official PPCC index links were followed to all three 2018/2019 amendment PDFs and the original rules. English operative clauses and relevant report/record provisions were read; unrelated technical material was excluded.
+- The official 2026 eGazette initially failed through web retrieval. A direct HTTPS download using the machine's normal curl certificate trust succeeded. The two-page PDF's English operative text and amendment-history footnote were extracted and checked. Third-party Gazette reproductions were discovery leads only and are not authority for this inventory. The source was not left as an unverified 2026 lead.
+- CPCB 2025 full text was available through web extraction, including section 11 and the Annexure II heading/table/duplicate-copy note. Direct local download timed out. Annexure II is recommended for a later visual field trace; it has not been represented as visually mapped now.
+- AIIMS's June 2026 PDF had no useful text layer. Selected original pages were rendered locally and visually inspected. The DPCC guide's cover, publication page and relevant chapter text were checked; the publisher distinction corrected an initial hospital-SOP search lead before saving claims.
+- The Goa official compilation was downloaded and its BMW pages extracted as a cross-check, with original Gazette amendments retained as primary change evidence. A separate Haryana-hosted compilation request failed; it is not relied on.
+- No private documents, patient data, actual waste transactions or staff contact used. Temporary public PDFs/renders are research aids, not new repository source-of-truth copies. No general assertion that every jurisdictional direction or permission condition has been exhausted.
+
+<a id="annexure-ii-visual-trace"></a>
+
+## Annexure II visual trace
+
+Follow-up, **18 November 2026**, after inventory acceptance: [visual-order trace and closeout](annexure-ii-trace.md). Earlier statements that the blank was only text-inspected describe the inventory checkpoint, not this completed follow-up.
+
+- The CPCB endpoint again timed out. The [TNPCB biomedical-waste index](https://www.tnpcb.gov.in/biomedicalWaste.php), link titled with **12 April 2025**, supplied this [official-hosted CPCB copy](https://www.tnpcb.gov.in/PDF/Waste_Mngt/Biomedical/Guidlines/GuidelinesCBMWTF26526.pdf). This is a CPCB publication on an official state-board host, not a TN-specific replacement form. No byte-identical comparison to the unreachable CPCB download is claimed.
+- The 65-page document's cover/date, section 4 **printed p6 / PDF p10**, section 11(a) **printed p21 / PDF p25**, record-log distinction in section 11(b) **printed p22 / PDF p26**, and Annexure II **printed p36 / PDF p40** were inspected. Annexure II was rendered at readable resolution and visually read across every header/subcolumn and the duplicate-copy note; text extraction alone was not used for visual order. The download included a leading HTML wrapper before the PDF marker; pypdf recovered the PDF and PDFium rendered the page. The inspected page agrees with the official host's web-extracted text. No blank form was edited, filled or reissued.
+- Applicability now explicitly records both the introduction's mandatory-status statement and section 4's new/upcoming and specified existing expansion/modernisation scope. The earlier inventory's “current official guidance” description is not evidence of universal local adoption or of this particular operator's permissions.
+- The [AIIMS original June 2026 PDF](https://www.aiims.edu/images/pdf/Departments_Centers/BiomedicalWaste/21-7-26.pdf) was downloaded again. All seven pages were visually inspected, extending the earlier selected-page check. New observations at **p2**: DGHS forwarding recipient and Medical Superintendent signing on behalf of Director; **p5**: declared facility authorisation versus separate consent, and monthly/per-annum template mismatch. No personal contact details were copied into the study. **p4** is a poor historical correspondence scan; no precise new deadline/date conclusion is based on its uncertain text. Pp1 and 2 themselves reference different April 2017 dates, so they are not silently harmonised.
+- The named-hospital evidence remains an actual reporting specimen, not an obtained hospital-adopted collection SOP. The previously verified DPCC publisher/chapter evidence is reused only for the department/endpoint comparison; no repeat procedure search or attribution by hosting alone.
+- Fictional sums, units, stage distinctions and proposed baseline/AI comparison were manually reviewed and arithmetically checked. No actual AI evaluation or waste transaction occurred. Next-domain comparison uses existing scope/coverage documents, with no new domain source campaign or demand finding.

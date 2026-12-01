@@ -1,0 +1,61 @@
+import { uuid, text, timestamp, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { financeSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const billAdjustments = financeSchema.table("bill_adjustments", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  adjustment_kind: text("adjustment_kind").notNull(),
+  proposed_amount: numeric("proposed_amount", { precision: 24, scale: 6 }).notNull(),
+  currency_code: text("currency_code").notNull(),
+  reason_text: text("reason_text"),
+  effective_at: timestamp("effective_at", { withTimezone: true, precision: 6, mode: "string" }),
+  bill_item_id: uuid("bill_item_id").notNull(),
+  authority_request_id: uuid("authority_request_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  adjustment_kind_version_id: uuid("adjustment_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  authority_period_id: uuid("authority_period_id"),
+  source_event_key: text("source_event_key"),
+  journal_entry_id: uuid("journal_entry_id"),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_8879de0ec428597054_ck", columns: [t.id] }),
+  uniqueIndex("p_ef07aa333bd6072ba7_ix").on(t.public_id),
+  uniqueIndex("p_0c17c405ef262a9470_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_9b1ec276433c53abfe_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_8fb2236f91e6e0c1ac_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_3bb4432ab8618b506f_ix").on(t.record_reference_id),
+  index("p_10e0d7bdc7de1e2119_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_598c22103e52ca4898_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_2b9c3846e6a1ccb24b_ix").on(t.data_space_id, t.bill_item_id, t.id),
+  index("p_5f80e39c5c685492a7_ix").on(t.data_space_id, t.authority_request_id, t.id).where(sql.raw("authority_request_id IS NOT NULL")),
+  index("p_881b805702db860a87_ix").on(t.data_space_id, t.authority_period_id, t.id).where(sql.raw("authority_period_id IS NOT NULL")),
+  index("p_c0adb033e9f268650e_ix").on(t.data_space_id, t.journal_entry_id, t.id).where(sql.raw("journal_entry_id IS NOT NULL")),
+  index("p_035e86cc6629f1b08a_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_eeb5c24d79bc0d1e25_ck", sql.raw("reference_kind_key = 'finance.bill_adjustments'")),
+  check("p_23fb6924716eff0e85_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_a1d90fb91cb7656155_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_e0bb83beea50f7af5c_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_4253198c584a1cb082_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_844dfc428e7aa3832c_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_737675cab4cbff7139_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_d10e147c6122208058_ck", sql.raw("\"adjustment_kind\" IS NULL OR btrim(\"adjustment_kind\") <> ''")),
+  check("p_220aa7a65579b32b94_ck", sql.raw("\"proposed_amount\" IS NULL OR \"proposed_amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_cff23a9005615e0b07_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_99b327b38f283f18c7_ck", sql.raw("\"reason_text\" IS NULL OR btrim(\"reason_text\") <> ''")),
+  check("p_80ba5bd36e79476b64_ck", sql.raw("\"effective_at\" IS NULL OR isfinite(\"effective_at\")")),
+  check("p_6b9eaa1d9d6a4a985e_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_86502738bc7e42d99f_ck", sql.raw("\"source_event_key\" IS NULL OR btrim(\"source_event_key\") <> ''")),
+  check("p_ae37cd461ef9b0d56a_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_c5eeeb84a351d58a60_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_132f674e6195948f5f_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_2ef24849bde9fdaf5b_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_01500bd5fcdfc65086_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_ccb155ca950cc40e4c_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_2e4e587b2185b8525e_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_913f2969cf129db5a2_fk","columns":["data_space_id","bill_item_id"],"target":"finance.bill_items","targetColumns":["data_space_id","id"]},{"name":"p_b3444c8443d9bd1046_fk","columns":["data_space_id","authority_request_id"],"target":"iam.authority_requests","targetColumns":["data_space_id","id"]},{"name":"p_ed3e8807e79603541e_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_a8a96a0c54467ef4b6_fk","columns":["data_space_id","authority_period_id"],"target":"finance.authority_periods","targetColumns":["data_space_id","id"]},{"name":"p_97577b70f046340df4_fk","columns":["data_space_id","journal_entry_id"],"target":"finance.journal_entries","targetColumns":["data_space_id","id"]},{"name":"p_4fc061cfc5d4bb724e_fk","columns":["adjustment_kind_version_id","adjustment_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_de15ed3103c42fbf2f_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("finance.bill_adjustments", billAdjustments);

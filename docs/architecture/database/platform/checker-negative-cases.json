@@ -1,0 +1,32 @@
+[
+  {
+    "case": "lost-domain",
+    "rejected": true,
+    "errors_detected": 7
+  },
+  {
+    "case": "wrong-fk-type",
+    "rejected": true,
+    "errors_detected": 1
+  },
+  {
+    "case": "legacy-target-union",
+    "rejected": true,
+    "errors_detected": 1
+  },
+  {
+    "case": "nullable-audit",
+    "rejected": true,
+    "errors_detected": 1
+  },
+  {
+    "case": "lost-patient-revision-owner",
+    "rejected": true,
+    "errors_detected": 1
+  },
+  {
+    "case": "unbounded-json",
+    "rejected": true,
+    "errors_detected": 1
+  }
+]

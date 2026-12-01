@@ -1,0 +1,60 @@
+import { uuid, text, date, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { commercialSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const companyInvoiceVersions = commercialSchema.table("company_invoice_versions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  invoice_number: text("invoice_number").notNull(),
+  issued_on: date("issued_on", { mode: "string" }),
+  due_on: date("due_on", { mode: "string" }),
+  amount: numeric("amount", { precision: 24, scale: 6 }),
+  currency_code: text("currency_code").notNull(),
+  tax_basis: text("tax_basis"),
+  source_terms: text("source_terms"),
+  account_id: uuid("account_id").notNull(),
+  agreement_version_id: uuid("agreement_version_id"),
+  previous_invoice_id: uuid("previous_invoice_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_57d453fda2530e9a1c_ck", columns: [t.id] }),
+  uniqueIndex("p_987d340e5dfbbd2453_ix").on(t.public_id),
+  uniqueIndex("p_d342fd22d6a8da7f61_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_69498b8913a5146bb0_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_bfcc9eb13528c676cc_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_099c9b97c80489e482_ix").on(t.record_reference_id),
+  index("p_3e11cdbee183b587bb_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_924718f7ea789717f1_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_e9215e2b8c39a9a124_ix").on(t.data_space_id, t.account_id, t.id),
+  index("p_4b517a423f5a3d48d8_ix").on(t.data_space_id, t.agreement_version_id, t.id).where(sql.raw("agreement_version_id IS NOT NULL")),
+  index("p_40857d3f344dfef931_ix").on(t.data_space_id, t.previous_invoice_id, t.id).where(sql.raw("previous_invoice_id IS NOT NULL")),
+  index("p_e1bca69960c90c0484_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_f6193b8c6bed9581ad_ck", sql.raw("reference_kind_key = 'commercial.company_invoice_versions'")),
+  check("p_eb738c53db7771a617_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_26d85e443444abd43a_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_55aa54955c057f4880_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_1dbe8b3081c98f4bbe_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_61828a571e11cc60f8_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_db9114a5579bf86802_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_45f72df6ef1c52feed_ck", sql.raw("\"invoice_number\" IS NULL OR btrim(\"invoice_number\") <> ''")),
+  check("p_d6febe8057b8652955_ck", sql.raw("\"issued_on\" IS NULL OR isfinite(\"issued_on\")")),
+  check("p_2088fe6289ad6b2318_ck", sql.raw("\"due_on\" IS NULL OR isfinite(\"due_on\")")),
+  check("p_4e2981b0c993b03ae3_ck", sql.raw("\"amount\" IS NULL OR \"amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_f113bae6adeb0fd855_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_56434027a93c40e1a3_ck", sql.raw("\"tax_basis\" IS NULL OR btrim(\"tax_basis\") <> ''")),
+  check("p_d5ecb63c8edf47afd1_ck", sql.raw("\"source_terms\" IS NULL OR btrim(\"source_terms\") <> ''")),
+  check("p_420688bbce5a16dffd_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_41be78deefe2f37999_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_2838c1a764469e67f6_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_7f2eb955d7dcff9fcf_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_c38b92fe9d9d61fc8c_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_8f0aa8f14fe1266853_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_60d0d3dfac271ed991_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_8f95ca9a54db2edaa8_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_9f27f916bc9fc62ef7_fk","columns":["data_space_id","account_id"],"target":"commercial.customer_accounts","targetColumns":["data_space_id","id"]},{"name":"p_ad0587383100f9323b_fk","columns":["data_space_id","agreement_version_id"],"target":"commercial.agreement_versions","targetColumns":["data_space_id","id"]},{"name":"p_88de1b54db9a69ef44_fk","columns":["data_space_id","previous_invoice_id"],"target":"commercial.company_invoice_versions","targetColumns":["data_space_id","id"]},{"name":"p_3a1a271065dca0a50e_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_e2c801b0ab71757e53_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("commercial.company_invoice_versions", companyInvoiceVersions);

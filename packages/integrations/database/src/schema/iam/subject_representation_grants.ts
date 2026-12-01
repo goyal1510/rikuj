@@ -1,0 +1,61 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { iamSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const subjectRepresentationGrants = iamSchema.table("subject_representation_grants", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  source_issuer_party_id: uuid("source_issuer_party_id"),
+  source_author_label: text("source_author_label"),
+  representative_actor_id: uuid("representative_actor_id").notNull(),
+  patient_record_id: uuid("patient_record_id").notNull(),
+  access_scope_id: uuid("access_scope_id").notNull(),
+  accepted_capacity_note: text("accepted_capacity_note").notNull(),
+  authority_decision_id: uuid("authority_decision_id").notNull(),
+  effective_from_at: timestamp("effective_from_at", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  effective_until_at: timestamp("effective_until_at", { withTimezone: true, precision: 6, mode: "string" }),
+  representation_state_code: text("representation_state_code").notNull(),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  representation_state_code_version_id: uuid("representation_state_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_3fb0d966e24ed84b06_ck", columns: [t.id] }),
+  uniqueIndex("p_68516bdeb8cb749a56_ix").on(t.public_id),
+  uniqueIndex("p_0feae9c8a783b91847_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_127fd16f4f0882dfe4_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_fcd0b04b5b72b20ed6_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_48f0226469c491e12d_ix").on(t.record_reference_id),
+  index("p_8ba54e3eba75bbfdcb_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_f8cd986b4ad033f212_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_a20ea0e757bec9c04e_ix").on(t.data_space_id, t.source_issuer_party_id, t.id).where(sql.raw("source_issuer_party_id IS NOT NULL")),
+  index("p_6ab8782ad871722aa7_ix").on(t.data_space_id, t.representative_actor_id, t.id),
+  index("p_15142b2f7aacd48bb2_ix").on(t.data_space_id, t.access_scope_id, t.id),
+  index("p_abb2caf1b1a4d6e2b6_ix").on(t.data_space_id, t.authority_decision_id, t.id),
+  index("p_d71f648268a11300ac_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_522a292043bfcdaf05_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_8059c92dc44090991e_ck", sql.raw("reference_kind_key = 'iam.subject_representation_grants'")),
+  check("p_1714e49223dd7d185c_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_8cc4b51c2bbd272499_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_5a85342a0ce05d70b0_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_63171e3896505c2a35_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_b2747c83bfce48c0c1_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_178359b39b8184490c_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_4ea003f52614b68a60_ck", sql.raw("\"source_author_label\" IS NULL OR btrim(\"source_author_label\") <> ''")),
+  check("p_027a475acb9443ee8d_ck", sql.raw("\"accepted_capacity_note\" IS NULL OR btrim(\"accepted_capacity_note\") <> ''")),
+  check("p_a89ad4e14d65f265dc_ck", sql.raw("\"effective_from_at\" IS NULL OR isfinite(\"effective_from_at\")")),
+  check("p_cda92497034b284b94_ck", sql.raw("\"effective_until_at\" IS NULL OR isfinite(\"effective_until_at\")")),
+  check("p_9e8e6e36a2589bef5b_ck", sql.raw("\"representation_state_code\" IS NULL OR btrim(\"representation_state_code\") <> ''")),
+  check("p_15e173fe2bed874638_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_27ae53aa3e16c3aaad_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_c67a6c23e7ddf61c3a_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_5cebfcbaaea72d3420_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_f896ae2002402c7d9f_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_93f76951eea8275591_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_9e63ad48bda87aac57_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_56fc09b27fe6862f33_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_e99e66d87b7bfdb290_fk","columns":["data_space_id","source_issuer_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_7e8b8b592edc44a988_fk","columns":["representative_actor_id"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_cd4e39b55bc0524e44_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_46abd3453adffccd70_fk","columns":["data_space_id","access_scope_id"],"target":"iam.access_scopes","targetColumns":["data_space_id","id"]},{"name":"p_f309aa0c6a8b1caa8a_fk","columns":["data_space_id","authority_decision_id"],"target":"iam.authority_decisions","targetColumns":["data_space_id","id"]},{"name":"p_24e9bcad5220d75c2e_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_73d4d492508b6c330b_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_f651906b1bd7e9fd0c_fk","columns":["representation_state_code_version_id","representation_state_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("iam.subject_representation_grants", subjectRepresentationGrants);

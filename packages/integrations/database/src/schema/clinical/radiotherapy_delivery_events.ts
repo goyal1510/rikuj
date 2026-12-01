@@ -1,0 +1,61 @@
+import { uuid, text, timestamp, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { clinicalSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const radiotherapyDeliveryEvents = clinicalSchema.table("radiotherapy_delivery_events", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  source_fraction_reference: text("source_fraction_reference"),
+  occurred_at: timestamp("occurred_at", { withTimezone: true, precision: 6, mode: "string" }),
+  delivery_kind_code: text("delivery_kind_code").notNull(),
+  reported_quantity: numeric("reported_quantity", { precision: 30, scale: 10 }),
+  source_unit: text("source_unit"),
+  exception_context: text("exception_context"),
+  plan_version_id: uuid("plan_version_id").notNull(),
+  work_id: uuid("work_id"),
+  device_unit_id: uuid("device_unit_id"),
+  evidence_version_id: uuid("evidence_version_id").notNull(),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  delivery_kind_code_version_id: uuid("delivery_kind_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_9faaeb38a8237abe19_ck", columns: [t.id] }),
+  uniqueIndex("p_fe66770d474d9c6f9e_ix").on(t.public_id),
+  uniqueIndex("p_217f5a6ea2c5ed3b02_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_99e7b8351106b0b80b_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_82f257d6fa3260b384_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_c6f4fc1058c0d78f54_ix").on(t.record_reference_id),
+  index("p_3d26104d7935945083_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_1ea67e2446163d8186_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_e7ed4810d1625ffe72_ix").on(t.data_space_id, t.plan_version_id, t.id),
+  index("p_4b7fa0ed69c39121ec_ix").on(t.data_space_id, t.work_id, t.id).where(sql.raw("work_id IS NOT NULL")),
+  index("p_f945126245245aeda4_ix").on(t.data_space_id, t.device_unit_id, t.id).where(sql.raw("device_unit_id IS NOT NULL")),
+  index("p_943c40744e0150d00a_ix").on(t.data_space_id, t.evidence_version_id, t.id),
+  index("p_3eed9ba4bd0a1d6600_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_c18e8cf81f99f6f415_ck", sql.raw("reference_kind_key = 'clinical.radiotherapy_delivery_events'")),
+  check("p_28df2acac64080b8f9_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_9ef10b79fea35b76be_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_c227e9588ed84b3b80_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_c0305866551668c2b4_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_f61a26857989afc463_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_ac325da259e17e98a5_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_3351110a2342bb771c_ck", sql.raw("\"source_fraction_reference\" IS NULL OR btrim(\"source_fraction_reference\") <> ''")),
+  check("p_c8237342e27cc84762_ck", sql.raw("\"occurred_at\" IS NULL OR isfinite(\"occurred_at\")")),
+  check("p_1f3cf91891dfb515ee_ck", sql.raw("\"delivery_kind_code\" IS NULL OR btrim(\"delivery_kind_code\") <> ''")),
+  check("p_a4c9f0eb7f93287d9f_ck", sql.raw("\"reported_quantity\" IS NULL OR \"reported_quantity\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_3f367288a6c57f1dd3_ck", sql.raw("\"source_unit\" IS NULL OR btrim(\"source_unit\") <> ''")),
+  check("p_43bfa715b1f8288552_ck", sql.raw("\"exception_context\" IS NULL OR btrim(\"exception_context\") <> ''")),
+  check("p_1f37637f48803d2b5c_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_49f6edb27b98d7f8f1_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_d6455af3319dc908c4_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_ea4e23aeb69e84818a_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_c358f289a3ff485d20_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_677bff7dd5b07ab87b_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_b48bd874c91aabc4dc_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_64d8539e5935e7ae4f_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_86471a8d358c735fd5_fk","columns":["data_space_id","plan_version_id"],"target":"clinical.radiotherapy_plan_versions","targetColumns":["data_space_id","id"]},{"name":"p_fa738607fc8e0c8b24_fk","columns":["data_space_id","work_id"],"target":"clinical.performed_works","targetColumns":["data_space_id","id"]},{"name":"p_d750bb2d2797f301dd_fk","columns":["data_space_id","device_unit_id"],"target":"supply.device_units","targetColumns":["data_space_id","id"]},{"name":"p_a504205f91fd947d6a_fk","columns":["data_space_id","evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_7e3bf4663d5f69567e_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_7111c53343a249224a_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_8e2a30776599cb3a6e_fk","columns":["delivery_kind_code_version_id","delivery_kind_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("clinical.radiotherapy_delivery_events", radiotherapyDeliveryEvents);

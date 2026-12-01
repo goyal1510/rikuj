@@ -1,0 +1,2025 @@
+{
+  "date": "2026-11-30",
+  "scope": "Staff web plus explicitly conditional service concepts; mobile and29 separate-audience destinations remain deferred. Concept imagery is not completed state/access/runtime proof.",
+  "existing_pictured": [
+    "admin.users",
+    "clinical.edit",
+    "directory.doctors",
+    "finance.bill",
+    "hospital.admissions",
+    "hospital.dischargework",
+    "hospital.wards",
+    "lab.releasework",
+    "management.finance",
+    "management.overview",
+    "patient.list",
+    "patient.new",
+    "pharmacy.detail",
+    "purchase.receipts",
+    "records.document",
+    "schedule.calendar",
+    "start.day"
+  ],
+  "remaining_staff_keys": 144,
+  "jobs": [
+    {
+      "id": "remaining-01",
+      "pages": [
+        {
+          "key": "state.login",
+          "name": "Sign-in and recovery",
+          "task": "One complete sign-in screen with email/password and optional organisation identity provider, forgot-password action, neutral error state without account enumeration. No public self-signup to admin. Warm Rikuj branding with modest nondecorative identity surface."
+        },
+        {
+          "key": "state.mfa",
+          "name": "MFA challenge",
+          "task": "One MFA challenge screen, code input, verify action, recovery alternative and expired-code message. No real OTP/QR/secret. No global permission from authentication."
+        },
+        {
+          "key": "state.context",
+          "name": "Choose working context",
+          "task": "Signed-in person chooses permitted organisation/site/capacity, list two permitted sites, deny inaccessible site, current session identity visible, no patient list yet. Working purpose is not role impersonation."
+        },
+        {
+          "key": "state.setup",
+          "name": "First-run setup review",
+          "task": "Commissioned operator sets organisation, facility, site, offered services and invited staff. Review/resume progress, no public signup granting hospital authority; legal party/facility/location distinct. Manual save/review, optional evidence attachment."
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-01.png",
+      "review": "Concept only; login global search/account chrome and inaccessible site names need removal before design-ready.",
+      "sha256": "c054110362e5b7bf514fb9550fa401365dde2f80cc75e07aacc2cc1fc16a04a8",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-02",
+      "pages": [
+        {
+          "key": "access.login",
+          "name": "Sign in",
+          "path": "/login",
+          "task": "Authenticate; return to an authorised destination",
+          "boundary": "Identity/session; no patient list before scope resolved",
+          "records": "Public gateway; own IAM session result",
+          "writes": "IAM authenticate session",
+          "authority": "View ENTRY; Change SELF; Approval \u2014; Sharing X0; Limit Authentication does not select a patient or grant clinical scope"
+        },
+        {
+          "key": "access.context",
+          "name": "Choose working context",
+          "path": "/context",
+          "task": "Select permitted business/site/purpose",
+          "boundary": "Allowed scopes; remembered selection is not a grant",
+          "records": "IAM permitted scopes and own active context",
+          "writes": "PERSONAL chosen context",
+          "authority": "View SELF; Change SELF; Approval \u2014; Sharing X0; Limit Selection cannot add a grant"
+        },
+        {
+          "key": "start.work",
+          "name": "My work",
+          "path": "/my-work",
+          "task": "Filter own accepted/assigned work; open owning record",
+          "boundary": "Responsibility plus source record; completion follows domain action",
+          "records": "NEXT and domain-assignment projection",
+          "writes": "\u2014; owning action records completion",
+          "authority": "View Assigned function among listed capacities; Change \u2014; Approval \u2014; Sharing X0; Limit Self-assignment changes require delegated allocation action"
+        },
+        {
+          "key": "start.team",
+          "name": "Team work",
+          "path": "/team-work",
+          "task": "Review unowned/pending work and proposed allocation",
+          "boundary": "Work ownership only; no work-round or QA model introduced",
+          "records": "NEXT/team allocation and narrow workload facts",
+          "writes": "NEXT propose/record permitted allocation or cover",
+          "authority": "View LEAD; Change LEAD; Approval Applicable responsibility owner accepts; not generic care approval; Sharing X0; Limit Reassignment cannot erase another responsibility or imply clinical acceptance"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-02.png",
+      "review": "Visual concept only; fields, authority, states and consistency require close review.",
+      "sha256": "192ce643eca14a94a20768668711d32a288e88996612d595543fa45764b3d62a",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-03",
+      "pages": [
+        {
+          "key": "personal.inbox",
+          "name": "Notifications",
+          "path": "/notifications",
+          "task": "Read notifications and open authorised source",
+          "boundary": "Delivery/read is not clinical receipt/review",
+          "records": "PERSONAL own notifications and safe source pointers",
+          "writes": "PERSONAL mark own notification read",
+          "authority": "View SELF; Change SELF; Approval \u2014; Sharing X0; Limit Read notification is not clinical review"
+        },
+        {
+          "key": "personal.preferences",
+          "name": "My preferences",
+          "path": "/preferences",
+          "task": "Change language/display/list preferences",
+          "boundary": "User preference scoped by page/context where appropriate",
+          "records": "PERSONAL own settings",
+          "writes": "PERSONAL allowed preference changes",
+          "authority": "View SELF; Change SELF; Approval \u2014; Sharing X0; Limit No site/role/access changes"
+        },
+        {
+          "key": "personal.help",
+          "name": "Help and support",
+          "path": "/help",
+          "task": "Find guidance or raise support request with minimal disclosure",
+          "boundary": "Support request is not unrestricted chart access",
+          "records": "Public guidance and own support request",
+          "writes": "PERSONAL/COMPANY minimal support request",
+          "authority": "View SELF; Change SELF; Approval \u2014; Sharing XS; Limit No automatic chart attachment"
+        },
+        {
+          "key": "patient.detail",
+          "name": "Patient summary",
+          "path": "/patients/{patient}/detail",
+          "task": "Open identity context and authorised summaries",
+          "boundary": "Linked records remain owned by their domains",
+          "records": "IDENT and separately permitted CARE/BOOK/STAY/MONEY summaries",
+          "writes": "\u2014; canonical detail/actions",
+          "authority": "View REG+SCHED+CLIN+NUR+ADMIT+HOME by projection; Change \u2014; Approval \u2014; Sharing X0; Limit Aggregate page does not grant financial/clinical tabs"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-03.png",
+      "review": "Concept only; final fields and access states require review.",
+      "sha256": "597f2da7ca302ffe182c57f20b13300e319dee415673c2e4738b275740a9b87b",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-04",
+      "pages": [
+        {
+          "key": "patient.edit",
+          "name": "Edit particulars",
+          "path": "/patients/{patient}/edit",
+          "task": "Propose/capture permitted administrative correction",
+          "boundary": "Original/corrected context; not a clinical-note rewrite or automatic merge",
+          "records": "IDENT original particulars and correction evidence",
+          "writes": "IDENT permitted administrative correction request/change",
+          "authority": "View REG+IDREV; Change REG within routine scope; IDREV disputed correction; Approval IDREV where selected correction policy requires; Sharing X0; Limit Clinical source text and other operators' particulars not overwritten"
+        },
+        {
+          "key": "patient.people",
+          "name": "Related people and contacts",
+          "path": "/patients/{patient}/people",
+          "task": "Maintain purpose-specific contacts/helper associations",
+          "boundary": "Booker, guardian claim, emergency contact and payer remain distinct",
+          "records": "IDENT contact/relationship purpose; IAM authority outcome only if needed",
+          "writes": "F related-person/contact context and representation request",
+          "authority": "View REG+SCHED+CLIN+HOME need-to-use; Change REG; SELF/PAT only through request surface; Approval Designated IAM/representation decision function, not REG by default; Sharing X0; Limit Recorded relationship is not accepted representation"
+        },
+        {
+          "key": "patient.references",
+          "name": "Identifiers and source references",
+          "path": "/patients/{patient}/identifiers",
+          "task": "Inspect issuer-scoped numbers; flag uncertainty",
+          "boundary": "National/local/source reference not interchangeable",
+          "records": "IDENT issuer/ref/source evidence",
+          "writes": "source_association and F reference/correction proposal",
+          "authority": "View REG+IDREV+authorised clinical/source function; Change REG+IDREV; Approval IDREV disputed source association only; Sharing X0; Limit No automatic national-ID lookup or identity merge"
+        },
+        {
+          "key": "patient.appointments",
+          "name": "Patient appointments",
+          "path": "/patients/{patient}/appointments",
+          "task": "View/request arrangements and change links",
+          "boundary": "Open canonical appointment record rather than another booking copy",
+          "records": "IDENT minimum; BOOK patient scoped",
+          "writes": "\u2014; canonical request/arrangement actions",
+          "authority": "View REG+SCHED+CLIN; Change \u2014; Approval \u2014; Sharing X0; Limit No second booking store"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-04.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "3d5968c4da06cc0610ac0d4dd4e4a8531b5d5ee031355e8621d222effcd67a2a",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-05",
+      "pages": [
+        {
+          "key": "patient.care",
+          "name": "Clinical history",
+          "path": "/patients/{patient}/clinical-records",
+          "task": "Browse authorised dated clinical records",
+          "boundary": "Actual consultation/assessment/evidence owner",
+          "records": "IDENT; CARE/WORK/EVID/PLAN permitted history",
+          "writes": "\u2014; canonical clinical writers",
+          "authority": "View CLIN+NUR for relevant care; Change \u2014; Approval \u2014; Sharing XR; Limit Reception/management not entitled to full narrative by title"
+        },
+        {
+          "key": "patient.plans",
+          "name": "Treatment plans",
+          "path": "/patients/{patient}/plans",
+          "task": "Open plan/item versions and remaining proposed work",
+          "boundary": "Not an automatic bill or completed procedure",
+          "records": "PLAN/DECIDE/WORK permitted versions",
+          "writes": "\u2014; canonical plan revision",
+          "authority": "View CLIN+NUR relevant instruction projection; Change \u2014; Approval \u2014; Sharing XR; Limit Remaining intent not actual performance or charge"
+        },
+        {
+          "key": "patient.documents",
+          "name": "Patient documents",
+          "path": "/patients/{patient}/documents",
+          "task": "Add/inspect sourced documents and release context",
+          "boundary": "Receipt, review, sharing and version remain separate",
+          "records": "EVID metadata/permitted content; RELEASE",
+          "writes": "evidence_version/source links and upload facts; release request",
+          "authority": "View CUST+source function+CLIN as needed; Change CUST or delegated uploader for permitted source; not author rewrite; Approval RAPP disclosure; CSIGN/LAUTH/IAUTH clinical source approval elsewhere; Sharing XR; Limit Upload/link does not verify content, sign or release it"
+        },
+        {
+          "key": "patient.funding",
+          "name": "Funding arrangements",
+          "path": "/patients/{patient}/funding",
+          "task": "Inspect supplied policy/scheme/employer/self-pay context",
+          "boundary": "Evidence is not eligibility or authorisation decision",
+          "records": "FUND and permitted evidence; minimum IDENT",
+          "writes": "FUND supplied arrangement/evidence and verification request",
+          "authority": "View REG limited intake+BILL; Change REG supplied facts; BILL verification/funding work; Approval FAPP local financial commitment; payer decision remains external; Sharing XF; Limit No full unrelated clinical/policy dump"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-05.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "64265296373d99ed7cf5de509be7d5bede755f2b576962dc85ef49af2487b3e3",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-06",
+      "pages": [
+        {
+          "key": "patient.account",
+          "name": "Patient financial view",
+          "path": "/patients/{patient}/account",
+          "task": "See authorised bills, collections and outstanding responsibility",
+          "boundary": "Customer/guarantor/payer and allocation purpose explicit",
+          "records": "MONEY/FUND authorised statement projection",
+          "writes": "\u2014; bill/allocation/refund actions elsewhere",
+          "authority": "View BILL+CASH+FPOST+MGMT within distinct financial scopes; Change \u2014; Approval \u2014; Sharing XF; Limit Account view not payout/posting power"
+        },
+        {
+          "key": "patient.requests",
+          "name": "Patient requests and coordination",
+          "path": "/patients/{patient}/requests",
+          "task": "Open record/document/information requests in context",
+          "boundary": "Request scope can narrow to a stay/order/financial record",
+          "records": "NEXT/RELEASE/EXCHANGE in patient-specific purpose",
+          "writes": "\u2014; canonical request conversation",
+          "authority": "View REG+CLIN+CUST+COORD+BILL relevant requests; Change \u2014; Approval \u2014; Sharing XR; Limit Patient-level anchor not access to every linked claim/request"
+        },
+        {
+          "key": "patient.uncertainty",
+          "name": "Registration review",
+          "path": "/patients/registration-review",
+          "task": "Review suspected duplicate/conflicting particulars",
+          "boundary": "Document decision/escalation; no automatic merge implementation",
+          "records": "IDENT disputed source/particulars and evidence",
+          "writes": "IDENT correction decision/request evidence",
+          "authority": "View IDREV; Change IDREV; Approval Delegated IDREV decision; merge policy not selected; Sharing X0; Limit No automatic patient merge or downstream note rewrite"
+        },
+        {
+          "key": "schedule.requests",
+          "name": "Appointment requests",
+          "path": "/appointments/requests",
+          "task": "Examine preferences; arrange, decline or seek clarification",
+          "boundary": "Request is not confirmed slot; preserve original preference",
+          "records": "BOOK preference/recipient context",
+          "writes": "appointment_request clarification/arrangement proposal",
+          "authority": "View SCHED+REG; Change SCHED; Approval Service/scheduling delegate where capacity override required; Sharing X0; Limit Request receipt not confirmation"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-06.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "b6038713f9c875349aa1c1758b4fe64cec99409b04bec444770215b62727398f",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-07",
+      "pages": [
+        {
+          "key": "schedule.new",
+          "name": "Request or arrange appointment",
+          "path": "/appointments/new",
+          "task": "Capture patient/booker, service and requested/arranged time",
+          "boundary": "Distinguish unknown/partial external timing and actual confirmation",
+          "records": "IDENT minimum; service_session and offered service",
+          "writes": "appointment_request; appointment and session link where actual arrangement",
+          "authority": "View SCHED+REG; Change SCHED+REG within delegated scope; Approval Applicable scheduling/service delegate for exception only; Sharing X0; Limit No invented exact timing for partial source arrangement"
+        },
+        {
+          "key": "schedule.detail",
+          "name": "Appointment detail",
+          "path": "/appointments/{appointment}/detail",
+          "task": "Inspect arrangement and communication history",
+          "boundary": "Open patient and service context",
+          "records": "BOOK request/arrangement/change and communication projection",
+          "writes": "\u2014; edit and recorded communication elsewhere",
+          "authority": "View SCHED+REG+relevant CLIN; Change \u2014; Approval \u2014; Sharing X0; Limit Sending appointment message requires verified recipient purpose"
+        },
+        {
+          "key": "schedule.change",
+          "name": "Change appointment",
+          "path": "/appointments/{appointment}/edit",
+          "task": "Reschedule/cancel with linked original context",
+          "boundary": "Do not infer no-show solely from no registration",
+          "records": "BOOK original/current arrangement; recipient context",
+          "writes": "appointment/request change and source/change history",
+          "authority": "View SCHED; Change SCHED; Approval Scheduling delegate for exceptions per policy; Sharing X0; Limit Retain cancellation/reschedule; no inferred no-show"
+        },
+        {
+          "key": "schedule.arrivals",
+          "name": "Arrivals and waiting work",
+          "path": "/arrivals",
+          "task": "Record walk-in/booked arrival and destination",
+          "boundary": "Arrival, counter token and service queue separate",
+          "records": "BOOK attendance/queues minimum IDENT",
+          "writes": "attendance arrival/routing facts; source links",
+          "authority": "View REG+SCHED+receiving function; Change REG+SCHED for their step; receiving function records receipt; Approval \u2014; Sharing X0; Limit Arrival, counter processing and actual consultation distinct"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-07.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "120437a17fb4ad3afcdef799c8e5a35305460f5b45c350ee761aad9b59c9ce15",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-08",
+      "pages": [
+        {
+          "key": "schedule.attendance",
+          "name": "Attendance detail",
+          "path": "/attendances/{attendance}/detail",
+          "task": "Resolve routing/arrival/departure uncertainty",
+          "boundary": "Today's attendance differs from old-slip reprint",
+          "records": "attendance and appointment_attendance_link; routing source",
+          "writes": "attendance correction/routing/departure context",
+          "authority": "View REG+SCHED+receiving CLIN/COL/ADMIT; Change REG+SCHED own administrative step; recipient accepted step; Approval IDREV disputed subject link only; Sharing X0; Limit Reprint not another attendance"
+        },
+        {
+          "key": "clinical.work",
+          "name": "Consultation work",
+          "path": "/clinical/consultations",
+          "task": "Find actual/pending consultation work and open patient context",
+          "boundary": "Booked doctor may differ from actual doctor",
+          "records": "CARE/BOOK assigned or accepted relevant work; minimum IDENT",
+          "writes": "\u2014; consultation capture links",
+          "authority": "View CLIN+NUR appropriately limited; Change \u2014; Approval \u2014; Sharing X0; Limit Clinical scope/context required beyond employment"
+        },
+        {
+          "key": "clinical.detail",
+          "name": "Consultation record",
+          "path": "/clinical/consultations/{consultation}/detail",
+          "task": "View history/findings/assessment and contributors",
+          "boundary": "Reported versus observed; actual event versus entry time",
+          "records": "CARE/PLAN/WORK/DECIDE/EVID relevant clinical context",
+          "writes": "\u2014; capture/addendum actions elsewhere",
+          "authority": "View CLIN+NUR within record purpose; Change \u2014; Approval \u2014; Sharing XR; Limit No full clinical access from reception role"
+        },
+        {
+          "key": "clinical.amend",
+          "name": "Correction or addendum",
+          "path": "/clinical/consultations/{consultation}/addendum",
+          "task": "Add attributable correction/late review",
+          "boundary": "Preserve original signed source/version",
+          "records": "Original CARE and evidence version; amendment basis",
+          "writes": "Attributable addendum/correction and evidence revision links",
+          "authority": "View Original/cover CLIN within authority+CUST metadata; Change Authorised CLIN; NUR own entries if delegated; Approval Applicable CSIGN for amended clinical attestation; Sharing XR; Limit Custodian cannot rewrite clinical content for author"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-08.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "f84ed5280ae12dcc8513daad0a8c7da50414cebe7227d14c461a504e44b92ceb",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-09",
+      "pages": [
+        {
+          "key": "clinical.plan",
+          "name": "Plan detail",
+          "path": "/clinical/plans/{plan}/detail",
+          "task": "Inspect proposed items, revisions and decision scope",
+          "boundary": "Unchanged item and replaced intent not duplicated actual work",
+          "records": "PLAN/DECIDE/WORK and allowed assessment source",
+          "writes": "\u2014; revision and decision actions elsewhere",
+          "authority": "View CLIN+NUR instruction subset; Change \u2014; Approval \u2014; Sharing XR; Limit Historical work remains tied to source plan version"
+        },
+        {
+          "key": "clinical.planedit",
+          "name": "Plan revision",
+          "path": "/clinical/plans/{plan}/edit",
+          "task": "Propose revised future work and decision context",
+          "boundary": "Already performed work stays linked to original version",
+          "records": "PLAN original intent/version; DECIDE scope",
+          "writes": "plan_version/item/version, revision/replacement/target and decision links",
+          "authority": "View CLIN; Change CLIN within service scope; Approval CSIGN clinical decision where required; subject decision separate; Sharing XR; Limit Clinician sign-off not patient consent or charge approval"
+        },
+        {
+          "key": "clinical.workrecord",
+          "name": "Performed-work detail",
+          "path": "/clinical/performed-work/{work}/detail",
+          "task": "Record/inspect actual scope and contributors",
+          "boundary": "Plan/order issue is not performance or charge authority",
+          "records": "WORK/PLAN source and CARE/EVID context",
+          "writes": "performed_work and actual plan/target/evidence links",
+          "authority": "View CLIN+NUR+assigned competent FIELD; Change Actual authorised performer or attributable recorder; Approval CSIGN attests if required, not fabricated performer; Sharing XR; Limit Completed plan checkbox cannot replace actual work evidence"
+        },
+        {
+          "key": "clinical.prescription",
+          "name": "Prescription detail",
+          "path": "/clinical/prescriptions/{prescription}/detail",
+          "task": "Inspect issued instruction and applicable version",
+          "boundary": "Not dispensing, actual use or administration",
+          "records": "PLAN instruction/version and relevant CARE",
+          "writes": "\u2014; instruction issuance/change through clinical capture",
+          "authority": "View CLIN+PHARM relevant prescription+NUR relevant instructions; Change \u2014 on detail; authorised prescriber via source action; Approval CSIGN authorised prescribing action at source; Sharing XR; Limit Pharmacy may not change prescriber's source instruction"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-09.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "349d66bb421d5640c9048c2c1d5e79b5459625d59ebae70cb4ac35ec2d33c00a",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-10",
+      "pages": [
+        {
+          "key": "clinical.investigations",
+          "name": "Investigation requests",
+          "path": "/clinical/investigations",
+          "task": "Track requests, returned sources and unresolved work",
+          "boundary": "Lab/imaging owns its analysis/release; clinician owns review",
+          "records": "PLAN requested items, LABREC/IMAGE return state and EVID",
+          "writes": "\u2014; request/detail source actions",
+          "authority": "View CLIN+NUR relevant coordination; Change \u2014; Approval \u2014; Sharing X0; Limit Request status not results or actual review"
+        },
+        {
+          "key": "clinical.request",
+          "name": "Investigation request detail",
+          "path": "/clinical/investigations/{request}/detail",
+          "task": "Inspect requested items, receiver and source versions",
+          "boundary": "Item cancellation need not cancel whole request",
+          "records": "PLAN request/items and accepted receiver/exchange context",
+          "writes": "Authored request/item/revision; coordination source facts",
+          "authority": "View CLIN+NUR delegated coordination; Change Authorised CLIN; coordinator only administrative handoff; Approval CSIGN clinical order where applicable; Sharing XR; Limit Receiver acceptance is receiver's action, not sender approval"
+        },
+        {
+          "key": "clinical.results",
+          "name": "Results awaiting review",
+          "path": "/clinical/results-review",
+          "task": "Review exact report version and record next instruction",
+          "boundary": "Download/receipt not clinical review; amended version may need new work",
+          "records": "EVID latest relevant versions and clinical_review links",
+          "writes": "\u2014; open exact review record",
+          "authority": "View CLIN assigned/relevant reviewer; Change \u2014; Approval \u2014; Sharing X0; Limit Released or downloaded does not equal clinically reviewed"
+        },
+        {
+          "key": "clinical.review",
+          "name": "Result review detail",
+          "path": "/clinical/result-reviews/{review}/detail",
+          "task": "Record reviewer/time, interpretation context and onward work",
+          "boundary": "Exact evidence version; no automatic diagnosis change",
+          "records": "EVID exact version plus clinical context",
+          "writes": "clinical_review/review_evidence_link; attributable assessment/addendum/next instruction",
+          "authority": "View CLIN; Change Authorised CLIN reviewer; Approval CSIGN attestation if scope requires; Sharing XR; Limit Amended report may require separate review; original note not backfilled"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-10.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "4a89d21c81bfb3000c565be030603d2fdc060f38ff2884b2da2aa69df24a72f4",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-11",
+      "pages": [
+        {
+          "key": "clinical.followup",
+          "name": "Follow-up work",
+          "path": "/clinical/follow-up",
+          "task": "Track advice, requested arrangements and unfinished care",
+          "boundary": "Advice, confirmed booking and actual return are different",
+          "records": "follow_up_item/plan links/handoff_record and limited source",
+          "writes": "NEXT proposal/accepted handoff/action evidence",
+          "authority": "View CLIN+SCHED+NUR delegated projection; Change CLIN instructions; SCHED arrangements; next function own acceptance; Approval CSIGN clinical decision at source where needed; Sharing X0; Limit Advice versus booking versus actual return"
+        },
+        {
+          "key": "records.documents",
+          "name": "Document work",
+          "path": "/records/documents",
+          "task": "Review received/uploaded items, incomplete indexing and versions",
+          "boundary": "Upload success not clinical review or authority to share",
+          "records": "EVID metadata/source versions and linked purpose; RELEASE",
+          "writes": "\u2014; document-specific upload/index/release actions",
+          "authority": "View CUST+relevant source duty; Change \u2014; Approval \u2014; Sharing X0; Limit No all-patient shared file browser"
+        },
+        {
+          "key": "records.referrals",
+          "name": "Referrals and transfers",
+          "path": "/coordination/referrals",
+          "task": "Track sending request and accepted onward work",
+          "boundary": "Referral recommendation not receiving acceptance or actual arrival",
+          "records": "NEXT/EXCHANGE referral/transfer request and minimal CARE selection",
+          "writes": "\u2014; source handoff/detail actions",
+          "authority": "View COORD+relevant CLIN/NUR; Change \u2014; Approval \u2014; Sharing X0; Limit External destination listing not accepted transfer"
+        },
+        {
+          "key": "records.referral",
+          "name": "Referral/transfer detail",
+          "path": "/coordination/referrals/{referral}/detail",
+          "task": "Inspect packet/version, sender/receiver and confirmed handoff",
+          "boundary": "Distinct businesses retain their own records and authority",
+          "records": "NEXT/EXCHANGE/EVID exact packet and sender/receiver facts",
+          "writes": "Sender request; recipient acceptance/receipt; own decision/action evidence",
+          "authority": "View COORD+relevant CLIN/NUR; EXT only bilateral subset; Change Each scoped sender/receiver records own step; Approval CSIGN relevant clinical referral/transfer; RAPP disclosure selection; Sharing XR; Limit No sender fabrication of receiving acknowledgement"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-11.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "7d39c544ca807b48e5b1f0deeb69fa69304f9d1f8f11d32619a6001de745dd1e",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-12",
+      "pages": [
+        {
+          "key": "records.requests",
+          "name": "Information requests",
+          "path": "/coordination/requests",
+          "task": "Find patient/claim/service-specific requests and conversations",
+          "boundary": "Attach narrow context; conversation not a clinical/financial decision",
+          "records": "NEXT/EXCHANGE purpose/context and permitted conversation metadata",
+          "writes": "\u2014; canonical request response",
+          "authority": "View COORD+relevant REG/CLIN/BILL/CUST; Change \u2014; Approval \u2014; Sharing X0; Limit Claim-specific conversation not automatically visible to all patient viewers"
+        },
+        {
+          "key": "records.request",
+          "name": "Request conversation",
+          "path": "/coordination/requests/{request}/detail",
+          "task": "Exchange scoped messages/attachments and response evidence",
+          "boundary": "Who may reply, view and act remains selected policy work",
+          "records": "Scoped conversation/messages/EVID and anchor facts",
+          "writes": "Own message/attachment/request response; attributed correction not silent message rewrite",
+          "authority": "View COORD+assigned relevant duty; EXT/PAT via limited surface; Change Current permitted participant own contribution; Approval Domain decision actor for resulting action; reply is not approval; Sharing XE; Limit Context expansion/participant addition needs renewed access checks"
+        },
+        {
+          "key": "records.release",
+          "name": "Record-sharing requests",
+          "path": "/records/sharing",
+          "task": "Review requested purpose/recipient/scope and release decision",
+          "boundary": "Family label/login not blanket authority",
+          "records": "RELEASE requests/claimed authority and selection state",
+          "writes": "\u2014; release-detail decisions/execution",
+          "authority": "View CUST+RAPP; Change \u2014; Approval \u2014; Sharing X0; Limit No relationship-based auto-disclosure"
+        },
+        {
+          "key": "records.releasedetail",
+          "name": "Sharing request detail",
+          "path": "/records/sharing/{request}/detail",
+          "task": "Inspect permitted version, release, delivery and receipt",
+          "boundary": "Delivery/download not comprehension or clinical review",
+          "records": "RELEASE verified basis, exact EVID selection/recipient/version",
+          "writes": "Request/verification, decision, release and actual receipt recorded by respective duty",
+          "authority": "View CUST+RAPP relevant source function; Change CUST verification/execution; RAPP decision; recipient own receipt evidence; Approval RAPP delegated disclosure decision, source restrictions apply; Sharing XR; Limit Approval and delivery separate; unresolved basis cannot be fabricated"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-12.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "4592d2d2c627da295cd76e9919c28c33dd491fda8af390d210ff18fc573f4470",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-13",
+      "pages": [
+        {
+          "key": "records.corrections",
+          "name": "Record correction requests",
+          "path": "/records/corrections",
+          "task": "Route correction to actual owning function",
+          "boundary": "Admin correction not overwrite of signed clinical note",
+          "records": "RELEASE/IDENT/source correction request and evidence",
+          "writes": "Route/record correction decision; owning domain changes through its path",
+          "authority": "View CUST+IDREV+source author as relevant; Change CUST routes; IDREV admin correction; authorised author clinical addendum; Approval Relevant domain correction/signature authority; Sharing XR; Limit Not a universal edit-any-record facility"
+        },
+        {
+          "key": "hospital.new",
+          "name": "Record admission",
+          "path": "/hospital/admissions/new",
+          "task": "Capture known stay context and responsible destination",
+          "boundary": "Link existing patient; no invented arrival/acceptance",
+          "records": "IDENT/STAY recommendation/source; relevant service/location",
+          "writes": "inpatient_stay and C administrative admission/allocation context",
+          "authority": "View ADMIT+receiving CLIN/WARD; Change ADMIT administrative facts; clinical receiver own acceptance; Approval Appropriate CSIGN admission decision if needed, separate from ADMIT; Sharing X0; Limit Planned admission not actual occupancy or signed acceptance"
+        },
+        {
+          "key": "hospital.stay",
+          "name": "Stay detail",
+          "path": "/hospital/stays/{stay}/detail",
+          "task": "Inspect timeline, location and responsibility",
+          "boundary": "One ward move need not create a new stay",
+          "records": "inpatient_stay, permitted STAY/CARE/PLAN/MONEY summaries",
+          "writes": "\u2014; domain subpages",
+          "authority": "View ADMIT+CLIN+NUR+WARD projected by duty; Change \u2014; Approval \u2014; Sharing X0; Limit No universal access through stay header"
+        },
+        {
+          "key": "hospital.ward",
+          "name": "Ward work",
+          "path": "/hospital/wards/{ward}/detail",
+          "task": "Open scoped patients, assignments and pending care",
+          "boundary": "Roster is not accepted patient responsibility",
+          "records": "STAY assignment/pending care and required instruction projection",
+          "writes": "Own assignment/receipt and NEXT coordination where delegated",
+          "authority": "View WARD+assigned NUR/CLIN; Change WARD responsibility coordination; each receiver accepts own care; Approval Relevant care/service lead only for delegated assignment; Sharing X0; Limit Roster alone not accepted patient responsibility"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-13.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "c3f8002a9b24ccb1df377df4656cfcb847686c1e8e03d393cd966be6f9950e19",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-14",
+      "pages": [
+        {
+          "key": "hospital.nursing",
+          "name": "Nursing work",
+          "path": "/hospital/nursing",
+          "task": "Find assigned care/assessments and unfinished handoff",
+          "boundary": "Exact assignment/acknowledgement design remains open",
+          "records": "STAY/MEDADMIN/NEXT assigned nursing work",
+          "writes": "\u2014; attributable care/administration subpages",
+          "authority": "View NUR+relevant nursing LEAD; Change \u2014; Approval \u2014; Sharing X0; Limit Shift scope and patient responsibility required"
+        },
+        {
+          "key": "hospital.care",
+          "name": "Stay care record",
+          "path": "/hospital/stays/{stay}/care",
+          "task": "Record attributable assessments, observations and care",
+          "boundary": "Reuse clinical source/time/unit principles; no mandatory full template",
+          "records": "CARE/WORK/EVID/DECIDE in stay context",
+          "writes": "Nursing/clinical entries and actual observations/links",
+          "authority": "View NUR+CLIN current care context; Change NUR/CLIN own competent entries; Approval Respective clinical/nursing authorised signer as applicable; Sharing XR; Limit Not all contributors can sign all entries"
+        },
+        {
+          "key": "hospital.medicines",
+          "name": "Stay medicine record",
+          "path": "/hospital/stays/{stay}/medicines",
+          "task": "Inspect orders and actual administration/clarifications",
+          "boundary": "Prescription, supply, scheduled and actual administration distinct",
+          "records": "MEDADMIN current order and supply/version evidence",
+          "writes": "Actual administration/clarification/nonadministration evidence by performer",
+          "authority": "View NUR+CLIN+PHARM relevant subset; Change NUR/authorised administering professional; prescriber changes order separately; Approval Appropriate prescriber/order and administering-signature authority; Sharing XR; Limit Empty cell not missed dose; no source prescription rewrite"
+        },
+        {
+          "key": "hospital.movement",
+          "name": "Stay movement",
+          "path": "/hospital/stays/{stay}/movements",
+          "task": "Request/record source and destination handoff",
+          "boundary": "Departure, receipt and clinical responsibility not inferred from allocation",
+          "records": "STAY sender/receiver/location/care context",
+          "writes": "Allocation/movement request and actual departure/receipt/accepted handoff",
+          "authority": "View ADMIT+WARD+NUR+CLIN; Change Each function records own step; Approval CSIGN clinical transfer decision; receiving function own acceptance; Sharing XR; Limit One staff action cannot assert both sender and receiver facts without evidence"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-14.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "65ec2c2b4484d4145e11b0e74699ea870785c3450545337d9ec9a7b7ce9a86ee",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-15",
+      "pages": [
+        {
+          "key": "hospital.discharge",
+          "name": "Discharge record",
+          "path": "/hospital/stays/{stay}/discharge",
+          "task": "Prepare/sign/version summary and record recipient/departure",
+          "boundary": "Decision, summary issue and physical departure separate",
+          "records": "STAY summary source, CARE/PLAN/EVID and NEXT",
+          "writes": "Authored summary/version, actual issued selection and departure facts separately",
+          "authority": "View CLIN+NUR+ADMIT+CUST distinct projections; Change CLIN content; CUST issue; ADMIT/NUR recorded departure step; Approval CSIGN clinical decision/signature; RAPP separate outward disclosure; Sharing XR; Limit Sign-off, issue, recipient receipt and exit not interchangeable"
+        },
+        {
+          "key": "hospital.readiness",
+          "name": "Bed turnover and readiness",
+          "path": "/hospital/bed-readiness",
+          "task": "Record vacancy, cleaning, checks and unresolved resource work",
+          "boundary": "Cleaning completion alone may not mean available clinical service",
+          "records": "STAY vacancy and SUPPORTREC work/resource context",
+          "writes": "Vacancy/cleaning/check/restoration step evidence",
+          "authority": "View WARD+SERVICE+ADMIT capacity subset; Change Respective WARD/SERVICE competent step recorder; Approval Designated service/readiness authority per policy; Sharing X0; Limit Cleaner completion not automatic clinical bed acceptance"
+        },
+        {
+          "key": "lab.requests",
+          "name": "Laboratory requests",
+          "path": "/diagnostics/laboratory/requests",
+          "task": "Receive/review accepted requested items",
+          "boundary": "Referring order not automatic laboratory acceptance",
+          "records": "LABREC source/accepted request/item and minimum IDENT",
+          "writes": "\u2014; intake/detail/collection work",
+          "authority": "View COL+LAB+LAUTH delegated projection; Change \u2014; Approval \u2014; Sharing X0; Limit Clinic request not accepted analytical work by default"
+        },
+        {
+          "key": "lab.new",
+          "name": "Laboratory intake",
+          "path": "/diagnostics/laboratory/requests/new",
+          "task": "Capture external/walk-in source and local request",
+          "boundary": "Preserve issuer/reference; no fabricated consultation",
+          "records": "IDENT local minimum and source request evidence",
+          "writes": "C accepted intake/request/item plus D source links as applicable",
+          "authority": "View COL+designated laboratory intake; Change COL/intake administrative facts; Approval LAUTH clinical/test acceptance exception where policy needs; Sharing XE; Limit No fabricated referring doctor or consultation"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-15.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "a022bad99be9a3cf73c66df7b1b72878c6c79ef93f9aa4255d4e2568d26f1061",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-16",
+      "pages": [
+        {
+          "key": "lab.request",
+          "name": "Laboratory request detail",
+          "path": "/diagnostics/laboratory/requests/{request}/detail",
+          "task": "Link items, collection, reports and unresolved work",
+          "boundary": "Per-item progress; patient/partner financial context separate",
+          "records": "LABREC items/specimen/report status; relevant EVID",
+          "writes": "Item acceptance/clarification and own request context",
+          "authority": "View COL+LAB+LAUTH; Change Own COL/LAB task; clinical source only author changes; Approval LAUTH scoped exception decision; Sharing XE; Limit Outbound report still needs release and recipient checks"
+        },
+        {
+          "key": "lab.collection",
+          "name": "Collection work",
+          "path": "/diagnostics/laboratory/collections",
+          "task": "Plan/record sample collection and labelled container context",
+          "boundary": "Collected is not received/tested",
+          "records": "LABREC requested item, specimen/container/assignment",
+          "writes": "specimen/specimen_custody and C collection/custody event",
+          "authority": "View COL; Change Assigned COL; Approval Designated receipt/rejection decision where appropriate; Sharing X0; Limit Collector cannot mark unreceived specimen tested"
+        },
+        {
+          "key": "lab.specimen",
+          "name": "Specimen detail",
+          "path": "/diagnostics/laboratory/specimens/{specimen}/detail",
+          "task": "Track receipt, rejection, recollection and custody/derivation",
+          "boundary": "Recollection and derived material not the same event",
+          "records": "specimen/custody/lineage/work links and source item",
+          "writes": "Custody receipt/rejection/recollection/derivation facts by responsible function",
+          "authority": "View COL+LAB+LAUTH relevant function; Change COL custody; LAB analytical derivation; source each step; Approval Delegated specimen acceptance/rejection function, not every collector; Sharing X0; Limit New collection and derived aliquot not same event"
+        },
+        {
+          "key": "lab.processing",
+          "name": "Laboratory work",
+          "path": "/diagnostics/laboratory/work",
+          "task": "Find accepted work/items and record analytical work context",
+          "boundary": "Instruments/quality checks need deeper subsystem contract",
+          "records": "LABREC accepted analytical items and relevant EVID",
+          "writes": "C analytical results/work; WORK/EVID actual links",
+          "authority": "View LAB+LAUTH; Change Assigned LAB; Approval LAUTH validates results before release where required; Sharing X0; Limit Entry not authorised report release"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-16.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "b438f7ebe7caa4077f33e71b771e50da712267281fee71bb3b8c7937c340b755",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-17",
+      "pages": [
+        {
+          "key": "lab.reportedit",
+          "name": "Report preparation",
+          "path": "/diagnostics/laboratory/reports/{report}/edit",
+          "task": "Prepare version with attributable source/results",
+          "boundary": "Draft not released; unknown units retained accurately",
+          "records": "LABREC source result and EVID version",
+          "writes": "Draft report/result version, author/source links",
+          "authority": "View LAB+LAUTH; Change Authorised LAB drafter or LAUTH author; Approval LAUTH approval via release step; Sharing X0; Limit Draft not patient-visible released report"
+        },
+        {
+          "key": "lab.report",
+          "name": "Laboratory report detail",
+          "path": "/diagnostics/laboratory/reports/{report}/detail",
+          "task": "Inspect exact version, release/recipient/amendment",
+          "boundary": "Superseded copy remains distinguishable",
+          "records": "Released/superseded EVID and source report evidence",
+          "writes": "\u2014; amendment routed to authorised author/release workflow",
+          "authority": "View COL/LAB limited status; LAUTH content; Change \u2014; Approval LAUTH amendment/re-release at owning workflow; Sharing XR; Limit Collection-only user does not automatically see unrelated full results"
+        },
+        {
+          "key": "lab.referral",
+          "name": "Referral laboratory work",
+          "path": "/diagnostics/laboratory/referrals",
+          "task": "Track item sent out and returned report",
+          "boundary": "Outside report author preserved; no fake local testing",
+          "records": "LABREC outgoing items/custody, received external report and exchange",
+          "writes": "C referral/custody/external result receipt; exact evidence links",
+          "authority": "View COL+LAB+LAUTH+COORD relevant step; Change Delegated coordinator/custodian own step; Approval LAUTH local acceptance/interpretation only; outside authorship retained; Sharing XE; Limit Do not reattribute external testing/report to local lab"
+        },
+        {
+          "key": "imaging.requests",
+          "name": "Imaging requests",
+          "path": "/diagnostics/imaging/requests",
+          "task": "Review accepted studies and scheduling work",
+          "boundary": "Scheduling/preparation versus actual acquisition",
+          "records": "IMAGE request/schedule/minimum patient/service context",
+          "writes": "C acceptance/scheduling communication",
+          "authority": "View IMG+IAUTH; Change IMG administrative schedule; IAUTH clinical request clarification; Approval IAUTH only clinical decision where applicable; Sharing XE; Limit Booking not acquisition/report"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-17.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "44213d8532aa112ac57d62b6a58efd12e46c89beb9c67a26467f6f8a26055ae7",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-18",
+      "pages": [
+        {
+          "key": "imaging.study",
+          "name": "Imaging study detail",
+          "path": "/diagnostics/imaging/studies/{study}/detail",
+          "task": "Link request, performed study, images and report context",
+          "boundary": "Image viewer/archive may remain external; no storage commitment",
+          "records": "IMAGE actual study and EVID image/archive references",
+          "writes": "C acquisition/performer/evidence links",
+          "authority": "View IMG+IAUTH+CLIN appropriate study access; Change IMG actual acquisition; IAUTH authored interpretation separately; Approval IAUTH report approval, not acquisition label; Sharing XR; Limit Archive link cannot bypass image/record access"
+        },
+        {
+          "key": "imaging.reports",
+          "name": "Imaging reporting work",
+          "path": "/diagnostics/imaging/reporting",
+          "task": "Prepare/review/release authorised report version",
+          "boundary": "Image acquisition is not report authorisation",
+          "records": "IMAGE/EVID draft/version and relevant clinical source",
+          "writes": "Report draft/review/release decision",
+          "authority": "View IAUTH+delegated IMG draft subset; Change IAUTH; IMG transcribes only with actual author attribution; Approval IAUTH designated signatory; Sharing XR; Limit Acquisition technician not report signatory by job alone"
+        },
+        {
+          "key": "imaging.report",
+          "name": "Imaging report detail",
+          "path": "/diagnostics/imaging/reports/{report}/detail",
+          "task": "Inspect report/version and permitted image links",
+          "boundary": "Viewing images not blanket access or clinical review",
+          "records": "Released EVID report and allowed study links",
+          "writes": "\u2014; authorised amendment at source",
+          "authority": "View IAUTH+relevant CLIN; IMG status subset; Change \u2014; Approval IAUTH source amendment/re-release; Sharing XR; Limit Patient/partner sees only separately released selection"
+        },
+        {
+          "key": "pharmacy.work",
+          "name": "Dispensing work",
+          "path": "/pharmacy/dispensing",
+          "task": "Find prescriptions/requests and actual supplied remainder",
+          "boundary": "Partial supply not completed prescription",
+          "records": "SUPPLY current prescription/source and remaining actual supply",
+          "writes": "\u2014; supply/return detail actions",
+          "authority": "View PHARM; Change \u2014; Approval \u2014; Sharing X0; Limit No full referring clinic chart required for queue"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-18.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "8b72a7419b86eea0e9e77440b86640c01f2f2ce65a686160d163fc69860468ca",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-19",
+      "pages": [
+        {
+          "key": "pharmacy.new",
+          "name": "New supply or sale",
+          "path": "/pharmacy/supplies/new",
+          "task": "Record lawful transaction context and actual items/batches",
+          "boundary": "Patient linking conditional; anonymous counter sale not forced into fake patient",
+          "records": "SUPPLY prescription context as applicable; STOCK eligible item/batch; price",
+          "writes": "C supply/sale lines and relevant actual work evidence; bill via BILL authority",
+          "authority": "View PHARM; Change PHARM supply; BILL/CASH respective financial step; Approval Delegated competent supply decision; FAPP financial exception separately; Sharing XF; Limit No automatic substitution or fake mandatory patient"
+        },
+        {
+          "key": "pharmacy.returns",
+          "name": "Pharmacy returns",
+          "path": "/pharmacy/returns",
+          "task": "Record returned items and disposition/financial work",
+          "boundary": "Physical return, accepted credit and actual refund separate",
+          "records": "SUPPLY original transaction and STOCK/MONEY relevant facts",
+          "writes": "Physical return/assessment and requested stock/financial correction",
+          "authority": "View PHARM+STORE+FPOST relevant step; Change PHARM receive; STORE custody; FPOST financial correction; Approval Designated supply/disposition authority; FAPP financial decision; Sharing XF; Limit Return not automatically resalable stock or refund"
+        },
+        {
+          "key": "pharmacy.fulfilment",
+          "name": "Fulfilment work",
+          "path": "/pharmacy/fulfilment",
+          "task": "Track accepted collection/delivery work if offered",
+          "boundary": "Order acceptance, dispatched and received not interchangeable",
+          "records": "Accepted SUPPLY request/delivery and minimal recipient contact",
+          "writes": "Fulfilment own dispatch/receipt evidence",
+          "authority": "View PHARM+assigned delivery SERVICE; Change Responsible supply/delivery step function; Approval PHARM supply acceptance as applicable; Sharing XE; Limit Recipient address/contact purpose limited; no clinical-note dump"
+        },
+        {
+          "key": "stock.balance",
+          "name": "Stock",
+          "path": "/stock",
+          "task": "Inspect product/batch/location quantities and availability",
+          "boundary": "Stock on hand not all usable; units and source maintained",
+          "records": "STOCK item/batch/location projection",
+          "writes": "\u2014; movements/count actions",
+          "authority": "View STORE+PHARM+BUY+MGMT scoped aggregates; Change \u2014; Approval \u2014; Sharing X0; Limit Stock viewer cannot overwrite balance"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-19.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "9f20036c1ac9c02007cf3648755f6fd12c6fd571260f8b88c2bdc3aa7d5e173f",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-20",
+      "pages": [
+        {
+          "key": "stock.batch",
+          "name": "Batch detail",
+          "path": "/stock/batches/{batch}/detail",
+          "task": "Inspect movements/expiry/source and related supply",
+          "boundary": "Catalogue item versus physical batch explicit",
+          "records": "STOCK batch source/movements and product description",
+          "writes": "\u2014; custody/count source actions",
+          "authority": "View STORE+PHARM; Change \u2014; Approval \u2014; Sharing X0; Limit Catalogue product and actual batch distinguished"
+        },
+        {
+          "key": "stock.expiry",
+          "name": "Stock exceptions",
+          "path": "/stock/exceptions",
+          "task": "Review expiry/damage/shortage/discrepancies",
+          "boundary": "Decisions need authority, not automatic write-off",
+          "records": "STOCK exceptions and source counts/condition",
+          "writes": "C exception assessment/requested disposition",
+          "authority": "View STORE+PHARM+LEAD; Change STORE/PHARM own assessment; Approval Designated stock/disposition approver; FAPP value adjustment; Sharing X0; Limit No automatic write-off/destruction from age flag"
+        },
+        {
+          "key": "purchase.requests",
+          "name": "Purchase requests",
+          "path": "/purchasing/requests",
+          "task": "Review indents and requested quantities",
+          "boundary": "Request not approved order",
+          "records": "PURCHASE indent/service need and relevant stock",
+          "writes": "C requested quantity/basis and review response",
+          "authority": "View BUY+STORE+requesting SERVICE/PHARM; Change Requesting duty+BUY coordination; Approval Delegated purchasing approver; FAPP monetary commitment; Sharing X0; Limit Request not supplier order"
+        },
+        {
+          "key": "purchase.orders",
+          "name": "Purchase orders",
+          "path": "/purchasing/orders",
+          "task": "Track approved order and supplier commitments",
+          "boundary": "Receipt and payable/payment remain distinct",
+          "records": "PURCHASE approved/proposed orders",
+          "writes": "\u2014; source order creation/decision",
+          "authority": "View BUY+STORE expected receipt+FPOST payable subset; Change \u2014; Approval \u2014; Sharing X0; Limit List access not authority to commit spending"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-20.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "aa07f6e2a93acc406f2c9c0e5234a753b4e46169f30b905d196d43ee400aeeb4",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-21",
+      "pages": [
+        {
+          "key": "purchase.new",
+          "name": "Prepare purchase order",
+          "path": "/purchasing/orders/new",
+          "task": "Propose supplier/items/terms and seek approval",
+          "boundary": "No selected universal approval thresholds",
+          "records": "PURCHASE supplier terms plus STOCK product need",
+          "writes": "C draft order/version and request for approval",
+          "authority": "View BUY; Change BUY; Approval FAPP or specifically delegated procurement approver; Sharing XE; Limit Outbound order only after applicable commitment approval"
+        },
+        {
+          "key": "purchase.order",
+          "name": "Purchase order detail",
+          "path": "/purchasing/orders/{order}/detail",
+          "task": "Inspect revisions, receipts and remaining obligation",
+          "boundary": "Approved version/source retained",
+          "records": "PURCHASE order/version/receipts and remaining obligation",
+          "writes": "Own order amendment/cancel request; approved version retained",
+          "authority": "View BUY+STORE+FPOST relevant subset; Change BUY scope-limited amendment proposal; Approval Delegated procurement/FAPP for changed commitment; Sharing XE; Limit Approval of old version cannot silently approve new value"
+        },
+        {
+          "key": "stock.movements",
+          "name": "Issues and transfers",
+          "path": "/stock/movements",
+          "task": "Record issue/return/transfer with sending/receiving context",
+          "boundary": "Despatched stock not assumed received",
+          "records": "STOCK source/destination item/quantity",
+          "writes": "Own issue/dispatch/receipt/return movement",
+          "authority": "View STORE+PHARM+SERVICE relevant custodian; Change Each sending/receiving custodian own step; Approval Delegated transfer/issue authority per policy; Sharing X0; Limit Dispatch not receipt; no cross-business transfer by scope guess"
+        },
+        {
+          "key": "stock.counts",
+          "name": "Stock counts",
+          "path": "/stock/counts",
+          "task": "Review count/source discrepancies and decisions",
+          "boundary": "Count correction not unexplained overwritten balance",
+          "records": "STOCK recorded and counted quantity/source",
+          "writes": "C count, discrepancy and correction request",
+          "authority": "View STORE+designated reviewer; Change Assigned counter/STORE; Approval Independent stock/financial approver where selected; Sharing X0; Limit Count entry not unexplained balance override"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-21.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "9bb62eaf70dfaee924a35dd8750df40665d2039ee0621292b19bc00422cf2543",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-22",
+      "pages": [
+        {
+          "key": "purchase.returns",
+          "name": "Supplier returns",
+          "path": "/purchasing/returns",
+          "task": "Track physical return, supplier credit and remaining amount",
+          "boundary": "Return acceptance is not bank receipt",
+          "records": "PURCHASE delivery/return and supplier credit facts",
+          "writes": "Own return dispatch/acceptance evidence and credit request",
+          "authority": "View STORE+BUY+FPOST; Change STORE custody; BUY supplier coordination; FPOST accepted credit; Approval Procurement approver/FAPP relevant decision; Sharing XE; Limit Supplier credit and actual external refund separate"
+        },
+        {
+          "key": "finance.estimates",
+          "name": "Estimates",
+          "path": "/billing/estimates",
+          "task": "Prepare/review expected service/item amounts",
+          "boundary": "Revised estimate not additional bill",
+          "records": "MONEY estimate/rate version and allowed PLAN item description",
+          "writes": "\u2014; estimate detail actions",
+          "authority": "View BILL+FAPP; MGMT scoped summary; Change \u2014; Approval \u2014; Sharing XF; Limit Clinical narrative not automatically needed"
+        },
+        {
+          "key": "finance.estimate",
+          "name": "Estimate detail",
+          "path": "/billing/estimates/{estimate}/detail",
+          "task": "Inspect basis/version and responsible parties",
+          "boundary": "No promised entitlement or final amount inferred",
+          "records": "estimate_version/item links, SETUP rate and source scope",
+          "writes": "Draft/revised estimate_version and exact plan/charge links",
+          "authority": "View BILL+FAPP; Change BILL; Approval FAPP exception/commitment if selected; not every quote clinical sign-off; Sharing XF; Limit Estimate not bill/guarantee"
+        },
+        {
+          "key": "finance.charges",
+          "name": "Charges for review",
+          "path": "/billing/charges",
+          "task": "Review actual/billable service evidence and corrections",
+          "boundary": "Clinical performance and charge approval distinct",
+          "records": "charge_item/work links and minimum service evidence",
+          "writes": "charge_item/reviewed correction proposal",
+          "authority": "View BILL+FPOST+service CLIN limited own work; Change BILL; service function supplies evidence, not automatic posting; Approval Designated charge reviewer/FAPP for financial exception; Sharing X0; Limit Clinical performance not permission to invent billable event"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-22.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "944efd957f0214a5b3bb089ec07f564e28eec50aabfc5442b2e46489a4fd3ff8",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-23",
+      "pages": [
+        {
+          "key": "finance.bills",
+          "name": "Bills",
+          "path": "/billing/bills",
+          "task": "Find interim/final/consolidated bills in context",
+          "boundary": "Issued bill distinct from receipt and collection",
+          "records": "bill/bill_item and permissible financial identifiers",
+          "writes": "\u2014; canonical bill detail actions",
+          "authority": "View BILL+CASH+FPOST+FAPP by duty; Change \u2014; Approval \u2014; Sharing XF; Limit No patient clinical-history export from billing list"
+        },
+        {
+          "key": "finance.funding",
+          "name": "Funding work",
+          "path": "/billing/funding",
+          "task": "Review insurance/scheme/employer/assistance requirements",
+          "boundary": "Cashless/reimbursement are process views, not universal separate modules",
+          "records": "FUND relevant arrangement/member/service and query state",
+          "writes": "Own packet/verification/clarification work",
+          "authority": "View BILL+designated funding COORD; Change BILL/funding COORD; Approval FAPP local credit/commitment; outside payer outcome recorded only; Sharing XE; Limit Payer approval not local promise of money"
+        },
+        {
+          "key": "finance.fundingcase",
+          "name": "Funding case detail",
+          "path": "/billing/funding/{case}/detail",
+          "task": "Inspect arrangement, verification/preauthorisation/query evidence",
+          "boundary": "Permission to request differs from record supplied outcome",
+          "records": "FUND exact source/outcome/evidence and minimal care selection",
+          "writes": "Supplied or locally pursued funding-case facts, query response and source decisions",
+          "authority": "View BILL+designated funding COORD+FAPP; Change BILL/COORD own administrative facts; Approval FAPP local commitment; no local actor impersonates payer decision; Sharing XR; Limit Clinical evidence selected/released by proper source authority"
+        },
+        {
+          "key": "finance.claims",
+          "name": "Claims and payer queries",
+          "path": "/billing/claims",
+          "task": "Track scoped packet, submission/queries and decisions",
+          "boundary": "No live payer integration selected; decision not actual payment",
+          "records": "FUND packet/query/decision with MONEY claim responsibility",
+          "writes": "\u2014; case/detail follow-up actions",
+          "authority": "View BILL+funding COORD+FPOST amount subset; Change \u2014; Approval \u2014; Sharing X0; Limit No live filing permission from viewing queue"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-23.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "86a60632f1c7548503d3aec1ae5ca3e563766a164803d375f85ac93148376cf3",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-24",
+      "pages": [
+        {
+          "key": "finance.claim",
+          "name": "Claim detail",
+          "path": "/billing/claims/{claim}/detail",
+          "task": "Inspect packet/version, payer decision and follow-up",
+          "boundary": "Hospital cashless receipt versus patient reimbursement kept distinct",
+          "records": "FUND exact packet/version and outside receipt/decision; MONEY reference",
+          "writes": "C prepared claim/query response/recorded payer decision; no posting by inference",
+          "authority": "View BILL+funding COORD+FPOST relevant finance; Change BILL/COORD within permitted submission scope; Approval Delegated filing authority for outgoing packet; RAPP clinical disclosure; FAPP local financial decision; Sharing XR; Limit Payer/TPA own decision remains external; not second collection"
+        },
+        {
+          "key": "finance.collections",
+          "name": "Collections and advances",
+          "path": "/billing/collections",
+          "task": "Record actual collection/source and unallocated advance",
+          "boundary": "Claimed payment not automatically confirmed realisation",
+          "records": "collection/source/mode/payer and application state",
+          "writes": "\u2014; source collection record/action",
+          "authority": "View CASH+FPOST+BILL relevant status; Change \u2014; Approval \u2014; Sharing XF; Limit Claimed online payment not confirmed credit"
+        },
+        {
+          "key": "finance.collection",
+          "name": "Collection detail",
+          "path": "/billing/collections/{collection}/detail",
+          "task": "Inspect receipt, amount, payer and applied/unapplied parts",
+          "boundary": "Reprinting receipt not new money",
+          "records": "collection, payment_allocation and permitted receipt/source evidence",
+          "writes": "CASH records actual collection/receipt; FPOST allocation/correction separately",
+          "authority": "View CASH+FPOST; BILL relevant receipt projection; Change CASH own collection; FPOST own permitted allocation; Approval FAPP exceptional correction/reversal where policy requires; Sharing XF; Limit Confirmation source and audit actor retained; no callback double-post"
+        },
+        {
+          "key": "finance.applications",
+          "name": "Allocation work",
+          "path": "/billing/allocations",
+          "task": "Resolve unmatched/partially applied collections",
+          "boundary": "Correct bank total can coexist with wrong patient allocation",
+          "records": "collection/payment_allocation/bill relevant open amounts",
+          "writes": "payment_allocation and attributable correction/reversal request",
+          "authority": "View FPOST; Change FPOST; Approval FAPP reallocation/reversal policy as selected; Sharing XF; Limit Reconciliation total cannot prove correct bill/person application"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-24.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "d65d524848b584972dca50e922f14e7358269dfb128893722f28203053724f1d",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-25",
+      "pages": [
+        {
+          "key": "finance.receivables",
+          "name": "Receivables",
+          "path": "/accounts/receivables",
+          "task": "Review patient/payer/employer/partner amounts by responsibility",
+          "boundary": "Unpaid insurer does not automatically become patient debt",
+          "records": "MONEY supported balance and FUND responsibility/source",
+          "writes": "C follow-up/dispute evidence; no balance transfer by queue edit",
+          "authority": "View BILL+FPOST+funding COORD; MGMT aggregates; Change Responsible follow-up function; FPOST only authorised posting; Approval FAPP financial correction/concession, not routine follow-up; Sharing XF; Limit Unpaid payer not automatic patient debt or outreach authority"
+        },
+        {
+          "key": "finance.payables",
+          "name": "Supplier and partner obligations",
+          "path": "/accounts/payables",
+          "task": "Review accepted invoices/credits and remaining amounts",
+          "boundary": "Accepted goods/service differs from invoice approval/payment",
+          "records": "PURCHASE accepted invoice/credit and MONEY external obligation",
+          "writes": "C payable review/posting/payment proposal per source authority",
+          "authority": "View BUY+FPOST+FAPP; Change BUY evidence; FPOST accepted posting; Approval FAPP commitment/payment approval; Sharing XF; Limit Do not build a complete ledger by inference"
+        },
+        {
+          "key": "finance.refunds",
+          "name": "Credits and refunds",
+          "path": "/billing/refunds",
+          "task": "Review request/approval/internal credit/actual payout",
+          "boundary": "Distinguish reversed original payment and refund of retained overpayment",
+          "records": "refund_request/decision/payout and linked source collection",
+          "writes": "\u2014; canonical refund action",
+          "authority": "View BILL+CASH+FPOST+FAPP narrow duty; Change \u2014; Approval \u2014; Sharing XF; Limit Request, internal credit and actual payout separate"
+        },
+        {
+          "key": "finance.refund",
+          "name": "Refund detail",
+          "path": "/billing/refunds/{refund}/detail",
+          "task": "Inspect purpose, recipient authority, decision and execution",
+          "boundary": "No generic right to refund or original-mode rule chosen",
+          "records": "refund_request/source links, decision and confirmed payout evidence",
+          "writes": "Requesting BILL/CASH records request; FAPP decision; FPOST/CASH executes permitted payout",
+          "authority": "View BILL+CASH+FPOST+FAPP restricted fields; Change Respective request/decision/execution duty only; Approval FAPP scoped decision; independent approver rule unresolved; Sharing XF; Limit No self-approved sensitive refund by implicit role combination"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-25.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "8262c9ff804cf758c440b29570dc3aa6007aa47a8cdacaef716853543b69013a",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-26",
+      "pages": [
+        {
+          "key": "finance.settlement",
+          "name": "Collection settlement",
+          "path": "/accounts/settlements",
+          "task": "Compare counter/cash/card/provider/bank totals",
+          "boundary": "Custody handover, bank settlement and bill allocation distinct",
+          "records": "MONEY collections, custody batches and provider/bank source",
+          "writes": "C custody handover and matched settlement evidence",
+          "authority": "View CASH+FPOST+FAPP; Change CASH own custody; FPOST reconciliation; Approval Delegated financial reviewer/FAPP difference decision; Sharing XF; Limit Bank receipt matching is not second payment posting"
+        },
+        {
+          "key": "finance.reconciliation",
+          "name": "Reconciliation",
+          "path": "/accounts/reconciliation",
+          "task": "Explain opening/movement/closing differences and residuals",
+          "boundary": "Nonzero valid balance does not imply failed close",
+          "records": "MONEY/PURCHASE/FUND opening/movement/closing support",
+          "writes": "C comparison/difference/residual and authorised adjustment request",
+          "authority": "View FPOST+FAPP; MGMT summary; Change FPOST reconciliation, not arbitrary source overwrite; Approval FAPP adjustment/period decision; Sharing XA; Limit Reconcile by authority/source/currency; valid nonzero balances allowed"
+        },
+        {
+          "key": "finance.period",
+          "name": "Period review",
+          "path": "/accounts/periods/{period}/detail",
+          "task": "Review scoped totals, unresolved items and close authority",
+          "boundary": "Not automatic general-ledger/accounting-system replacement",
+          "records": "MONEY supported period position and unresolved items",
+          "writes": "C review/close/reopen decision evidence per selected policy",
+          "authority": "View FPOST+FAPP; MGMT approved summary; Change FPOST prepares; delegated executor applies approved close/reopen; Approval FAPP period approval/delegation; Sharing XA; Limit No complete accounting-close rules selected"
+        },
+        {
+          "key": "people.staff",
+          "name": "Staff",
+          "path": "/people/staff",
+          "task": "View appropriate people/engagements and active responsibilities",
+          "boundary": "Person, employment/consultant engagement and login differ",
+          "records": "PEOPLE operational directory; contact/assignment subset",
+          "writes": "\u2014; sensitive detail only with authority",
+          "authority": "View HR+LEAD necessary work subset; CONFIG account association only; Change \u2014; Approval \u2014; Sharing X0; Limit Staff directory not complete personnel-file disclosure"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-26.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "daad5ad57843c6cd09b0901894ad8e18c93cb81c0844859a52bfaaefae777aee",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-27",
+      "pages": [
+        {
+          "key": "people.person",
+          "name": "Staff detail",
+          "path": "/people/staff/{person}/detail",
+          "task": "Inspect appropriate engagement/assignment/credential context",
+          "boundary": "Council credential not local clinical privilege",
+          "records": "PEOPLE engagement/assignment/credential verification; pay fields separately restricted",
+          "writes": "PEOPLE own function's evidence/correction/engagement proposal",
+          "authority": "View HR+credential/scope verifier; LEAD limited assignment; Change HR employment facts; competent verifier verification; clinical grant delegate own decision; Approval Delegated employment/clinical-scope authority distinct from ACCESS; Sharing XC; Limit Verification not clinical privilege or account grant"
+        },
+        {
+          "key": "people.assignments",
+          "name": "Assignments and cover",
+          "path": "/people/assignments",
+          "task": "Plan site/service responsibility and temporary cover",
+          "boundary": "Work roster not attendance or actual accepted patient care",
+          "records": "PEOPLE site/service responsibility and cover; minimal competence outcome",
+          "writes": "F assignment/cover/change proposal and acceptance evidence",
+          "authority": "View HR+LEAD+affected SELF appropriate subset; Change HR/LEAD delegated allocation; receiver acceptance own action; Approval Service/clinical delegate for applicable scope; not automatic privilege extension; Sharing X0; Limit Assignment ending does not erase engagement/person/other assignment"
+        },
+        {
+          "key": "people.attendance",
+          "name": "Staff attendance work",
+          "path": "/people/attendance",
+          "task": "Inspect reported/recorded attendance and corrections",
+          "boundary": "Attendance not payroll approval or credited salary",
+          "records": "PEOPLE own/required attendance and discrepancy source",
+          "writes": "C attendance capture/correction request",
+          "authority": "View HR+authorised LEAD; SELF own view if enabled; Change Actual recorder/HR permitted correction; Approval Delegated attendance reviewer where selected; Sharing X0; Limit No inference of salary credit or care performance"
+        },
+        {
+          "key": "people.payroll",
+          "name": "Payroll interface work",
+          "path": "/people/payroll",
+          "task": "Review approved inputs/external results if in scope",
+          "boundary": "Connect/reuse option; no complete payroll engine selected",
+          "records": "PEOPLE approved inputs and restricted external payroll result",
+          "writes": "C payroll-interface preparation/accepted result and exception",
+          "authority": "View HR+specifically delegated FPOST/FAPP; Change Authorised payroll preparer; no arbitrary bank change; Approval Delegated payroll/financial approver with chosen independent checks; Sharing XC; Limit Clinical owner role gives no payroll visibility"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-27.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "6c689f182a04e821910037b02cbdc16e66893db128c84c7c5af9c6bbc7b443b4",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-28",
+      "pages": [
+        {
+          "key": "support.equipment",
+          "name": "Equipment",
+          "path": "/support/equipment",
+          "task": "Review physical unit, maintenance and service availability",
+          "boundary": "Repaired equipment not automatically ready clinical service",
+          "records": "DEVICE unit/service history and SUPPORTREC work",
+          "writes": "C fault/maintenance/check/restoration evidence",
+          "authority": "View SERVICE+LEAD relevant equipment; MGMT aggregates; Change Competent SERVICE actual work; Approval Designated technical/service-readiness authority; Sharing X0; Limit Repair completion not unqualified clinical use approval"
+        },
+        {
+          "key": "support.facilities",
+          "name": "Facilities work",
+          "path": "/support/facilities",
+          "task": "Track utility/space requests, work and restoration evidence",
+          "boundary": "Room hierarchy separate from responsible department",
+          "records": "SUPPORTREC affected site/space/utilities and work",
+          "writes": "C request/actual repair/restoration facts",
+          "authority": "View SERVICE+affected LEAD minimal request; Change Assigned SERVICE own work; requester own observed issue; Approval Designated facility/service acceptance; Sharing X0; Limit Maintenance worker sees necessary location, not all ward charts"
+        },
+        {
+          "key": "support.services",
+          "name": "Support service work",
+          "path": "/support/services",
+          "task": "Route diet/linen/waste/transport/CSSD work where offered",
+          "boundary": "Distinct custody, units and completion; not one generic clinical event",
+          "records": "SUPPORTREC diet/linen/waste/transport/CSSD request/custody",
+          "writes": "Own request/custody/completion evidence",
+          "authority": "View Respective SERVICE and necessary requestor; Change Assigned competent SERVICE own event; Approval Specific service approval/acceptance authority; not generic staff approval; Sharing XE; Limit Necessary care instruction projection only; service types not interchangeable"
+        },
+        {
+          "key": "support.incidents",
+          "name": "Incidents",
+          "path": "/support/incidents",
+          "task": "Record incident and responsible follow-up",
+          "boundary": "Incident record not automatic grievance or clinical diagnosis",
+          "records": "Restricted SUPPORTREC event/evidence and required care context",
+          "writes": "C incident report, review and attributable action evidence",
+          "authority": "View Designated incident function/GOV; contributor own permitted report; Change Report author own facts; designated investigator review; Approval Delegated incident decision authority; clinical decisions remain CSIGN; Sharing XR; Limit Investigator/manager not automatically entitled to all clinical/HR material"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-28.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "f0e999e1c15ed8ae83d757a36a30f8ee9c27e07aaa9b1ea29a2f575ad0723e1e",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-29",
+      "pages": [
+        {
+          "key": "support.grievances",
+          "name": "Grievances",
+          "path": "/support/grievances",
+          "task": "Track complaint scope, response and resolution evidence",
+          "boundary": "Restricted identity/details; no universal disclosure policy",
+          "records": "Restricted SUPPORTREC complaint/source/contact/action",
+          "writes": "C complaint/response/escalation decision and recipient evidence",
+          "authority": "View Designated grievance function; complainant own surface if enabled; Change Permitted reporter/responder own facts; Approval Delegated grievance decision/disclosure function; Sharing XR; Limit Incident and grievance can link without broadening visibility"
+        },
+        {
+          "key": "management.flow",
+          "name": "Patient-flow reports",
+          "path": "/reports/patient-flow",
+          "task": "Examine appointment/arrival/stay/time intervals",
+          "boundary": "Different timestamps and selected date basis visible",
+          "records": "BOOK/STAY/CARE scoped derived measures and quality counts",
+          "writes": "\u2014; own saved-view request only",
+          "authority": "View MGMT+REG/SCHED/ADMIT/LEAD assigned report scope; Change SELF own selection; no source facts; Approval GOV definition/version approval, not clinical approvals; Sharing XA; Limit Count distinct facts; date basis and denominator visible"
+        },
+        {
+          "key": "management.resources",
+          "name": "Resource reports",
+          "path": "/reports/resources",
+          "task": "Inspect stock, equipment and staffing exceptions",
+          "boundary": "Staff report authority differs from patient chart access",
+          "records": "STOCK/DEVICE/PEOPLE authorised operational aggregates",
+          "writes": "\u2014; route source discrepancies",
+          "authority": "View MGMT+relevant LEAD/STORE/SERVICE/HR report scope; Change SELF view selection only; Approval GOV definition; source owner correction approval; Sharing XA; Limit Aggregate HR access does not reveal salaries/patient identities"
+        },
+        {
+          "key": "management.work",
+          "name": "Work and exception reports",
+          "path": "/reports/work",
+          "task": "Review backlog, handoffs, corrections and response",
+          "boundary": "No QA/work-round model revived; metric denominator defined later",
+          "records": "NEXT/EXCHANGE/support scoped workload/response/insight evidence",
+          "writes": "Own saved selection; proposed insight comment not source correction",
+          "authority": "View MGMT+relevant LEAD; Change SELF selection; designated reviewer insight disposition; Approval GOV definition and selected insight publication; not automated action; Sharing XA; Limit No work-round/QA model or fabricated productivity ranking"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-29.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "9c482b2771dee359c3610db1077c6bc08148e832bec5ad11ee46ca1d389d8503",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-30",
+      "pages": [
+        {
+          "key": "management.saved",
+          "name": "Saved reports and exports",
+          "path": "/reports/saved",
+          "task": "Open authorised saved scope and export requests",
+          "boundary": "Saved scope/export not perpetual broader access",
+          "records": "ANALYTICS own/explicitly shared report selections/export runs",
+          "writes": "Own report selection/export request; sharing requires separate authority",
+          "authority": "View Report-scope MGMT/LEAD or designated exporter; Change SELF own view; designated exporter permitted request; Approval Delegated report-sharing/export function under GOV policy; Sharing XA; Limit Saved/export artifact not permanent broader access"
+        },
+        {
+          "key": "directory.organisations",
+          "name": "Organisations and facilities",
+          "path": "/directories/facilities",
+          "task": "Find business/operator, facility and site details",
+          "boundary": "Party, establishment and physical site are distinct",
+          "records": "SETUP approved party/facility/site directory projection",
+          "writes": "\u2014; configuration action at owner",
+          "authority": "View Relevant authorised staff by directory purpose; Change \u2014; Approval \u2014; Sharing X0; Limit Public directory and internal contacts not identical"
+        },
+        {
+          "key": "directory.services",
+          "name": "Services and procedures",
+          "path": "/directories/services",
+          "task": "Find service definitions and applicable versions",
+          "boundary": "Specialty targets/codes optional; no US CPT dependency imposed",
+          "records": "SETUP offered service/version and delivery scope",
+          "writes": "\u2014; config change elsewhere",
+          "authority": "View Relevant clinical/operational staff; Change \u2014; Approval \u2014; Sharing X0; Limit Listing not actual capacity or service acceptance"
+        },
+        {
+          "key": "directory.tests",
+          "name": "Tests and panels",
+          "path": "/directories/tests",
+          "task": "Find offered tests/panels/specimen requirements as maintained",
+          "boundary": "Panel item and laboratory acceptance/performance distinct",
+          "records": "SETUP/LABREC catalogue panels/specimen descriptions",
+          "writes": "\u2014; lab catalogue owner change elsewhere",
+          "authority": "View COL+LAB+LAUTH+CLIN relevant catalogue; Change \u2014; Approval \u2014; Sharing X0; Limit Catalogue result ranges/protocols not chosen here"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-30.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "a77c874db788a8cab0f7f9e12de942a7f9ce6cb149e92ce36a619c7472a4e3df",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-31",
+      "pages": [
+        {
+          "key": "directory.products",
+          "name": "Medicines products and devices",
+          "path": "/directories/products",
+          "task": "Find catalogue product/unit descriptions",
+          "boundary": "Catalogue not batch/physical unit or authorised substitution",
+          "records": "product_definition and applicable supply catalogue",
+          "writes": "\u2014; config/product owner action",
+          "authority": "View PHARM+STORE+BUY+competent CLIN; Change \u2014; Approval \u2014; Sharing X0; Limit No substitution or actual-unit identity from catalogue"
+        },
+        {
+          "key": "directory.payers",
+          "name": "Payers schemes and employers",
+          "path": "/directories/funding-parties",
+          "task": "Find payer/TPA/scheme/employer identity/source mapping",
+          "boundary": "Listing not participation, eligibility or payment authority",
+          "records": "FUND/SETUP approved payer/scheme/employer identifiers and aliases",
+          "writes": "\u2014; mapping maintenance elsewhere",
+          "authority": "View BILL+funding COORD+REG intake subset; Change \u2014; Approval \u2014; Sharing X0; Limit Directory listing not coverage/participation/credit authority"
+        },
+        {
+          "key": "directory.partners",
+          "name": "Partner businesses",
+          "path": "/directories/partners",
+          "task": "Find external lab/pharmacy/home-care/supplier contacts",
+          "boundary": "Directory visibility not shared patient access",
+          "records": "SETUP/PURCHASE/EXCHANGE permitted partner service/contact",
+          "writes": "\u2014; relationship configuration elsewhere",
+          "authority": "View COORD+BUY+relevant service function; Change \u2014; Approval \u2014; Sharing X0; Limit No partner patient list or commercial secrecy exposure"
+        },
+        {
+          "key": "directory.codes",
+          "name": "Classifications and terminology",
+          "path": "/directories/classifications",
+          "task": "Inspect selected codes/system/version/meaning",
+          "boundary": "Licensing/local suitability/version choices remain open; no automatic full code import",
+          "records": "SETUP approved classification/version/licence metadata",
+          "writes": "\u2014; terminology config elsewhere",
+          "authority": "View Relevant clinical/catalogue function; Change \u2014; Approval \u2014; Sharing X0; Limit Licensed content export not implied"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-31.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "7c745541edc082db68c3ff8cfc7088a352f6e5664b207daaeaae4b5f6ba6ab6b",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-32",
+      "pages": [
+        {
+          "key": "directory.detail",
+          "name": "Directory entry detail",
+          "path": "/directories/{kind}/{entry}/detail",
+          "task": "Inspect context-specific entry/history/source",
+          "boundary": "Kind resolved against permitted catalogue; not arbitrary table browse",
+          "records": "Exact permitted directory kind/entry/source projection",
+          "writes": "\u2014; route to correct domain editor",
+          "authority": "View Relevant function for selected kind only; Change \u2014; Approval \u2014; Sharing X0; Limit Kind selector not arbitrary database browser"
+        },
+        {
+          "key": "admin.facility",
+          "name": "Organisation and service setup",
+          "path": "/administration/facility",
+          "task": "Configure approved facility/sites/departments/offered services",
+          "boundary": "Plain hierarchy not forced universal legal structure",
+          "records": "SETUP approved operating/site/department/service version and authority evidence",
+          "writes": "F/C permitted setup proposal/change with source references",
+          "authority": "View CONFIG+applicable facility/service delegate; Change CONFIG delegated setup; service owner supplies actual facts; Approval Delegated operating/service authority where policy requires; Sharing XC; Limit Administrator cannot declare legal registration/clinical readiness without basis"
+        },
+        {
+          "key": "admin.schedules",
+          "name": "Schedules and calendars",
+          "path": "/administration/schedules",
+          "task": "Manage authorised sessions/capacity/closure",
+          "boundary": "Definition change not retroactive appointment rewrite",
+          "records": "service_session and service/site capacity context",
+          "writes": "Versioned session/calendar changes and appointment impact review",
+          "authority": "View CONFIG+SCHED+service LEAD; Change SCHED/CONFIG delegated calendar maintenance; Approval Service/capacity delegate for exceptions/overrides; Sharing XC; Limit No retroactive rewriting of arranged appointments"
+        },
+        {
+          "key": "admin.rates",
+          "name": "Rates and funding configuration",
+          "path": "/administration/rates",
+          "task": "Version applicable rates/package terms and approval policy",
+          "boundary": "Definition not application to a particular bill",
+          "records": "SETUP rate/package/funding terms/version/policy",
+          "writes": "C draft/publish applicable rate/policy definition",
+          "authority": "View BILL+CONFIG narrow maintenance+FAPP; Change Designated rate maintainer, CONFIG only technical delegation; Approval FAPP delegated effective-date/financial policy approval; Sharing XC; Limit Changing rate doesn't alter issued bills or confer posting rights"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-32.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "76e527d501698bde88065f9a942b4d86e578bb73fc19b798140e84de1a6dcba4",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-33",
+      "pages": [
+        {
+          "key": "admin.templates",
+          "name": "Templates and options",
+          "path": "/administration/templates",
+          "task": "Maintain approved forms/document/options/version bindings",
+          "boundary": "Not unrestricted runtime schema editor; no giant generic JSON design",
+          "records": "SETUP approved form/code/template versions and source bindings",
+          "writes": "C draft template/option changes with impact/effective version",
+          "authority": "View CONFIG+relevant clinical/financial/domain maintainer; Change Designated template maintainer; Approval Relevant CSIGN/LAUTH/IAUTH/FAPP/GOV by content; CONFIG alone insufficient; Sharing XC; Limit Template edit not runtime schema change or automatic note rewrite"
+        },
+        {
+          "key": "admin.integrations",
+          "name": "Connections and delivery exceptions",
+          "path": "/administration/connections",
+          "task": "Inspect authorised connection configuration and failed exchanges",
+          "boundary": "No raw secrets in browser; external system stays source for its facts",
+          "records": "EXCHANGE connection status/configuration metadata and permitted exceptions",
+          "writes": "C connection proposal/rotation request/authorised exception handling",
+          "authority": "View CONFIG+designated integration operator; Change Specifically delegated operator; no broad service-key access; Approval Delegated connection/security/service authority; Sharing XC; Limit Browser cannot read raw secrets or replay external action without domain authority"
+        },
+        {
+          "key": "admin.audit",
+          "name": "Access and change audit",
+          "path": "/administration/audit",
+          "task": "Review authorised access/change/export evidence",
+          "boundary": "Audit actor not clinical performer; no broad export of sensitive payload",
+          "records": "IAM/action/change/export audit projection with redacted payload",
+          "writes": "\u2014; investigation request only",
+          "authority": "View GOV specifically authorised audit scope; Change \u2014; Approval Delegated audit disclosure/investigation authority at relevant action; Sharing XC; Limit No audit-log edit/delete or unrestricted payload search"
+        },
+        {
+          "key": "admin.stewardship",
+          "name": "Data stewardship",
+          "path": "/administration/data-stewardship",
+          "task": "Review authorised retention/hold/export/recovery work",
+          "boundary": "Legal policy and backup procedures unresolved, not automated deletes",
+          "records": "RELEASE hold/retention/export/recovery and system source evidence",
+          "writes": "C request/review/approved execution evidence",
+          "authority": "View GOV+CUST relevant custody; Change Delegated steward requests/prepares; approved executor own step; Approval Delegated stewardship/legal/records authority as applicable; policy unresolved; Sharing XC; Limit No automatic destruction from age or failed retention lookup"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-33.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "645abf162189fa83ea9d4b449c40a81a37b9381869204c42a52eeb4a6d43cf5e",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-34",
+      "pages": [
+        {
+          "key": "home.intake",
+          "name": "Home-service enquiries and requests",
+          "path": "/home-services/requests",
+          "task": "Capture requested service, source and needs for assessment",
+          "boundary": "Enquiry not accepted service or clinical plan",
+          "records": "HOMECARE minimal request/source and IDENT purpose",
+          "writes": "C intake/clarification, not approved clinical plan",
+          "authority": "View HOME+REG minimal intake; Change HOME/REG own request facts; Approval Competent clinical/service acceptance separate; Sharing XE; Limit Requester may differ from patient/payer/helper"
+        },
+        {
+          "key": "home.request",
+          "name": "Home-service request detail",
+          "path": "/home-services/requests/{request}/detail",
+          "task": "Record assessment/acceptance/refusal and supplied documents",
+          "boundary": "External discharge is not acceptance or permission to access full chart",
+          "records": "HOMECARE request/assessment/accepted scope; source EVID",
+          "writes": "Own acceptance/decline/clarification and received evidence",
+          "authority": "View HOME+appropriate CLIN; Change HOME administrative action; CLIN clinical assessment; Approval CSIGN clinical decision; service delegate accepts operational scope; Sharing XR; Limit Hospital discharge not home-care acceptance"
+        },
+        {
+          "key": "home.agreements",
+          "name": "Service arrangements",
+          "path": "/home-services/arrangements",
+          "task": "Track agreed scope, schedule, payer and equipment context",
+          "boundary": "Contract/package not actual completed work",
+          "records": "HOMECARE agreed scope/schedule/payer and source version",
+          "writes": "\u2014; arrangement detail actions",
+          "authority": "View HOME+BILL+FAPP relevant agreement projection; Change \u2014; Approval \u2014; Sharing XF; Limit Commercial scope not clinical instruction or staff employment"
+        },
+        {
+          "key": "home.arrangement",
+          "name": "Service arrangement detail",
+          "path": "/home-services/arrangements/{arrangement}/detail",
+          "task": "Inspect agreed version and changes/remaining work",
+          "boundary": "Clinical instruction, employment and financial agreement distinct",
+          "records": "HOMECARE arrangement/version and relevant PLAN/FUND",
+          "writes": "C proposed/revised arrangement and acceptance evidence",
+          "authority": "View HOME+BILL+appropriate CLIN; Change HOME commercial/coordination draft; CLIN own instructions; Approval Service delegate acceptance; FAPP financial exceptions; CSIGN clinical scope; Sharing XE; Limit Changed price/schedule cannot rewrite completed service"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-34.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "2a5066def8fddb3bc32df2a70735cc6d5450542468fcd5a00cfef59a97a06a98",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-35",
+      "pages": [
+        {
+          "key": "home.schedule",
+          "name": "Service schedule",
+          "path": "/home-services/schedule",
+          "task": "Allocate accepted work and handle changed/cancelled service",
+          "boundary": "Assignment is not acknowledged responsibility or attendance",
+          "records": "HOMECARE accepted work/availability and PEOPLE competence projection",
+          "writes": "C allocation/change/cancel and next acceptance request",
+          "authority": "View HOME+assigned FIELD limited own schedule; Change HOME coordinator; FIELD own acceptance/availability; Approval Service lead delegated cover/exception; FIELD acceptance separate; Sharing X0; Limit Allocation not actual attendance or blanket patient access"
+        },
+        {
+          "key": "home.field",
+          "name": "My field work",
+          "path": "/home-services/my-work",
+          "task": "See own permitted task/location/current instructions",
+          "boundary": "Phone candidate; no assumed offline writes or continuous location tracking",
+          "records": "Own HOMECARE assignment, minimal location/contact and current instruction",
+          "writes": "\u2014; canonical service/acceptance action",
+          "authority": "View FIELD currently assigned relevant task; Change \u2014; Approval \u2014; Sharing X0; Limit No unrestricted roster/location or unrelated care history"
+        },
+        {
+          "key": "home.service",
+          "name": "Service occurrence detail",
+          "path": "/home-services/services/{service}/detail",
+          "task": "Record arrival, actual care, interruption and attributable handover",
+          "boundary": "Repeated sessions/shifts remain distinct occurrences",
+          "records": "HOMECARE occurrence; relevant CARE/PLAN/WORK/DECIDE/EVID",
+          "writes": "Actual arrival/work/clinical entries and source handoff",
+          "authority": "View Assigned FIELD+relevant CLIN/HOME minimal coordination; Change Competent FIELD actual contribution; HOME own admin facts; Approval CSIGN own required clinical sign-off; no fictitious performer; Sharing XR; Limit Phone entry time not necessarily actual service time"
+        },
+        {
+          "key": "home.pending",
+          "name": "Pending handovers and cover",
+          "path": "/home-services/handovers",
+          "task": "Resolve accepted next responsibility and unfinished tasks",
+          "boundary": "Message sent not accepted clinical responsibility",
+          "records": "NEXT/HOMECARE unresolved item and assignment",
+          "writes": "C handoff/request/accepted cover and attributable response",
+          "authority": "View HOME+relevant FIELD/CLIN; Change Sender own work; receiver own accepted responsibility; Approval Service/clinical delegate cover scope as appropriate; Sharing XE; Limit Sent message not accepted next care responsibility"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-35.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "3a3032aba6b887452392bd6eb67292bbc7821cec4bed4b14f4e6b34bb0a68b03",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-36",
+      "pages": [
+        {
+          "key": "home.equipment",
+          "name": "Equipment supply and custody",
+          "path": "/home-services/equipment",
+          "task": "Track physical unit delivery/receipt/use/return",
+          "boundary": "Device product, physical unit, use, rental obligation and money distinct",
+          "records": "DEVICE custody/use and relevant rental obligation",
+          "writes": "device_custody/use; C delivery/return/rental evidence",
+          "authority": "View HOME+SERVICE+FIELD relevant unit; BILL rental subset; Change Responsible custodian actual step; clinician own use instruction; Approval Equipment/service delegate disposition; FAPP financial exception; Sharing XF; Limit Product model, unit, use and rental payment separate"
+        },
+        {
+          "key": "specialty.emergency",
+          "name": "Emergency/casualty work",
+          "path": "/care/emergency",
+          "task": "Open emergency arrival, handoff and clinical records",
+          "boundary": "No clinical triage thresholds or treatment algorithm selected",
+          "records": "Restricted IDENT/CARE/STAY/WORK relevant emergency context",
+          "writes": "Only source-domain actions, not new generic emergency record",
+          "authority": "View Competent assigned CLIN/NUR/REG/ADMIT respective scope; Change Respective competent source function; Approval Appropriate clinical/service authority; exceptional access policy remains open; Sharing XR; Limit Entry-page concept, no full triage or emergency permission model"
+        },
+        {
+          "key": "specialty.ot",
+          "name": "Operation theatre work",
+          "path": "/care/operation-theatre",
+          "task": "Open planned procedures, actual work and recovery handoff",
+          "boundary": "Booking not performed procedure or sterilised-set readiness",
+          "records": "PLAN/WORK/DECIDE/STAY/support relevant procedure context",
+          "writes": "Source clinical/performed/handoff actions; OT-specific C gaps",
+          "authority": "View Competent clinical/OT scheduling/support subset; Change Respective authorised source contributor; Approval Appropriate clinical/procedure/service authority; Sharing XR; Limit Booking, consent, performance and recovery distinct"
+        },
+        {
+          "key": "specialty.critical",
+          "name": "Critical-care work",
+          "path": "/care/critical-care",
+          "task": "Open current relevant care and transfer responsibility",
+          "boundary": "No autonomous escalation, monitoring or clinical criteria",
+          "records": "CARE/STAY/PLAN/MEDADMIN/NEXT relevant assigned care",
+          "writes": "Authorised source clinical/care entries only",
+          "authority": "View Assigned competent CLIN+NUR; Change Competent source author/performer; Approval Respective CSIGN/nursing/service authority; Sharing XR; Limit No autonomous escalation or generic unrestricted ICU access"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-36.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "eb1d5d1b3baa35a5e42caa08906c4ea34c7a45e36439c295ec21d8688e099b21",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-37",
+      "pages": [
+        {
+          "key": "specialty.maternity",
+          "name": "Maternity and newborn work",
+          "path": "/care/maternity-newborn",
+          "task": "Open separately attributed maternal/child care context",
+          "boundary": "Mother/newborn and pregnancy associations are not one patient",
+          "records": "Separately scoped maternal/newborn IDENT/CARE/PLAN/WORK",
+          "writes": "Source clinical and identity records, not one mother-child record",
+          "authority": "View Competent assigned CLIN+NUR/REG respective scope; Change Respective source function; Approval Applicable clinical/civil/representation authority separately unresolved; Sharing XR; Limit Linking mother and child doesn't grant identical access"
+        },
+        {
+          "key": "specialty.blood",
+          "name": "Blood-centre work",
+          "path": "/care/blood-centre",
+          "task": "Open scoped requests, component/custody work",
+          "boundary": "No selected compatibility/release or clinical-use rules",
+          "records": "C blood component/request/custody; relevant WORK/DECIDE",
+          "writes": "Only competent blood-centre source action",
+          "authority": "View Assigned competent blood-centre function; clinical requestor limited; Change Respective source function under specific qualification/scope; Approval Designated blood-centre/clinical authority; detailed rules unresolved; Sharing XR; Limit Not complete compatibility/issue/transfusion access design"
+        },
+        {
+          "key": "specialty.dialysis",
+          "name": "Dialysis service work",
+          "path": "/care/dialysis",
+          "task": "Open planned sessions, actual work and interruptions",
+          "boundary": "Slot, session and package charge units distinct",
+          "records": "PLAN/WORK/DEVICE/NEXT relevant sessions and custody",
+          "writes": "Source actual-session/care/continuation entries",
+          "authority": "View Competent assigned CLIN+NUR+schedule function limited; Change Competent source contributor; Approval Respective clinical/session authority; Sharing XR; Limit Slot/session/charge and interruption distinct"
+        },
+        {
+          "key": "specialty.death",
+          "name": "Death and mortuary records",
+          "path": "/care/death-mortuary",
+          "task": "Open properly restricted death/custody/civil-document work",
+          "boundary": "Not a generic discharge status or invented legal process",
+          "records": "Restricted C death/custody/civil source; STAY relevant fact",
+          "writes": "Specifically authorised source record/custody action",
+          "authority": "View Designated competent clinical/mortuary/records/civil function; Change Respective source-authorised function; Approval Applicable certification/custody/release authority unresolved; Sharing XR; Limit No generic death-status edit/disclosure right"
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-37.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "9bd6b9f5f7fa2d7d9acf91582e93d019a4a6234d2840d45f46fce31e470adb58",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "remaining-38",
+      "pages": [
+        {
+          "key": "state.table",
+          "name": "Advanced filter sheet",
+          "task": "Patient directory with open filter side sheet, conditional registered fields, Apply and Reset. Table toolbar shows allowed column visibility, sorting direction, saved view, page size and pagination. No server total invented from loaded rows."
+        },
+        {
+          "key": "state.conflict",
+          "name": "Unsaved changes and edit conflict",
+          "task": "Editable manual clinical note with conflict panel another authorised update received; show compare changes/reload and preserve own draft. No silent overwrite signed material. Save error separate from recorded clinical fact."
+        },
+        {
+          "key": "state.media",
+          "name": "Upload and AI processing failure",
+          "task": "Document queue with one upload interrupted, retry available, original source retained; extraction failed with optional retry and manual entry available. Distinguish upload/scan/extraction, no fake successful extraction."
+        },
+        {
+          "key": "state.access",
+          "name": "Restricted record and expired session",
+          "task": "Safe record-unavailable state without patient name leakage for unauthorised record; clear return to authorised work and sign-in recovery where session expired. No request access auto-grant."
+        }
+      ],
+      "status": "concept-generated",
+      "asset": "assets/web-design/remaining-38.png",
+      "review": "Visual concept only; normal/error/access states, fields and consistency still need full-size review.",
+      "sha256": "80fc93853b4395a843ed8c477bdd10713c53a7a97be1ba21ead13ebf138c3a60",
+      "image_dimensions": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "entry_refinement": {
+    "asset": "assets/web-design/entry-and-setup-refined.png",
+    "supersedes": "Entry panels in remaining-01/remaining-02 for login/MFA/context composition; initial boards retained as history.",
+    "review": "Unauthenticated search/avatar/sidebar removed and only permitted context choices shown; provider capability, setup semantics and full-size accessibility still open.",
+    "sha256": "a79874c4a77a9a8469e0ab8d83e0a29d25ebb0b407a89aa0a2d8e7d09f03998f"
+  },
+  "summary": {
+    "new_catalogue_destinations": 144,
+    "shared_state_frames": 8,
+    "new_boards": 38,
+    "additional_entry_refinement_boards": 1,
+    "catalogue_destinations_pictured_total": 161,
+    "separate_audience_destinations_deferred": 29,
+    "design_ready_pages": 0,
+    "implemented_pages": 0,
+    "runtime_tests_executed": false
+  },
+  "saved_direction": {
+    "date": "2026-12-01",
+    "basis": "Jayant explicitly asked to save what was finalised after aligning with the visual direction.",
+    "decision": "DEC-024",
+    "owner": "web-design-coverage.md#finalised-direction-1-december-2026",
+    "scope": "Visual language, staff-web focus, manual plus optional AI, navigation and component patterns. Not blanket acceptance of generated field/status/permission details.",
+    "implementation_authorised": false
+  }
+}

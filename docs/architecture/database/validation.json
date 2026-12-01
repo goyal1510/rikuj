@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "physical_tables": 75,
+  "schemas": {
+    "clinical": 3,
+    "iam": 22,
+    "identity": 7,
+    "organisation": 20,
+    "patient": 4,
+    "platform": 7,
+    "records": 1,
+    "reference": 3,
+    "scheduling": 8
+  },
+  "selected_logical_definitions": 61,
+  "deferred_logical_definitions": 61,
+  "selected_record_specific_field_mappings_checked": 466,
+  "inherited_domain_field_mappings_checked": 405,
+  "expanded_physical_columns": 1909,
+  "declared_foreign_keys": 807,
+  "declared_indexes": 627,
+  "common_columns": [
+    "id",
+    "created_at",
+    "created_by",
+    "updated_at",
+    "updated_by",
+    "public_id"
+  ],
+  "errors": [],
+  "limits": "Static documentation contract only: no SQL parsing/execution, live project/version/role checks, RLS/trigger/constraint/concurrency/query-plan or clinical/legal validation."
+}

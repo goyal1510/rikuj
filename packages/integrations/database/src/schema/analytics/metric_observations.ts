@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, numeric, jsonb, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { analyticsSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const metricObservations = analyticsSchema.table("metric_observations", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  window_start: timestamp("window_start", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  window_end: timestamp("window_end", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  dimension_context: jsonb("dimension_context").$type<unknown>().notNull(),
+  numerator: numeric("numerator", { precision: 24, scale: 8 }),
+  denominator: numeric("denominator", { precision: 24, scale: 8 }),
+  measured_value: numeric("measured_value", { precision: 30, scale: 10 }),
+  missingness_context: text("missingness_context").notNull(),
+  run_id: uuid("run_id").notNull(),
+  metric_version_id: uuid("metric_version_id").notNull(),
+  currency_code: text("currency_code"),
+  unit_code: text("unit_code"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  unit_code_version_id: uuid("unit_code_version_id"),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_eedf262b22394ab47f_ck", columns: [t.id] }),
+  uniqueIndex("p_982c6049f29a0d0af3_ix").on(t.public_id),
+  uniqueIndex("p_b8b98b2db1ba67c8ef_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_45cc2e33d9f9299804_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_fc1fd2b5b76b395114_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_8638ad482af7296002_ix").on(t.record_reference_id),
+  index("p_d03829af2a3c5b013f_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_e08f882b102103f48f_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_864ddd42e94c05b69f_ix").on(t.data_space_id, t.run_id, t.id),
+  index("p_ade22e37a6ff382c13_ix").on(t.data_space_id, t.metric_version_id, t.id),
+  index("p_696f064edf7614dfdc_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_208b91ee1c5f10f0a8_ck", sql.raw("reference_kind_key = 'analytics.metric_observations'")),
+  check("p_527a52c6282de74f37_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_aef16ab3b442730081_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_0cc1f3b6f276dffae0_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_dcca13419303edd982_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_a382bfa53e7860e378_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_7b5e85f3991e815026_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_f0cd8aec3aa52cce90_ck", sql.raw("\"window_start\" IS NULL OR isfinite(\"window_start\")")),
+  check("p_dd48df3c6b64c45c78_ck", sql.raw("\"window_end\" IS NULL OR isfinite(\"window_end\")")),
+  check("p_df08f98007a469613c_ck", sql.raw("\"numerator\" IS NULL OR \"numerator\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_993d8e9ba4113c008c_ck", sql.raw("\"denominator\" IS NULL OR \"denominator\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_f4b43d3590da71074b_ck", sql.raw("\"measured_value\" IS NULL OR \"measured_value\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_36c4adeeb77700dba9_ck", sql.raw("\"missingness_context\" IS NULL OR btrim(\"missingness_context\") <> ''")),
+  check("p_5cc37846f7af0b3b7c_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_2fb0877e82386289ee_ck", sql.raw("\"unit_code\" IS NULL OR btrim(\"unit_code\") <> ''")),
+  check("p_dc2805ff4cd9870618_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_3473a5bdf184c59314_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_2792e7df16ff51e787_ck", sql.raw("\"window_end\" IS NULL OR \"window_start\" IS NULL OR \"window_end\" > \"window_start\"")),
+  ...foreignKeys(t, [{"name":"p_1359ce2cf75608e3cc_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_8251da57f8a5d744b5_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_ec0e7ad055a60e4bcf_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_8e0f99829a5cbd328b_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_4a151e20ebd2bf77a3_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_f149b49b41fd7a4522_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_cfabba028715f9e32f_fk","columns":["data_space_id","run_id"],"target":"analytics.report_runs","targetColumns":["data_space_id","id"]},{"name":"p_5fc1ed649a7a5e508e_fk","columns":["data_space_id","metric_version_id"],"target":"analytics.metric_definition_versions","targetColumns":["data_space_id","id"]},{"name":"p_8f8e6ccb94d50c9a73_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_46eaa9cd77b3a1d710_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_a422df788024ec5be0_fk","columns":["unit_code_version_id","unit_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("analytics.metric_observations", metricObservations);

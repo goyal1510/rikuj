@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { financeSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const movementEvidence = financeSchema.table("movement_evidence", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  movement_kind: text("movement_kind").notNull(),
+  money_direction: text("money_direction").notNull(),
+  amount: numeric("amount", { precision: 24, scale: 6 }).notNull(),
+  currency_code: text("currency_code").notNull(),
+  occurred_at: timestamp("occurred_at", { withTimezone: true, precision: 6, mode: "string" }),
+  realisation_state: text("realisation_state").notNull(),
+  source_reference: text("source_reference"),
+  evidence_version_id: uuid("evidence_version_id"),
+  collection_id: uuid("collection_id"),
+  refund_payout_id: uuid("refund_payout_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  movement_kind_version_id: uuid("movement_kind_version_id").notNull(),
+  money_direction_version_id: uuid("money_direction_version_id").notNull(),
+  realisation_state_version_id: uuid("realisation_state_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_89e53abf1ea78583c4_ck", columns: [t.id] }),
+  uniqueIndex("p_a6d7094c331a24622e_ix").on(t.public_id),
+  uniqueIndex("p_368f27766edf5368c0_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_98e3f71d1a1891f860_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_79f43a6ebe98402c19_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_55a026fe8aa741be95_ix").on(t.record_reference_id),
+  index("p_969dad44b5c168bae5_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_2e3706b0471d963556_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_40f07b37cda32f08c3_ix").on(t.data_space_id, t.evidence_version_id, t.id).where(sql.raw("evidence_version_id IS NOT NULL")),
+  index("p_215154efc3b2f2e87a_ix").on(t.data_space_id, t.collection_id, t.id).where(sql.raw("collection_id IS NOT NULL")),
+  index("p_38af24a65c7214f647_ix").on(t.data_space_id, t.refund_payout_id, t.id).where(sql.raw("refund_payout_id IS NOT NULL")),
+  index("p_6c795c9b324d829001_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_81ecf6af617f535831_ck", sql.raw("reference_kind_key = 'finance.movement_evidence'")),
+  check("p_461059c9530d6c5994_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_1af85baa2934f17b8f_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_a1c755c0cfcdc253a0_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_517610b3787305be44_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_79bc965a8901a339ab_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_fde565a265854e4769_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_9af995e5193bd71e16_ck", sql.raw("\"movement_kind\" IS NULL OR btrim(\"movement_kind\") <> ''")),
+  check("p_ccb19cadecb2a462c0_ck", sql.raw("\"money_direction\" IS NULL OR btrim(\"money_direction\") <> ''")),
+  check("p_952ae1f49a1134ac14_ck", sql.raw("\"amount\" IS NULL OR \"amount\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_9fc126e6fc82f55680_ck", sql.raw("\"currency_code\" IS NULL OR btrim(\"currency_code\") <> ''")),
+  check("p_e3f7354f3b3dc1c80b_ck", sql.raw("\"occurred_at\" IS NULL OR isfinite(\"occurred_at\")")),
+  check("p_e68c251f259b581a36_ck", sql.raw("\"realisation_state\" IS NULL OR btrim(\"realisation_state\") <> ''")),
+  check("p_bb3aad938260af21d6_ck", sql.raw("\"source_reference\" IS NULL OR btrim(\"source_reference\") <> ''")),
+  check("p_7fd1c9f773e71b47a0_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_bf90cc813eb3dbdba8_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_938b8fe120f085c125_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_3c86ba9950fb03b470_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_5b7aaf0fa5a58160fb_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_14c7ef6eecb4894fe7_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_01429632cffccdf1e1_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_36a89d0a7f3283d883_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_26da53641411a8887e_fk","columns":["data_space_id","evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_69feac4963a5efb2a9_fk","columns":["data_space_id","collection_id"],"target":"finance.collections","targetColumns":["data_space_id","id"]},{"name":"p_1e091ead2915c13552_fk","columns":["data_space_id","refund_payout_id"],"target":"finance.refund_payouts","targetColumns":["data_space_id","id"]},{"name":"p_8f3613c832e401f0fa_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_a9f43fb9141aaa4d9f_fk","columns":["movement_kind_version_id","movement_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_94eca66a63d5515a9a_fk","columns":["money_direction_version_id","money_direction"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_5c2ac2c13f6e662cc5_fk","columns":["realisation_state_version_id","realisation_state"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_77081b3dbd666e6ed0_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("finance.movement_evidence", movementEvidence);

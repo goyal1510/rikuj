@@ -1,0 +1,62 @@
+import { uuid, text, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { clinicalSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const careCourses = clinicalSchema.table("care_courses", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  course_kind: text("course_kind").notNull(),
+  goal_context: text("goal_context"),
+  planned_window: text("planned_window"),
+  source_protocol_reference: text("source_protocol_reference"),
+  patient_record_id: uuid("patient_record_id"),
+  plan_version_id: uuid("plan_version_id"),
+  subject_basis_code: text("subject_basis_code").notNull(),
+  source_subject_ref: text("source_subject_ref"),
+  source_subject_issuer: text("source_subject_issuer"),
+  subject_description: text("subject_description"),
+  subject_evidence_version_id: uuid("subject_evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  course_kind_version_id: uuid("course_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  subject_basis_code_version_id: uuid("subject_basis_code_version_id").notNull(),
+}, t => [
+  primaryKey({ name: "p_716b79395fb70f8e60_ck", columns: [t.id] }),
+  uniqueIndex("p_451663130b0ac880fc_ix").on(t.public_id),
+  uniqueIndex("p_44553136b73059f0bb_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_29185055d48c74334f_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_e5308f32f98eaf52d6_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_c77fd8552d736cf40d_ix").on(t.record_reference_id),
+  index("p_d1f9e9a963bac5348e_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_382be68a932d974dc9_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_bb72e7f2dc93456aee_ix").on(t.data_space_id, t.plan_version_id, t.id).where(sql.raw("plan_version_id IS NOT NULL")),
+  index("p_63009c2281b74b1b3f_ix").on(t.data_space_id, t.subject_evidence_version_id, t.id).where(sql.raw("subject_evidence_version_id IS NOT NULL")),
+  index("p_8a3376fbd4dcab6782_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_71285aa8bdcdac3122_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_fe2544204dd21b76be_ck", sql.raw("reference_kind_key = 'clinical.care_courses'")),
+  check("p_bab9244604ccd01e4b_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_b02ea49474cdf4b6a7_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_c4cb2f38818545d4a5_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_664654abf3c20287ab_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_75747fe373a37d580a_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_3808fe02ce4c8873c1_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_6a96d728bf66a876be_ck", sql.raw("\"course_kind\" IS NULL OR btrim(\"course_kind\") <> ''")),
+  check("p_25358dadc70f9f4677_ck", sql.raw("\"goal_context\" IS NULL OR btrim(\"goal_context\") <> ''")),
+  check("p_b9067ebf9e40f7e0fc_ck", sql.raw("\"planned_window\" IS NULL OR btrim(\"planned_window\") <> ''")),
+  check("p_2bf6d495da93525d11_ck", sql.raw("\"source_protocol_reference\" IS NULL OR btrim(\"source_protocol_reference\") <> ''")),
+  check("p_851bf2fe944a07b9d6_ck", sql.raw("\"subject_basis_code\" IS NULL OR btrim(\"subject_basis_code\") <> ''")),
+  check("p_0517f3450ac019590d_ck", sql.raw("\"source_subject_ref\" IS NULL OR btrim(\"source_subject_ref\") <> ''")),
+  check("p_f687871c1aec80bd5b_ck", sql.raw("\"source_subject_issuer\" IS NULL OR btrim(\"source_subject_issuer\") <> ''")),
+  check("p_21921a63172f65e5c3_ck", sql.raw("\"subject_description\" IS NULL OR btrim(\"subject_description\") <> ''")),
+  check("p_1b3f86b3c53e23495d_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_d6ef9f7755b7911c97_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_800caa6fd95810db68_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_b05229a39860341188_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_67a5366dd842249060_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_5819ccb00ba4f553b6_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_d0fd97eb04ced4d25d_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_82cf1fe95b8f844f3f_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_f7182e54f77f7ce787_fk","columns":["data_space_id","plan_version_id"],"target":"clinical.plan_versions","targetColumns":["data_space_id","id"]},{"name":"p_46bce47a50f7786852_fk","columns":["data_space_id","subject_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_163099982d9538090c_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_7b81346f2a5f566f0b_fk","columns":["course_kind_version_id","course_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_c8f69d6b8154a02243_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_8f5e4dd78908a330cb_fk","columns":["subject_basis_code_version_id","subject_basis_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("clinical.care_courses", careCourses);

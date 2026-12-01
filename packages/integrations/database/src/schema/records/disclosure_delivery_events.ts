@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { recordsSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const disclosureDeliveryEvents = recordsSchema.table("disclosure_delivery_events", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  source_issuer_party_id: uuid("source_issuer_party_id"),
+  source_author_label: text("source_author_label"),
+  disclosure_selection_item_id: uuid("disclosure_selection_item_id").notNull(),
+  issuing_actor_id: uuid("issuing_actor_id").notNull(),
+  recipient_contact_use_id: uuid("recipient_contact_use_id"),
+  recipient_source_label: text("recipient_source_label"),
+  logical_operation_key: text("logical_operation_key").notNull(),
+  issued_at: timestamp("issued_at", { withTimezone: true, precision: 6, mode: "string" }).notNull(),
+  transport_result_code: text("transport_result_code").notNull(),
+  acknowledged_at: timestamp("acknowledged_at", { withTimezone: true, precision: 6, mode: "string" }),
+  acknowledgement_evidence: text("acknowledgement_evidence"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  transport_result_code_version_id: uuid("transport_result_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_37907d649f5b44e62e_ck", columns: [t.id] }),
+  uniqueIndex("p_18ac1748748158ea16_ix").on(t.public_id),
+  uniqueIndex("p_c5a69d00cb2eb6c346_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_679b446a7164dce319_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_ef0095c199eee964e9_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_7fbe7e526b2ff19a78_ix").on(t.record_reference_id),
+  index("p_1d5dcf083e66426aaf_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_30d07d5c2d099896a6_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_daa15f5a523144f4e9_ix").on(t.data_space_id, t.source_issuer_party_id, t.id).where(sql.raw("source_issuer_party_id IS NOT NULL")),
+  index("p_7cea4ad5c57d764d5f_ix").on(t.data_space_id, t.disclosure_selection_item_id, t.id),
+  index("p_6d2b6f6e3cf3eb0d19_ix").on(t.data_space_id, t.issuing_actor_id, t.id),
+  index("p_3bdd6852cc8c1ef871_ix").on(t.data_space_id, t.recipient_contact_use_id, t.id).where(sql.raw("recipient_contact_use_id IS NOT NULL")),
+  index("p_30b700090d7d621d83_ix").on(t.data_space_id, t.created_at, t.id),
+  check("p_0c45b5ea0b12fe7fe5_ck", sql.raw("reference_kind_key = 'records.disclosure_delivery_events'")),
+  check("p_b72265c3787f56863c_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_a072a5301dd8ac3328_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_35bf15cc66135d007e_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_457826cd354ea9df9e_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_8bfdc440c463037704_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_58f89737a054c8d89e_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_f4ea6aa4c521f7a7c5_ck", sql.raw("\"source_author_label\" IS NULL OR btrim(\"source_author_label\") <> ''")),
+  check("p_e816f65dddea4c366d_ck", sql.raw("\"recipient_source_label\" IS NULL OR btrim(\"recipient_source_label\") <> ''")),
+  check("p_333f0f23a06bbaba69_ck", sql.raw("\"logical_operation_key\" IS NULL OR btrim(\"logical_operation_key\") <> ''")),
+  check("p_c260083c5cb473b236_ck", sql.raw("\"issued_at\" IS NULL OR isfinite(\"issued_at\")")),
+  check("p_9783e1347d099ae74e_ck", sql.raw("\"transport_result_code\" IS NULL OR btrim(\"transport_result_code\") <> ''")),
+  check("p_90b96c399dea789368_ck", sql.raw("\"acknowledged_at\" IS NULL OR isfinite(\"acknowledged_at\")")),
+  check("p_de816aa316912f4208_ck", sql.raw("\"acknowledgement_evidence\" IS NULL OR btrim(\"acknowledgement_evidence\") <> ''")),
+  check("p_52a99a050ec8cfa31d_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_6376fe334d904dbb3c_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_26e8cf8868e1bc6c45_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_0eace1785c90e14887_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_1ab15edaff09b7f4e0_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_0b246929726f150b91_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_e9bbd80007cd78b5a3_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_3adf4e2602b2117d32_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_435096d4f46567de6d_fk","columns":["data_space_id","source_issuer_party_id"],"target":"organisation.parties","targetColumns":["data_space_id","id"]},{"name":"p_7c4d94388cf88614af_fk","columns":["data_space_id","disclosure_selection_item_id"],"target":"records.disclosure_selection_items","targetColumns":["data_space_id","id"]},{"name":"p_4303aa967d53f1f070_fk","columns":["issuing_actor_id"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_7f345efff9bfd72856_fk","columns":["data_space_id","recipient_contact_use_id"],"target":"identity.contact_uses","targetColumns":["data_space_id","id"]},{"name":"p_8b2f1eec3dc27218db_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_48f169a72aec1bbb07_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_233704679be955c6ef_fk","columns":["transport_result_code_version_id","transport_result_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("records.disclosure_delivery_events", disclosureDeliveryEvents);

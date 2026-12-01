@@ -1,0 +1,60 @@
+import { uuid, text, timestamp, date, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { recordsSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const consentDecisions = recordsSchema.table("consent_decisions", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  consent_purpose: text("consent_purpose").notNull(),
+  decision_kind: text("decision_kind").notNull(),
+  recorded_at: timestamp("recorded_at", { withTimezone: true, precision: 6, mode: "string" }),
+  effective_from: date("effective_from", { mode: "string" }),
+  effective_until: date("effective_until", { mode: "string" }),
+  subject_capacity_context: text("subject_capacity_context").notNull(),
+  patient_record_id: uuid("patient_record_id").notNull(),
+  care_decision_id: uuid("care_decision_id"),
+  evidence_version_id: uuid("evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  decision_kind_version_id: uuid("decision_kind_version_id").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_7e7f8e8498be00c85c_ck", columns: [t.id] }),
+  uniqueIndex("p_8150a25c22e929aa04_ix").on(t.public_id),
+  uniqueIndex("p_ad531af5631da01930_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_9cadb83aa229cc8c74_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_e12a319386d5b17442_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_9c8ef446e83dfc92d6_ix").on(t.record_reference_id),
+  index("p_9d2ec0e020b500cb55_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_9a4686104e40b62f65_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_6676df8f076fba0f7b_ix").on(t.data_space_id, t.care_decision_id, t.id).where(sql.raw("care_decision_id IS NOT NULL")),
+  index("p_e8fb7ab64543b80220_ix").on(t.data_space_id, t.evidence_version_id, t.id).where(sql.raw("evidence_version_id IS NOT NULL")),
+  index("p_481cf1a74f6c55ce7b_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_9509f4d3146fd69e5d_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_415136752a0ce76647_ck", sql.raw("reference_kind_key = 'records.consent_decisions'")),
+  check("p_1fefcd746b3c315b84_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_ab01859a1d0210ca89_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_5fe47206b56546696c_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_073dca931ec3f7c963_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_ae407f71ebdb3da7a1_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_adef0eb6c417798cbb_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_e579441d49e4290387_ck", sql.raw("\"consent_purpose\" IS NULL OR btrim(\"consent_purpose\") <> ''")),
+  check("p_de365568e5b3fe2ac6_ck", sql.raw("\"decision_kind\" IS NULL OR btrim(\"decision_kind\") <> ''")),
+  check("p_9a6dde88aee04e4927_ck", sql.raw("\"recorded_at\" IS NULL OR isfinite(\"recorded_at\")")),
+  check("p_e9b3fcdd8188b1cab6_ck", sql.raw("\"effective_from\" IS NULL OR isfinite(\"effective_from\")")),
+  check("p_33568f4876f2d9efd7_ck", sql.raw("\"effective_until\" IS NULL OR isfinite(\"effective_until\")")),
+  check("p_21e0f07010a3d5c795_ck", sql.raw("\"subject_capacity_context\" IS NULL OR btrim(\"subject_capacity_context\") <> ''")),
+  check("p_af9677eaf984628a8e_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_c686cbb79dd12a0f79_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  check("p_5a065d06a7945f7ad2_ck", sql.raw("\"effective_until\" IS NULL OR \"effective_from\" IS NULL OR \"effective_until\" > \"effective_from\"")),
+  ...foreignKeys(t, [{"name":"p_14c0ec42bfa1e75573_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_dbcff733ab82132a6f_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_e706752b694de4794f_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_ce829df59dbe05eb76_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_3733e26e4264fbc9d7_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_9ecb0cf9dfc7b3096f_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_c5f50f9df8cf71e71b_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_72f0109645784e1f8d_fk","columns":["data_space_id","care_decision_id"],"target":"clinical.scoped_care_decisions","targetColumns":["data_space_id","id"]},{"name":"p_d74c35abd4be98e44e_fk","columns":["data_space_id","evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_cce39dc088bbfa99da_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_a7f1a908e5eff9acaf_fk","columns":["decision_kind_version_id","decision_kind"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_a2a6ecc6d93cca1f53_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("records.consent_decisions", consentDecisions);

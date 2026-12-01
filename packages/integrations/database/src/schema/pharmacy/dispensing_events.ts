@@ -1,0 +1,61 @@
+import { uuid, text, timestamp, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { pharmacySchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const dispensingEvents = pharmacySchema.table("dispensing_events", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  dispensed_at: timestamp("dispensed_at", { withTimezone: true, precision: 6, mode: "string" }),
+  dispensing_source: text("dispensing_source"),
+  recipient_context: text("recipient_context"),
+  patient_record_id: uuid("patient_record_id"),
+  prescription_version_id: uuid("prescription_version_id"),
+  subject_basis_code: text("subject_basis_code").notNull(),
+  source_subject_ref: text("source_subject_ref"),
+  source_subject_issuer: text("source_subject_issuer"),
+  subject_description: text("subject_description"),
+  subject_evidence_version_id: uuid("subject_evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  subject_basis_code_version_id: uuid("subject_basis_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_9f6e0826d1e8b755d8_ck", columns: [t.id] }),
+  uniqueIndex("p_c6d1259a21da8d9d7f_ix").on(t.public_id),
+  uniqueIndex("p_fdb23cd5ce2ebff75b_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_61c36001c8f67e7ac6_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_ee199aa4d5d8955234_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_ec46c267c96e1ff4e0_ix").on(t.record_reference_id),
+  index("p_6df72e8300c7f054bc_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_840a6f3a8b0f6822cf_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_f5f2328fc11f4629e3_ix").on(t.data_space_id, t.prescription_version_id, t.id).where(sql.raw("prescription_version_id IS NOT NULL")),
+  index("p_04dc23dce1ade5bfd6_ix").on(t.data_space_id, t.subject_evidence_version_id, t.id).where(sql.raw("subject_evidence_version_id IS NOT NULL")),
+  index("p_92515c4ad9a261c533_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_0484ed4eac63bb0fca_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_1e32acb6cd9c29eafb_ck", sql.raw("reference_kind_key = 'pharmacy.dispensing_events'")),
+  check("p_5976d4bf2682cb4b69_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_603499cc54376a06a4_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_81477cec7926cf3936_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_86ccb0dabb098b95a9_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_916973e1a9fcc465dd_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_87522a407317b6bea2_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_844154ea8269d89fe3_ck", sql.raw("\"dispensed_at\" IS NULL OR isfinite(\"dispensed_at\")")),
+  check("p_708be63f806e63ea6a_ck", sql.raw("\"dispensing_source\" IS NULL OR btrim(\"dispensing_source\") <> ''")),
+  check("p_dce999c2be2a10b4d0_ck", sql.raw("\"recipient_context\" IS NULL OR btrim(\"recipient_context\") <> ''")),
+  check("p_62a9b969533d148326_ck", sql.raw("\"subject_basis_code\" IS NULL OR btrim(\"subject_basis_code\") <> ''")),
+  check("p_4ddd1dbb32e99b87ef_ck", sql.raw("\"source_subject_ref\" IS NULL OR btrim(\"source_subject_ref\") <> ''")),
+  check("p_5b251aeef8a7036ee7_ck", sql.raw("\"source_subject_issuer\" IS NULL OR btrim(\"source_subject_issuer\") <> ''")),
+  check("p_cf2b4c262b29c7588b_ck", sql.raw("\"subject_description\" IS NULL OR btrim(\"subject_description\") <> ''")),
+  check("p_0aa80db0b371daae6e_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_6a93017c56d7e39dda_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_5e491af66ac7386b5a_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_bb81dbbffe8fc84020_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_537386e9368955c1b0_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_1babe249e99651474f_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_fd916b44ac221edccb_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_eb2b2a8123ea4557c8_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_e7ea21003c91930710_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_7601f1e55c7eda7aed_fk","columns":["data_space_id","prescription_version_id"],"target":"clinical.prescription_versions","targetColumns":["data_space_id","id"]},{"name":"p_d2be1ccd41edc8df93_fk","columns":["data_space_id","subject_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_8a61847c6bce91acc0_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_4bbc8d5ffcff83ca4b_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_af2ee874a040f7b4af_fk","columns":["subject_basis_code_version_id","subject_basis_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("pharmacy.dispensing_events", dispensingEvents);

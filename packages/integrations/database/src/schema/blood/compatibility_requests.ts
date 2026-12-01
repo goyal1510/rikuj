@@ -1,0 +1,63 @@
+import { uuid, text, timestamp, numeric, index, uniqueIndex, primaryKey, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { bloodSchema } from "../namespaces.ts";
+import { foreignKeys, registerTable } from "../foreign-keys.ts";
+import { commonColumns } from "../common.ts";
+
+export const compatibilityRequests = bloodSchema.table("compatibility_requests", {
+  ...commonColumns(),
+  data_space_id: uuid("data_space_id").notNull(),
+  record_origin_code: text("record_origin_code").notNull(),
+  source_evidence_version_id: uuid("source_evidence_version_id"),
+  source_issuer_label: text("source_issuer_label"),
+  source_record_ref: text("source_record_ref"),
+  logical_operation_id: uuid("logical_operation_id"),
+  requested_quantity: numeric("requested_quantity", { precision: 24, scale: 8 }),
+  unit_basis: text("unit_basis"),
+  requested_at: timestamp("requested_at", { withTimezone: true, precision: 6, mode: "string" }),
+  source_requirements: text("source_requirements"),
+  patient_record_id: uuid("patient_record_id"),
+  order_item_id: uuid("order_item_id"),
+  subject_basis_code: text("subject_basis_code").notNull(),
+  source_subject_ref: text("source_subject_ref"),
+  source_subject_issuer: text("source_subject_issuer"),
+  subject_description: text("subject_description"),
+  subject_evidence_version_id: uuid("subject_evidence_version_id"),
+  record_reference_id: uuid("record_reference_id").notNull(),
+  reference_kind_key: text("reference_kind_key").notNull(),
+  record_origin_code_version_id: uuid("record_origin_code_version_id").notNull(),
+  subject_basis_code_version_id: uuid("subject_basis_code_version_id").notNull(),
+  source_timing_text: text("source_timing_text"),
+}, t => [
+  primaryKey({ name: "p_2cf4bfb2548bd00215_ck", columns: [t.id] }),
+  uniqueIndex("p_d5c5e6c717db48c00e_ix").on(t.public_id),
+  uniqueIndex("p_a88895a537f821e3cb_ix").on(t.identifier_namespace_id, t.public_sequence),
+  uniqueIndex("p_b86d97614a9184e60c_ix").on(t.data_space_id, t.id),
+  uniqueIndex("p_be2a900262c055e4e9_ix").on(t.record_reference_id, t.reference_kind_key),
+  uniqueIndex("p_a175211335bd27da9d_ix").on(t.record_reference_id),
+  index("p_ef24f9707528957965_ix").on(t.data_space_id, t.source_evidence_version_id, t.id).where(sql.raw("source_evidence_version_id IS NOT NULL")),
+  index("p_5b0dbdf63b611741c9_ix").on(t.data_space_id, t.logical_operation_id, t.id).where(sql.raw("logical_operation_id IS NOT NULL")),
+  index("p_eb3df4e512e12db3f3_ix").on(t.data_space_id, t.order_item_id, t.id).where(sql.raw("order_item_id IS NOT NULL")),
+  index("p_213be99071f06f2576_ix").on(t.data_space_id, t.subject_evidence_version_id, t.id).where(sql.raw("subject_evidence_version_id IS NOT NULL")),
+  index("p_38ed6cb14284bdcf3e_ix").on(t.data_space_id, t.created_at, t.id),
+  index("p_b90f2f8658de3baef1_ix").on(t.data_space_id, t.patient_record_id, t.created_at, t.id),
+  check("p_130ea3c0f823d0fad9_ck", sql.raw("reference_kind_key = 'blood.compatibility_requests'")),
+  check("p_4c8edb63121166c47a_ck", sql.raw("\"created_at\" IS NULL OR isfinite(\"created_at\")")),
+  check("p_ad5f49a7dc290ee981_ck", sql.raw("\"updated_at\" IS NULL OR isfinite(\"updated_at\")")),
+  check("p_513704c0f29162fe35_ck", sql.raw("\"public_id\" IS NULL OR btrim(\"public_id\") <> ''")),
+  check("p_a96f7d088ac0b1b7b5_ck", sql.raw("\"record_origin_code\" IS NULL OR btrim(\"record_origin_code\") <> ''")),
+  check("p_47b332fe1ccf5b6043_ck", sql.raw("\"source_issuer_label\" IS NULL OR btrim(\"source_issuer_label\") <> ''")),
+  check("p_ecc39f9113f5a0c545_ck", sql.raw("\"source_record_ref\" IS NULL OR btrim(\"source_record_ref\") <> ''")),
+  check("p_bed7174277f5b8c68c_ck", sql.raw("\"requested_quantity\" IS NULL OR \"requested_quantity\" NOT IN ('NaN'::numeric, 'Infinity'::numeric, '-Infinity'::numeric)")),
+  check("p_289a8e2f84ab7d3ede_ck", sql.raw("\"unit_basis\" IS NULL OR btrim(\"unit_basis\") <> ''")),
+  check("p_984c19c7c4fb87fd9d_ck", sql.raw("\"requested_at\" IS NULL OR isfinite(\"requested_at\")")),
+  check("p_d677fece0f9b89283b_ck", sql.raw("\"source_requirements\" IS NULL OR btrim(\"source_requirements\") <> ''")),
+  check("p_cc06ab1502e356c65f_ck", sql.raw("\"subject_basis_code\" IS NULL OR btrim(\"subject_basis_code\") <> ''")),
+  check("p_5fadbf139c8b3d8f42_ck", sql.raw("\"source_subject_ref\" IS NULL OR btrim(\"source_subject_ref\") <> ''")),
+  check("p_77f62494e2729b9c08_ck", sql.raw("\"source_subject_issuer\" IS NULL OR btrim(\"source_subject_issuer\") <> ''")),
+  check("p_bd2f6129fb525538c7_ck", sql.raw("\"subject_description\" IS NULL OR btrim(\"subject_description\") <> ''")),
+  check("p_6433e3fd69b399a5c4_ck", sql.raw("\"reference_kind_key\" IS NULL OR btrim(\"reference_kind_key\") <> ''")),
+  check("p_cacf7d1ec319c28076_ck", sql.raw("\"source_timing_text\" IS NULL OR btrim(\"source_timing_text\") <> ''")),
+  ...foreignKeys(t, [{"name":"p_652f8ddcf8f7ed6a38_fk","columns":["created_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_63c9d460c75917fffa_fk","columns":["updated_by"],"target":"iam.actors","targetColumns":["id"]},{"name":"p_766dd4633c04916c19_fk","columns":["identifier_namespace_id"],"target":"platform.identifier_namespaces","targetColumns":["id"]},{"name":"p_6fca4b5180ac8f2859_fk","columns":["data_space_id"],"target":"platform.data_spaces","targetColumns":["id"]},{"name":"p_73a381ea3f1575621b_fk","columns":["data_space_id","source_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_d541517c9cf879aecf_fk","columns":["logical_operation_id"],"target":"platform.logical_operations","targetColumns":["id"]},{"name":"p_f1a5715421a7600519_fk","columns":["data_space_id","patient_record_id"],"target":"patient.patient_records","targetColumns":["data_space_id","id"]},{"name":"p_c7e3d86902be79858b_fk","columns":["data_space_id","order_item_id"],"target":"clinical.order_items","targetColumns":["data_space_id","id"]},{"name":"p_436b0c895cd06f9aff_fk","columns":["data_space_id","subject_evidence_version_id"],"target":"records.evidence_versions","targetColumns":["data_space_id","id"]},{"name":"p_db93292087bdcf82a0_fk","columns":["record_reference_id","reference_kind_key"],"target":"platform.record_references","targetColumns":["id","target_kind_key"]},{"name":"p_03225cec0be9cf0b28_fk","columns":["record_origin_code_version_id","record_origin_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]},{"name":"p_8f7b6bba8e74833384_fk","columns":["subject_basis_code_version_id","subject_basis_code"],"target":"reference.code_values","targetColumns":["code_set_version_id","code"]}])
+]).enableRLS();
+registerTable("blood.compatibility_requests", compatibilityRequests);
