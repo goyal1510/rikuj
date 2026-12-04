@@ -6,6 +6,18 @@ Updated 1 December 2026. The first runnable workspace now exists. Initial staff 
 
 The activeUI-first goal now has the new sidebar, shared table/form/work-card patterns and connected fictional clinic and bounded hospital journeys. It does not use the existing database adapter. Fake account entry is presentation only; browser-local data must never contain real records. See [UI proof and current limits](evidence/ui-rebuild/README.md#autonomous-local-ui-goal--2-december-2026), [coverage/integration overlay](../applications/web-design-coverage.md#local-runtime-and-integration-readiness--2-december-2026) and the [single checklist](../product/implementation-checklist.md). Earlier foundation statements below describe their dated checkpoints, not today's local UI coverage.
 
+## Temporary Vercel UI Review — 4 December 2026
+
+Jayant explicitly requested temporary deployment of the current fake-data app to share for review. This supersedes the hosting deferral only for this UI preview; real authentication, database/API integration and production readiness remain deferred.
+
+For the Vercel project `rikuj-care`, select **Root Directory `apps/care/web`**, Framework Preset **Next.js**, Node.js **26.x**, and keep **Include files outside the root directory in the Build Step** enabled so the app can consume shared workspace packages. Use the framework-default build command and workspace pnpm installation; explicitly set **Output Directory `.next-build`** to match the production Next config. The app itself owns `next` in its dependencies; adding Next.js to the monorepo root is unnecessary. The production Next config uses `.next-build`, keeping local development output separate.
+
+The initial `NEXT_NO_VERSION` failure used `apps/care` as the root, one directory above the app package. Correcting this is a Vercel project setting, not a `vercel.json` root-directory property. A redeployment must use the updated project settings. The first corrected-root build completed compilation, TypeScript and route generation, then failed packaging because default `.next` did not match `.next-build`; the explicit Output Directory override addresses this second mismatch.
+
+This UI uses fake account selection and browser-local fictional data. Records created on localhost are not transferred to the deployed origin or another person's browser; shared baseline fixtures come from the code. No Supabase credentials are required for these current UI flows. Do not add server credentials to public environment variables or use real patient data in this preview.
+
+References: [Vercel monorepos](https://vercel.com/docs/monorepos), [root-directory build settings](https://vercel.com/docs/deployments/configure-a-build#root-directory).
+
 ## Toolchain and commands
 
 Activate Node **26.13.1** (`.node-version` / `.nvmrc`) and pnpm **12.23.0** (root `packageManager`). Global machine defaults were not replaced. On this workstation the verified project-specific tools are under the user's `.cache/rikuj-toolchain/`; they are not tracked or required as absolute repository paths. Strict engines/peers and explicit Vite peer apply; do not bypass them with force.
