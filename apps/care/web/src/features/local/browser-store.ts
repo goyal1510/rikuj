@@ -10,9 +10,11 @@ export function createBrowserStore<T>(
 ) {
   const initialRaw = JSON.stringify(initial);
   let memory = initialRaw;
+  let memoryOnly = false;
   const listeners = new Set<() => void>();
   const snapshot = () => {
     if (typeof window === "undefined") return initialRaw;
+    if (memoryOnly) return memory;
     try {
       return localStorage.getItem(key) ?? memory;
     } catch {
@@ -28,12 +30,17 @@ export function createBrowserStore<T>(
   };
   const write = (next: T) => {
     memory = JSON.stringify(next);
+    let persisted = false;
     try {
       localStorage.setItem(key, memory);
+      persisted = true;
+      memoryOnly = false;
     } catch {
+      memoryOnly = true;
       /* Private/restricted browsers keep this session usable in memory. */
     }
     listeners.forEach((notify) => notify());
+    return persisted;
   };
   const subscribe = (notify: () => void) => {
     listeners.add(notify);

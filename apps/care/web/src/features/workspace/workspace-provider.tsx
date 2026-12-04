@@ -8,6 +8,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
+import { installReviewData, useReviewDataReady } from "../review-data";
 import { createNavigationDrafts } from "./navigation-drafts";
 import { directoryStore } from "../directories/local-repository";
 import { createBrowserStore } from "../local/browser-store";
@@ -32,7 +33,12 @@ const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
 function useWorkspaceState() {
   const state = workspaceStore.useValue();
-  const ready = workspaceStore.useHydrated();
+  const hydrated = workspaceStore.useHydrated();
+  const examplesReady = useReviewDataReady();
+  useEffect(() => {
+    installReviewData();
+  }, []);
+  const ready = hydrated && examplesReady;
   const dirty = useRef(createNavigationDrafts());
   const profile = profiles.find((item) => item.id === state.profileId)!;
   const directory = directoryStore.useValue();

@@ -1,4 +1,8 @@
 "use client";
+import {
+  reviewDocumentKey,
+  reviewDocumentText,
+} from "../review-data/document-content";
 /** Local fictional attachments only. Production scan, encrypted storage, signed access and retention are deferred. */
 const databaseName = "rikuj-local-attachments-v1";
 function database() {
@@ -27,6 +31,8 @@ export async function putLocalFile(key: string, file: Blob) {
   }
 }
 export async function getLocalFile(key: string) {
+  if (key === reviewDocumentKey)
+    return new Blob([reviewDocumentText], { type: "text/plain" });
   const db = await database();
   try {
     return await new Promise<Blob | undefined>((resolve, reject) => {

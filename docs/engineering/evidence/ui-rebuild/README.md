@@ -2381,3 +2381,8 @@ Recovery correction: the first expansion-175 recovery capture overlapped these n
 ## Saved Main Handoff — 4 December 2026
 
 [Paused audit 177 and remaining checklist](audit-177/README.md) preserves the partial results and explicit finish line. Implementation through 176 remains the latest completed code validation; audit 177 has five witnessed passes and eighteen executable checks pending. No database/API integration or hosting was added.
+
+
+## Connected Review Data — 4 December 2026
+
+[Review dataset, preservation contract and checks](review-data/README.md) owns the populated fictional dataset for the temporary deployed staff UI. It replaces empty initial stores for new reviewers without adding database/API integration or resetting their existing edits. The broader paused audit remains separately tracked.
