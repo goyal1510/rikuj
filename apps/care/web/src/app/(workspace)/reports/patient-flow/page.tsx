@@ -1,7 +1,11 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("management.flow");
-export const metadata = { title: page.title + " | Rikuj" };
+import { ReportQueryBoundary } from "../../../../features/reports/report-query-boundary";
+import { PatientFlowReport } from "../../../../features/reports/report-pages";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = { title: pageRegistry.browserTitle("management.flow") };
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return (
+    <ReportQueryBoundary>
+      <PatientFlowReport />
+    </ReportQueryBoundary>
+  );
 }

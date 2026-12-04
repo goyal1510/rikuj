@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./civil-date": "./src/civil-date.ts"
+    "./civil-date": "./src/civil-date.ts",
+    "./decimal": "./src/decimal.ts",
+    "./instant": "./src/instant.ts",
+    "./version-history": "./src/version-history.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

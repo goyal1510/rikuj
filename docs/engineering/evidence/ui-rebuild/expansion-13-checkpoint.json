@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "ref": "refs/checkpoints/ui-expansion-13-2026-12-02",
+  "commit": "9c702d3b0f4b7f03b8ddc8a8f92223e7e879111f",
+  "scope": "Local nonignored recovery snapshot only; branch/index unchanged; no push; goal active. Receipt saved after snapshot.",
+  "checks": {
+    "unit": "122 passed / 44 files",
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "boundaries": "7 workspaces / 874 modules",
+    "catalogue": "30 pins",
+    "docs_errors": [],
+    "protected_database_files": "unchanged from goal baseline"
+  }
+}

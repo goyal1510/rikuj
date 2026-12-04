@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02",
+  "ref": "refs/checkpoints/ui-expansion-02-2026-12-02",
+  "commit": "62ae30bf823a3255745f361d017c2ee3c198ddcd",
+  "scope": "Local nonignored recovery snapshot only; actual branch/index unchanged; no push. Goal remains active. Receipt written after checkpoint.",
+  "checks": {
+    "unit": "59 passed / 24 files",
+    "build": "passed",
+    "boundaries": "7 workspaces / 647 modules",
+    "docs": "14556 links / 0 errors"
+  }
+}

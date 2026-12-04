@@ -1,7 +1,8 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("records.referrals");
-export const metadata = { title: page.title + " | Rikuj" };
+import { ReferralList } from "../../../../features/coordination/referral-pages";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = {
+  title: pageRegistry.browserTitle("records.referrals"),
+};
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <ReferralList />;
 }

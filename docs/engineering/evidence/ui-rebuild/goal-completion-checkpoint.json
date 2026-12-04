@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-02",
+  "ref": "refs/checkpoints/ui-goal-complete-2026-12-02",
+  "commit": "2edd6b043caf920e281837a264253558a120586f",
+  "tree": "039adbd003ee46041176b6d5a6909fabb882f0be",
+  "files_preserved": 1234,
+  "scope": "Nonignored local working snapshot; actual branch/index unchanged; receipt itself written after snapshot; no push",
+  "secret_check": "No actual env files or definite private-key/token patterns found; not comprehensive secret certification"
+}

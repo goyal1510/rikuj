@@ -1,7 +1,6 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("purchase.orders");
-export const metadata = { title: page.title + " | Rikuj" };
+import { pageRegistry } from "../../../../config/navigation";
+import { PurchaseOrderList } from "../../../../features/purchasing/order-list";
+export const metadata = { title: pageRegistry.browserTitle("purchase.orders") };
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <PurchaseOrderList />;
 }

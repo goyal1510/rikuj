@@ -1,6 +1,6 @@
-import { SignInForm } from "@/features/auth/sign-in-form";
-import { entryPages } from "@/config/navigation";
-export const metadata = { title: entryPages.login.title + " | Rikuj" };
-export default function Login() {
-  return <SignInForm />;
+import { LoginPage } from "../../features/access/login-page";
+import { pageRegistry } from "../../config/navigation";
+export const metadata = { title: pageRegistry.browserTitle("access.login") };
+export default function Page() {
+  return <LoginPage />;
 }

@@ -1,7 +1,8 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("imaging.requests");
-export const metadata = { title: page.title + " | Rikuj" };
+import { pageRegistry } from "../../../../../config/navigation";
+import { ImagingRequestList } from "../../../../../features/imaging/request-list";
+export const metadata = {
+  title: pageRegistry.browserTitle("imaging.requests"),
+};
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <ImagingRequestList />;
 }

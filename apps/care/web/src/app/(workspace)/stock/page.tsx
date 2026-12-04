@@ -1,7 +1,6 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("stock.balance");
-export const metadata = { title: page.title + " | Rikuj" };
+import { pageRegistry } from "../../../config/navigation";
+import { StockList } from "../../../features/stock/stock-list";
+export const metadata = { title: pageRegistry.browserTitle("stock.balance") };
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <StockList />;
 }

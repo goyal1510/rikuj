@@ -1,7 +1,8 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("clinical.followup");
-export const metadata = { title: page.title + " | Rikuj" };
-export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+import { pageRegistry } from "../../../../config/navigation";
+import { FollowUpList } from "../../../../features/clinical/follow-up-list";
+export const metadata = {
+  title: pageRegistry.browserTitle("clinical.followup"),
+};
+export default async function Page() {
+  return <FollowUpList />;
 }

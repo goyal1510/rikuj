@@ -1,6 +1,13 @@
 # Rikuj documentation
 
+## Current Saved State — 4 December 2026
+
+The fake-data staff web UI is implemented through expansion 176; audit 177 is partial and paused. See the [implemented scope, 18 remaining audit checks and finish line](engineering/evidence/ui-rebuild/audit-177/README.md). Real authentication, database/API integration and hosting remain deferred. Earlier phase descriptions below retain their historical scope.
+
+
 **Working stage, 1 December 2026:** researched knowledge is organised; P1.1–P1.5 contracts are documented, including the first-slice table-by-table database specification. The [whole-platform physical v1](architecture/database/platform/README.md) now documents 438 table definitions and the resolved shared architecture contracts. P1.W2 and P1.6–P1.9 are documented: [whole-platform execution contracts](architecture/execution/README.md) and [toolchain pins](architecture/toolchain/README.md). P2 implementation has started under confirmed authorisation: a runnable workspace now installs/builds and P3 local Supabase preflight is running. See [local engineering](engineering/README.md) for witnessed proof and remaining gaps. The structural baseline now replays through Drizzle locally; the same structural baseline now replays on hosted Rikuj with forced RLS/default-deny access; the common ID/audit layer now has local behaviour proof and hosted parity, while real bootstrap, domain protections and positive access remain pending. See the [hosted receipt](architecture/database/platform/hosted-structure-verification.json). See the [platform coverage matrix](architecture/database/coverage/README.md) and [revised build order](architecture/database/platform-build-order.md). The active work queue is the [implementation checklist](product/implementation-checklist.md). Source-specific examples, candidate pages and logical dictionaries remain evidence/proposals, not finished software or a complete physical hospital database.
+
+**Current UI execution, 2 December 2026:** the U2–U6foundation milestone is delivered; continuous remaining staff-web UI expansion is now active. The new regular app has a resizable/collapsible nested sidebar, organisation/clinic context, scoped patient directory and registration/detail/edit. See the [active checklist](product/implementation-checklist.md) and [witnessed local proof](engineering/evidence/ui-rebuild/README.md#autonomous-local-ui-goal--2-december-2026). The same-patient clinic and bounded hospital journeys now have local browser proof, with full catalogue coverage/integration mapping. Real authentication, database/API integration and hosting remain deferred.
 
 ## Read by purpose
 

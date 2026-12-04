@@ -1,7 +1,6 @@
-import { MyDay } from "@/features/day/my-day";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("start.day");
-export const metadata = { title: page.title + " | Rikuj" };
+import { MyDay } from "../../../features/start/my-day";
+import { pageRegistry } from "../../../config/navigation";
+export const metadata = { title: pageRegistry.browserTitle("start.day") };
 export default function Page() {
   return <MyDay />;
 }

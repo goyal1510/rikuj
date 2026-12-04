@@ -602,26 +602,29 @@
       "selection": "exact design pin; not installed or build-tested"
     },
     "@tanstack/react-table": {
-      "version": "8.21.3",
-      "published_at": "2025-04-14T20:20:18.966Z",
+      "version": "9.3.1",
+      "published_at": "2026-10-12T16:50:44.806Z",
       "engines": {
-        "node": ">=12"
+        "node": ">=20"
       },
       "peer_dependencies": {
-        "react": ">=16.8",
-        "react-dom": ">=16.8"
+        "react": ">=18"
       },
       "peer_optional": {},
       "dependencies": {
-        "@tanstack/table-core": "8.21.3"
+        "@tanstack/table-core": "9.3.1",
+        "@tanstack/react-store": "^0.11.2"
       },
       "license": "MIT",
-      "source": "https://registry.npmjs.org/@tanstack/react-table/8.21.3",
+      "source": "https://registry.npmjs.org/@tanstack/react-table/9.3.1",
+      "repository": {
+        "url": "https://github.com/TanStack/table.git",
+        "type": "git",
+        "directory": "packages/react-table"
+      },
       "role": "ui",
-      "integrity": "sha512-5nNMTSETP4ykGegmVkhjcS8tTLW6Vl4axfEGQN3v0zdHYbK4UfoqfPChclTrJ4EoK9QynqAu9oUf8VEmrpZ5Ww==",
-      "typescript_version": null,
-      "types_versions": null,
-      "selection": "exact design pin; not installed or build-tested"
+      "integrity": "sha512-E6Ya5TnY6EaGyZYIUqig/29Lr/gJSAubQkLJFqiWkUl5nRCr0Xr9hvJot+NiRTtG+TzGxHTiqUW3bnLtQxlHug==",
+      "selection": "Exact consumed shared table pin, 2 December 2026; runtime verification recorded separately"
     },
     "react-hook-form": {
       "version": "7.92.0",
@@ -1847,6 +1850,33 @@
       "typescript_version": null,
       "types_versions": null,
       "selection": "exact design pin; not installed or build-tested"
+    },
+    "cmdk": {
+      "version": "1.1.1",
+      "published_at": "2025-03-14T19:21:16.194Z",
+      "peer_dependencies": {
+        "react": "^18 || ^19 || ^19.0.0-rc",
+        "react-dom": "^18 || ^19 || ^19.0.0-rc"
+      },
+      "source": "https://registry.npmjs.org/cmdk/1.1.1",
+      "purpose": "Consumed shadcn Command primitive for searchable selection controls, added 1 December 2026",
+      "peer_optional": {},
+      "engines": {},
+      "integrity": "sha512-Vsv7kFaXm+ptHDMZ7izaRsP70GgrW9NBNGswt9OZaVBLlE0SNpDq8eu/VGXyF9r7M0azK3Wy7OlYXsuyYLFzHg==",
+      "dependencies": {
+        "@radix-ui/react-id": "^1.1.0",
+        "@radix-ui/react-dialog": "^1.1.6",
+        "@radix-ui/react-primitive": "^2.0.2",
+        "@radix-ui/react-compose-refs": "^1.1.1"
+      },
+      "license": "MIT",
+      "repository": {
+        "url": "git+https://github.com/pacocoursey/cmdk.git",
+        "type": "git",
+        "directory": "cmdk"
+      },
+      "role": "ui",
+      "selection": "exact consumed pin; installed and type/lint/build/browser tested 1 December 2026"
     }
   },
   "transitive_peer_evidence": {

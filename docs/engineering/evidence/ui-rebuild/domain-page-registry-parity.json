@@ -1,0 +1,15 @@
+{
+  "pages": 220,
+  "contexts": 7,
+  "navigationGroups": 16,
+  "metadata": "identical",
+  "generatedMatches": "identical",
+  "sidebarOrderWithinEachGroup": "identical",
+  "activeOwners": "identical",
+  "crossGroupEnumerationChanged": true,
+  "date": "2026-12-02",
+  "baseline_ref": "refs/checkpoints/ui-expansion-36-2026-12-02",
+  "before_sha256": "3f815da8e5ad40690362379331b3836d1f8e9a3444701432dead8b3f21922458",
+  "after_sha256": "ee8a6207ec035fa64af0c323eef9a84c0462882a2a9428ce2d239d94622a2b17",
+  "scope": "One-time local metadata extraction proof; declaration enumeration is grouped by domain; URLs, fields, generated matching, actual per-group sidebar order and nearest active owner retained. No database/API integration or hosting."
+}

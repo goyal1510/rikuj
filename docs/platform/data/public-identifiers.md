@@ -2,6 +2,17 @@
 
 Status: finalised design baseline on 30 November 2026 under Jayant's request to research and finalise the business-prefix pattern. No generator, database objects or migrations have been implemented. This supersedes the earlier suggestion of a random public ID plus a separately generated readable Rikuj reference for every record.
 
+## Current UI Presentation — 2 December 2026
+
+Jayant changed the display direction: public IDs remain stable lookup/URL/API references, but are not the default heading, first table column, badge or repeated label for every entry. This overrides earlier wording that implied every public ID should be prominent in ordinary staff UI. The identifier format, allocation, database columns and scope checks are unchanged.
+
+- Use the domain's meaningful name/description and relevant patient/date context as the primary link and detail heading. Labels need not be unique; their links still address exact scoped records by public ID.
+- Keep technical Reference columns optional and hidden by default, with explicit page/user visibility choices and reset behaviour. Search can still find the exact public reference.
+- Offer a compact Reference action on details for copying/looking up the reference; do not repeatedly print it in the content.
+- Preserve actual source-issued registration, invoice, receipt, accession, authorisation and operator references where they are useful working facts. Do not silently equate those with a generated Rikuj reference.
+- Versions, event dates, source attribution and correction meaning remain visible; raw association/event IDs are not useful headings. Related links use meaningful source labels and version context while retaining exact reference targets.
+- Never hide an identifier by deleting it, replacing route identity with a non-unique name, changing source records or weakening access boundaries. This is a presentation change only.
+
 ## Selected format
 
 ```text

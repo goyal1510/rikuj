@@ -15,6 +15,19 @@ async function fixture(contents: Record<string, string>) {
 }
 const manifest = (name: string, dependencies = {}, exports = {}) => JSON.stringify({ name, dependencies, exports });
 
+it('ignores generated production output while still auditing authored source', async () => {
+  const root = await fixture({
+    'apps/care/web/package.json': manifest('@rikuj/care-web'),
+    'apps/care/web/.next-build/server/chunk.js': 'const name = "runtime"; import(name);',
+    'apps/care/web/src/page.ts': 'const name = "authored"; import(name);',
+  });
+  try {
+    const { errors } = await auditWorkspace(root);
+    expect(errors.some((e: string) => e.includes('src/page.ts') && e.includes('non-literal dynamic'))).toBe(true);
+    expect(errors.some((e: string) => e.includes('.next-build'))).toBe(false);
+  } finally { await rm(root, { recursive: true }); }
+});
+
 it('rejects private subpaths and cross-package relative bypasses', async () => {
   const root = await fixture({
     'apps/care/web/package.json': manifest('@rikuj/care-web', { '@rikuj/shared': 'workspace:*' }),

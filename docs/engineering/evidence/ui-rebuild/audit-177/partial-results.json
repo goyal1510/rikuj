@@ -1,0 +1,31 @@
+{
+  "B01": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b01-health.txt",
+    "details": "Owned server Ready; GET /login HTTP 200. UI sign-in is separately checked in B02."
+  },
+  "B02": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b02-witness.md",
+    "image": "autoqa-evidence/b02-after.jpg",
+    "details": "Fresh sign-out/default entry; Anjali North/Jaipur/Riverbend; doctor Finance absent; Anjali/North restored. No real authentication."
+  },
+  "B03": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b03-witness.md",
+    "image": "autoqa-evidence/b03-after.jpg",
+    "details": "Service list opens actual General Consultation, meaningful local source code and explicit empty history; no mutation."
+  },
+  "B04": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b04-witness.md",
+    "image": "autoqa-evidence/b04-original-after.jpg",
+    "details": "Current draft v2 and original supplied v1 remain distinct; dated General Consultation session keeps actual Asha/Reena booking links. Read-only audit."
+  },
+  "B05": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b05-witness.md",
+    "image": "autoqa-evidence/b05-after.jpg",
+    "details": "Created Arpita Sen SVR-PAT-00000037; unknown birth/age retained, related contact purpose explicit; language correction preserved registration v1 and attributable v2."
+  }
+}

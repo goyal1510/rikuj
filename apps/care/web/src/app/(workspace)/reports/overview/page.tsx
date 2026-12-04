@@ -1,7 +1,20 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("management.overview");
-export const metadata = { title: page.title + " | Rikuj" };
-export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+import { pageRegistry } from "../../../../config/navigation";
+import { ManagementOverview } from "../../../../features/reports/management-overview";
+import type { ReportRangeQuery } from "../../../../features/reports/report-range-query";
+export const metadata = {
+  title: pageRegistry.browserTitle("management.overview"),
+};
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<ReportRangeQuery>;
+}) {
+  const query = await searchParams;
+  const initialRange = { from: query.from, through: query.through };
+  return (
+    <ManagementOverview
+      key={JSON.stringify(initialRange)}
+      initialRange={initialRange}
+    />
+  );
 }

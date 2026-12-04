@@ -10,8 +10,8 @@
         ".env*"
       ],
       "outputs": [
-        ".next/**",
-        "!.next/cache/**",
+        ".next-build/**",
+        "!.next-build/cache/**",
         "dist/**"
       ]
     },

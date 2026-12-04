@@ -1,5 +1,51 @@
 # Navigation and page catalogue
 
+## Current Page And Shell Foundation Contract
+
+Status: requirements recorded on 1 December 2026; implementation incomplete. This section supersedes historical “future/unselected” implementation wording below for the current staff app. Jayant requires central page metadata, reusable styled compositions and the shared resizable/collapsible sidebar behaviour seen in his personal reference repository. Existing `apps/care/web/src/config/navigation.ts` is a partial runtime registry, not proof that this contract is implemented. Product copy stays minimal; the metadata below does not imply that every property is visible on screen.
+
+**Core implementation checkpoint:** shared registry/shell exports now exist; the app mounts only its blank root and a development-only shell example. See [implemented ownership and limits](../architecture/repository-structure.md#implemented-registry-and-shell-contracts). The complete table below remains the target contract, not a claim that action renderers, query state, saved views or full navigation are finished.
+
+### One Page Registry, Several Consumers
+
+| Configuration | Required meaning and consumers |
+| --- | --- |
+| Stable identity | Typed page key; authored Title Case title; browser-title policy. Sidebar, search, header and links derive from this identity rather than separately hardcoded strings |
+| Routes | Static/dynamic pattern and typed, encoded path builders; validated route parameters; exact static routes take precedence over parameter routes. No substring-based active matching |
+| Hierarchy | Parent page, breadcrumb labels, navigation group, explicit order and semantic icon key. Detail/edit pages belong in the hierarchy without automatically appearing in the sidebar |
+| Presentation | Standalone/workspace layout; dashboard, list, detail or form composition; bounded content width/density variants; title placement. Explanatory subtitles are absent by default |
+| Availability | Actual delivery state and enabled module requirements, separate from authorisation and user preferences. Coming Soon is honest unfinished-page content, not an enabled command |
+| Display access | Typed capability references for page/action visibility; compound requirements have explicit all/any meaning. Server-side resource/scope/field checks remain independent and authoritative |
+| Actions | Stable action key, label, icon, permitted placement and capability/confirmation requirements. Callbacks and domain command execution live in the feature, not in a serialised registry |
+| View state | References to typed filter, sort, pagination and saved-view contracts; URL defaults and preference namespace/version. Validate query input, constrain page sizes and define which state resets on organisation/clinic change |
+| Record context | Feature-owned safe record label and breadcrumb resolver; loading/not-found/forbidden/error boundaries. Do not load patient data or privileged clients inside static metadata |
+
+Keep declarative definitions independent of React feature imports and server-only code. Route files compose their own feature; a central registry must not eagerly import every screen. Typed page keys/builders replace repeated URL strings. Do not infer access from a visible navigation item or a hidden button.
+
+Code owns route identity, component variants and security capability contracts. Database-backed status/reason labels, approved semantic chip colours, enabled services and permitted user/page preferences can feed those contracts later. Do not accept arbitrary CSS, executable rules or permission grants from presentation configuration. The earlier field/action mappings remain the owners of what each page may read or change.
+
+### Shared Sidebar Behaviour
+
+Reference source inspected: `jayantgoyal`'s `packages/web/ui/src/components/sidebar-context.tsx`, `sidebar.tsx`, `application-shell.tsx`, `lib/sidebar-preferences.ts` and Studio's `app-sidebar.tsx`. These demonstrate a provider, frame slots, width preferences, drag rail, collapse state and footer account composition. This is source inspection, not a runtime or accessibility certification of that repository.
+
+| Behaviour | Rikuj contract and acceptance condition |
+| --- | --- |
+| Shared frame | Brand, organisation/clinic context, scrollable navigation and footer account slots; common shell owns dimensions/scroll behaviour. Apps provide permitted items and context values |
+| Desktop state | Expanded and icon-rail states; collapse preserves last expanded width. Nested groups retain their own state, with active ancestors exposed when navigating |
+| Resize | Drag using pointer events with cancellation/cleanup; bounded width relative to the shell, not assumed viewport origin. Propose 216px default, 200–360px expanded range and 48px icon rail for initial comparison; these numbers require visual verification, not blind adoption of the reference's 256/200–480px values |
+| Keyboard | Labelled toggle and focusable resize control; keyboard width adjustment/reset with announced bounds/current size. Enter/Space toggles must not be described as keyboard resizing. The inspected reference rail supports toggle keys, not arrow-key width adjustment |
+| Persistence | Versioned, validated/clamped browser preference for width and desktop expansion. Safe initial state without hydration mismatch; malformed preferences fall back. Later account synchronisation needs a separate contract; never store access rights or patient data in these preferences |
+| Mobile web | Independent Sheet open state, close on navigation, Escape/focus return and no desktop drag rail. Desktop preference must not force mobile open |
+| Nested navigation | Stable keys, accessible expansion controls, semantic current-page indication, usable collapsed tooltips/flyouts. Recalculate visibility from current scope without losing the user's route silently |
+| Footer and overlays | Account stays bottom-left with no repeated role line; menu stays inside viewport and adapts to sidebar width. No top-right avatar or deferred Notes/Files/Assistance pane |
+| Scope changes | Clear stale record selections, searches and overlays; re-evaluate available destinations and define a safe fallback for an unavailable current page. Navigation filtering never replaces server authorisation |
+
+### Foundation Completeness Beyond Navigation
+
+The page registry alone does not solve styling or operation. Required shared contracts also cover design tokens and fonts; real icon dimensions after CSS; header/content title hierarchy; actions and disabled/loading states; form labels/validation/dirty navigation; tables with sorting, visibility and pagination; date-only versus timed values; accessible overlays and focus; scoped DTO adapters for fixtures and later APIs; error/retry/not-found states; and browser evidence at fixed scope/viewport. Build these compositions when the active flow consumes them, rather than scaffolding every possible platform component now.
+
+Ownership and the ordered repair gates are in [repository boundaries](../architecture/repository-structure.md#shared-page-and-shell-implementation-boundary). The [visual specification](first-flow-ui-specification.md#visual-specification-before-further-implementation) owns appearance; it is not replaced by the metadata registry. The [active checklist](../product/implementation-checklist.md#foundation-repair-before-more-pages) owns execution status.
+
 > Imported research and proposed design, organised on 30 November 2026. Original observation dates, source limits and unresolved choices remain applicable. Historical next-step instructions below are context, not the active work queue; use the [implementation checklist](../product/implementation-checklist.md). No implementation or regulatory certification is implied.
 
 <a id="detailed-application-comparison-and-page-catalogue"></a>
@@ -247,3 +293,8 @@ These group-level pointers connect the catalogue to existing research; they do n
 5. **Then physical database/API design:** final common columns/identifiers, domain schemas, tenancy/access, types/constraints/history, file ownership, transactions/indexes/cache/resource budget and migration/recovery process. No table creation is authorised by this catalogue.
 
 **Completion judgement:** detailed application comparison, configured-sidebar proposals, page-level destination catalogue and seven paper walks are prepared for review. They replace the earlier unexpanded orders1–2 outline, but do not claim tested usability, approved routes/policies, complete specialty requirements or completed development. The subsequently authorised [page/action mapping](page-action-contracts.md#page-actions-records-and-proposed-authority) now supplies the proposed record/function/decision/disclosure contract; selected policy and true field gaps still need refinement before physical setup. All37AI hypotheses remain U/untested; no interviews, ERD/table proliferation, migrations, implementation, hosting or live integration.
+
+
+### Runtime Breadcrumb Ownership — 4 December 2026
+
+Within staff-web, the shared page-presentation provider places workspace breadcrumbs in the application header independently of whether the page heading belongs in content or the shell. Nested nonrecord pages use central page metadata; record pages use their scoped saved name and section. PageHeader callers can retain their declarative breadcrumb prop without rendering a second content breadcrumb. Ordinary list/form h1 placement and record action portals remain separate contracts. [Witnessed header regression checks](../engineering/evidence/ui-rebuild/README.md#shared-workspace-breadcrumb-placement--expansion-116-4-december-2026).

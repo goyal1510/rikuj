@@ -1,0 +1,73 @@
+import type { PageDefinition } from "@rikuj/ui/page-registry";
+export const applicationPages = {
+  "app.home": {
+    title: "Rikuj",
+    path: "/",
+    layout: "standalone",
+    pattern: "blank",
+    availability: "enabled",
+  },
+  "personal.help": {
+    title: "Help And Support",
+    path: "/help",
+    layout: "workspace",
+    pattern: "detail",
+    availability: "enabled",
+    module: "personal",
+    access: { allOf: [] },
+  },
+  "personal.preferences": {
+    title: "My Preferences",
+    path: "/preferences",
+    layout: "workspace",
+    pattern: "form",
+    availability: "enabled",
+    module: "personal",
+    access: { allOf: [] },
+  },
+  "personal.inbox": {
+    title: "Notifications",
+    path: "/notifications",
+    layout: "workspace",
+    pattern: "list",
+    availability: "enabled",
+    module: "personal",
+    access: { allOf: ["care.communications.notifications.search"] },
+  },
+  "start.day": {
+    title: "My Day",
+    path: "/my-day",
+    layout: "workspace",
+    pattern: "dashboard",
+    availability: "enabled",
+    navigation: {
+      group: "start",
+      order: 0,
+      icon: "calendar",
+    },
+    access: {
+      allOf: ["care.work.items.search"],
+    },
+    content: {
+      width: "wide",
+      density: "comfortable",
+    },
+  },
+  "start.work": {
+    title: "My Work",
+    path: "/my-work",
+    layout: "workspace",
+    pattern: "list",
+    availability: "enabled",
+    navigation: { group: "start", order: 1, icon: "operations" },
+    access: { allOf: ["care.work.items.search"] },
+  },
+  "foundation.shell": {
+    title: "Shell Foundation",
+    path: "/dev/shell",
+    layout: "workspace",
+    pattern: "reference",
+    availability: "development",
+    content: { width: "standard", density: "comfortable" },
+  },
+} as const satisfies Readonly<Record<string, PageDefinition>>;

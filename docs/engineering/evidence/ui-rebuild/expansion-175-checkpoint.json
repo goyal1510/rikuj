@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-04",
+  "ref": "refs/checkpoints/ui-expansion-175-verified-2026-12-04",
+  "commit": "5729d01794e269b75c03e6982052df85140e52b9",
+  "scope": "Local nonignored recovery snapshot only; actual branch/index unchanged; no push; continued UI goal unfinished. Receipt saved after snapshot.",
+  "checks": {
+    "unit": "652 passed / 123 files, four workers",
+    "build": "passed",
+    "typecheck": "passed",
+    "type_contracts": "passed",
+    "lint": "passed",
+    "boundaries": "7 workspaces / 1626 modules",
+    "catalogue": "30 pins",
+    "docs_errors": [],
+    "protected_database_files": "unchanged from goal baseline"
+  },
+  "original_overlap_ref": "refs/checkpoints/ui-expansion-175-2026-12-04",
+  "original_overlap_commit": "93dfa09d146af98d7ca6826b2ba753ea87c4adb2",
+  "overlap_paths": [
+    "apps/care/web/src/config/navigation.ts",
+    "apps/care/web/src/features/workspace/page-search.tsx",
+    "tests/unit/workspace-context.test.ts"
+  ],
+  "correction": "Original snapshot overlapped next-increment edits in these three files. Verified snapshot restores their prior checked versions; working files, original snapshot, actual branch and index preserved."
+}

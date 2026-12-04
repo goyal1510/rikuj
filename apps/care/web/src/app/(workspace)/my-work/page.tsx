@@ -1,7 +1,6 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("start.work");
-export const metadata = { title: page.title + " | Rikuj" };
-export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+import { pageRegistry } from "../../../config/navigation";
+import { MyWork } from "../../../features/start/my-work";
+export const metadata = { title: pageRegistry.browserTitle("start.work") };
+export default async function Page() {
+  return <MyWork />;
 }

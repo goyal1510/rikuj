@@ -1,0 +1,2142 @@
+{
+  "date": "2026-12-03",
+  "app": "apps/care/web",
+  "next_version": "16.4.6",
+  "node_version": "26.13.1",
+  "measurement": "macOS vmmap physical footprint plus proc_pid_rusage v2; not RSS",
+  "before": {
+    "pid": 5298,
+    "age": "about 4h50m",
+    "physical_footprint": "10.4G",
+    "peak": "11.1G",
+    "generated_cache_disk_kib": 10848544
+  },
+  "oversized_cache_restart": {
+    "physical_footprint_initial": "10.6G",
+    "peak": "17.5G",
+    "physical_footprint_after_eviction": "2.5G",
+    "note": "Startup diagnostic, not a completed workload. First harness attempt stopped on a Python round-variable naming error; corrected before the verified trials."
+  },
+  "selected_development_config": {
+    "turbopackFileSystemCacheForDev": true,
+    "turbopackMemoryEviction": "full",
+    "turbopackGc": {
+      "rootTtlMs": 60000
+    }
+  },
+  "phase_contract_checked": {
+    "development_distDir": ".next/dev",
+    "production_distDir": ".next-build",
+    "production_eviction": "auto",
+    "production_gc": null
+  },
+  "recovery": "Stopped only the identified care-web server pairs. Moved aside the oversized generated Turbopack cache, then removed that isolated cache after warm-restart verification. Application sources, browser-local records, production output and unrelated processes preserved.",
+  "summary": {
+    "measured_route_requests": 220,
+    "all_requests_200": true,
+    "forced_layout_comment_edits": 9,
+    "exact_layout_restorations": 3,
+    "total_trial_seconds": 310.41,
+    "soak_seconds": 279.68,
+    "warm_last_physical_footprint": "927.2M",
+    "warm_last_peak": "927.3M",
+    "post_warm_idle_observation": {
+      "physical_footprint": "360.3M",
+      "peak": "1.0G"
+    }
+  },
+  "trials": {
+    "cold": {
+      "pid": 91280,
+      "bundler": "turbopack",
+      "config": {
+        "eviction": "full",
+        "gc": {
+          "rootTtlMs": 60000
+        },
+        "filesystem_cache": true
+      },
+      "method": "Serial HTTP route requests; vmmap physical footprint includes compressed/swapped memory. App UI verified separately. Three temporary layout-comment edits force rebuilds; original bytes restored.",
+      "samples": [
+        {
+          "label": "restarted_initial",
+          "elapsed_s": 0.52,
+          "physical_footprint": "355.6M",
+          "peak_footprint": "876.8M",
+          "physical_bytes": 372906976,
+          "disk_bytes_written": 137830400,
+          "disk_bytes_read": 101421056
+        },
+        {
+          "label": "round_1_routes_5",
+          "elapsed_s": 2.34,
+          "physical_footprint": "594.2M",
+          "peak_footprint": "876.8M",
+          "physical_bytes": 623059400,
+          "disk_bytes_written": 138027008,
+          "disk_bytes_read": 110182400
+        },
+        {
+          "label": "round_1_routes_10",
+          "elapsed_s": 3.62,
+          "physical_footprint": "714.9M",
+          "peak_footprint": "876.8M",
+          "physical_bytes": 749609992,
+          "disk_bytes_written": 138280960,
+          "disk_bytes_read": 114270208
+        },
+        {
+          "label": "round_1_routes_15",
+          "elapsed_s": 4.95,
+          "physical_footprint": "839.0M",
+          "peak_footprint": "876.8M",
+          "physical_bytes": 879748728,
+          "disk_bytes_written": 141340672,
+          "disk_bytes_read": 122646528
+        },
+        {
+          "label": "round_1_routes_20",
+          "elapsed_s": 6.24,
+          "physical_footprint": "998.1M",
+          "peak_footprint": "998.1M",
+          "physical_bytes": 1046555696,
+          "disk_bytes_written": 142876672,
+          "disk_bytes_read": 130002944
+        },
+        {
+          "label": "round_1_end",
+          "elapsed_s": 6.76,
+          "physical_footprint": "998.1M",
+          "peak_footprint": "998.1M",
+          "physical_bytes": 1046555696,
+          "disk_bytes_written": 142876672,
+          "disk_bytes_read": 130002944
+        },
+        {
+          "label": "round_2_routes_5",
+          "elapsed_s": 7.52,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1069494976,
+          "disk_bytes_written": 143290368,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_2_routes_10",
+          "elapsed_s": 8.16,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1073640272,
+          "disk_bytes_written": 143290368,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_2_routes_15",
+          "elapsed_s": 8.81,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1082750712,
+          "disk_bytes_written": 143290368,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_2_routes_20",
+          "elapsed_s": 9.46,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1089272072,
+          "disk_bytes_written": 143290368,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_2_end",
+          "elapsed_s": 9.98,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1089272072,
+          "disk_bytes_written": 143290368,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_3_routes_5",
+          "elapsed_s": 10.71,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1093139152,
+          "disk_bytes_written": 143704064,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_3_routes_10",
+          "elapsed_s": 11.32,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1093663488,
+          "disk_bytes_written": 143704064,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_3_routes_15",
+          "elapsed_s": 11.92,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1094662984,
+          "disk_bytes_written": 143704064,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_3_routes_20",
+          "elapsed_s": 12.54,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1099676944,
+          "disk_bytes_written": 143704064,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_3_end",
+          "elapsed_s": 13.07,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1099676944,
+          "disk_bytes_written": 143704064,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_4_routes_5",
+          "elapsed_s": 13.83,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1112081096,
+          "disk_bytes_written": 144117760,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_4_routes_10",
+          "elapsed_s": 14.44,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1116800216,
+          "disk_bytes_written": 144117760,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_4_routes_15",
+          "elapsed_s": 15.05,
+          "physical_footprint": "1.0G",
+          "peak_footprint": "1.0G",
+          "physical_bytes": 1123551024,
+          "disk_bytes_written": 144117760,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_4_routes_20",
+          "elapsed_s": 15.66,
+          "physical_footprint": "1.1G",
+          "peak_footprint": "1.1G",
+          "physical_bytes": 1132317328,
+          "disk_bytes_written": 144117760,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "round_4_end",
+          "elapsed_s": 16.19,
+          "physical_footprint": "1.1G",
+          "peak_footprint": "1.1G",
+          "physical_bytes": 1132317328,
+          "disk_bytes_written": 144117760,
+          "disk_bytes_read": 130621440
+        },
+        {
+          "label": "restored_layout_final_request",
+          "elapsed_s": 16.75,
+          "physical_footprint": "1.1G",
+          "peak_footprint": "1.1G",
+          "physical_bytes": 1139363120,
+          "disk_bytes_written": 144527360,
+          "disk_bytes_read": 130621440
+        }
+      ],
+      "requests": [
+        {
+          "round": 1,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.276,
+          "bytes": 18645
+        },
+        {
+          "round": 1,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.189,
+          "bytes": 19036
+        },
+        {
+          "round": 1,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.276,
+          "bytes": 19516
+        },
+        {
+          "round": 1,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.253,
+          "bytes": 20161
+        },
+        {
+          "round": 1,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.157,
+          "bytes": 19026
+        },
+        {
+          "round": 1,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.139,
+          "bytes": 18674
+        },
+        {
+          "round": 1,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.136,
+          "bytes": 19526
+        },
+        {
+          "round": 1,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.161,
+          "bytes": 19677
+        },
+        {
+          "round": 1,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.162,
+          "bytes": 19749
+        },
+        {
+          "round": 1,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.156,
+          "bytes": 19725
+        },
+        {
+          "round": 1,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.143,
+          "bytes": 20314
+        },
+        {
+          "round": 1,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.153,
+          "bytes": 19609
+        },
+        {
+          "round": 1,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.162,
+          "bytes": 19660
+        },
+        {
+          "round": 1,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.175,
+          "bytes": 19608
+        },
+        {
+          "round": 1,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.167,
+          "bytes": 19640
+        },
+        {
+          "round": 1,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.146,
+          "bytes": 19608
+        },
+        {
+          "round": 1,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.141,
+          "bytes": 19612
+        },
+        {
+          "round": 1,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.164,
+          "bytes": 18990
+        },
+        {
+          "round": 1,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.133,
+          "bytes": 19361
+        },
+        {
+          "round": 1,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.185,
+          "bytes": 19685
+        },
+        {
+          "round": 2,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.021,
+          "bytes": 18645
+        },
+        {
+          "round": 2,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.094,
+          "bytes": 19036
+        },
+        {
+          "round": 2,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.035,
+          "bytes": 19516
+        },
+        {
+          "round": 2,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.03,
+          "bytes": 20161
+        },
+        {
+          "round": 2,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.026,
+          "bytes": 19026
+        },
+        {
+          "round": 2,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.023,
+          "bytes": 18674
+        },
+        {
+          "round": 2,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.022,
+          "bytes": 19526
+        },
+        {
+          "round": 2,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.022,
+          "bytes": 19677
+        },
+        {
+          "round": 2,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.025,
+          "bytes": 19749
+        },
+        {
+          "round": 2,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.024,
+          "bytes": 19725
+        },
+        {
+          "round": 2,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.025,
+          "bytes": 20314
+        },
+        {
+          "round": 2,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.023,
+          "bytes": 19609
+        },
+        {
+          "round": 2,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.027,
+          "bytes": 19660
+        },
+        {
+          "round": 2,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.023,
+          "bytes": 19608
+        },
+        {
+          "round": 2,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.023,
+          "bytes": 19640
+        },
+        {
+          "round": 2,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.024,
+          "bytes": 19608
+        },
+        {
+          "round": 2,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.024,
+          "bytes": 19612
+        },
+        {
+          "round": 2,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.025,
+          "bytes": 18990
+        },
+        {
+          "round": 2,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.022,
+          "bytes": 19361
+        },
+        {
+          "round": 2,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.022,
+          "bytes": 19685
+        },
+        {
+          "round": 3,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.058,
+          "bytes": 18645
+        },
+        {
+          "round": 3,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.047,
+          "bytes": 19036
+        },
+        {
+          "round": 3,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 19516
+        },
+        {
+          "round": 3,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.02,
+          "bytes": 20161
+        },
+        {
+          "round": 3,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.021,
+          "bytes": 19026
+        },
+        {
+          "round": 3,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 18674
+        },
+        {
+          "round": 3,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19526
+        },
+        {
+          "round": 3,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 19677
+        },
+        {
+          "round": 3,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19749
+        },
+        {
+          "round": 3,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19725
+        },
+        {
+          "round": 3,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 20314
+        },
+        {
+          "round": 3,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 19609
+        },
+        {
+          "round": 3,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19660
+        },
+        {
+          "round": 3,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19608
+        },
+        {
+          "round": 3,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19640
+        },
+        {
+          "round": 3,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.02,
+          "bytes": 19608
+        },
+        {
+          "round": 3,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19612
+        },
+        {
+          "round": 3,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 18990
+        },
+        {
+          "round": 3,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19361
+        },
+        {
+          "round": 3,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19685
+        },
+        {
+          "round": 4,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 18645
+        },
+        {
+          "round": 4,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.046,
+          "bytes": 19036
+        },
+        {
+          "round": 4,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.038,
+          "bytes": 19516
+        },
+        {
+          "round": 4,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.02,
+          "bytes": 20161
+        },
+        {
+          "round": 4,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.021,
+          "bytes": 19026
+        },
+        {
+          "round": 4,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 18674
+        },
+        {
+          "round": 4,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19526
+        },
+        {
+          "round": 4,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 19677
+        },
+        {
+          "round": 4,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19749
+        },
+        {
+          "round": 4,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19725
+        },
+        {
+          "round": 4,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 20314
+        },
+        {
+          "round": 4,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19609
+        },
+        {
+          "round": 4,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19660
+        },
+        {
+          "round": 4,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19608
+        },
+        {
+          "round": 4,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19640
+        },
+        {
+          "round": 4,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19608
+        },
+        {
+          "round": 4,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19612
+        },
+        {
+          "round": 4,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 18990
+        },
+        {
+          "round": 4,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19361
+        },
+        {
+          "round": 4,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19685
+        }
+      ],
+      "started": 1796313346.4721029,
+      "layout_sha256_before": "a54e35e19247ebcd6602b11c95dc8da5d8d78e28858a36e61def784a70fc3762",
+      "layout_sha256_after": "a54e35e19247ebcd6602b11c95dc8da5d8d78e28858a36e61def784a70fc3762",
+      "layout_bytes_restored": true,
+      "finished": 1796313363.2190561
+    },
+    "soak": {
+      "pid": 91280,
+      "bundler": "turbopack",
+      "config": {
+        "eviction": "full",
+        "gc": {
+          "rootTtlMs": 60000
+        },
+        "filesystem_cache": true
+      },
+      "method": "Serial HTTP route requests; vmmap physical footprint includes compressed/swapped memory. App UI verified separately. Three temporary layout-comment edits force rebuilds; original bytes restored.",
+      "samples": [
+        {
+          "label": "restarted_initial",
+          "elapsed_s": 0.53,
+          "physical_footprint": "541.8M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 568093768,
+          "disk_bytes_written": 1085181952,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_1_requests_complete",
+          "elapsed_s": 1.78,
+          "physical_footprint": "776.2M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 813892560,
+          "disk_bytes_written": 1085595648,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_1_idle_30s",
+          "elapsed_s": 32.34,
+          "physical_footprint": "770.3M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 807699408,
+          "disk_bytes_written": 1085595648,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_1_idle_60s",
+          "elapsed_s": 62.9,
+          "physical_footprint": "770.3M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 807699408,
+          "disk_bytes_written": 1085595648,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_1_idle_90s",
+          "elapsed_s": 93.46,
+          "physical_footprint": "770.3M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 807732176,
+          "disk_bytes_written": 1085595648,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_2_requests_complete",
+          "elapsed_s": 94.53,
+          "physical_footprint": "797.5M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 836242544,
+          "disk_bytes_written": 1086009344,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_2_idle_30s",
+          "elapsed_s": 125.1,
+          "physical_footprint": "793.7M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 832212080,
+          "disk_bytes_written": 1086009344,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_2_idle_60s",
+          "elapsed_s": 155.65,
+          "physical_footprint": "732.4M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 767948656,
+          "disk_bytes_written": 1086009344,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_2_idle_90s",
+          "elapsed_s": 186.21,
+          "physical_footprint": "732.4M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 767948656,
+          "disk_bytes_written": 1086009344,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_3_requests_complete",
+          "elapsed_s": 187.29,
+          "physical_footprint": "794.8M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 828657928,
+          "disk_bytes_written": 1086423040,
+          "disk_bytes_read": 131125248
+        },
+        {
+          "label": "wave_3_idle_30s",
+          "elapsed_s": 217.92,
+          "physical_footprint": "735.2M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 770950192,
+          "disk_bytes_written": 1130618880,
+          "disk_bytes_read": 132591616
+        },
+        {
+          "label": "wave_3_idle_60s",
+          "elapsed_s": 248.5,
+          "physical_footprint": "618.3M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 648299376,
+          "disk_bytes_written": 1245921280,
+          "disk_bytes_read": 133140480
+        },
+        {
+          "label": "wave_3_idle_90s",
+          "elapsed_s": 279.09,
+          "physical_footprint": "738.7M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 774604232,
+          "disk_bytes_written": 1246003200,
+          "disk_bytes_read": 133689344
+        },
+        {
+          "label": "soak_final",
+          "elapsed_s": 279.68,
+          "physical_footprint": "776.4M",
+          "peak_footprint": "2.0G",
+          "physical_bytes": 814090536,
+          "disk_bytes_written": 1246412800,
+          "disk_bytes_read": 133689344
+        }
+      ],
+      "requests": [
+        {
+          "wave": 1,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.135
+        },
+        {
+          "wave": 1,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.028
+        },
+        {
+          "wave": 1,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.03
+        },
+        {
+          "wave": 1,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.044
+        },
+        {
+          "wave": 1,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.03
+        },
+        {
+          "wave": 1,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.033
+        },
+        {
+          "wave": 1,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.028
+        },
+        {
+          "wave": 1,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.029
+        },
+        {
+          "wave": 1,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.026
+        },
+        {
+          "wave": 1,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.027
+        },
+        {
+          "wave": 1,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.026
+        },
+        {
+          "wave": 1,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.026
+        },
+        {
+          "wave": 1,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.027
+        },
+        {
+          "wave": 1,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.033
+        },
+        {
+          "wave": 1,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.025
+        },
+        {
+          "wave": 1,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.025
+        },
+        {
+          "wave": 1,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.024
+        },
+        {
+          "wave": 1,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.025
+        },
+        {
+          "wave": 1,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.023
+        },
+        {
+          "wave": 1,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.028
+        },
+        {
+          "wave": 2,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.014
+        },
+        {
+          "wave": 2,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.033
+        },
+        {
+          "wave": 2,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 2,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.158
+        },
+        {
+          "wave": 2,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.019
+        },
+        {
+          "wave": 2,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.019
+        },
+        {
+          "wave": 2,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.019
+        },
+        {
+          "wave": 2,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 2,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 2,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.02
+        },
+        {
+          "wave": 2,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 2,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.018
+        },
+        {
+          "wave": 2,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 2,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.016
+        },
+        {
+          "wave": 2,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.02
+        },
+        {
+          "wave": 2,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.016
+        },
+        {
+          "wave": 2,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.016
+        },
+        {
+          "wave": 2,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 2,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 2,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 3,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.022
+        },
+        {
+          "wave": 3,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.041
+        },
+        {
+          "wave": 3,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.061
+        },
+        {
+          "wave": 3,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.035
+        },
+        {
+          "wave": 3,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.021
+        },
+        {
+          "wave": 3,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.02
+        },
+        {
+          "wave": 3,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.02
+        },
+        {
+          "wave": 3,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.02
+        },
+        {
+          "wave": 3,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.021
+        },
+        {
+          "wave": 3,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.018
+        },
+        {
+          "wave": 3,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.023
+        },
+        {
+          "wave": 3,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.023
+        },
+        {
+          "wave": 3,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.021
+        },
+        {
+          "wave": 3,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.019
+        },
+        {
+          "wave": 3,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.019
+        },
+        {
+          "wave": 3,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 3,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.019
+        },
+        {
+          "wave": 3,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 3,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.017
+        },
+        {
+          "wave": 3,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.016
+        }
+      ],
+      "started": 1796313398.5991418,
+      "layout_sha256_before": "a54e35e19247ebcd6602b11c95dc8da5d8d78e28858a36e61def784a70fc3762",
+      "layout_sha256_after": "a54e35e19247ebcd6602b11c95dc8da5d8d78e28858a36e61def784a70fc3762",
+      "layout_bytes_restored": true,
+      "finished": 1796313678.278822
+    },
+    "warm": {
+      "pid": 91955,
+      "bundler": "turbopack",
+      "config": {
+        "eviction": "full",
+        "gc": {
+          "rootTtlMs": 60000
+        },
+        "filesystem_cache": true
+      },
+      "method": "Serial HTTP route requests; vmmap physical footprint includes compressed/swapped memory. App UI verified separately. Three temporary layout-comment edits force rebuilds; original bytes restored.",
+      "samples": [
+        {
+          "label": "restarted_initial",
+          "elapsed_s": 0.5,
+          "physical_footprint": "608.7M",
+          "peak_footprint": "609.1M",
+          "physical_bytes": 638312424,
+          "disk_bytes_written": 1650688,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_1_routes_5",
+          "elapsed_s": 1.38,
+          "physical_footprint": "670.5M",
+          "peak_footprint": "670.6M",
+          "physical_bytes": 703095216,
+          "disk_bytes_written": 1863680,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_1_routes_10",
+          "elapsed_s": 2.01,
+          "physical_footprint": "711.2M",
+          "peak_footprint": "711.2M",
+          "physical_bytes": 745726912,
+          "disk_bytes_written": 2125824,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_1_routes_15",
+          "elapsed_s": 2.67,
+          "physical_footprint": "768.6M",
+          "peak_footprint": "768.6M",
+          "physical_bytes": 805908128,
+          "disk_bytes_written": 2437120,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_1_routes_20",
+          "elapsed_s": 3.34,
+          "physical_footprint": "800.3M",
+          "peak_footprint": "800.4M",
+          "physical_bytes": 839184800,
+          "disk_bytes_written": 2797568,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_1_end",
+          "elapsed_s": 3.94,
+          "physical_footprint": "800.3M",
+          "peak_footprint": "800.4M",
+          "physical_bytes": 839184800,
+          "disk_bytes_written": 2797568,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_2_routes_5",
+          "elapsed_s": 4.82,
+          "physical_footprint": "833.3M",
+          "peak_footprint": "833.3M",
+          "physical_bytes": 873757008,
+          "disk_bytes_written": 3211264,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_2_routes_10",
+          "elapsed_s": 5.44,
+          "physical_footprint": "839.8M",
+          "peak_footprint": "839.8M",
+          "physical_bytes": 880606048,
+          "disk_bytes_written": 3211264,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_2_routes_15",
+          "elapsed_s": 6.04,
+          "physical_footprint": "848.7M",
+          "peak_footprint": "848.7M",
+          "physical_bytes": 889962368,
+          "disk_bytes_written": 3211264,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_2_routes_20",
+          "elapsed_s": 6.66,
+          "physical_footprint": "855.3M",
+          "peak_footprint": "855.3M",
+          "physical_bytes": 896795096,
+          "disk_bytes_written": 3211264,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_2_end",
+          "elapsed_s": 7.18,
+          "physical_footprint": "855.3M",
+          "peak_footprint": "855.3M",
+          "physical_bytes": 896795096,
+          "disk_bytes_written": 3211264,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_3_routes_5",
+          "elapsed_s": 7.9,
+          "physical_footprint": "869.0M",
+          "peak_footprint": "869.0M",
+          "physical_bytes": 911247128,
+          "disk_bytes_written": 3624960,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_3_routes_10",
+          "elapsed_s": 8.53,
+          "physical_footprint": "876.8M",
+          "peak_footprint": "876.8M",
+          "physical_bytes": 919407200,
+          "disk_bytes_written": 3624960,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_3_routes_15",
+          "elapsed_s": 9.13,
+          "physical_footprint": "882.5M",
+          "peak_footprint": "882.5M",
+          "physical_bytes": 925404248,
+          "disk_bytes_written": 3624960,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_3_routes_20",
+          "elapsed_s": 9.75,
+          "physical_footprint": "888.0M",
+          "peak_footprint": "888.0M",
+          "physical_bytes": 931122792,
+          "disk_bytes_written": 3624960,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_3_end",
+          "elapsed_s": 10.29,
+          "physical_footprint": "888.0M",
+          "peak_footprint": "888.0M",
+          "physical_bytes": 931122792,
+          "disk_bytes_written": 3624960,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_4_routes_5",
+          "elapsed_s": 11.03,
+          "physical_footprint": "900.7M",
+          "peak_footprint": "900.8M",
+          "physical_bytes": 944493456,
+          "disk_bytes_written": 4038656,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_4_routes_10",
+          "elapsed_s": 11.66,
+          "physical_footprint": "905.4M",
+          "peak_footprint": "905.5M",
+          "physical_bytes": 949392824,
+          "disk_bytes_written": 4038656,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_4_routes_15",
+          "elapsed_s": 12.27,
+          "physical_footprint": "910.7M",
+          "peak_footprint": "910.7M",
+          "physical_bytes": 954931096,
+          "disk_bytes_written": 4038656,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_4_routes_20",
+          "elapsed_s": 12.88,
+          "physical_footprint": "916.1M",
+          "peak_footprint": "916.1M",
+          "physical_bytes": 960567720,
+          "disk_bytes_written": 4038656,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "round_4_end",
+          "elapsed_s": 13.42,
+          "physical_footprint": "916.1M",
+          "peak_footprint": "916.1M",
+          "physical_bytes": 960567720,
+          "disk_bytes_written": 4038656,
+          "disk_bytes_read": 4804608
+        },
+        {
+          "label": "restored_layout_final_request",
+          "elapsed_s": 13.98,
+          "physical_footprint": "927.2M",
+          "peak_footprint": "927.3M",
+          "physical_bytes": 972234040,
+          "disk_bytes_written": 4448256,
+          "disk_bytes_read": 4804608
+        }
+      ],
+      "requests": [
+        {
+          "round": 1,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.034,
+          "bytes": 18645
+        },
+        {
+          "round": 1,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.028,
+          "bytes": 19036
+        },
+        {
+          "round": 1,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.14,
+          "bytes": 19516
+        },
+        {
+          "round": 1,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.14,
+          "bytes": 20161
+        },
+        {
+          "round": 1,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.035,
+          "bytes": 19026
+        },
+        {
+          "round": 1,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.023,
+          "bytes": 18674
+        },
+        {
+          "round": 1,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.024,
+          "bytes": 19526
+        },
+        {
+          "round": 1,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.024,
+          "bytes": 19677
+        },
+        {
+          "round": 1,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.026,
+          "bytes": 19749
+        },
+        {
+          "round": 1,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.023,
+          "bytes": 19725
+        },
+        {
+          "round": 1,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.026,
+          "bytes": 20314
+        },
+        {
+          "round": 1,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.025,
+          "bytes": 19609
+        },
+        {
+          "round": 1,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.037,
+          "bytes": 19660
+        },
+        {
+          "round": 1,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.027,
+          "bytes": 19608
+        },
+        {
+          "round": 1,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.03,
+          "bytes": 19640
+        },
+        {
+          "round": 1,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.024,
+          "bytes": 19608
+        },
+        {
+          "round": 1,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.027,
+          "bytes": 19612
+        },
+        {
+          "round": 1,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.029,
+          "bytes": 18990
+        },
+        {
+          "round": 1,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.026,
+          "bytes": 19361
+        },
+        {
+          "round": 1,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.031,
+          "bytes": 19685
+        },
+        {
+          "round": 2,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 18645
+        },
+        {
+          "round": 2,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.228,
+          "bytes": 19036
+        },
+        {
+          "round": 2,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.022,
+          "bytes": 19516
+        },
+        {
+          "round": 2,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.025,
+          "bytes": 20161
+        },
+        {
+          "round": 2,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.021,
+          "bytes": 19026
+        },
+        {
+          "round": 2,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 18674
+        },
+        {
+          "round": 2,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19526
+        },
+        {
+          "round": 2,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19677
+        },
+        {
+          "round": 2,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19749
+        },
+        {
+          "round": 2,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19725
+        },
+        {
+          "round": 2,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.02,
+          "bytes": 20314
+        },
+        {
+          "round": 2,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19609
+        },
+        {
+          "round": 2,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19660
+        },
+        {
+          "round": 2,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19608
+        },
+        {
+          "round": 2,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19640
+        },
+        {
+          "round": 2,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19608
+        },
+        {
+          "round": 2,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19612
+        },
+        {
+          "round": 2,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 18990
+        },
+        {
+          "round": 2,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 19361
+        },
+        {
+          "round": 2,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19685
+        },
+        {
+          "round": 3,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 18645
+        },
+        {
+          "round": 3,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.039,
+          "bytes": 19036
+        },
+        {
+          "round": 3,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.044,
+          "bytes": 19516
+        },
+        {
+          "round": 3,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.022,
+          "bytes": 20161
+        },
+        {
+          "round": 3,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19026
+        },
+        {
+          "round": 3,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 18674
+        },
+        {
+          "round": 3,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19526
+        },
+        {
+          "round": 3,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19677
+        },
+        {
+          "round": 3,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19749
+        },
+        {
+          "round": 3,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19725
+        },
+        {
+          "round": 3,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 20314
+        },
+        {
+          "round": 3,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19609
+        },
+        {
+          "round": 3,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19660
+        },
+        {
+          "round": 3,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19608
+        },
+        {
+          "round": 3,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19640
+        },
+        {
+          "round": 3,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19608
+        },
+        {
+          "round": 3,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19612
+        },
+        {
+          "round": 3,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 18990
+        },
+        {
+          "round": 3,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19361
+        },
+        {
+          "round": 3,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19685
+        },
+        {
+          "round": 4,
+          "path": "/my-day",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 18645
+        },
+        {
+          "round": 4,
+          "path": "/patients",
+          "status": 200,
+          "duration_s": 0.037,
+          "bytes": 19036
+        },
+        {
+          "round": 4,
+          "path": "/patients/SVR-PAT-00000027",
+          "status": 200,
+          "duration_s": 0.046,
+          "bytes": 19516
+        },
+        {
+          "round": 4,
+          "path": "/patients/SVR-PAT-00000027/documents",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 20161
+        },
+        {
+          "round": 4,
+          "path": "/appointments",
+          "status": 200,
+          "duration_s": 0.019,
+          "bytes": 19026
+        },
+        {
+          "round": 4,
+          "path": "/arrivals",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 18674
+        },
+        {
+          "round": 4,
+          "path": "/clinical/consultations",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19526
+        },
+        {
+          "round": 4,
+          "path": "/clinical/plans",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19677
+        },
+        {
+          "round": 4,
+          "path": "/clinical/performed-work",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 19749
+        },
+        {
+          "round": 4,
+          "path": "/clinical/prescriptions",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19725
+        },
+        {
+          "round": 4,
+          "path": "/diagnostics/laboratory/requests",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 20314
+        },
+        {
+          "round": 4,
+          "path": "/billing/bills",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19609
+        },
+        {
+          "round": 4,
+          "path": "/accounts/receivables",
+          "status": 200,
+          "duration_s": 0.018,
+          "bytes": 19660
+        },
+        {
+          "round": 4,
+          "path": "/people/staff",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19608
+        },
+        {
+          "round": 4,
+          "path": "/support/equipment",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19640
+        },
+        {
+          "round": 4,
+          "path": "/care/blood-centre",
+          "status": 200,
+          "duration_s": 0.016,
+          "bytes": 19608
+        },
+        {
+          "round": 4,
+          "path": "/care/death-mortuary",
+          "status": 200,
+          "duration_s": 0.017,
+          "bytes": 19612
+        },
+        {
+          "round": 4,
+          "path": "/reports",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 18990
+        },
+        {
+          "round": 4,
+          "path": "/administration/facility",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19361
+        },
+        {
+          "round": 4,
+          "path": "/home-services/requests",
+          "status": 200,
+          "duration_s": 0.015,
+          "bytes": 19685
+        }
+      ],
+      "started": 1796313739.040258,
+      "layout_sha256_before": "a54e35e19247ebcd6602b11c95dc8da5d8d78e28858a36e61def784a70fc3762",
+      "layout_sha256_after": "a54e35e19247ebcd6602b11c95dc8da5d8d78e28858a36e61def784a70fc3762",
+      "layout_bytes_restored": true,
+      "finished": 1796313753.024042
+    }
+  },
+  "script_hashes": {
+    "verify.py": "844636bdece73fc22140e9234c36df1705977f7f51a81fe9c158e3c8b4a1ef98",
+    "soak.py": "af79eaa87bd61ac30a74850b7f67a563da1d73f757970456a24a593128af97b1"
+  },
+  "config_sha256": "3e4964e12c1f47832d79ce1535a3ef0f8bec96aaa0760f6b8702c0990b80096b",
+  "limits": [
+    "Old aged-process baseline is not a matched controlled comparison.",
+    "This bounded workload does not prove that a multi-hour leak cannot recur.",
+    "No V8 heap/Rust allocator root-cause proof, 4h45m rerun or storage-wear attribution.",
+    "No Webpack trial needed after the selected mitigation passed; no claim of comparative bundler performance.",
+    "HTTP compile/load trials do not prove every browser workflow; patient and retained blood-history UI were checked separately.",
+    "No database/API/hosting, real clinical/financial/civil action, permission change or other automation touched."
+  ],
+  "final_restart_after_sequential_production_checks": {
+    "app": "apps/care/web",
+    "port": 3191,
+    "pid": 93072,
+    "physical_footprint": "273.2M",
+    "peak_physical_footprint": "883.5M",
+    "method": "macOS vmmap physical footprint, not RSS"
+  },
+  "final_browser_check": {
+    "patient_page": true,
+    "patient_document_navigation": true,
+    "console_errors": [],
+    "note": "Fresh verification tab reopened the original app URL after the temporary dev stop left its previous verification tab on a connection-error page. No browser policy or network permission changed."
+  }
+}

@@ -1,7 +1,6 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("hospital.wards");
-export const metadata = { title: page.title + " | Rikuj" };
+import { HospitalBedBoard } from "../../../../features/hospital/bed-board";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = { title: pageRegistry.browserTitle("hospital.wards") };
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <HospitalBedBoard />;
 }

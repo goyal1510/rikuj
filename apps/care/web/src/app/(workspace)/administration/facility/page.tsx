@@ -1,7 +1,6 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("admin.facility");
-export const metadata = { title: page.title + " | Rikuj" };
+import { FacilitySetup } from "../../../../features/setup/facility-setup";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = { title: pageRegistry.browserTitle("admin.facility") };
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <FacilitySetup />;
 }

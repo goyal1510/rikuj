@@ -2,6 +2,10 @@
 
 Updated 1 December 2026. The first runnable workspace now exists. Initial staff app: `apps/care/web`; public contracts and civil-date values are consumed from real workspace packages. This is a **foundation**, not a patient application: the first database adapter and structural tables exist, while login/Auth/business commands, positive access policies and operational UI remain unimplemented. Application hosting/pilot stays deferred.
 
+## Current Local UI — 2 December 2026
+
+The activeUI-first goal now has the new sidebar, shared table/form/work-card patterns and connected fictional clinic and bounded hospital journeys. It does not use the existing database adapter. Fake account entry is presentation only; browser-local data must never contain real records. See [UI proof and current limits](evidence/ui-rebuild/README.md#autonomous-local-ui-goal--2-december-2026), [coverage/integration overlay](../applications/web-design-coverage.md#local-runtime-and-integration-readiness--2-december-2026) and the [single checklist](../product/implementation-checklist.md). Earlier foundation statements below describe their dated checkpoints, not today's local UI coverage.
+
 ## Toolchain and commands
 
 Activate Node **26.13.1** (`.node-version` / `.nvmrc`) and pnpm **12.23.0** (root `packageManager`). Global machine defaults were not replaced. On this workstation the verified project-specific tools are under the user's `.cache/rikuj-toolchain/`; they are not tracked or required as absolute repository paths. Strict engines/peers and explicit Vite peer apply; do not bypass them with force.
@@ -15,7 +19,7 @@ pnpm --filter @rikuj/care-web dev
 
 `pnpm check` runs package boundaries, typecheck, lint, the current unit suite, documentation and execution-contract metadata checks. CI configuration performs these plus build; GitHub CI has not been executed by this session. Source contracts/values are directly transpiled by their actual consumer; they do not declare fake build scripts.
 
-The root page currently states that patient records/sign-in are not enabled. `/api/health` is public liveness only and returns no database/configuration details with `Cache-Control: no-store`. A successful build or health response proves neither authentication nor database readiness.
+Historical first-foundation root stated that patient records/sign-in were not enabled; the current root routes to the local work surface, with fake account entry when needed. `/api/health` is public liveness only and returns no database/configuration details with `Cache-Control: no-store`. A successful build or health response proves neither authentication nor database readiness.
 
 ## Local database preflight
 
@@ -120,3 +124,37 @@ Read-only reference inspected: personal `jayantgoyal` Studio sidebar passes its 
 Browser checks passed expanded/collapsed sidebar, Escape focus return, mobile navigation-sheet menu, sign-out and subsequent direct primary-clinic login; final browser error log was empty. Type/lint/boundary/build and 26 unit tests pass; regression cases now cover assigned primary, temporary switching, sign-out and invalid pairs. User-editable defaults are deferred.
 
 Sidebar account correction: removed the repeated role line and adapted the reference width to Rikuj’s narrower sidebar. The reference’s 240px minimum was inappropriate here. Menu now uses trigger width without that minimum and stays within sidebar bounds; opening from the collapsed desktop rail first expands the sidebar. Browser measured menu x8–207 / width199 inside sidebar x0–215, and verified containment after opening from collapsed mode. Final browser error log empty; type/lint/build passed. [Corrected screenshot](evidence/shell/sidebar-user-menu-fitted.jpg). No role/permission data was deleted; only its redundant menu display was removed.
+
+### Minimal copy and deferred right-side utilities — 1 December 2026
+
+Jayant removed Notes, Files and Assistance from the current shell and deferred that surface. Its invocation, scratchpad state and app imports are removed; the shared unused primitive remains available for a later explicit design decision. Main content now uses the freed width. My Day omits its redundant date/clinic subtitle, duplicate status text below patient IDs, extra Today’s tasks heading and implementation-only row-menu label. Placeholder routes show only the page heading and Coming soon; optional context selection omits its explanatory subtitle. Main headings, essential labels, states and errors remain accessible.
+
+[Actual simplified My Day](evidence/shell/my-day-no-utilities.jpg). Browser verified no utility controls on desktop/narrow, no horizontal overflow at 390px, minimal My Work placeholder and working sidebar account menu. Browser console errors empty. Type/lint, 26 existing tests and build pass. No database changes or deployment. This later user direction overrides right-side panels and subtitles in the older generated images.
+
+### Shared visual foundation — 1 December 2026
+
+Pinned Inter Variable4.1 is locally loaded through Next font; font file/license/hash/provenance are in `apps/care/web/public/fonts`. Family tokens belong to shared UI styles; root app owns loading. Shared `@rikuj/ui/icon` sets16px/1.75px physical strokes with10px/1.25px timeline markers; semantic symbols live in `config/icons.ts`. Central navigation titles now use Title Case; shared header owns the only workspace H1. Repeated placeholder/body headings are removed. Current source/built comparison and all limits: [visual report](../../design-qa.md).
+
+`features/shell/workspace-search.tsx` searches only the visible page catalogue using shared Input/Card. Results are bounded to8, support click/Enter/Arrow keys/Escape, show no matches, and reset on organisation/clinic switch. No patient data search, new API, real permissions or hosted writes. Browser verified scope omission, keyboard focus, narrow overflow and one H1 on normal/nested routes.27 tests, type/lint/boundaries/build passed. Temporary font-comparison public files were removed; proof screenshots retained.
+
+## UI Rebuild U0/U1 — 1 December 2026
+
+[Current inventory, recovery receipt and browser/technical proof](evidence/ui-rebuild/README.md). U0 complete; U1 in progress. Development output `.next/dev` is now separate from production `.next-build`; Turbo caches only the latter. `/dev/ui` is a local-only component reference and returns 404 from the production build. The actual app remains incomplete; no database changes, dependency additions or push occurred.
+
+## App UI Reset — 1 December 2026
+
+The later explicit removal request supersedes the running component-reference preview above. [Reset scope/recovery/browser proof](evidence/ui-rebuild/README.md#user-authorised-app-ui-reset). Current `/` is blank; old login/workspace/dev-reference routes are absent. Shared primitives/accepted controls and all backend/database work remain.
+
+## Core Registry And Shell — 1 December 2026
+
+[Implemented contracts and proof](evidence/ui-rebuild/README.md#registry-and-shared-shell-foundation). Root remains blank; `/dev/shell` is a local-only minimal assembly and production404. Shared exports own metadata/paths, shell slots, page header/layout and mobile focus restoration.25unit tests plus compile-time route cases pass. Full sidebar behaviour is still pending; no login or business pages restored.
+
+## Development Memory Controls — 3 December 2026
+
+Long UI sessions use the pinned Next.js 16.4.6 compiler. `apps/care/web/next.config.ts` keeps development output in `.next` (normalised by Next to `.next/dev`) and production output in `.next-build`. Development now explicitly enables the filesystem cache, full memory eviction after persisted snapshots, and garbage collection with a 60-second TTL for unanchored compiler roots. This does not expire application records, local browser data or active routes. The settings are phase-specific; production configuration is unchanged.
+
+The installed package's configuration schema, normalisation and bundled documentation are the version-specific evidence. The current online [eviction reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackMemoryEviction) and [GC reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackGc) describe the controls; their newer-version defaults must not replace the pinned package's observed defaults. In 16.4.6, eviction defaults to `auto` and GC is off unless configured.
+
+Run `pnpm dev:memory` on macOS (optionally `pnpm dev:memory --port 3191`) to inspect the current checkout's listening care-web process using `vmmap`. This is read-only and refuses a listener belonging to another checkout. Compare physical footprint and its peak; a small RSS reading can hide gigabytes of compressed/swapped memory. Keep production builds sequential and outside active dev rebuild verification. Restart only the identified Rikuj process when necessary; never use a blanket Node process kill. If a cache must be moved aside, stop that server first and target only its generated `.next/dev/cache/turbopack` directory, preserving source edits, `.next-build`, browser records and other projects.
+
+Measurements, workload, cache recovery and limits are recorded in the existing [UI execution evidence](evidence/ui-rebuild/README.md). No long-session leak elimination is inferred from a short local test.

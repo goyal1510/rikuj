@@ -1,5 +1,7 @@
 # Monorepo, database and platform execution plan
 
+**Current sequencing override, 1 December 2026:** the [UI rebuild execution plan](ui-rebuild-execution-plan.md) governs current presentation work. Preserve the existing workspace/database and build the shared foundation plus connected local journeys using fake adapters before real backend integration. Earlier database-before-UI sequencing and starting-state snapshots below are historical platform-planning context. This chapter does not authorise a reset or supersede the current checklist.
+
 Status: **execution plan prepared 1 December 2026; P2/P3 execution now in progress**. Owner: Codex for engineering and witnessed proof; Jayant for product direction, unavailable material policy and external-action authorisation. The original request created the plan only. Later standing authorisation started implementation; the active checklist and DEC-025 record actual progress. Application hosting/pilot remains deferred.
 
 The [implementation checklist](implementation-checklist.md) remains the single task-status queue. This chapter expands active P2–P7 tasks with paths, order and proof; P8 is retained as a deferred reference only. Update the queue rather than creating a competing tracker. Earlier design checkpoints stay historical. No completion percentage or date estimate is inferred from 438 tables or image counts.
@@ -236,7 +238,7 @@ Routine reversible local implementation choices proceed within the future author
 
 ## 9. Immediate execution entry point
 
-When implementation is authorised, start **P2.1**, then consumed package boundaries and **P3.1 local environment preflight**. Establish the whole local database graph/protections before P4/P5 application expansion. Do not wait for another broad research cycle or every remaining image. Corrected images gate their corresponding pages, and hosted apply/hosting remain separate explicit actions. This plan itself has completed only documentation work.
+The active next action is **U0** in the [UI rebuild plan](ui-rebuild-execution-plan.md): inventory exact replacement paths, preserve recoverability and establish a reproducible baseline. Follow the [single checklist](implementation-checklist.md#foundation-repair-before-more-pages). Resume the backend packages below only at the relevant U7 slice gate; historical P2/P3 starting instructions are not current commands.
 
 ## Sources and recheck triggers
 

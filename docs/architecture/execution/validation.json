@@ -3,11 +3,11 @@
   "date": "2026-12-01",
   "workstreams": 50,
   "domain_operations": 355,
-  "queries": 107,
+  "queries": 109,
   "crosscutting_audience_operations": 25,
   "physical_record_writers": 438,
   "typed_input_profiles": 438,
-  "selected_package_pins": 54,
+  "selected_package_pins": 55,
   "negative_cases_rejected": 6,
   "errors": [],
   "limits": "Static ownership/field/transport/security-shape/pin-evidence checks only. No HTTP/DB/file/broker/scanner/runtime sessions, semver solver/install/build/advisory/licence/transitive-lockfile or browser verification."

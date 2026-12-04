@@ -1,7 +1,8 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("schedule.calendar");
-export const metadata = { title: page.title + " | Rikuj" };
+import { AppointmentList } from "../../../features/scheduling/appointment-list";
+import { pageRegistry } from "../../../config/navigation";
+export const metadata = {
+  title: pageRegistry.browserTitle("schedule.calendar"),
+};
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <AppointmentList />;
 }

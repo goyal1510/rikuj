@@ -1,7 +1,4 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("pharmacy.work");
-export const metadata = { title: page.title + " | Rikuj" };
-export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
-}
+import {DispensingWork} from "../../../../features/pharmacy/dispensing-work";
+import {pageRegistry} from "../../../../config/navigation";
+export const metadata={title:pageRegistry.browserTitle("pharmacy.work")};
+export default function Page(){return <DispensingWork/>;}

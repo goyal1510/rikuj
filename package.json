@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "turbo run dev",
+    "dev:memory": "python3 scripts/dev/report-memory.py",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
@@ -15,7 +16,7 @@
     "boundaries:check": "node scripts/quality/check-boundaries.mjs",
     "docs:check": "python3 scripts/docs/check_docs.py",
     "contracts:check": "python3 scripts/docs/check_execution_contracts.py --self-test && python3 scripts/docs/check_manual_flow_contracts.py --self-test",
-    "check": "pnpm catalog:check && pnpm boundaries:check && pnpm typecheck && pnpm lint && pnpm test:unit && pnpm docs:check && pnpm contracts:check && pnpm db:structure:check && pnpm db:migrations:files-check && pnpm db:generate --check",
+    "check": "pnpm catalog:check && pnpm boundaries:check && pnpm typecheck && pnpm lint && pnpm test:types && pnpm test:unit && pnpm docs:check && pnpm contracts:check && pnpm db:structure:check && pnpm db:migrations:files-check && pnpm db:generate --check",
     "catalog:check": "python3 scripts/quality/check-catalog.py",
     "db:inspect-local": "node --conditions=react-server scripts/db/inspect-local.mjs",
     "db:structure:check": "python3 scripts/db/render-structure.py --check",
@@ -28,7 +29,8 @@
     "db:migrations:check-hosted": "node --conditions=react-server scripts/db/migrate-hosted.mjs --check",
     "db:migrations:apply-hosted": "node --conditions=react-server scripts/db/migrate-hosted.mjs --apply",
     "db:verify-common-local": "node --conditions=react-server scripts/db/verify-common-guards.mjs",
-    "format:ui": "prettier --write \"apps/care/web/src/config/**/*.ts\" \"apps/care/web/src/features/**/*.{ts,tsx}\" \"apps/care/web/src/app/**/*.tsx\" \"apps/care/web/src/app/login/page.tsx\" \"apps/care/web/src/app/page.tsx\" \"apps/care/web/src/app/globals.css\" \"packages/web/ui/src/components/utility-panel.tsx\" \"tests/unit/navigation.test.ts\""
+    "format:ui": "prettier --write \"apps/care/web/src/**/*.{ts,tsx,css}\" \"packages/web/ui/src/components/**/*.{ts,tsx}\"",
+    "test:types": "tsc --noEmit -p tests/typecheck/tsconfig.json"
   },
   "devDependencies": {
     "@types/node": "catalog:",

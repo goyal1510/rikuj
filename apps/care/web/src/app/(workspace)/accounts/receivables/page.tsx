@@ -1,7 +1,8 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("finance.receivables");
-export const metadata = { title: page.title + " | Rikuj" };
+import { ReceivablesPage } from "../../../../features/finance/source-balance-pages";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = {
+  title: pageRegistry.browserTitle("finance.receivables"),
+};
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <ReceivablesPage />;
 }

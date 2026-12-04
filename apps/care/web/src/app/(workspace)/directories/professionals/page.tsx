@@ -1,7 +1,8 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("directory.doctors");
-export const metadata = { title: page.title + " | Rikuj" };
+import { DirectoryList } from "../../../../features/directories/directory-list";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = {
+  title: pageRegistry.browserTitle("directory.professionals"),
+};
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <DirectoryList kind="professionals" />;
 }

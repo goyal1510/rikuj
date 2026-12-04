@@ -4,6 +4,170 @@ Status: selected UI structure, reconciled manual contracts and saved-image/state
 
 This specifies the normal and exception paths behind the liked warm manual-first design. It does not certify every generated pixel, publish state options, grant clinical authority or claim runtime API proof. The nine manual design gaps are now reconciled in the [canonical manual contract](../architecture/execution/manual-flow-contract.md); optional AI G09 remains deferred. The [exact binding snapshot](first-flow-ui-bindings.json) records current API and physical-source hashes; [known gaps](#contract-gaps-before-build) explicitly separate existing contracts from proposed additions.
 
+
+## Visual Specification Before Further Implementation
+
+Status: **documentation-first correction, 1 December 2026**. Jayant requested that fonts, text, icons, layout and the remaining visual differences be documented before further UI work. This section is the single visual contract for the current staff shell and first flow. No new UI implementation is performed by documenting it. Earlier visual-pass claims are superseded where this audit identifies unresolved differences. Owner: Codex for measurement, decisions proposed with evidence and verification; Jayant for product direction. Do not ask Jayant to rediscover mismatches one at a time.
+
+### Latest Shared Control Refinement — Short Badges And Searchable Rectangular Pickers
+
+Jayant's 1 December refinement supersedes the first U1 component reference: use concise status labels such as **Document Needed**, not a sentence wrapped into an oversized badge. Detailed reasons belong in adjacent record detail, not inside the badge. Status labels remain single-line and bounded; overflow retains its accessible full text. Selection and removable filter controls are rectangular with the existing modest corner radius, matching the clinic selector; do not use pill-shaped controls for those interactions. Read-only status badges can retain their compact badge shape.
+
+View Options must offer search plus actual selection, including keyboard operation, checked state, disabled options and a no-results state. The shared composition uses the consumed shadcn Command/Popover primitives; single-selection clinic pickers reuse it, while View Options demonstrates multiple selections. Normal action-only menus do not automatically become searchable lists. These are local reference interactions, not a completed table or a production saved-view API.
+
+### Latest My Day Corrections — Content Heading, Tasks, Borders And Bell
+
+Jayant explicitly requires the content-level **My Day** heading and **Today’s Tasks**, alongside the compact header title. This supersedes the earlier decision to place the only visible heading in the header: header text is a navigation label; the content heading is the single semantic H1. Keep Title Case. Show the date once in the content heading row and the current time once in the timeline marker; no second live clock/date subtitle. Add a top-bar Notifications bell beside search, while retaining the user menu in the sidebar. It opens an honest empty local notification menu; no unread dot or invented live notification feed.
+
+Control borders must be compared against the source rather than inheriting an overall disabled opacity that washes out their edges. Use a separate control-border token for outlined interactive surfaces, preserving subtle layout dividers. Disabled prototype actions stay nonfunctional and retain an explicit muted text treatment, without making their borders disappear. Do not reintroduce Notes/Files/Assistance or explanatory subtitles.
+
+### Current Foundation Status
+
+The later2Decemberlocal UI goal now implements shared shell/sidebar/page/table/form/work-card patterns and bounded clinic/hospital journeys, with [runtime evidence](../engineering/evidence/ui-rebuild/README.md#autonomous-local-ui-goal--2-december-2026). [Full catalogue and integration mapping](web-design-coverage.md#local-runtime-and-integration-readiness--2-december-2026) distinguishes actual local controls from unfinished pages. Real Auth/API/database access, final visual fidelity and complete platform/domain safety remain open. Earlier paused/blocked and proposed typography/icon paragraphs are dated history; the [single checklist](../product/implementation-checklist.md) owns current execution.
+
+### Historical Implementation Checkpoint — Shared Visual Foundation
+
+Following Jayant’s explicit instruction to execute, the first shared correction is implemented locally. [Current visual report](../../design-qa.md), [source-left/built-right](../engineering/evidence/shell/shared-shell-comparison.png), [font proof](../engineering/evidence/shell/font-comparison.jpg). Inter Variable4.1 is selected/self-hosted, not identified as the original raster font. Central metadata uses Title Case; shared header holds one H1/search; shared UiIcon owns physical size/stroke; app icons have one semantic map; sidebar and login use the source-backed entry wordmark. Existing login composition is retained, now using the shared face/heading casing. No right utilities, subtitles, repeated role line or editable-default controls were restored.
+
+VIS01–VIS06 have bounded local evidence. VIS07 covers keyboard, current scope and390px overflow, not comprehensive zoom/language/accessibility certification. VIS08 technical checks pass independently of visual proof. Earlier Open rows below are the pre-implementation plan, not a second current queue. Exact original typeface remains unknown. Patient Directory is still Coming Soon.
+
+### Source precedence and evidence
+
+1. Latest explicit user changes below override older pixels.
+2. [Refined entry/setup board](assets/web-design/entry-and-setup-refined.png) owns login composition; it supersedes the login panels in remaining-01 and remaining-02. The centred login was accepted in chat; do not replace it with a split marketing layout.
+3. [Patient-access board](assets/web-design/patient-access.png) owns My Day/header/sidebar visual direction and the next patient screens. Other existing boards own their respective pages.
+4. [Current source/built comparison](../engineering/evidence/shell/header-before-comparison.png) is the captured **before** state, not proof of a match. Original My Day panel: crop x29/y51, 792×378 from 1672×941. Comparison normalises it to 1280×611 and adds 109px white bottom canvas; implementation is 1280×720. Do not mistake that added canvas or removed utility column for a spacing defect.
+5. [Current full-width built screen](../engineering/evidence/shell/my-day-no-utilities.jpg) records the later removed-utilities state. It is an implementation screenshot, not a finalised design image.
+
+Reference state should use the same organisation, clinic, records, selection and display date where meaningful. Current fixture defaults to Jaipur Clinic while the source depicts Jaipur Hospital; counts and available modules will differ unless scope is deliberately aligned. Do not equate a source drawing with clinical/access/financial policy.
+
+### Confirmed user changes to preserve
+
+| Area | Current decision |
+| --- | --- |
+| Login | Retain accepted centred layout; keep fake credentials behind it for now, with no demo/test/preview labels in normal UI |
+| Primary context | Login directly to assigned primary organisation/clinic; sidebar switches remain temporary; editable-default controls are deferred |
+| User control | Bottom-left sidebar footer; no top-right avatar; no repeated Doctor/role line; menu fits sidebar bounds |
+| Right utilities | Notes, Files and Assistance are deferred and must not render |
+| Copy | No unnecessary subtitles, implementation commentary, repeated headings or repeated row-state text; preserve necessary labels, record identity, errors and meaningful states |
+| Header | Include the current page title and the search control shown in the finalised design |
+| Capitalisation | First letter of every word in page/navigation headings is capitalised: My Day, My Work, Patient Directory, Results To Review; preserve established acronyms such as ICD, CPT and AI |
+| Delivery | Web UI and fake data first; no real Auth claims, hosted changes or new migrations from this visual work |
+
+### Audit findings: not yet resolved
+
+| ID | Severity / surface | Actual implementation | Required correction / proof |
+| --- | --- | --- | --- |
+| VF01 | P1 — header layout | Shared header is nearly empty: no search control or current page title | Reconcile central title/breadcrumb owner and search layout with the source. Show the title once in the intended hierarchy; do not introduce another repeated large heading. Verify My Day and a nested page |
+| VF02 | P1 — typography identity | Shared stylesheet explicitly uses Arial, sans-serif; no approved font asset or font metadata from the images | Compare a limited font proof against the source, choose and record one explicit family/asset/version, then apply it centrally. Do not call a guessed font the original generated font |
+| VF03 | P2 — type scale/weight | App CSS has many overlapping rem/px declarations, weights 500/600/650/700 and late selector overrides; physical output varies by component | Consolidate the proposed role scale below; one owner for each size/weight/line-height. Verify actual computed values and wrapping, not just source declarations |
+| VF04 | P2 — icons | Lucide is installed, but icon symbol, CSS size, component defaults and perceived stroke are not governed by one role map | Use one icon family, a finite symbol map and explicit optical sizes/strokes; compare every visible shell icon and hidden account/menu controls |
+| VF05 | P2 — brand asset/scale | Shell still uses the older small My Day wordmark crop while login uses the sharper entry-board crop | Establish one source-backed brand asset and display dimensions. Never replace the leaf with a handmade SVG/shape or stretch a low-resolution crop |
+| VF06 | P2 — heading case | Central metadata still contains My day, My work, Patient directory and other sentence-case titles | Apply Title Case at the metadata owner, including document title/sidebar/header and navigation-related action references. Do not transform patient names or arbitrary clinical content |
+| VF07 | P2 — vertical rhythm | Current full-width page deliberately removes subtitles/utility pane, but spacing has accumulated corrective overrides rather than a single reconciled layout | Re-measure header/content/summary/timeline after applying the user's overrides; remove obsolete CSS rather than stacking another patch |
+| VF08 | P2 — verification honesty | Prior reports marked scoped visual passes while obvious shell differences remained | Current visual result is blocked until the matrix below is witnessed. Build/unit/link checks do not prove design fidelity |
+
+### Typography specification: proposed, not yet applied
+
+The generated boards contain rasterised text, not embedded font metadata. **Exact source font family is unknown.** Current Arial is an implementation fact, not an accepted design choice. First candidate: Inter, because it is designed for screen UI and offers explicit weight control; this is a proposal to compare, not a claim that the images use Inter. If its glyphs/widths do not match sufficiently, compare one alternative before committing a font choice. Do not cycle through unrelated typefaces or keep OS-dependent font selection implicit.
+
+Official evidence: [Inter project](https://rsms.me/work/inter/), [web/variable font distribution](https://rsms.me/inter/download/) and [licence/source](https://github.com/rsms/inter). No font is installed by this document. Production font delivery should use a pinned, licensed local asset or the selected framework's managed font build path; no runtime third-party font fetch merely to render healthcare screens.
+
+| Text role | Proposed size / line-height | Weight | Use / limit |
+| --- | --- | --- | --- |
+| Shared header page title | 16 / 24px | 600 | Current page title, once; source header is compact |
+| Standalone entry heading | 28 / 34px | 700 | Preserve accepted Welcome Back composition; capitalisation update is separate from changing its layout |
+| Section heading, when needed | 16 / 24px | 600 | Only adds genuine structure; no decorative subtitles |
+| Sidebar group / main navigation | 14 / 20px | 600 | Active state changes colour/surface, not arbitrary font family/size |
+| Nested navigation | 14 / 20px | 500 | Same baseline and horizontal rhythm |
+| Patient/primary row name | 16 / 22px | 600 | Do not mechanically Title Case person data |
+| Body / form label / controls | 14 / 20px | 400 / 500 / 500 | Explicit role, not inherited by accident |
+| Record reference / chip / supporting value | 12 / 18px minimum | 400 / 500 | No tiny 10px status labels; retain full accessible value when truncated |
+| Summary number | 28 / 34px | 700 | Optional tabular figures; not a new metrics definition |
+| Monetary/count columns | 14 / 20px | 400–600 by role | Tabular figures for alignment, never for patient names |
+
+Use a small shared role scale, preferably rem equivalents with text zoom intact. Avoid using 650 with a static font that has no corresponding face and relying on synthesized weight. Test real glyph strings: My Day, Patient Directory, Welcome Back, RVP-PAT-00000041, 10:30 AM, ₹1,250.00, and long person/facility names. Explicitly verify required Indian-language fallback before claiming language coverage; Latin Inter coverage alone does not establish it.
+
+Proposed ownership: family/font loading at the app root with shared semantic font tokens in `packages/web/ui`; page composition consumes those roles. No page-local font-family declarations, duplicated font downloads or per-page letter-spacing guesses. Do not create empty abstraction packages.
+
+### Icon specification: proposed, not yet applied
+
+Use **Lucide React**, already selected in the consumed dependency catalogue, for standard UI icons. This does not prove the generated images used Lucide. The original bitmap includes imperfect/inconsistent symbols; match the intended shape, density and optical weight without hand tracing it. [Official React properties](https://lucide.dev/guide/react/getting-started) document default size 24 and strokeWidth 2; [stroke behaviour](https://lucide.dev/guide/react/basics/stroke-width) explains relative scaling. A CSS-shrunk 24-unit icon is not necessarily a 2px rendered stroke.
+
+| Role | Proposed physical size | Proposed stroke | Rule |
+| --- | --- | --- | --- |
+| Sidebar group, search, form/toolbar icon | 16px | 1.75px | Align optically to 20px text line; standardise rendered stroke |
+| Chevron / nested disclosure | 14px | 1.75px | Same family and baseline; 90° rotation for expanded state |
+| Alert / selection emphasis | 20px | 1.75px | Semantic use, not decorative scaling |
+| Icon-only control | 16px icon; at least 32px button | 1.75px | Visible focus and accessible label; narrow targets should remain usable |
+| Brand leaf / wordmark | Source asset, not Lucide | Not applicable | Do not approximate branding with icons or CSS |
+
+When implemented, pass explicit size/stroke semantics consistently, including `absoluteStrokeWidth` where a fixed rendered stroke is chosen. Do not set an icon's size prop to one value and override it through arbitrary CSS elsewhere. Keep this default stable for normal/hover/selected states; fill colour must not silently change icon family or stroke.
+
+| Meaning | Current Lucide symbol | Documented plan |
+| --- | --- | --- |
+| My Day / appointments | CalendarDays | Retain subject to close visual check |
+| Patients | Users | Retain; compare source group silhouette |
+| Clinical | Stethoscope | Retain; align apparent stroke with neighbouring icons |
+| Hospital | BedDouble | Retain for enabled hospital scope only |
+| Diagnostics | FlaskConical | Retain |
+| Pharmacy | Pill | Retain |
+| Finance | Wallet | Provisional symbol; compare intended source glyph rather than assuming a match |
+| Records | Files | Catalogue extension not pictured in the original My Day panel; keep explicit provisional status |
+| Operations | ContactRound | Provisional: exact source symbol not verified; select once after icon proof |
+| Reports | ChartNoAxesCombined | Compare source chart silhouette |
+| Directories | BookOpen | Catalogue extension; meaning/symbol needs explicit review |
+| Administration | Settings | Retain |
+| Organisation / clinic selector | Building2 / MapPin | Retain, same physical size/stroke as toolbar icons |
+| Search / disclosure | Search / ChevronRight | Search is missing in built header; disclosure exists |
+| Account / sign-out | Initials / ChevronUp / Mail / LogOut | Preserve current sidebar placement and no role subtitle |
+| Row actions / open | MoreHorizontal / ArrowUpRight | Consistent 16px role, named icon button |
+| Time / timeline | Clock3 / Circle / CircleDot | Do not present a decorative clock as live source data |
+
+Meaning-to-icon map belongs with central app/navigation metadata; shared UI primitives own rendering rules, not business semantics. Static named imports retain normal tree-shaking; no new icon library, dynamic entire-library payload, emoji or handcrafted icon substitutes.
+
+### Layout, colours and copy contract
+
+| Surface | Target / provenance | Current limitation |
+| --- | --- | --- |
+| Sidebar | Approximately 216px open width, consistent small insets, compact selector rows, active sage surface | Different permitted module sets naturally change rows; source image is not the entire platform catalogue |
+| Sidebar account | Upward menu, trigger-aligned width contained by sidebar; no role line | Preserve measured fit; do not reintroduce reference's wider minimum |
+| Header | Approximately 56px high; current page title left, search field right; no top-right user avatar | Search is not implemented yet; source does not specify its complete result/keyboard contract |
+| Main area | Uses available width with right tools absent, approximately 24px desktop content inset | Exact row/timeline rhythm must be checked after header correction |
+| Task rows | Compact approximately 54–58px working range; aligned time/name/status/actions | Measure actual wrapped/long-text state, not only a short name |
+| Controls | Consistent 32/36/40px roles, 6–8px radius by role | Do not inherit different arbitrary component variants without checking source |
+| Colours | Warm near-white, charcoal type, olive action, sage selection, muted amber/peach states | Current primary #666a27 differs from entry action #607611; reconcile measured surfaces into shared tokens before another palette change |
+| Borders/shadows | Quiet thin borders, restrained popover shadow | Generated raster texture is not a CSS gradient requirement |
+| Copy | Title Case headings and short action labels; no explanatory implementation text | Keep meaningful errors/required input labels; never hide failure to make a screenshot cleaner |
+
+The source has both a compact header title and a large content title. The user's later request removes unnecessary repeated headings: proposed implementation has **one visible page heading in the header**, not both. Document this intentional deviation in the comparison instead of claiming pixel identity. Standalone login retains its accepted content heading. Do not add a notification bell merely because the source has one until its required state/behaviour is specified.
+
+Search contract must be bounded before implementation: decide which fixture results are supported, selected organisation/clinic scope, keyboard open/escape/selection, empty/no-match state and result navigation. A decorative unbound input is not a working global patient search. Do not pretend database search, actual patient permission filtering or backend indexing exists in the current fake UI. This is a design dependency, not permission to invent another page.
+
+### Required self-audit and execution order
+
+1. Freeze this source/override list; no other pages while the current shell is unresolved.
+2. Make a small typography/icon proof at the same scale as the source, using the actual pinned font assets when selected. Record the chosen face/version/weights, glyph differences and icon optical settings. This is comparison work, not another design direction.
+3. Implement only agreed shared typography/icon/header/branding corrections, centrally. Consolidate obsolete CSS overrides instead of appending more conflicting rules.
+4. Capture source and actual rendered app at aligned CSS dimensions/density and the same scope/state. Put them in **one** comparison image; never label a generated concept as the implementation.
+5. Inspect full view **and** enlarged header, sidebar, row/chips and account-menu crops. Check fonts, size/weight/line-height, icon symbol/stroke, alignment, wrapping, colours and assets. Record every remaining visible difference and whether it is a user override, source limitation, blocker or minor polish.
+6. Exercise search, navigation, selector scope changes, keyboard focus, icon-rail menu and narrow layout. Verify one page heading per workspace screen and title consistency across browser/sidebar/header. No utility tools or user-default controls.
+7. Only mark a bounded visual result passed when no actionable P0/P1/P2 remains. Unknown exact font prevents an exact-font-match claim. Build/lint/tests are independent checks and must not substitute for screenshots.
+8. Show Jayant source-left / built-right before advancing to another screen. Preserve the latest accepted login; do not reset completed work or modify the database for visual corrections.
+
+| Proof ID | Required evidence | Current state |
+| --- | --- | --- |
+| VIS01 | Original source + latest user overrides + actual screenshot, named correctly | Documented here; before capture available |
+| VIS02 | Chosen font asset/version/weights + same-text visual proof | Open; Arial is not accepted as a match |
+| VIS03 | Complete shell icon map + physical size/stroke + visual proof | Proposed above; not applied/verified |
+| VIS04 | Header title/search and one-heading rule | Open; missing controls visible in before image |
+| VIS05 | Title Case across central metadata / browser / sidebar / header | Open; no runtime text changed in this documentation increment |
+| VIS06 | Sidebar/brand/row/colour/spacing full and focused comparison | Open; several differences remain |
+| VIS07 | Keyboard, long text, narrow/zoom and current-scope behaviour | Re-run after corrections; previous proof is historical |
+| VIS08 | Build/type/lint checks plus truthful visual report | Static document validation only in this increment; current visual result blocked |
+
+**Stop point:** documentation prepared first as requested. No new font installation, icon change, header/search implementation or further UI correction is authorised by the existence of this document alone. Continue only within Jayant's actual next instruction and the documented order, without treating this plan as approval of every proposed numeric token.
+
 ## Goal and boundary
 
 **Sign in → choose permitted clinic → find or register a patient → arrange an appointment or record a walk-in → check in → route to the appropriate queue → doctor starts consultation → manual note, with optional assistance → save → review and sign the exact note version.**

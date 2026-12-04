@@ -1,7 +1,13 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("management.finance");
-export const metadata = { title: page.title + " | Rikuj" };
+import { ReportQueryBoundary } from "../../../../features/reports/report-query-boundary";
+import { FinancialReport } from "../../../../features/reports/financial-report";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = {
+  title: pageRegistry.browserTitle("management.finance"),
+};
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return (
+    <ReportQueryBoundary>
+      <FinancialReport />
+    </ReportQueryBoundary>
+  );
 }

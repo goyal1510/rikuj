@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import ts from 'typescript';
 import { dependencyError, externalError } from './workspace-policy.mjs';
 
-const ignored = new Set(['node_modules', '.git', '.next', '.turbo', 'dist']);
+const ignored = new Set(['node_modules', '.git', '.next', '.next-build', '.turbo', 'dist']);
 const code = /\.[cm]?[jt]sx?$/;
 const dependencies = m => ({ ...m.dependencies, ...m.devDependencies, ...m.peerDependencies, ...m.optionalDependencies });
 

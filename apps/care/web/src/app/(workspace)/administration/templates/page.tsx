@@ -1,7 +1,6 @@
-import { PlannedPage } from "@/features/shell/planned-page";
-import { pageByKey } from "@/config/navigation";
-const page = pageByKey("admin.templates");
-export const metadata = { title: page.title + " | Rikuj" };
+import { PresentationList } from "../../../../features/configuration/presentation-pages";
+import { pageRegistry } from "../../../../config/navigation";
+export const metadata = { title: pageRegistry.browserTitle("admin.templates") };
 export default function Page() {
-  return <PlannedPage pageKey={page.key} />;
+  return <PresentationList />;
 }

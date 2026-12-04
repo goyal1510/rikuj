@@ -1,4 +1,6 @@
 "use client";
+import type { ReactNode } from "react";
+import { UiIcon } from "./icon";
 import { ChevronUp, LogOut, Mail } from "lucide-react";
 import { Button } from "./button";
 import { useSidebar } from "./sidebar";
@@ -15,9 +17,11 @@ import {
 export function ApplicationUserMenu({
   user,
   onSignOut,
+  menuItems,
 }: {
   user: { name: string; email: string; initials: string };
-  onSignOut: () => void;
+  onSignOut?: () => void;
+  menuItems?: ReactNode;
 }) {
   const { isMobile, setOpen } = useSidebar();
   return (
@@ -38,7 +42,8 @@ export function ApplicationUserMenu({
           <span className="min-w-0 flex-1 truncate text-left text-sm font-medium group-data-[collapsible=icon]:hidden">
             {user.name}
           </span>
-          <ChevronUp
+          <UiIcon
+            icon={ChevronUp}
             className="size-4 shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden"
             aria-hidden="true"
           />
@@ -55,7 +60,8 @@ export function ApplicationUserMenu({
         </DropdownMenuLabel>
         <DropdownMenuSeparator className="my-0" />
         <DropdownMenuLabel className="flex items-center gap-2 px-3 py-3 font-normal">
-          <Mail
+          <UiIcon
+            icon={Mail}
             className="size-4 shrink-0 text-muted-foreground"
             aria-hidden="true"
           />
@@ -64,12 +70,14 @@ export function ApplicationUserMenu({
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator className="my-0" />
+        {menuItems}
         <DropdownMenuItem
           className="h-10 rounded-none px-3"
           onSelect={onSignOut}
+          disabled={!onSignOut}
         >
-          <LogOut className="size-4" />
-          Sign out
+          <UiIcon icon={LogOut} className="size-4" />
+          Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -1,0 +1,1303 @@
+# B04 — Tariff history and dated capacity
+
+## Rate entry
+- alert: Rates And Funding
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - link "My Day":
+      - /url: /my-day
+      - generic: My Day
+    - link "My Work":
+      - /url: /my-work
+      - generic: My Work
+    - button "Patients" [expanded]:
+      - generic: Patients
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+        - generic: Patient Directory
+      - link "Registration Review":
+        - /url: /patients/registration-review
+        - generic: Registration Review
+    - button "Scheduling" [expanded]:
+      - generic: Scheduling
+    - list:
+      - link "Appointment Requests":
+        - /url: /appointments/requests
+        - generic: Appointment Requests
+      - link "Appointments":
+        - /url: /appointments
+        - generic: Appointments
+      - link "Arrivals":
+        - /url: /arrivals
+        - generic: Arrivals
+    - button "Clinical" [expanded]:
+      - generic: Clinical
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+        - generic: Consultations
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+        - generic: Treatment Plans
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+        - generic: Recorded Clinical Work
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+        - generic: Investigation Requests
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+        - generic: Prescriptions
+      - link "Results Awaiting Review":
+        - /url: /clinical/results-review
+        - generic: Results Awaiting Review
+      - link "Follow-Up Work":
+        - /url: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+      - link "Blood Centre":
+        - /url: /care/blood-centre
+        - generic: Blood Centre
+      - link "Death And Mortuary":
+        - /url: /care/death-mortuary
+        - generic: Death And Mortuary
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "Home-Service Requests":
+        - /url: /home-services/requests
+        - generic: Home-Service Requests
+      - link "Service Arrangements":
+        - /url: /home-services/arrangements
+        - generic: Service Arrangements
+      - link "Service Schedule":
+        - /url: /home-services/schedule
+        - generic: Service Schedule
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Diagnostics" [expanded]:
+      - generic: Diagnostics
+    - list:
+      - link "Laboratory Requests":
+        - /url: /diagnostics/laboratory/requests
+        - generic: Laboratory Requests
+      - link "Collection Work":
+        - /url: /diagnostics/laboratory/collections
+        - generic: Collection Work
+      - link "Laboratory Work":
+        - /url: /diagnostics/laboratory/work
+        - generic: Laboratory Work
+      - link "Report Review And Release":
+        - /url: /diagnostics/laboratory/report-release
+        - generic: Report Review And Release
+      - link "Referral Laboratory Work":
+        - /url: /diagnostics/laboratory/referrals
+        - generic: Referral Laboratory Work
+      - link "Imaging Requests":
+        - /url: /diagnostics/imaging/requests
+        - generic: Imaging Requests
+      - link "Imaging Reporting":
+        - /url: /diagnostics/imaging/reporting
+        - generic: Imaging Reporting
+    - button "Pharmacy And Stock" [expanded]:
+      - generic: Pharmacy And Stock
+    - list:
+      - link "Dispensing":
+        - /url: /pharmacy/dispensing
+        - generic: Dispensing
+      - link "Pharmacy Returns":
+        - /url: /pharmacy/returns
+        - generic: Pharmacy Returns
+      - link "Fulfilment Work":
+        - /url: /pharmacy/fulfilment
+        - generic: Fulfilment Work
+      - link "Stock":
+        - /url: /stock
+        - generic: Stock
+      - link "Stock Movements":
+        - /url: /stock/movements
+        - generic: Stock Movements
+      - link "Stock Exceptions":
+        - /url: /stock/exceptions
+        - generic: Stock Exceptions
+      - link "Stock Counts":
+        - /url: /stock/counts
+        - generic: Stock Counts
+    - button "Purchasing" [expanded]:
+      - generic: Purchasing
+    - list:
+      - link "Purchase Requests":
+        - /url: /purchasing/requests
+        - generic: Purchase Requests
+      - link "Purchase Orders":
+        - /url: /purchasing/orders
+        - generic: Purchase Orders
+      - link "Goods Receipts":
+        - /url: /purchasing/receipts
+        - generic: Goods Receipts
+      - link "Supplier Returns":
+        - /url: /purchasing/returns
+        - generic: Supplier Returns
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Patient Transport":
+        - /url: /coordination/transport
+        - generic: Patient Transport
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Finance" [expanded]:
+      - generic: Finance
+    - list:
+      - link "Estimates":
+        - /url: /billing/estimates
+        - generic: Estimates
+      - link "Charges For Review":
+        - /url: /billing/charges
+        - generic: Charges For Review
+      - link "Bills":
+        - /url: /billing/bills
+        - generic: Bills
+      - link "Funding Work":
+        - /url: /billing/funding
+        - generic: Funding Work
+      - link "Claims And Payer Queries":
+        - /url: /billing/claims
+        - generic: Claims And Payer Queries
+      - link "Collections":
+        - /url: /billing/collections
+        - generic: Collections
+      - link "Allocation Work":
+        - /url: /billing/allocations
+        - generic: Allocation Work
+      - link "Credits And Refunds":
+        - /url: /billing/refunds
+        - generic: Credits And Refunds
+    - button "Accounts" [expanded]:
+      - generic: Accounts
+    - list:
+      - link "Receivables":
+        - /url: /accounts/receivables
+        - generic: Receivables
+      - link "Supplier And Partner Obligations":
+        - /url: /accounts/payables
+        - generic: Supplier And Partner Obligations
+      - link "Collection Settlement":
+        - /url: /accounts/settlements
+        - generic: Collection Settlement
+      - link "Reconciliation":
+        - /url: /accounts/reconciliation
+        - generic: Reconciliation
+      - link "Period Reviews":
+        - /url: /accounts/periods
+        - generic: Period Reviews
+    - button "People" [expanded]:
+      - generic: People
+    - list:
+      - link "Staff":
+        - /url: /people/staff
+        - generic: Staff
+      - link "Engagements":
+        - /url: /people/engagements
+        - generic: Engagements
+      - link "Site Responsibilities":
+        - /url: /people/assignments
+        - generic: Site Responsibilities
+      - link "Attendance Sources":
+        - /url: /people/attendance
+        - generic: Attendance Sources
+      - link "Payroll Interface Work":
+        - /url: /people/payroll
+        - generic: Payroll Interface Work
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Facilities Work":
+        - /url: /support/facilities
+        - generic: Facilities Work
+      - link "Equipment":
+        - /url: /support/equipment
+        - generic: Equipment
+      - link "Support Service Work":
+        - /url: /support/services
+        - generic: Support Service Work
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations" [expanded]:
+      - generic: Operations
+    - list:
+      - link "Requests":
+        - /url: /operations/requests
+        - generic: Requests
+    - button "Reports" [expanded]:
+      - generic: Reports
+    - list:
+      - link "Management Overview":
+        - /url: /reports/overview
+        - generic: Management Overview
+      - link "Reports":
+        - /url: /reports
+        - generic: Reports
+      - link "Patient Flow Reports":
+        - /url: /reports/patient-flow
+        - generic: Patient Flow Reports
+      - link "Financial Reports":
+        - /url: /reports/finance
+        - generic: Financial Reports
+      - link "Resource Reports":
+        - /url: /reports/resources
+        - generic: Resource Reports
+      - link "Work And Exception Reports":
+        - /url: /reports/work
+        - generic: Work And Exception Reports
+      - link "Saved Report Views":
+        - /url: /reports/saved
+        - generic: Saved Report Views
+    - button "Directories" [expanded]:
+      - generic: Directories
+    - list:
+      - link "Clinics And Hospitals":
+        - /url: /directories/facilities
+        - generic: Clinics And Hospitals
+      - link "Doctors And Staff":
+        - /url: /directories/professionals
+        - generic: Doctors And Staff
+      - link "Services And Procedures":
+        - /url: /directories/services
+        - generic: Services And Procedures
+      - link "Tests And Panels":
+        - /url: /directories/tests
+        - generic: Tests And Panels
+      - link "Products And Devices":
+        - /url: /directories/products
+        - generic: Products And Devices
+      - link "Payers Schemes And Employers":
+        - /url: /directories/funding-parties
+        - generic: Payers Schemes And Employers
+      - link "Partner Businesses":
+        - /url: /directories/partners
+        - generic: Partner Businesses
+      - link "Classifications And Terminology":
+        - /url: /directories/classifications
+        - generic: Classifications And Terminology
+    - button "Administration" [expanded]:
+      - generic: Administration
+    - list:
+      - link "Organisation And Services":
+        - /url: /administration/facility
+        - generic: Organisation And Services
+      - link "Schedules And Calendars":
+        - /url: /administration/schedules
+        - generic: Schedules And Calendars
+      - link "Rates And Funding":
+        - /url: /administration/rates
+        - generic: Rates And Funding
+      - link "Templates And Options":
+        - /url: /administration/templates
+        - generic: Templates And Options
+      - link "Connections":
+        - /url: /administration/connections
+        - generic: Connections
+      - link "Users And Access":
+        - /url: /administration/access
+        - generic: Users And Access
+      - link "Recorded Changes":
+        - /url: /administration/audit
+        - generic: Recorded Changes
+      - link "Data Stewardship":
+        - /url: /administration/data-stewardship
+        - generic: Data Stewardship
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - generic: Rates And Funding
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Rates And Funding" [level=1]
+  - link "Add Tariff":
+    - /url: /administration/rates/new
+  - generic: Tariff Records
+  - paragraph: "1"
+  - generic: Latest Version Is Draft
+  - paragraph: "1"
+  - textbox "Search Records":
+    - /placeholder: Search Records...
+  - combobox "Columns":
+    - generic: Columns
+  - combobox "Group By":
+    - generic: Group By
+  - combobox "Row Density":
+    - generic: Comfortable Rows
+  - button "Reset View"
+  - table:
+    - rowgroup:
+      - row "Select This Page Sort Name Sort Version Sort Starts From Sort Rate Items Sort State":
+        - columnheader "Select This Page":
+          - checkbox "Select This Page"
+        - columnheader "Sort Name":
+          - button "Sort Name":
+            - text: Name
+        - columnheader "Sort Version":
+          - button "Sort Version":
+            - text: Version
+        - columnheader "Sort Starts From":
+          - button "Sort Starts From":
+            - text: Starts From
+        - columnheader "Sort Rate Items":
+          - button "Sort Rate Items":
+            - text: Rate Items
+        - columnheader "Sort State":
+          - button "Sort State":
+            - text: State
+    - rowgroup:
+      - row "Select Revised Consultation Tariff Revised Consultation Tariff 2 01 Dec 2026 3 Draft":
+        - cell "Select Revised Consultation Tariff":
+          - checkbox "Select Revised Consultation Tariff"
+        - cell "Revised Consultation Tariff":
+          - link "Revised Consultation Tariff":
+            - /url: /administration/rates/SVR-TRF-00000001
+        - cell "2"
+        - cell "01 Dec 2026"
+        - cell "3"
+        - cell "Draft":
+          - generic "Draft":
+            - generic: Draft
+  - generic: 1 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:
+
+## Current draft
+- alert: Rates And Funding > Revised Consultation Tariff > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /administration/rates
+      - generic: Back
+  - generic "Revised Consultation Tariff"
+  - list:
+    - link "Overview":
+      - /url: /administration/rates/SVR-TRF-00000001
+      - generic: Overview
+    - link "Rate Items":
+      - /url: /administration/rates/SVR-TRF-00000001/items
+      - generic: Rate Items
+    - link "Version History":
+      - /url: /administration/rates/SVR-TRF-00000001/history
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Rates And Funding > Revised Consultation Tariff > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Rates And Funding":
+        - /url: /administration/rates
+      - link "Revised Consultation Tariff":
+        - /url: /administration/rates/SVR-TRF-00000001
+      - link "Overview" [disabled]
+  - link "Revise Latest Version":
+    - /url: /administration/rates/SVR-TRF-00000001/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Tariff Information" [level=2]
+  - term: Tariff Name
+  - definition: Revised Consultation Tariff
+  - term: Version
+  - definition: "2"
+  - term: Version State
+  - definition:
+    - generic "Draft":
+      - generic: Draft
+  - term: Effective From
+  - definition: 01 Dec 2026
+  - term: End Date (Excluded)
+  - definition: Open-Ended
+  - term: Currency
+  - definition: INR
+  - term: Source Reference
+  - definition: Supplied Tariff Sheet — December 2026
+  - term: Recorded
+  - definition: 4 Dec 2026, 7:35 am · Anjali Sharma
+
+## Version history
+- alert: Rates And Funding > Revised Consultation Tariff > Version History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /administration/rates
+      - generic: Back
+  - generic "Revised Consultation Tariff"
+  - list:
+    - link "Overview":
+      - /url: /administration/rates/SVR-TRF-00000001
+      - generic: Overview
+    - link "Rate Items":
+      - /url: /administration/rates/SVR-TRF-00000001/items
+      - generic: Rate Items
+    - link "Version History" [active]:
+      - /url: /administration/rates/SVR-TRF-00000001/history
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Rates And Funding > Revised Consultation Tariff > Version History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Rates And Funding":
+        - /url: /administration/rates
+      - link "Revised Consultation Tariff":
+        - /url: /administration/rates/SVR-TRF-00000001
+      - link "Version History" [disabled]
+  - link "Revise Latest Version":
+    - /url: /administration/rates/SVR-TRF-00000001/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Tariff Versions" [level=2]
+  - table:
+    - rowgroup:
+      - row "Version Details Recorded Reason":
+        - columnheader "Version"
+        - columnheader "Details"
+        - columnheader "Recorded"
+        - columnheader "Reason"
+    - rowgroup:
+      - row "Version 2 Revised Consultation Tariff · 3 Rate Items 4 Dec 2026, 7:35 am · Anjali Sharma Draft Revision":
+        - cell "Version 2":
+          - link "Version 2":
+            - /url: /administration/rates/SVR-TRF-00000001/versions/2
+        - cell "Revised Consultation Tariff · 3 Rate Items"
+        - cell "4 Dec 2026, 7:35 am · Anjali Sharma"
+        - cell "Draft Revision"
+      - row "Version 1 Clinic Service Tariff · 3 Rate Items 1 Dec 2026, 9:30 am · Anjali Sharma Supplied Source":
+        - cell "Version 1":
+          - link "Version 1":
+            - /url: /administration/rates/SVR-TRF-00000001/versions/1
+        - cell "Clinic Service Tariff · 3 Rate Items"
+        - cell "1 Dec 2026, 9:30 am · Anjali Sharma"
+        - cell "Supplied Source"
+
+## Exact original version
+- alert: Rates And Funding > Clinic Service Tariff · Version 1 > Tariff Version
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /administration/rates
+      - generic: Back
+  - generic "Clinic Service Tariff · Version 1"
+  - list:
+    - link "Tariff Version":
+      - /url: /administration/rates/SVR-TRF-00000001/versions/1
+      - generic: Tariff Version
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Rates And Funding > Clinic Service Tariff · Version 1 > Tariff Version" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Rates And Funding":
+        - /url: /administration/rates
+      - link "Clinic Service Tariff · Version 1":
+        - /url: /administration/rates/SVR-TRF-00000001/versions/1
+      - link "Tariff Version" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - link "Current Tariff":
+    - /url: /administration/rates/SVR-TRF-00000001
+  - heading "Tariff Information" [level=2]
+  - term: Tariff Name
+  - definition: Clinic Service Tariff
+  - term: Version
+  - definition: "1"
+  - term: Version State
+  - definition:
+    - generic "Supplied Version":
+      - generic: Supplied Version
+  - term: Effective From
+  - definition: 01 Dec 2026
+  - term: End Date (Excluded)
+  - definition: Open-Ended
+  - term: Currency
+  - definition: INR
+  - term: Source Reference
+  - definition: Supplied Tariff Sheet — December 2026
+  - term: Recorded
+  - definition: 1 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Rate Items" [level=2]
+  - table:
+    - rowgroup:
+      - row "Current Catalogue Item Unit Price Price Unit Source Code Inclusions":
+        - columnheader "Current Catalogue Item"
+        - columnheader "Unit Price"
+        - columnheader "Price Unit"
+        - columnheader "Source Code"
+        - columnheader "Inclusions"
+    - rowgroup:
+      - row "General Consultation ₹500.00 Consultation Not Recorded Not Recorded":
+        - cell "General Consultation"
+        - cell "₹500.00"
+        - cell "Consultation"
+        - cell "Not Recorded"
+        - cell "Not Recorded"
+      - row "Dental Consultation ₹800.00 Consultation Not Recorded Not Recorded":
+        - cell "Dental Consultation"
+        - cell "₹800.00"
+        - cell "Consultation"
+        - cell "Not Recorded"
+        - cell "Not Recorded"
+      - row "Follow-Up Consultation ₹300.00 Consultation Not Recorded Not Recorded":
+        - cell "Follow-Up Consultation"
+        - cell "₹300.00"
+        - cell "Consultation"
+        - cell "Not Recorded"
+        - cell "Not Recorded"
+
+## Dated sessions
+- alert: Schedules And Calendars
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - link "My Day":
+      - /url: /my-day
+      - generic: My Day
+    - link "My Work":
+      - /url: /my-work
+      - generic: My Work
+    - button "Patients" [expanded]:
+      - generic: Patients
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+        - generic: Patient Directory
+      - link "Registration Review":
+        - /url: /patients/registration-review
+        - generic: Registration Review
+    - button "Scheduling" [expanded]:
+      - generic: Scheduling
+    - list:
+      - link "Appointment Requests":
+        - /url: /appointments/requests
+        - generic: Appointment Requests
+      - link "Appointments":
+        - /url: /appointments
+        - generic: Appointments
+      - link "Arrivals":
+        - /url: /arrivals
+        - generic: Arrivals
+    - button "Clinical" [expanded]:
+      - generic: Clinical
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+        - generic: Consultations
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+        - generic: Treatment Plans
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+        - generic: Recorded Clinical Work
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+        - generic: Investigation Requests
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+        - generic: Prescriptions
+      - link "Results Awaiting Review":
+        - /url: /clinical/results-review
+        - generic: Results Awaiting Review
+      - link "Follow-Up Work":
+        - /url: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+      - link "Blood Centre":
+        - /url: /care/blood-centre
+        - generic: Blood Centre
+      - link "Death And Mortuary":
+        - /url: /care/death-mortuary
+        - generic: Death And Mortuary
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "Home-Service Requests":
+        - /url: /home-services/requests
+        - generic: Home-Service Requests
+      - link "Service Arrangements":
+        - /url: /home-services/arrangements
+        - generic: Service Arrangements
+      - link "Service Schedule":
+        - /url: /home-services/schedule
+        - generic: Service Schedule
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Diagnostics" [expanded]:
+      - generic: Diagnostics
+    - list:
+      - link "Laboratory Requests":
+        - /url: /diagnostics/laboratory/requests
+        - generic: Laboratory Requests
+      - link "Collection Work":
+        - /url: /diagnostics/laboratory/collections
+        - generic: Collection Work
+      - link "Laboratory Work":
+        - /url: /diagnostics/laboratory/work
+        - generic: Laboratory Work
+      - link "Report Review And Release":
+        - /url: /diagnostics/laboratory/report-release
+        - generic: Report Review And Release
+      - link "Referral Laboratory Work":
+        - /url: /diagnostics/laboratory/referrals
+        - generic: Referral Laboratory Work
+      - link "Imaging Requests":
+        - /url: /diagnostics/imaging/requests
+        - generic: Imaging Requests
+      - link "Imaging Reporting":
+        - /url: /diagnostics/imaging/reporting
+        - generic: Imaging Reporting
+    - button "Pharmacy And Stock" [expanded]:
+      - generic: Pharmacy And Stock
+    - list:
+      - link "Dispensing":
+        - /url: /pharmacy/dispensing
+        - generic: Dispensing
+      - link "Pharmacy Returns":
+        - /url: /pharmacy/returns
+        - generic: Pharmacy Returns
+      - link "Fulfilment Work":
+        - /url: /pharmacy/fulfilment
+        - generic: Fulfilment Work
+      - link "Stock":
+        - /url: /stock
+        - generic: Stock
+      - link "Stock Movements":
+        - /url: /stock/movements
+        - generic: Stock Movements
+      - link "Stock Exceptions":
+        - /url: /stock/exceptions
+        - generic: Stock Exceptions
+      - link "Stock Counts":
+        - /url: /stock/counts
+        - generic: Stock Counts
+    - button "Purchasing" [expanded]:
+      - generic: Purchasing
+    - list:
+      - link "Purchase Requests":
+        - /url: /purchasing/requests
+        - generic: Purchase Requests
+      - link "Purchase Orders":
+        - /url: /purchasing/orders
+        - generic: Purchase Orders
+      - link "Goods Receipts":
+        - /url: /purchasing/receipts
+        - generic: Goods Receipts
+      - link "Supplier Returns":
+        - /url: /purchasing/returns
+        - generic: Supplier Returns
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Patient Transport":
+        - /url: /coordination/transport
+        - generic: Patient Transport
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Finance" [expanded]:
+      - generic: Finance
+    - list:
+      - link "Estimates":
+        - /url: /billing/estimates
+        - generic: Estimates
+      - link "Charges For Review":
+        - /url: /billing/charges
+        - generic: Charges For Review
+      - link "Bills":
+        - /url: /billing/bills
+        - generic: Bills
+      - link "Funding Work":
+        - /url: /billing/funding
+        - generic: Funding Work
+      - link "Claims And Payer Queries":
+        - /url: /billing/claims
+        - generic: Claims And Payer Queries
+      - link "Collections":
+        - /url: /billing/collections
+        - generic: Collections
+      - link "Allocation Work":
+        - /url: /billing/allocations
+        - generic: Allocation Work
+      - link "Credits And Refunds":
+        - /url: /billing/refunds
+        - generic: Credits And Refunds
+    - button "Accounts" [expanded]:
+      - generic: Accounts
+    - list:
+      - link "Receivables":
+        - /url: /accounts/receivables
+        - generic: Receivables
+      - link "Supplier And Partner Obligations":
+        - /url: /accounts/payables
+        - generic: Supplier And Partner Obligations
+      - link "Collection Settlement":
+        - /url: /accounts/settlements
+        - generic: Collection Settlement
+      - link "Reconciliation":
+        - /url: /accounts/reconciliation
+        - generic: Reconciliation
+      - link "Period Reviews":
+        - /url: /accounts/periods
+        - generic: Period Reviews
+    - button "People" [expanded]:
+      - generic: People
+    - list:
+      - link "Staff":
+        - /url: /people/staff
+        - generic: Staff
+      - link "Engagements":
+        - /url: /people/engagements
+        - generic: Engagements
+      - link "Site Responsibilities":
+        - /url: /people/assignments
+        - generic: Site Responsibilities
+      - link "Attendance Sources":
+        - /url: /people/attendance
+        - generic: Attendance Sources
+      - link "Payroll Interface Work":
+        - /url: /people/payroll
+        - generic: Payroll Interface Work
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Facilities Work":
+        - /url: /support/facilities
+        - generic: Facilities Work
+      - link "Equipment":
+        - /url: /support/equipment
+        - generic: Equipment
+      - link "Support Service Work":
+        - /url: /support/services
+        - generic: Support Service Work
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations" [expanded]:
+      - generic: Operations
+    - list:
+      - link "Requests":
+        - /url: /operations/requests
+        - generic: Requests
+    - button "Reports" [expanded]:
+      - generic: Reports
+    - list:
+      - link "Management Overview":
+        - /url: /reports/overview
+        - generic: Management Overview
+      - link "Reports":
+        - /url: /reports
+        - generic: Reports
+      - link "Patient Flow Reports":
+        - /url: /reports/patient-flow
+        - generic: Patient Flow Reports
+      - link "Financial Reports":
+        - /url: /reports/finance
+        - generic: Financial Reports
+      - link "Resource Reports":
+        - /url: /reports/resources
+        - generic: Resource Reports
+      - link "Work And Exception Reports":
+        - /url: /reports/work
+        - generic: Work And Exception Reports
+      - link "Saved Report Views":
+        - /url: /reports/saved
+        - generic: Saved Report Views
+    - button "Directories" [expanded]:
+      - generic: Directories
+    - list:
+      - link "Clinics And Hospitals":
+        - /url: /directories/facilities
+        - generic: Clinics And Hospitals
+      - link "Doctors And Staff":
+        - /url: /directories/professionals
+        - generic: Doctors And Staff
+      - link "Services And Procedures":
+        - /url: /directories/services
+        - generic: Services And Procedures
+      - link "Tests And Panels":
+        - /url: /directories/tests
+        - generic: Tests And Panels
+      - link "Products And Devices":
+        - /url: /directories/products
+        - generic: Products And Devices
+      - link "Payers Schemes And Employers":
+        - /url: /directories/funding-parties
+        - generic: Payers Schemes And Employers
+      - link "Partner Businesses":
+        - /url: /directories/partners
+        - generic: Partner Businesses
+      - link "Classifications And Terminology":
+        - /url: /directories/classifications
+        - generic: Classifications And Terminology
+    - button "Administration" [expanded]:
+      - generic: Administration
+    - list:
+      - link "Organisation And Services":
+        - /url: /administration/facility
+        - generic: Organisation And Services
+      - link "Schedules And Calendars":
+        - /url: /administration/schedules
+        - generic: Schedules And Calendars
+      - link "Rates And Funding":
+        - /url: /administration/rates
+        - generic: Rates And Funding
+      - link "Templates And Options":
+        - /url: /administration/templates
+        - generic: Templates And Options
+      - link "Connections":
+        - /url: /administration/connections
+        - generic: Connections
+      - link "Users And Access":
+        - /url: /administration/access
+        - generic: Users And Access
+      - link "Recorded Changes":
+        - /url: /administration/audit
+        - generic: Recorded Changes
+      - link "Data Stewardship":
+        - /url: /administration/data-stewardship
+        - generic: Data Stewardship
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - generic: Schedules And Calendars
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Schedules And Calendars" [level=1]
+  - button "Add Session"
+  - generic: Service Sessions
+  - paragraph: "4"
+  - generic: Open For Bookings
+  - paragraph: "4"
+  - textbox "Search Records":
+    - /placeholder: Search Records...
+  - combobox "Columns":
+    - generic: Columns
+  - combobox "Group By":
+    - generic: Group By
+  - combobox "Row Density":
+    - generic: Comfortable Rows
+  - button "Reset View"
+  - table:
+    - rowgroup:
+      - row "Select This Page Sort Service Sort Start Date Sort Start Time Sort End Date Sort End Time Sort Linked Bookings Sort Configured Capacity Sort State":
+        - columnheader "Select This Page":
+          - checkbox "Select This Page"
+        - columnheader "Sort Service":
+          - button "Sort Service":
+            - text: Service
+        - columnheader "Sort Start Date":
+          - button "Sort Start Date":
+            - text: Start Date
+        - columnheader "Sort Start Time":
+          - button "Sort Start Time":
+            - text: Start Time
+        - columnheader "Sort End Date":
+          - button "Sort End Date":
+            - text: End Date
+        - columnheader "Sort End Time":
+          - button "Sort End Time":
+            - text: End Time
+        - columnheader "Sort Linked Bookings":
+          - button "Sort Linked Bookings":
+            - text: Linked Bookings
+        - columnheader "Sort Configured Capacity":
+          - button "Sort Configured Capacity":
+            - text: Configured Capacity
+        - columnheader "Sort State":
+          - button "Sort State":
+            - text: State
+        - columnheader
+    - rowgroup:
+      - row "Select General Consultation · 02 Dec 2026 · 09:00 General Consultation 02 Dec 2026 09:00 02 Dec 2026 17:00 2 8 Open Close Session":
+        - cell "Select General Consultation · 02 Dec 2026 · 09:00":
+          - checkbox "Select General Consultation · 02 Dec 2026 · 09:00"
+        - cell "General Consultation":
+          - link "General Consultation":
+            - /url: /administration/schedules/SVR-SES-00000001
+        - cell "02 Dec 2026"
+        - cell "09:00"
+        - cell "02 Dec 2026"
+        - cell "17:00"
+        - cell "2"
+        - cell "8"
+        - cell "Open":
+          - generic "Open":
+            - generic: Open
+        - cell "Close Session":
+          - button "Close Session"
+      - row "Select Dental Consultation · 02 Dec 2026 · 09:00 Dental Consultation 02 Dec 2026 09:00 02 Dec 2026 17:00 0 8 Open Close Session":
+        - cell "Select Dental Consultation · 02 Dec 2026 · 09:00":
+          - checkbox "Select Dental Consultation · 02 Dec 2026 · 09:00"
+        - cell "Dental Consultation":
+          - link "Dental Consultation":
+            - /url: /administration/schedules/SVR-SES-00000002
+        - cell "02 Dec 2026"
+        - cell "09:00"
+        - cell "02 Dec 2026"
+        - cell "17:00"
+        - cell "0"
+        - cell "8"
+        - cell "Open":
+          - generic "Open":
+            - generic: Open
+        - cell "Close Session":
+          - button "Close Session"
+      - row "Select Follow-Up Consultation · 02 Dec 2026 · 09:00 Follow-Up Consultation 02 Dec 2026 09:00 02 Dec 2026 17:00 0 8 Open Close Session":
+        - cell "Select Follow-Up Consultation · 02 Dec 2026 · 09:00":
+          - checkbox "Select Follow-Up Consultation · 02 Dec 2026 · 09:00"
+        - cell "Follow-Up Consultation":
+          - link "Follow-Up Consultation":
+            - /url: /administration/schedules/SVR-SES-00000003
+        - cell "02 Dec 2026"
+        - cell "09:00"
+        - cell "02 Dec 2026"
+        - cell "17:00"
+        - cell "0"
+        - cell "8"
+        - cell "Open":
+          - generic "Open":
+            - generic: Open
+        - cell "Close Session":
+          - button "Close Session"
+      - row "Select Dental Consultation · 05 Dec 2026 · 10:30 Dental Consultation 05 Dec 2026 10:30 05 Dec 2026 12:30 0 4 Open Close Session":
+        - cell "Select Dental Consultation · 05 Dec 2026 · 10:30":
+          - checkbox "Select Dental Consultation · 05 Dec 2026 · 10:30"
+        - cell "Dental Consultation":
+          - link "Dental Consultation":
+            - /url: /administration/schedules/SVR-SES-00000007
+        - cell "05 Dec 2026"
+        - cell "10:30"
+        - cell "05 Dec 2026"
+        - cell "12:30"
+        - cell "0"
+        - cell "4"
+        - cell "Open":
+          - generic "Open":
+            - generic: Open
+        - cell "Close Session":
+          - button "Close Session"
+  - generic: 4 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:
+
+## Actual dated session
+- alert: Schedules And Calendars > General Consultation · 02 Dec 2026 · 09:00 > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /administration/schedules
+      - generic: Back
+  - generic "General Consultation · 02 Dec 2026 · 09:00"
+  - list:
+    - link "Overview":
+      - /url: /administration/schedules/SVR-SES-00000001
+      - generic: Overview
+    - link "Appointments":
+      - /url: /administration/schedules/SVR-SES-00000001/bookings
+      - generic: Appointments
+    - link "Session Changes":
+      - /url: /administration/schedules/SVR-SES-00000001/history
+      - generic: Session Changes
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Schedules And Calendars > General Consultation · 02 Dec 2026 · 09:00 > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Schedules And Calendars":
+        - /url: /administration/schedules
+      - link "General Consultation · 02 Dec 2026 · 09:00":
+        - /url: /administration/schedules/SVR-SES-00000001
+      - link "Overview" [disabled]
+  - button "Close Session"
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Service Session Information" [level=2]
+  - term: Current Offered Service
+  - definition:
+    - link "General Consultation":
+      - /url: /administration/facility/services/SVR-OFR-00000001
+  - term: Current Offering Doctor
+  - definition: Dr Nandini Rao
+  - term: Starts
+  - definition: 02 Dec 2026 · 09:00
+  - term: Ends (Excluded)
+  - definition: 02 Dec 2026 · 17:00
+  - term: Clinic Timezone
+  - definition: Asia/Kolkata
+  - term: Booking Availability
+  - definition:
+    - generic "Open":
+      - generic: Open
+  - term: Configured Booking Capacity
+  - definition: "8"
+  - term: Recorded
+  - definition: 1 Dec 2026, 9:30 am · Anjali Sharma
+
+## Linked bookings
+- alert: Schedules And Calendars > General Consultation · 02 Dec 2026 · 09:00 > Appointments
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /administration/schedules
+      - generic: Back
+  - generic "General Consultation · 02 Dec 2026 · 09:00"
+  - list:
+    - link "Overview":
+      - /url: /administration/schedules/SVR-SES-00000001
+      - generic: Overview
+    - link "Appointments" [active]:
+      - /url: /administration/schedules/SVR-SES-00000001/bookings
+      - generic: Appointments
+    - link "Session Changes":
+      - /url: /administration/schedules/SVR-SES-00000001/history
+      - generic: Session Changes
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Schedules And Calendars > General Consultation · 02 Dec 2026 · 09:00 > Appointments" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Schedules And Calendars":
+        - /url: /administration/schedules
+      - link "General Consultation · 02 Dec 2026 · 09:00":
+        - /url: /administration/schedules/SVR-SES-00000001
+      - link "Appointments" [disabled]
+  - button "Close Session"
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Linked Appointment Records" [level=2]
+  - textbox "Search Records":
+    - /placeholder: Search Records...
+  - combobox "Columns":
+    - generic: Columns
+  - combobox "Group By":
+    - generic: Group By
+  - combobox "Row Density":
+    - generic: Comfortable Rows
+  - button "Reset View"
+  - table:
+    - rowgroup:
+      - row "Select This Page Sort Patient Sort Appointment Date Sort Appointment Time Sort Service At Booking Sort Booking State":
+        - columnheader "Select This Page":
+          - checkbox "Select This Page"
+        - columnheader "Sort Patient":
+          - button "Sort Patient":
+            - text: Patient
+        - columnheader "Sort Appointment Date":
+          - button "Sort Appointment Date":
+            - text: Appointment Date
+        - columnheader "Sort Appointment Time":
+          - button "Sort Appointment Time":
+            - text: Appointment Time
+        - columnheader "Sort Service At Booking":
+          - button "Sort Service At Booking":
+            - text: Service At Booking
+        - columnheader "Sort Booking State":
+          - button "Sort Booking State":
+            - text: Booking State
+    - rowgroup:
+      - row "Select Asha Sharma Asha Sharma 02 Dec 2026 10:30 General Consultation Confirmed":
+        - cell "Select Asha Sharma":
+          - checkbox "Select Asha Sharma"
+        - cell "Asha Sharma":
+          - link "Asha Sharma":
+            - /url: /appointments/SVR-APT-00000001
+        - cell "02 Dec 2026"
+        - cell "10:30"
+        - cell "General Consultation"
+        - cell "Confirmed":
+          - generic "Confirmed":
+            - generic: Confirmed
+      - row "Select Reena Roy Reena Roy 02 Dec 2026 10:00 General Consultation Confirmed":
+        - cell "Select Reena Roy":
+          - checkbox "Select Reena Roy"
+        - cell "Reena Roy":
+          - link "Reena Roy":
+            - /url: /appointments/SVR-APT-00000004
+        - cell "02 Dec 2026"
+        - cell "10:00"
+        - cell "General Consultation"
+        - cell "Confirmed":
+          - generic "Confirmed":
+            - generic: Confirmed
+  - generic: 2 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:

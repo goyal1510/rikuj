@@ -749,7 +749,7 @@ The field profiles identify exact permitted DTO vocabulary. Reference wire field
 
 **Root:** `support.incidents`. **API group:** `/api/v1/quality/incidents`. [Physical fields/constraints](../database/platform/domains/09-connected-support.md).
 
-**Queries:** `POST /api/v1/quality/incidents/search` (c41.search, c41.search.v1); `GET /api/v1/quality/incidents/{public_id}` (c41.detail, c41.detail.v1).
+**Queries:** `POST /api/v1/quality/incidents/search` (c41.search, c41.search.v1); `GET /api/v1/quality/incidents/{public_id}` (c41.detail, c41.detail.v1); `POST /api/v1/quality/grievances/search` (c41.grievances.search, c41.grievances.search.v1); `GET /api/v1/quality/grievances/{public_id}` (c41.grievances.detail, c41.grievances.detail.v1).
 
 | Key | Mode / channel | Input target → resulting fact | Endpoint |
 | --- | --- | --- | --- |

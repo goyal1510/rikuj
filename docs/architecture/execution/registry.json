@@ -1380,7 +1380,9 @@
       "root_table": "support.incidents",
       "query_keys": [
         "c41.search",
-        "c41.detail"
+        "c41.detail",
+        "c41.grievances.search",
+        "c41.grievances.detail"
       ],
       "operation_keys": [
         "c41.incident.report",
@@ -5603,6 +5605,62 @@
           "attestations"
         ]
       }
+    },
+    {
+      "key": "c41.grievances.search",
+      "workstream": "C41",
+      "method": "POST",
+      "path": "/api/v1/quality/grievances/search",
+      "root_table": "support.grievances",
+      "kind": "search",
+      "capability": "care.quality.grievances.search",
+      "projection_key": "c41.grievances.search.v1",
+      "result": "permitted_summary_list",
+      "no_store": true,
+      "page_size_max": 200,
+      "filter_keys": [
+        "created_at",
+        "public_id"
+      ],
+      "rule": "Public filter keys that represent FKs are mapped to public *_ref inputs; only declared current projection/filter capability may use them. No unrestricted cross-space counts/joins. Independent grievance read scope: reporter own permitted case or explicitly named receiving function, with field restrictions. No incident, patient or clinic-wide visibility implies grievance access; private investigation/response material needs its own permitted projection.",
+      "projection_fields": [
+        "public_id",
+        "received_at",
+        "complaint_purpose"
+      ],
+      "reference_projection": "Only separately permitted typed public references/labels, never internal UUID FK values.",
+      "audiences": [
+        "staff"
+      ]
+    },
+    {
+      "key": "c41.grievances.detail",
+      "workstream": "C41",
+      "method": "GET",
+      "path": "/api/v1/quality/grievances/{public_id}",
+      "root_table": "support.grievances",
+      "kind": "detail",
+      "capability": "care.quality.grievances.detail",
+      "projection_key": "c41.grievances.detail.v1",
+      "result": "permitted_aggregate_detail",
+      "no_store": true,
+      "page_size_max": 200,
+      "filter_keys": [
+        "created_at",
+        "public_id"
+      ],
+      "rule": "Public filter keys that represent FKs are mapped to public *_ref inputs; only declared current projection/filter capability may use them. No unrestricted cross-space counts/joins. Independent grievance read scope: reporter own permitted case or explicitly named receiving function, with field restrictions. No incident, patient or clinic-wide visibility implies grievance access; private investigation/response material needs its own permitted projection.",
+      "projection_fields": [
+        "public_id",
+        "received_at",
+        "complaint_purpose",
+        "response_context",
+        "source_timing_text"
+      ],
+      "reference_projection": "Only separately permitted typed public references/labels, never internal UUID FK values.",
+      "audiences": [
+        "staff"
+      ]
     }
   ],
   "operations": [
@@ -69163,6 +69221,8 @@
     "care.purchase.request",
     "care.purchasing.orders.detail",
     "care.purchasing.orders.search",
+    "care.quality.grievances.detail",
+    "care.quality.grievances.search",
     "care.quality.incidents.detail",
     "care.quality.incidents.search",
     "care.queue.call",

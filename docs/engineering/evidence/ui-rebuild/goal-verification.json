@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-02",
+  "status": "pass_for_bounded_local_ui_goal",
+  "scope": "U2\u2013U6 local fictional UI foundation; not whole-platform or real access certification",
+  "checks": [
+    {
+      "command": "pnpm catalog:check",
+      "result": "pass",
+      "log_sha256": "c5541ac1b104fc5a722e6a53cadaf3e37069d2dc62aebd4efeb47f02eb8872d8"
+    },
+    {
+      "command": "pnpm boundaries:check",
+      "result": "pass",
+      "log_sha256": "449e2b29ccc4c78405e3eaa3391c9a6a3aacd4edb76945e05529456c456287e7"
+    },
+    {
+      "command": "pnpm typecheck",
+      "result": "pass",
+      "log_sha256": "c386190d329763be3d84649615015b4451945e24ddcba501f8ef1ebe6e9a29fe"
+    },
+    {
+      "command": "pnpm lint",
+      "result": "pass",
+      "log_sha256": "bebb0ed0b47bd05d7060bbf3631b8e17b75507b98a8db408083670a08d71b61e"
+    },
+    {
+      "command": "pnpm test:types",
+      "result": "pass",
+      "log_sha256": "59500f6526a9706143c0968f267b55f8d1cf0abff83ef6f36b37dc3fe7cf21d0"
+    },
+    {
+      "command": "pnpm test:unit",
+      "result": "pass",
+      "log_sha256": "84d00db2295b888d1cfc8e24a3cd0700cdbd5601dd2731a315318036815dfb77"
+    },
+    {
+      "command": "pnpm build",
+      "result": "pass",
+      "log_sha256": "8b20884ec4032e542c26f960179cf02c6f50adc6b173e72d9c10e3c19e033445"
+    },
+    {
+      "command": "pnpm contracts:check",
+      "result": "pass",
+      "log_sha256": "b9d6c2bbba3e0dea5d25c239e8d7cc2834c7f999a5090a314a6c871384f6568b"
+    }
+  ],
+  "unit_tests": 44,
+  "unit_files": 17,
+  "coverage": {
+    "catalogue_rows": 190,
+    "states": {
+      "Connected Local": 17,
+      "Partial Embedded": 13,
+      "Not Built": 119,
+      "Coming Soon": 12,
+      "Deferred Audience": 29
+    }
+  },
+  "http": [
+    {
+      "port": 3191,
+      "path": "/api/health",
+      "status": 200,
+      "expected": 200,
+      "cache_control": "no-store"
+    },
+    {
+      "port": 3191,
+      "path": "/my-day",
+      "status": 200,
+      "expected": 200,
+      "cache_control": "no-store"
+    },
+    {
+      "port": 3192,
+      "path": "/api/health",
+      "status": 200,
+      "expected": 200,
+      "cache_control": "no-store"
+    },
+    {
+      "port": 3192,
+      "path": "/dev/shell",
+      "status": 404,
+      "expected": 404,
+      "cache_control": "s-maxage=31536000"
+    },
+    {
+      "port": 3192,
+      "path": "/missing-page",
+      "status": 404,
+      "expected": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "port": 3192,
+      "path": "/login",
+      "status": 200,
+      "expected": 200,
+      "cache_control": "s-maxage=31536000"
+    }
+  ],
+  "database_preservation": {
+    "baseline_ref": "refs/checkpoints/ui-goal-2026-12-02",
+    "files_compared": 50,
+    "changed": []
+  },
+  "browser_proof": [
+    "sidebar resize/collapse/persistence/nested scope/mobile focus",
+    "table search/sort/group/columns/filters/pagination and final25-row option",
+    "new registration without appointment; related people and correction history",
+    "unknown identity/DOB/age/contact handling and future DOB rejection",
+    "primary fake entry and separate reception/doctor/nurse presentation",
+    "booking/change/check-in/route and returning walk-in without another booking",
+    "manual exact-version note sign and reasoned addendum",
+    "binary attachment reload/download content equality and unsupported type rejection",
+    "cancelled dirty navigation and two-window conflict/reload recovery",
+    "hospital admission/allocation/occupancy/move/nursing",
+    "item-only cancellation, source order/supply/administration separation",
+    "summary sign/departure/late result review and preserved source summary",
+    "financial responsibility/application/refund control totals without posting",
+    "390px registration/editor/hospital no horizontal page overflow",
+    "production account entry/dashboard/table and clean warning/error capture"
+  ],
+  "browser_limits": [
+    "not comprehensive accessibility, clinical, financial or real authority certification",
+    "local storage is not multi-user transactional persistence",
+    "no actual API latency, server/file security or access-revocation proof"
+  ],
+  "deferred": [
+    "real Auth/SSO",
+    "database/API integration and migrations",
+    "full domain workflows and unfinished pages",
+    "native apps",
+    "live external actions",
+    "hosting",
+    "pushing"
+  ]
+}

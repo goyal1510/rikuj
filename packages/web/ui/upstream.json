@@ -89,10 +89,50 @@
       "url": "https://ui.shadcn.com/r/styles/new-york-v4/use-mobile.json",
       "upstream_sha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
       "adaptation": "Only workspace import aliases; existing official shadcn source retained."
+    },
+    {
+      "component": "command",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/command.json",
+      "upstream_sha256": "319e9264567dd46f04d705028bc345470663ca5919f31292c4ec43ea5ceb9336",
+      "adaptation": "Shared cn import; CommandDialog omitted because this consumer uses a Popover and no dialog consumer exists."
+    },
+    {
+      "component": "popover",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/popover.json",
+      "upstream_sha256": "3f99d3add6c9fa4f03721e81297ee10e1310785ee1d9d9d4c82a114d84ab0757",
+      "adaptation": "Shared cn import only."
+    },
+    {
+      "component": "table",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/table.json",
+      "upstream_sha256": "bd1a9fc83a5a2149e504038e274bb7e5a0351af59f6896df52ac4d5b439695ac",
+      "adaptation": "Shared cn import path; existing Radix and Lucide dependencies."
+    },
+    {
+      "component": "checkbox",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/checkbox.json",
+      "upstream_sha256": "ba0ac64064e2d8fa7299d53e9e84b9a4772fef8dd4cf6170c56d3030a1d69941",
+      "adaptation": "Shared cn import path; existing Radix and Lucide dependencies."
+    },
+    {
+      "component": "tabs",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/tabs.json",
+      "upstream_sha256": "e1df6e2f95ece373ca909c1d54b8ba8cf4c47dd425c1784bbb9a01c38dd0936b",
+      "adaptation": "Shared cn import path; existing Radix and Lucide dependencies."
+    },
+    {
+      "component": "breadcrumb",
+      "url": "https://ui.shadcn.com/r/styles/new-york-v4/breadcrumb.json",
+      "upstream_sha256": "c75fcd3d9e8470188bc0dd4b27a2b26fff3ad42b9c9c534a953dc090ae2cba33",
+      "adaptation": "Shared cn import path; existing Radix and Lucide dependencies."
     }
   ],
   "local_adaptations": [
     "Workspace/internal import aliases",
     "Sidebar: optional onMobileCloseAutoFocus callback for external trigger focus restoration; witnessed mobile keyboard correction"
+  ],
+  "visual_system_adaptations": [
+    "Sidebar trigger and Select control icons consume UiIcon for consistent physical stroke/size; component structure retained.",
+    "U1: UiIcon explicit size classes opt out of upstream Button implicit SVG sizing; chips compose existing Badge/Button/Select with semantic tokens."
   ]
 }
