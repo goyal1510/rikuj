@@ -9,6 +9,8 @@ import { patientStore } from "../../apps/care/web/src/features/patients/local-re
 import { selectLocalSourceDocuments } from "../../apps/care/web/src/features/documents/source-selection";
 import {
   disclosureStatus,
+  disclosureVerificationOptions,
+  disclosureVerificationLabel,
   type DisclosurePacketInput,
   type DisclosureActivityInput,
   type DisclosureView,
@@ -390,4 +392,21 @@ it("retains sharing evidence but hides it when the actual patient is outside the
   }));
   expect(disclosuresFor(disclosureStore.read(), requester)).toEqual([]);
   expect(disclosureStore.read()).toEqual(saved);
+});
+
+it("uses the same readable verification labels for choice, current review and history", () => {
+  expect(disclosureVerificationLabel("satisfied")).toBe(
+    "Source Reports Satisfied",
+  );
+  expect(disclosureVerificationLabel("concern")).toBe("Concern Recorded");
+  expect(disclosureVerificationLabel("unestablished")).toBe("Not Established");
+  expect(disclosureVerificationLabel("not_applicable")).toBe(
+    "Not A Verification Account",
+  );
+  expect(disclosureVerificationOptions.map((option) => option.value)).toEqual([
+    "not_applicable",
+    "satisfied",
+    "concern",
+    "unestablished",
+  ]);
 });

@@ -6,6 +6,7 @@ import {
 } from "../../apps/care/web/src/features/documents/correction-repository";
 import {
   correctionSources,
+  correctionSourceChoiceLabel,
   correctionOwners,
 } from "../../apps/care/web/src/features/documents/correction-sources";
 import {
@@ -401,4 +402,55 @@ it("retains correction history but hides it when its actual patient leaves the a
   }));
   expect(correctionsFor(correctionStore.read(), admin)).toEqual([]);
   expect(correctionStore.read()).toEqual(saved);
+});
+
+it("distinguishes repeated document filenames by patient and recording time without changing source identity", () => {
+  const people = patientRepository.list(admin).slice(0, 2);
+  expect(people).toHaveLength(2);
+  const documents = [people[0]!, people[1]!, people[0]!].map(
+    (patient, index) => ({
+      publicId: `source-copy-${index}`,
+      organizationId: admin.organizationId,
+      facilityId: admin.facilityId,
+      patientId: patient.publicId,
+      name: "Previous Report.txt",
+      type: "text/plain",
+      size: 8,
+      hash: `source-hash-${index}`,
+      purpose: "Previous report supplied",
+      at: index === 2 ? "2026-12-02T00:00:00Z" : "2026-12-01T00:00:00Z",
+      actorId: admin.actorId,
+      blobKey: "metadata-only-test",
+      commandId: `upload-${index}`,
+    }),
+  );
+  documentStore.write({ version: 1, next: 4, documents });
+  const before = structuredClone(documentStore.read());
+  const sources = correctionSources(admin).filter(
+    (row) => row.source.kind === "document",
+  );
+  const labels = sources.map(correctionSourceChoiceLabel);
+  expect(new Set(labels).size).toBe(3);
+  expect(
+    labels.every(
+      (label) =>
+        label.includes("Previous Report.txt") && label.includes("Recorded"),
+    ),
+  ).toBe(true);
+  expect(
+    labels.every(
+      (label) =>
+        !label.includes("source-copy-") && !label.includes("source-hash-"),
+    ),
+  ).toBe(true);
+  sources.forEach((row) =>
+    expect(correctionSourceChoiceLabel(row)).toContain(row.patientName),
+  );
+  expect(
+    correctionSources(admin, people[0]!.publicId).filter(
+      (row) => row.source.kind === "document",
+    ),
+  ).toHaveLength(2);
+  expect(sources[0]!.source.id).toBe(documents[0]!.publicId);
+  expect(documentStore.read()).toEqual(before);
 });

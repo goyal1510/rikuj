@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "ref": "refs/checkpoints/ui-expansion-180-2026-12-07",
+  "commit": "0e339cb2ecdda52d5665368f1cd256fbd1753ea9",
+  "scope": "Local nonignored recovery snapshot only; actual branch/index unchanged; no push; continued UI goal unfinished. Receipt saved after snapshot.",
+  "checks": {
+    "unit": "663 tests / 124 files passed after retry fix",
+    "test_types": "passed",
+    "lint": "passed",
+    "boundaries": "7 workspaces /1643 source modules passed",
+    "catalogue": "30 exact pins passed",
+    "build": "production build passed; dev stopped before build",
+    "typecheck": "whole workspace passed",
+    "docs": "412 Markdown /15183 local links /zero errors",
+    "browser": "All23 bounded audit177 executable checks have dated evidence; D09 exhaustive permutations not tested; R1 partial",
+    "source_fixes": [
+      "offering options disambiguate effective dates",
+      "purchase request item summary shared by queue/context",
+      "correction source choices include patient and recorded context",
+      "sharing review labels use typed registry",
+      "workspace error boundary uses Next retry to refetch failed server content"
+    ],
+    "temporary_probe": "Arpita-only one-shot error removed; original route byte-for-byte SHA256 c36380846f58e3f810c7cfaba599729a916e02486cdc44a8d9526000aaf54b77",
+    "local_server": "restarted with unchanged cache/GC controls; /api/health200",
+    "open_finding": "dev direct-entry loading/recompilation observation unresolved; no permanent fix claimed",
+    "goal": "active; broader UI coverage reconciliation remains; no DB/API/migrations/hosting/push",
+    "protected_database_files": "unchanged from goal baseline"
+  }
+}

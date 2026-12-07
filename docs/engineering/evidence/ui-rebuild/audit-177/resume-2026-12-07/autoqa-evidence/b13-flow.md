@@ -1,0 +1,677 @@
+## One scoped person engagement and directory version
+
+- alert: Engagements > Leena Bhat · Employee > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /people/engagements
+      - generic: Back
+  - generic "Leena Bhat · Employee"
+  - list:
+    - link "Overview":
+      - /url: /people/engagements/SVR-ENG-00900007
+      - generic: Overview
+    - link "Site Responsibilities":
+      - /url: /people/engagements/SVR-ENG-00900007/assignments
+      - generic: Site Responsibilities
+    - link "Version History":
+      - /url: /people/engagements/SVR-ENG-00900007/history
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Engagements > Leena Bhat · Employee > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Engagements":
+        - /url: /people/engagements
+      - link "Leena Bhat · Employee":
+        - /url: /people/engagements/SVR-ENG-00900007
+      - link "Overview" [disabled]
+  - link "Revise Engagement":
+    - /url: /people/engagements/SVR-ENG-00900007/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Engagement Information" [level=2]
+  - term: Person At Capture
+  - definition:
+    - link "Leena Bhat · Directory Revision 1":
+      - /url: /people/staff/SVR-PER-00900007
+  - term: Version
+  - definition: "1"
+  - term: Work Relationship
+  - definition: Employee
+  - term: Engaging Organisation Or Person
+  - definition: Savera Health
+  - term: Employer Or Agency Context
+  - definition: Not Recorded
+  - term: Engagement Designation
+  - definition: Laboratory Technician
+  - term: Source Reference
+  - definition: Not Recorded
+  - term: Reference Issuer
+  - definition: Not Recorded
+  - term: Effective From
+  - definition: 01 Nov 2026
+  - term: Effective Through
+  - definition: Not Recorded
+  - term: Period And Uncertainty
+  - definition: Current staff engagement
+  - term: Source Evidence
+  - definition: Appointment and joining record
+  - term: Related Clinics And Hospitals
+  - definition: North Clinic
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - term: Change Reason
+  - definition: Initial Capture
+
+## Same person engagement assignment and period
+
+- alert: Site Responsibilities > Leena Bhat · Laboratory Technician > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /people/assignments
+      - generic: Back
+  - generic "Leena Bhat · Laboratory Technician"
+  - list:
+    - link "Overview":
+      - /url: /people/assignments/SVR-ASN-00900007
+      - generic: Overview
+    - link "Engagement Source":
+      - /url: /people/assignments/SVR-ASN-00900007/engagement
+      - generic: Engagement Source
+    - link "Version History":
+      - /url: /people/assignments/SVR-ASN-00900007/history
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Site Responsibilities > Leena Bhat · Laboratory Technician > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Site Responsibilities":
+        - /url: /people/assignments
+      - link "Leena Bhat · Laboratory Technician":
+        - /url: /people/assignments/SVR-ASN-00900007
+      - link "Overview" [disabled]
+  - link "Revise Responsibility":
+    - /url: /people/assignments/SVR-ASN-00900007/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Responsibility Information" [level=2]
+  - term: Person At Capture
+  - definition:
+    - link "Leena Bhat":
+      - /url: /people/staff/SVR-PER-00900007
+  - term: Version
+  - definition: "1"
+  - term: Assigned Clinic Or Hospital
+  - definition: North Clinic
+  - term: Responsibility Or Function
+  - definition: Laboratory Technician
+  - term: Service Or Team Context
+  - definition: Assigned department work
+  - term: Room Or Work Location
+  - definition: Clinic Services
+  - term: Reporting And Supervision
+  - definition: Not Recorded
+  - term: Temporary Cover Context
+  - definition: Not Recorded
+  - term: Effective From
+  - definition: 01 Nov 2026
+  - term: Effective Through
+  - definition: Not Recorded
+  - term: Period And Uncertainty
+  - definition: Current responsibility allocation
+  - term: Source-Reported Assignment State
+  - definition: Assigned
+  - term: Decision Or Source Evidence
+  - definition: Responsibility allocation register
+  - term: Change Reason
+  - definition: Initial Capture
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+
+## Home request with unrecorded source decision and separate arrangement
+
+- alert: Home-Service Requests > Home Assessment Request > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /home-services/requests
+      - generic: Back
+  - generic "Home Assessment Request"
+  - list:
+    - link "Overview":
+      - /url: /home-services/requests/SVR-HCR-00900073
+      - generic: Overview
+    - link "Request History":
+      - /url: /home-services/requests/SVR-HCR-00900073/history
+      - generic: Request History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Home-Service Requests > Home Assessment Request > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Home-Service Requests":
+        - /url: /home-services/requests
+      - link "Home Assessment Request":
+        - /url: /home-services/requests/SVR-HCR-00900073
+      - link "Overview" [disabled]
+  - link "Record Request Account":
+    - /url: /home-services/requests/SVR-HCR-00900073/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Request Information" [level=2]
+  - term: Request
+  - definition: Home Assessment Request
+  - term: Source Decision
+  - definition:
+    - generic "Decision Not Recorded":
+      - generic: Decision Not Recorded
+  - term: Patient
+  - definition: Kunal Menon
+  - heading "Service Arrangements" [level=2]
+  - list:
+    - link "Home Assessment Arrangement · Version 1":
+      - /url: /home-services/arrangements/SVR-HSA-00900073
+  - heading "Original Request" [level=2]
+  - term: Patient And Identity Context
+  - definition: Kunal Menon
+  - term: Requester And Their Stated Relationship
+  - definition: Patient request recorded by reception
+  - term: Requested Service And Scope
+  - definition: Home Care Assessment
+  - term: Home Location And Access Context
+  - definition: Patient address on registration record; confirm access before visit
+  - term: Requested Timing And Coverage
+  - definition: Afternoon appointment requested
+  - term: Supplied Clinical Instructions Or Known Gaps
+  - definition: Clinical instruction and service scope require team confirmation
+  - term: Requested Home-Service Team Or Organisation
+  - definition: Home Services Team
+  - term: Supplied Payer Or Purchaser Context
+  - definition: Self-Pay Enquiry
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+
+## Arrangement remains proposed; no delivery included
+
+- alert: Service Arrangements > Home Assessment Arrangement > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /home-services/arrangements
+      - generic: Back
+  - generic "Home Assessment Arrangement"
+  - list:
+    - link "Overview":
+      - /url: /home-services/arrangements/SVR-HSA-00900073
+      - generic: Overview
+    - link "Request Basis":
+      - /url: /home-services/arrangements/SVR-HSA-00900073/basis
+      - generic: Request Basis
+    - link "Version History":
+      - /url: /home-services/arrangements/SVR-HSA-00900073/versions
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Service Arrangements > Home Assessment Arrangement > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Service Arrangements":
+        - /url: /home-services/arrangements
+      - link "Home Assessment Arrangement":
+        - /url: /home-services/arrangements/SVR-HSA-00900073
+      - link "Overview" [disabled]
+  - link "Revise Arrangement":
+    - /url: /home-services/arrangements/SVR-HSA-00900073/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Arrangement Information" [level=2]
+  - term: Arrangement
+  - definition: Home Assessment Arrangement
+  - term: Patient
+  - definition: Kunal Menon
+  - term: Source Account
+  - definition:
+    - generic "Proposed Arrangement Account":
+      - generic: Proposed Arrangement Account
+  - term: Version
+  - definition: "1"
+  - term: Request
+  - definition: Home Assessment Request
+  - heading "Recorded Scope" [level=2]
+  - term: Patient, Purchaser And Operating Parties
+  - definition: Kunal Menon And Home Services Team
+  - term: Service Scope And Exclusions
+  - definition: Assessment visit only
+  - term: Responsible Care Team And Limits
+  - definition: Receiving clinician to confirm accepted scope
+  - term: Home Location And Access Context
+  - definition: Patient residence
+  - term: Period And Schedule Context
+  - definition: 02 Dec 2026 Afternoon
+  - term: Source Period From
+  - definition: Not Recorded
+  - term: Source Period Through
+  - definition: Not Recorded
+  - term: Clinical Instruction Basis And Review Gaps
+  - definition: Confirm the instruction packet before attendance
+  - term: Staff Model And Cover Context
+  - definition: Named assessor with cover to be confirmed
+  - term: Payer And Purchaser Responsibility
+  - definition: Patient
+  - term: Commercial Scope And Uncertainty
+  - definition: Fee confirmation remains open
+  - term: Equipment And Supply Responsibility
+  - definition: No equipment delivery included
+  - term: Source Arrangement Reference
+  - definition: Not Recorded
+  - term: Source Reference Issuer
+  - definition: Not Recorded
+  - heading "Source Context" [level=2]
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+
+## Allocation references exact arrangement version; coordination not clinical performance
+
+- alert: Service Schedule > Home Assessment Allocation > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /home-services/schedule
+      - generic: Back
+  - generic "Home Assessment Allocation"
+  - list:
+    - link "Overview":
+      - /url: /home-services/services/SVR-HSV-00900073
+      - generic: Overview
+    - link "Service History":
+      - /url: /home-services/services/SVR-HSV-00900073/history
+      - generic: Service History
+    - link "Allocation History":
+      - /url: /home-services/services/SVR-HSV-00900073/versions
+      - generic: Allocation History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Service Schedule > Home Assessment Allocation > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Service Schedule":
+        - /url: /home-services/schedule
+      - link "Home Assessment Allocation":
+        - /url: /home-services/services/SVR-HSV-00900073
+      - link "Overview" [disabled]
+  - link "Record Coordination":
+    - /url: /home-services/services/SVR-HSV-00900073/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Service Information" [level=2]
+  - term: Allocated Work
+  - definition: Home Assessment Allocation
+  - term: Patient
+  - definition: Kunal Menon
+  - term: Assigned Person
+  - definition: Anjali Sharma
+  - term: Assignment Account
+  - definition:
+    - generic "Acceptance Not Recorded":
+      - generic: Acceptance Not Recorded
+  - term: Allocation Version
+  - definition: "1"
+  - heading "Linked Handovers" [level=2]
+  - list:
+    - link "Assessment Packet Follow-Up":
+      - /url: /home-services/handovers/SVR-HHV-00900073
+  - heading "Linked Equipment Supply" [level=2]
+  - list:
+    - link "Mobility Chair Enquiry":
+      - /url: /home-services/equipment/SVR-HES-00900073
+  - heading "Allocation And Instruction Basis" [level=2]
+  - term: Allocated Work And Limits
+  - definition: Coordinate the proposed assessment
+  - term: Home Location And Access Context
+  - definition: Patient residence
+  - term: Planned Timing And Uncertainty
+  - definition: Afternoon allocation awaiting acceptance
+  - term: Planned Start Date
+  - definition: 02 Dec 2026
+  - term: Planned Start Time
+  - definition: 15:00
+  - term: Planned End Date
+  - definition: Not Recorded
+  - term: Planned End Time
+  - definition: Not Recorded
+  - term: Instruction Basis And Review Context
+  - definition: Confirm receiving clinician and instructions
+  - term: Assignment, Competence And Cover Context
+  - definition: Coordination assignment only; not clinical performance
+  - term: Planned Timezone
+  - definition: Asia/Kolkata
+  - term: Arrangement At Allocation
+  - definition: Home Assessment Arrangement · Version 1
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+
+## Pending handover keeps named receiver and unfinished responsibility
+
+- alert: Pending Handovers And Cover > Assessment Packet Follow-Up > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /home-services/handovers
+      - generic: Back
+  - generic "Assessment Packet Follow-Up"
+  - list:
+    - link "Overview":
+      - /url: /home-services/handovers/SVR-HHV-00900073
+      - generic: Overview
+    - link "Response History":
+      - /url: /home-services/handovers/SVR-HHV-00900073/history
+      - generic: Response History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Pending Handovers And Cover > Assessment Packet Follow-Up > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+      - link "Assessment Packet Follow-Up":
+        - /url: /home-services/handovers/SVR-HHV-00900073
+      - link "Overview" [disabled]
+  - link "Record Response":
+    - /url: /home-services/handovers/SVR-HHV-00900073/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Handover Information" [level=2]
+  - term: Handover
+  - definition: Assessment Packet Follow-Up
+  - term: Response
+  - definition:
+    - generic "Awaiting Receiver":
+      - generic: Awaiting Receiver
+  - term: Sender
+  - definition: Anjali Sharma
+  - term: Requested Receiver
+  - definition: Dr Nandini Rao
+  - term: Patient At Capture
+  - definition: Kunal Menon
+  - heading "Original Handover" [level=2]
+  - term: Requested Next Work And Limits
+  - definition: Confirm instructions and accepting team
+  - term: Unfinished Work And Known Gaps
+  - definition: Receiving confirmation remains open
+  - term: Service At Capture
+  - definition: Home Assessment Allocation · Allocation Version 1
+  - term: Allocated Scope At Capture
+  - definition: Coordinate the proposed assessment
+  - term: Instruction Context At Capture
+  - definition: Confirm receiving clinician and instructions
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am
+
+## Home equipment remains proposal, no physical unit/receipt fabricated
+
+- alert: Equipment Supply And Custody > Mobility Chair Enquiry > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /home-services/equipment
+      - generic: Back
+  - generic "Mobility Chair Enquiry"
+  - list:
+    - link "Overview":
+      - /url: /home-services/equipment/SVR-HES-00900073
+      - generic: Overview
+    - link "Custody History":
+      - /url: /home-services/equipment/SVR-HES-00900073/history
+      - generic: Custody History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Equipment Supply And Custody > Mobility Chair Enquiry > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+      - link "Mobility Chair Enquiry":
+        - /url: /home-services/equipment/SVR-HES-00900073
+      - link "Overview" [disabled]
+  - link "Record Custody Account":
+    - /url: /home-services/equipment/SVR-HES-00900073/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Equipment Supply Information" [level=2]
+  - term: Equipment Supply Request
+  - definition: Mobility Chair Enquiry
+  - term: Service At Capture
+  - definition: Home Assessment Allocation
+  - term: Patient At Capture
+  - definition: Kunal Menon
+  - heading "Original Request" [level=2]
+  - term: Recipient And Stated Relationship
+  - definition: Kunal Menon
+  - term: Equipment And Unit Identity Context
+  - definition: Mobility chair request; actual physical unit not selected
+  - term: Home Location And Access Context
+  - definition: Patient residence
+  - term: Requested Supply And Instruction Basis
+  - definition: Confirm supply availability and instruction responsibility
+  - term: Ownership, Hire And Payment Context
+  - definition: Hire terms awaiting confirmation
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+
+## Facilities physical asset availability unestablished; not automatically the home supply
+
+- alert: Equipment > Mobility Chair > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /support/equipment
+      - generic: Back
+  - generic "Mobility Chair"
+  - list:
+    - link "Overview":
+      - /url: /support/equipment/SVR-EQU-00900061
+      - generic: Overview
+    - link "Unit At Capture":
+      - /url: /support/equipment/SVR-EQU-00900061/original
+      - generic: Unit At Capture
+    - link "Product Catalogue":
+      - /url: /support/equipment/SVR-EQU-00900061/catalogue
+      - generic: Product Catalogue
+    - link "Service History":
+      - /url: /support/equipment/SVR-EQU-00900061/history
+      - generic: Service History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Equipment > Mobility Chair > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Equipment":
+        - /url: /support/equipment
+      - link "Mobility Chair":
+        - /url: /support/equipment/SVR-EQU-00900061
+      - link "Overview" [disabled]
+  - link "Record Equipment Activity":
+    - /url: /support/equipment/SVR-EQU-00900061/activity/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Equipment Information" [level=2]
+  - term: Equipment Name
+  - definition: Mobility Chair
+  - term: Source Availability
+  - definition:
+    - generic "Availability Not Established":
+      - generic: Availability Not Established
+  - term: Unit Identity And Uncertainty
+  - definition: Individually recorded equipment unit
+  - term: Original Recorded Location
+  - definition: Main Store
+  - term: Original Custodian And Ownership Context
+  - definition: Facilities Team

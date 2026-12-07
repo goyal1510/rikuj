@@ -45,6 +45,7 @@ import { clinicalStore } from "../clinical/local-repository";
 import { documentStore } from "./local-repository";
 import {
   correctionSources,
+  correctionSourceChoiceLabel,
   correctionOwners,
   compatibleCorrectionResult,
 } from "./correction-sources";
@@ -209,7 +210,7 @@ export function CorrectionNew({
         value={choice}
         options={sources.map((row) => ({
           value: sourceChoiceKey(row),
-          label: row.label,
+          label: correctionSourceChoiceLabel(row),
         }))}
         onValueChange={(value) => {
           if (w.canNavigate())
@@ -276,7 +277,11 @@ function CorrectionForm({
       {error && <ErrorState title={error} />}
       <RecordFieldList
         fields={[
-          { key: "source", label: "Source At Selection", value: source.label },
+          {
+            key: "source",
+            label: "Source At Selection",
+            value: correctionSourceChoiceLabel(source),
+          },
         ]}
       />
       <FormSection title="Requested Correction">
@@ -563,7 +568,7 @@ export function CorrectionDetail({
                       )
                       .map((source) => ({
                         value: sourceChoiceKey(source),
-                        label: source.label,
+                        label: correctionSourceChoiceLabel(source),
                       })),
                   ],
                 },

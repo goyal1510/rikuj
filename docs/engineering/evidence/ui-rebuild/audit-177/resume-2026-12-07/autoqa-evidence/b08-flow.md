@@ -1,0 +1,1721 @@
+## Patient document uploaded, received is not reviewed
+
+- alert: Patient Directory > Arpita Sen > Documents
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /patients
+      - generic: Back
+  - generic "Arpita Sen"
+  - list:
+    - link "Overview":
+      - /url: /patients/SVR-PAT-00000037
+      - generic: Overview
+    - link "Registration History":
+      - /url: /patients/SVR-PAT-00000037/registration-history
+      - generic: Registration History
+    - link "People And Contacts":
+      - /url: /patients/SVR-PAT-00000037/people
+      - generic: People And Contacts
+    - link "Identifiers":
+      - /url: /patients/SVR-PAT-00000037/identifiers
+      - generic: Identifiers
+    - link "Appointments":
+      - /url: /patients/SVR-PAT-00000037/appointments
+      - generic: Appointments
+    - link "Clinical History":
+      - /url: /patients/SVR-PAT-00000037/clinical-records
+      - generic: Clinical History
+    - link "Plans":
+      - /url: /patients/SVR-PAT-00000037/plans
+      - generic: Plans
+    - link "Documents":
+      - /url: /patients/SVR-PAT-00000037/documents
+      - generic: Documents
+    - link "Requests":
+      - /url: /patients/SVR-PAT-00000037/requests
+      - generic: Requests
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Patient Directory > Arpita Sen > Documents" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+      - link "Arpita Sen":
+        - /url: /patients/SVR-PAT-00000037
+      - link "Documents" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Documents" [level=2]
+  - link "previous-report.txt":
+    - /url: /records/documents/SVR-DOC-00900181
+  - generic: Previous report supplied by patient; clinical review pending · 1 KB
+  - generic "Received":
+    - generic: Received
+  - button "Download"
+  - generic: Choose Document
+  - button "Choose Document"
+  - generic: Document Purpose
+  - textbox "Document Purpose"
+  - button "Add Document"
+
+Downloaded original successfully to /Users/jgoyal1510/Downloads/previous-report.txt; exact UTF-8 bytes matched the created fictional report.
+
+- alert: Documents > previous-report.txt > Related Records
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/documents
+      - generic: Back
+  - generic "previous-report.txt"
+  - list:
+    - link "Overview":
+      - /url: /records/documents/SVR-DOC-00900181
+      - generic: Overview
+    - link "Related Records" [active]:
+      - /url: /records/documents/SVR-DOC-00900181/related
+      - generic: Related Records
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Documents > previous-report.txt > Related Records" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Documents":
+        - /url: /records/documents
+      - link "previous-report.txt":
+        - /url: /records/documents/SVR-DOC-00900181
+      - link "Related Records" [disabled]
+  - button "Download Original"
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Patient And Consultation" [level=2]
+  - link "Patient Documents":
+    - /url: /patients/SVR-PAT-00000037/documents
+  - paragraph: No Available Consultation Link
+  - heading "Correction Requests" [level=2]
+  - paragraph: No Available Correction Requests
+
+## Doctor request includes actual patient document
+
+- alert: Requests > Confirm previous report source > Conversation
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /operations/requests
+      - generic: Back
+  - generic "Confirm previous report source"
+  - list:
+    - link "Overview":
+      - /url: /coordination/requests/SVR-REQ-00900178
+      - generic: Overview
+    - link "Conversation" [active]:
+      - /url: /coordination/requests/SVR-REQ-00900178/messages
+      - generic: Conversation
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Requests > Confirm previous report source > Conversation" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Requests":
+        - /url: /operations/requests
+      - link "Confirm previous report source":
+        - /url: /coordination/requests/SVR-REQ-00900178
+      - link "Conversation" [disabled]
+  - link "Respond":
+    - /url: /coordination/requests/SVR-REQ-00900178/reply
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - list:
+    - paragraph: Dr Nandini Rao
+    - generic: 7 Dec 2026, 4:53 pm
+    - paragraph: Request
+    - paragraph: Please confirm where the patient obtained this previous report. The attachment has been received; clinical review remains separate.
+    - list:
+      - link "previous-report.txt":
+        - /url: /records/documents/SVR-DOC-00900181
+
+## Recipient sees request in My Work Requests
+
+- alert: My Work
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - link "My Day":
+      - /url: /my-day
+      - generic: My Day
+    - link "My Work":
+      - /url: /my-work
+      - generic: My Work
+    - button "Patients" [expanded]:
+      - generic: Patients
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+        - generic: Patient Directory
+      - link "Registration Review":
+        - /url: /patients/registration-review
+        - generic: Registration Review
+    - button "Scheduling" [expanded]:
+      - generic: Scheduling
+    - list:
+      - link "Appointment Requests":
+        - /url: /appointments/requests
+        - generic: Appointment Requests
+      - link "Appointments":
+        - /url: /appointments
+        - generic: Appointments
+      - link "Arrivals":
+        - /url: /arrivals
+        - generic: Arrivals
+    - button "Clinical" [expanded]:
+      - generic: Clinical
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+        - generic: Consultations
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+        - generic: Treatment Plans
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+        - generic: Recorded Clinical Work
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+        - generic: Investigation Requests
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+        - generic: Prescriptions
+      - link "Results Awaiting Review":
+        - /url: /clinical/results-review
+        - generic: Results Awaiting Review
+      - link "Follow-Up Work":
+        - /url: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+      - link "Blood Centre":
+        - /url: /care/blood-centre
+        - generic: Blood Centre
+      - link "Death And Mortuary":
+        - /url: /care/death-mortuary
+        - generic: Death And Mortuary
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "Home-Service Requests":
+        - /url: /home-services/requests
+        - generic: Home-Service Requests
+      - link "Service Arrangements":
+        - /url: /home-services/arrangements
+        - generic: Service Arrangements
+      - link "Service Schedule":
+        - /url: /home-services/schedule
+        - generic: Service Schedule
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Diagnostics" [expanded]:
+      - generic: Diagnostics
+    - list:
+      - link "Laboratory Requests":
+        - /url: /diagnostics/laboratory/requests
+        - generic: Laboratory Requests
+      - link "Collection Work":
+        - /url: /diagnostics/laboratory/collections
+        - generic: Collection Work
+      - link "Laboratory Work":
+        - /url: /diagnostics/laboratory/work
+        - generic: Laboratory Work
+      - link "Report Review And Release":
+        - /url: /diagnostics/laboratory/report-release
+        - generic: Report Review And Release
+      - link "Referral Laboratory Work":
+        - /url: /diagnostics/laboratory/referrals
+        - generic: Referral Laboratory Work
+      - link "Imaging Requests":
+        - /url: /diagnostics/imaging/requests
+        - generic: Imaging Requests
+      - link "Imaging Reporting":
+        - /url: /diagnostics/imaging/reporting
+        - generic: Imaging Reporting
+    - button "Pharmacy And Stock" [expanded]:
+      - generic: Pharmacy And Stock
+    - list:
+      - link "Dispensing":
+        - /url: /pharmacy/dispensing
+        - generic: Dispensing
+      - link "Pharmacy Returns":
+        - /url: /pharmacy/returns
+        - generic: Pharmacy Returns
+      - link "Fulfilment Work":
+        - /url: /pharmacy/fulfilment
+        - generic: Fulfilment Work
+      - link "Stock":
+        - /url: /stock
+        - generic: Stock
+      - link "Stock Movements":
+        - /url: /stock/movements
+        - generic: Stock Movements
+      - link "Stock Exceptions":
+        - /url: /stock/exceptions
+        - generic: Stock Exceptions
+      - link "Stock Counts":
+        - /url: /stock/counts
+        - generic: Stock Counts
+    - button "Purchasing" [expanded]:
+      - generic: Purchasing
+    - list:
+      - link "Purchase Requests":
+        - /url: /purchasing/requests
+        - generic: Purchase Requests
+      - link "Purchase Orders":
+        - /url: /purchasing/orders
+        - generic: Purchase Orders
+      - link "Goods Receipts":
+        - /url: /purchasing/receipts
+        - generic: Goods Receipts
+      - link "Supplier Returns":
+        - /url: /purchasing/returns
+        - generic: Supplier Returns
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Patient Transport":
+        - /url: /coordination/transport
+        - generic: Patient Transport
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Finance" [expanded]:
+      - generic: Finance
+    - list:
+      - link "Estimates":
+        - /url: /billing/estimates
+        - generic: Estimates
+      - link "Charges For Review":
+        - /url: /billing/charges
+        - generic: Charges For Review
+      - link "Bills":
+        - /url: /billing/bills
+        - generic: Bills
+      - link "Funding Work":
+        - /url: /billing/funding
+        - generic: Funding Work
+      - link "Claims And Payer Queries":
+        - /url: /billing/claims
+        - generic: Claims And Payer Queries
+      - link "Collections":
+        - /url: /billing/collections
+        - generic: Collections
+      - link "Allocation Work":
+        - /url: /billing/allocations
+        - generic: Allocation Work
+      - link "Credits And Refunds":
+        - /url: /billing/refunds
+        - generic: Credits And Refunds
+    - button "Accounts" [expanded]:
+      - generic: Accounts
+    - list:
+      - link "Receivables":
+        - /url: /accounts/receivables
+        - generic: Receivables
+      - link "Supplier And Partner Obligations":
+        - /url: /accounts/payables
+        - generic: Supplier And Partner Obligations
+      - link "Collection Settlement":
+        - /url: /accounts/settlements
+        - generic: Collection Settlement
+      - link "Reconciliation":
+        - /url: /accounts/reconciliation
+        - generic: Reconciliation
+      - link "Period Reviews":
+        - /url: /accounts/periods
+        - generic: Period Reviews
+    - button "People" [expanded]:
+      - generic: People
+    - list:
+      - link "Staff":
+        - /url: /people/staff
+        - generic: Staff
+      - link "Engagements":
+        - /url: /people/engagements
+        - generic: Engagements
+      - link "Site Responsibilities":
+        - /url: /people/assignments
+        - generic: Site Responsibilities
+      - link "Attendance Sources":
+        - /url: /people/attendance
+        - generic: Attendance Sources
+      - link "Payroll Interface Work":
+        - /url: /people/payroll
+        - generic: Payroll Interface Work
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Facilities Work":
+        - /url: /support/facilities
+        - generic: Facilities Work
+      - link "Equipment":
+        - /url: /support/equipment
+        - generic: Equipment
+      - link "Support Service Work":
+        - /url: /support/services
+        - generic: Support Service Work
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations" [expanded]:
+      - generic: Operations
+    - list:
+      - link "Requests":
+        - /url: /operations/requests
+        - generic: Requests
+    - button "Reports" [expanded]:
+      - generic: Reports
+    - list:
+      - link "Management Overview":
+        - /url: /reports/overview
+        - generic: Management Overview
+      - link "Reports":
+        - /url: /reports
+        - generic: Reports
+      - link "Patient Flow Reports":
+        - /url: /reports/patient-flow
+        - generic: Patient Flow Reports
+      - link "Financial Reports":
+        - /url: /reports/finance
+        - generic: Financial Reports
+      - link "Resource Reports":
+        - /url: /reports/resources
+        - generic: Resource Reports
+      - link "Work And Exception Reports":
+        - /url: /reports/work
+        - generic: Work And Exception Reports
+      - link "Saved Report Views":
+        - /url: /reports/saved
+        - generic: Saved Report Views
+    - button "Directories" [expanded]:
+      - generic: Directories
+    - list:
+      - link "Clinics And Hospitals":
+        - /url: /directories/facilities
+        - generic: Clinics And Hospitals
+      - link "Doctors And Staff":
+        - /url: /directories/professionals
+        - generic: Doctors And Staff
+      - link "Services And Procedures":
+        - /url: /directories/services
+        - generic: Services And Procedures
+      - link "Tests And Panels":
+        - /url: /directories/tests
+        - generic: Tests And Panels
+      - link "Products And Devices":
+        - /url: /directories/products
+        - generic: Products And Devices
+      - link "Payers Schemes And Employers":
+        - /url: /directories/funding-parties
+        - generic: Payers Schemes And Employers
+      - link "Partner Businesses":
+        - /url: /directories/partners
+        - generic: Partner Businesses
+      - link "Classifications And Terminology":
+        - /url: /directories/classifications
+        - generic: Classifications And Terminology
+    - button "Administration" [expanded]:
+      - generic: Administration
+    - list:
+      - link "Organisation And Services":
+        - /url: /administration/facility
+        - generic: Organisation And Services
+      - link "Schedules And Calendars":
+        - /url: /administration/schedules
+        - generic: Schedules And Calendars
+      - link "Rates And Funding":
+        - /url: /administration/rates
+        - generic: Rates And Funding
+      - link "Templates And Options":
+        - /url: /administration/templates
+        - generic: Templates And Options
+      - link "Connections":
+        - /url: /administration/connections
+        - generic: Connections
+      - link "Users And Access":
+        - /url: /administration/access
+        - generic: Users And Access
+      - link "Recorded Changes":
+        - /url: /administration/audit
+        - generic: Recorded Changes
+      - link "Data Stewardship":
+        - /url: /administration/data-stewardship
+        - generic: Data Stewardship
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - generic: My Work
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "My Work" [level=1]
+  - generic: Pending Tasks
+  - paragraph: "25"
+  - generic: Follow-Up Work
+  - paragraph: "14"
+  - generic: Open Requests
+  - paragraph: "16"
+  - tablist:
+    - tab "Work (25)"
+    - tab "Requests (16)" [selected]
+  - tabpanel "Requests (16)":
+    - button "New Request"
+    - textbox "Search Records" [active]:
+      - /placeholder: Search Records...
+      - text: Arpita
+    - combobox "Columns":
+      - generic: Columns
+    - combobox "Group By":
+      - generic: Group By
+    - combobox "Row Density":
+      - generic: Comfortable Rows
+    - button "Reset View"
+    - table:
+      - rowgroup:
+        - row "Select This Page Sort Subject Sort Patient Sort Recipient Sort State Sort Last Activity":
+          - columnheader "Select This Page":
+            - checkbox "Select This Page"
+          - columnheader "Sort Subject":
+            - button "Sort Subject":
+              - text: Subject
+          - columnheader "Sort Patient":
+            - button "Sort Patient":
+              - text: Patient
+          - columnheader "Sort Recipient":
+            - button "Sort Recipient":
+              - text: Recipient
+          - columnheader "Sort State":
+            - button "Sort State":
+              - text: State
+          - columnheader "Sort Last Activity":
+            - button "Sort Last Activity":
+              - text: Last Activity
+      - rowgroup:
+        - row "Select Confirm previous report source Confirm previous report source Arpita Sen Anjali Sharma Open 7 Dec 2026, 4:53 pm":
+          - cell "Select Confirm previous report source":
+            - checkbox "Select Confirm previous report source"
+          - cell "Confirm previous report source":
+            - link "Confirm previous report source":
+              - /url: /coordination/requests/SVR-REQ-00900178
+          - cell "Arpita Sen"
+          - cell "Anjali Sharma"
+          - cell "Open":
+            - generic "Open":
+              - generic: Open
+          - cell "7 Dec 2026, 4:53 pm"
+    - generic: 1 Records
+    - combobox "Rows Per Page":
+      - generic: "Rows: 10"
+    - generic: Page 1 Of 1
+    - button "First Page" [disabled]:
+    - button "Previous" [disabled]
+    - button "Next" [disabled]
+    - button "Last Page" [disabled]:
+
+## Attributed recipient reply without implicit closure
+
+- alert: Requests > Confirm previous report source > Respond To Request
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /operations/requests
+      - generic: Back
+  - generic "Confirm previous report source"
+  - list:
+    - link "Overview":
+      - /url: /coordination/requests/SVR-REQ-00900178
+      - generic: Overview
+    - link "Conversation":
+      - /url: /coordination/requests/SVR-REQ-00900178/messages
+      - generic: Conversation
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Requests > Confirm previous report source > Respond To Request" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Requests":
+        - /url: /operations/requests
+      - link "Confirm previous report source":
+        - /url: /coordination/requests/SVR-REQ-00900178
+      - link "Respond To Request" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - status: Reply Saved
+  - generic: Reply
+  - textbox "Reply"
+  - generic: Attach Documents
+  - combobox "Attach Documents":
+    - generic: Attach Documents
+  - button "Send Reply" [active]
+
+## Both messages retained
+
+- alert: Requests > Confirm previous report source > Conversation
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /operations/requests
+      - generic: Back
+  - generic "Confirm previous report source"
+  - list:
+    - link "Overview":
+      - /url: /coordination/requests/SVR-REQ-00900178
+      - generic: Overview
+    - link "Conversation" [active]:
+      - /url: /coordination/requests/SVR-REQ-00900178/messages
+      - generic: Conversation
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Requests > Confirm previous report source > Conversation" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Requests":
+        - /url: /operations/requests
+      - link "Confirm previous report source":
+        - /url: /coordination/requests/SVR-REQ-00900178
+      - link "Conversation" [disabled]
+  - link "Respond":
+    - /url: /coordination/requests/SVR-REQ-00900178/reply
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - list:
+    - paragraph: Dr Nandini Rao
+    - generic: 7 Dec 2026, 4:53 pm
+    - paragraph: Request
+    - paragraph: Please confirm where the patient obtained this previous report. The attachment has been received; clinical review remains separate.
+    - list:
+      - link "previous-report.txt":
+        - /url: /records/documents/SVR-DOC-00900181
+    - paragraph: Anjali Sharma
+    - generic: 7 Dec 2026, 4:54 pm
+    - paragraph: Patient supplied this copy from their previous clinic. The original issuing clinic has not been independently verified. Please review the document clinically before acting on it.
+
+## Request remains open after response
+
+- alert: Requests > Confirm previous report source > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /operations/requests
+      - generic: Back
+  - generic "Confirm previous report source"
+  - list:
+    - link "Overview" [active]:
+      - /url: /coordination/requests/SVR-REQ-00900178
+      - generic: Overview
+    - link "Conversation":
+      - /url: /coordination/requests/SVR-REQ-00900178/messages
+      - generic: Conversation
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Requests > Confirm previous report source > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Requests":
+        - /url: /operations/requests
+      - link "Confirm previous report source":
+        - /url: /coordination/requests/SVR-REQ-00900178
+      - link "Overview" [disabled]
+  - link "Respond":
+    - /url: /coordination/requests/SVR-REQ-00900178/reply
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Request Information" [level=2]
+  - term: Request
+  - definition: Confirm previous report source
+  - term: State
+  - definition:
+    - generic "Open":
+      - generic: Open
+  - term: Patient
+  - definition: Arpita Sen
+  - term: Recipient
+  - definition: Anjali Sharma
+  - term: Request Context
+  - definition: Patient Record
+  - term: Requested By
+  - definition: Dr Nandini Rao
+  - heading "Original Request" [level=2]
+  - paragraph: Please confirm where the patient obtained this previous report. The attachment has been received; clinical review remains separate.
+
+## New sharing request has no selection/release
+
+- alert: Record-Sharing Requests > Previous report copy for receiving clinic > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/sharing
+      - generic: Back
+  - generic "Previous report copy for receiving clinic"
+  - list:
+    - link "Overview":
+      - /url: /records/sharing/SVR-DSR-00900170
+      - generic: Overview
+    - link "Current Selection":
+      - /url: /records/sharing/SVR-DSR-00900170/selection
+      - generic: Current Selection
+    - link "Review History":
+      - /url: /records/sharing/SVR-DSR-00900170/history
+      - generic: Review History
+    - link "Selection History":
+      - /url: /records/sharing/SVR-DSR-00900170/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Previous report copy for receiving clinic > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Previous report copy for receiving clinic":
+        - /url: /records/sharing/SVR-DSR-00900170
+      - link "Overview" [disabled]
+  - link "Record Account":
+    - /url: /records/sharing/SVR-DSR-00900170/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Sharing Request Information" [level=2]
+  - term: Record-Sharing Request
+  - definition: Previous report copy for receiving clinic
+  - term: State
+  - definition:
+    - generic "Selection Not Recorded":
+      - generic: Selection Not Recorded
+  - term: Patient At Capture
+  - definition: Arpita Sen
+  - term: Named Reviewer
+  - definition: Anjali Sharma
+  - heading "Original Request" [level=2]
+  - term: Requester And Claimed Authority
+  - definition: Arpita Sen requests a copy; identity and authority have not yet been verified.
+  - term: Requested Purpose
+  - definition: Supporting a further consultation at the receiving clinic
+  - term: Requested Recipient And Collector
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Requested Records And Period
+  - definition: Only previous-report.txt supplied today; exclude all other patient records.
+  - term: Source Person Or Organisation
+  - definition: Fictional patient request
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Local workflow exercise only; no real recipient or external transmission.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:13 pm · Anjali Sharma
+
+## Selection captures one exact document, three checks missing
+
+- alert: Record-Sharing Requests > Previous report copy for receiving clinic > Current Selection
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/sharing
+      - generic: Back
+  - generic "Previous report copy for receiving clinic"
+  - list:
+    - link "Overview":
+      - /url: /records/sharing/SVR-DSR-00900170
+      - generic: Overview
+    - link "Current Selection" [active]:
+      - /url: /records/sharing/SVR-DSR-00900170/selection
+      - generic: Current Selection
+    - link "Review History":
+      - /url: /records/sharing/SVR-DSR-00900170/history
+      - generic: Review History
+    - link "Selection History":
+      - /url: /records/sharing/SVR-DSR-00900170/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Previous report copy for receiving clinic > Current Selection" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Previous report copy for receiving clinic":
+        - /url: /records/sharing/SVR-DSR-00900170
+      - link "Current Selection" [disabled]
+  - link "Record Account":
+    - /url: /records/sharing/SVR-DSR-00900170/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Selection Version 1" [level=2]
+  - term: Selection State
+  - definition: Draft Selection
+  - term: Selection Purpose
+  - definition: Supporting a further consultation at the receiving clinic
+  - term: Exact Recipient And Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Selected Scope And Exclusions
+  - definition: Only previous-report.txt supplied today; exclude all other patient records.
+  - term: Restrictions At Selection
+  - definition: Patient supplied copy; original issuer and recipient checks pending. No onward sharing authority inferred.
+  - term: Source Person Or Organisation
+  - definition: Local records selection exercise
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Select only the uploaded previous-report.txt with its captured hash and metadata.
+  - term: Selection Recorded
+  - definition: 7 Dec 2026, 5:14 pm · Anjali Sharma
+  - term: Change Reason
+  - definition: Initial Selection
+  - list:
+    - generic: previous-report.txt
+    - generic: Previous report supplied by patient; clinical review pending
+  - heading "Review Accounts" [level=2]
+  - term: Recipient Verification Account
+  - definition: Not Recorded
+  - term: Authority Verification Account
+  - definition: Not Recorded
+  - term: Source Restriction Review Account
+  - definition: Not Recorded
+
+## Approval blocked before freeze
+
+: Current Selection
+    - link "Review History":
+      - /url: /records/sharing/SVR-DSR-00900170/history
+      - generic: Review History
+    - link "Selection History":
+      - /url: /records/sharing/SVR-DSR-00900170/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Previous report copy for receiving clinic > Record Account" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Previous report copy for receiving clinic":
+        - /url: /records/sharing/SVR-DSR-00900170
+      - link "Record Account" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Sharing Review Account" [level=2]
+  - alert:
+    - paragraph: Freeze The Exact Selection Before Reviewing It
+  - generic: Source Activity
+  - combobox "Source Activity":
+    - generic: Approval Account
+  - generic: Selection Account Applies To
+  - combobox "Selection Account Applies To":
+    - generic: Selection Version 1
+  - generic: Verification Result
+  - combobox "Verification Result":
+    - generic: Not A Verification Account
+  - generic: Receipt Release Basis
+  - combobox "Receipt Release Basis":
+    - generic: Receipt Release Basis
+  - generic: Action, Evidence And Limits
+  - textbox "Action, Evidence And Limits": Attempted approval for the selected document; prerequisite checks intentionally absent in this exercise.
+  - generic: Actual Recipient Or Collector Context
+  - textbox "Actual Recipient Or Collector Context": Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - generic: Source Person Or Organisation
+  - textbox "Source Person Or Organisation": Fictional records reviewer
+  - generic: Source Event Timing
+  - textbox "Source Event Timing": 7 Dec 2026 afternoon
+  - generic: Supporting Evidence
+  - textbox "Supporting Evidence": Local test account only; no actual authority decision or transmission.
+  - button "Save Source Activity" [active]
+  - button "Load Current Record"
+
+## Approval blocked after freeze until three satisfied checks
+
+k "Review History":
+      - /url: /records/sharing/SVR-DSR-00900170/history
+      - generic: Review History
+    - link "Selection History":
+      - /url: /records/sharing/SVR-DSR-00900170/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Previous report copy for receiving clinic > Record Account" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Previous report copy for receiving clinic":
+        - /url: /records/sharing/SVR-DSR-00900170
+      - link "Record Account" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Sharing Review Account" [level=2]
+  - alert:
+    - paragraph: Record Satisfied Recipient, Authority And Restriction Review Accounts First
+  - generic: Source Activity
+  - combobox "Source Activity":
+    - generic: Approval Account
+  - generic: Selection Account Applies To
+  - combobox "Selection Account Applies To":
+    - generic: Selection Version 1
+  - generic: Verification Result
+  - combobox "Verification Result":
+    - generic: Not A Verification Account
+  - generic: Receipt Release Basis
+  - combobox "Receipt Release Basis":
+    - generic: Receipt Release Basis
+  - generic: Action, Evidence And Limits
+  - textbox "Action, Evidence And Limits": Attempted approval for the selected document; prerequisite checks intentionally absent in this exercise.
+  - generic: Actual Recipient Or Collector Context
+  - textbox "Actual Recipient Or Collector Context": Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - generic: Source Person Or Organisation
+  - textbox "Source Person Or Organisation": Fictional records reviewer
+  - generic: Source Event Timing
+  - textbox "Source Event Timing": 7 Dec 2026 afternoon
+  - generic: Supporting Evidence
+  - textbox "Supporting Evidence": Local test account only; no actual authority decision or transmission.
+  - button "Save Source Activity" [active]
+  - button "Load Current Record"
+
+## Frozen selection1 has attributed checks approval and release account; no recipient receipt
+
+- alert: Record-Sharing Requests > Previous report copy for receiving clinic > Review History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/sharing
+      - generic: Back
+  - generic "Previous report copy for receiving clinic"
+  - list:
+    - link "Overview":
+      - /url: /records/sharing/SVR-DSR-00900170
+      - generic: Overview
+    - link "Current Selection":
+      - /url: /records/sharing/SVR-DSR-00900170/selection
+      - generic: Current Selection
+    - link "Review History" [active]:
+      - /url: /records/sharing/SVR-DSR-00900170/history
+      - generic: Review History
+    - link "Selection History":
+      - /url: /records/sharing/SVR-DSR-00900170/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Previous report copy for receiving clinic > Review History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Previous report copy for receiving clinic":
+        - /url: /records/sharing/SVR-DSR-00900170
+      - link "Review History" [disabled]
+  - link "Record Account":
+    - /url: /records/sharing/SVR-DSR-00900170/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Release Account" [level=2]
+  - term: Selection Version
+  - definition: "1"
+  - term: Approval Basis
+  - definition: Approval Account · Selection 1 — Recorded 7 Dec 2026, 5:15 pm
+  - term: Action, Evidence And Limits
+  - definition: Fictional source account of selection1 release after its approval; no actual file was sent. Recipient receipt remains unestablished.
+  - term: Actual Recipient Or Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Local fictional account only; no actual delivery or external transmission.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma
+  - heading "Approval Account" [level=2]
+  - term: Selection Version
+  - definition: "1"
+  - term: Verification Basis At Approval
+  - definition: Recipient Verification Account · Selection 1 — Recorded 7 Dec 2026, 5:15 pm Authority Verification Account · Selection 1 — Recorded 7 Dec 2026, 5:15 pm Source Restriction Review Account · Selection 1 — Recorded 7 Dec 2026, 5:15 pm
+  - term: Action, Evidence And Limits
+  - definition: Assumed approval limited to frozen selection1 and its three satisfied checks. This is not a real authority decision.
+  - term: Actual Recipient Or Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Local fictional account only; no actual delivery or external transmission.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma
+  - heading "Source Restriction Review Account" [level=2]
+  - term: Selection Version
+  - definition: "1"
+  - term: Action, Evidence And Limits
+  - definition: Assumed exercise review limits selection to previous-report.txt; no other notes, documents or independently verified issuer facts included.
+  - term: Actual Recipient Or Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Source Check Result
+  - definition: satisfied
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Assumed bounded evidence for local workflow exercise; not a real policy or legal authority determination.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma
+  - heading "Authority Verification Account" [level=2]
+  - term: Selection Version
+  - definition: "1"
+  - term: Action, Evidence And Limits
+  - definition: Assumed exercise account confirms authority for only this copy to the named recipient; no general onward-sharing rights.
+  - term: Actual Recipient Or Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Source Check Result
+  - definition: satisfied
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Assumed bounded evidence for local workflow exercise; not a real policy or legal authority determination.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma
+  - heading "Recipient Verification Account" [level=2]
+  - term: Selection Version
+  - definition: "1"
+  - term: Action, Evidence And Limits
+  - definition: "Fictional reviewer account: named receiving clinician identity matched the assumed exercise record; limited to selection1."
+  - term: Actual Recipient Or Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Source Check Result
+  - definition: satisfied
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Local test account only; no actual authority decision or transmission.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma
+
+## Selection2 new recipient has no checks/approval/issue carried forward
+
+- alert: Record-Sharing Requests > Previous report copy for receiving clinic > Current Selection
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/sharing
+      - generic: Back
+  - generic "Previous report copy for receiving clinic"
+  - list:
+    - link "Overview":
+      - /url: /records/sharing/SVR-DSR-00900170
+      - generic: Overview
+    - link "Current Selection" [active]:
+      - /url: /records/sharing/SVR-DSR-00900170/selection
+      - generic: Current Selection
+    - link "Review History":
+      - /url: /records/sharing/SVR-DSR-00900170/history
+      - generic: Review History
+    - link "Selection History":
+      - /url: /records/sharing/SVR-DSR-00900170/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Previous report copy for receiving clinic > Current Selection" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Previous report copy for receiving clinic":
+        - /url: /records/sharing/SVR-DSR-00900170
+      - link "Current Selection" [disabled]
+  - link "Record Account":
+    - /url: /records/sharing/SVR-DSR-00900170/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Selection Version 2" [level=2]
+  - term: Selection State
+  - definition: Draft Selection
+  - term: Selection Purpose
+  - definition: Supporting a further consultation at the receiving clinic
+  - term: Exact Recipient And Collector Context
+  - definition: A different named clinician at fictional River Clinic; verification pending
+  - term: Selected Scope And Exclusions
+  - definition: Only previous-report.txt supplied today; exclude all other patient records.
+  - term: Restrictions At Selection
+  - definition: Patient supplied copy; original issuer and recipient checks pending. No onward sharing authority inferred.
+  - term: Source Person Or Organisation
+  - definition: Fictional patient revised request
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 after first selection review
+  - term: Supporting Evidence
+  - definition: Different intended recipient requires a new review; retain selection1 decision history.
+  - term: Selection Recorded
+  - definition: 7 Dec 2026, 5:16 pm · Anjali Sharma
+  - term: Change Reason
+  - definition: Patient changed the intended receiving clinic
+  - list:
+    - generic: previous-report.txt
+    - generic: Previous report supplied by patient; clinical review pending
+  - heading "Review Accounts" [level=2]
+  - term: Recipient Verification Account
+  - definition: Not Recorded
+  - term: Authority Verification Account
+  - definition: Not Recorded
+  - term: Source Restriction Review Account
+  - definition: Not Recorded
+
+## Version2 release blocked despite version1 approval
+
+70/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Previous report copy for receiving clinic > Record Account" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Previous report copy for receiving clinic":
+        - /url: /records/sharing/SVR-DSR-00900170
+      - link "Record Account" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Sharing Review Account" [level=2]
+  - alert:
+    - paragraph: Record A Current Approval For This Exact Selection And Verification Basis
+  - generic: Source Activity
+  - combobox "Source Activity":
+    - generic: Release Account
+  - generic: Selection Account Applies To
+  - combobox "Selection Account Applies To":
+    - generic: Selection Version 2
+  - generic: Verification Result
+  - combobox "Verification Result":
+    - generic: Not A Verification Account
+  - generic: Receipt Release Basis
+  - combobox "Receipt Release Basis":
+    - generic: Receipt Release Basis
+  - generic: Action, Evidence And Limits
+  - textbox "Action, Evidence And Limits": Attempted selection2 release using only historical selection1 approval; this must remain blocked.
+  - generic: Actual Recipient Or Collector Context
+  - textbox "Actual Recipient Or Collector Context": A different named clinician at fictional River Clinic; verification pending
+  - generic: Source Person Or Organisation
+  - textbox "Source Person Or Organisation": Fictional records reviewer
+  - generic: Source Event Timing
+  - textbox "Source Event Timing": 7 Dec 2026 afternoon
+  - generic: Supporting Evidence
+  - textbox "Supporting Evidence": Local fictional account only; no actual delivery or external transmission.
+  - button "Save Source Activity" [active]
+  - button "Load Current Record"
+
+## Doctor deep link cannot open another named reviewer request
+
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - link "My Day":
+      - /url: /my-day
+      - generic: My Day
+    - link "My Work":
+      - /url: /my-work
+      - generic: My Work
+    - button "Patients":
+      - generic: Patients
+    - button "Scheduling":
+      - generic: Scheduling
+    - button "Clinical" [expanded]:
+      - generic: Clinical
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+        - generic: Consultations
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+        - generic: Treatment Plans
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+        - generic: Recorded Clinical Work
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+        - generic: Investigation Requests
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+        - generic: Prescriptions
+      - link "Results Awaiting Review":
+        - /url: /clinical/results-review
+        - generic: Results Awaiting Review
+      - link "Follow-Up Work":
+        - /url: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - generic: Record-Sharing Request
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Sharing Request Not Found In This Workspace" [level=1]
+
+## Correction request captures source and patient, Awaiting Owner
+
+- alert: Record Correction Requests > Clarify document purpose wording > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/corrections
+      - generic: Back
+  - generic "Clarify document purpose wording"
+  - list:
+    - link "Overview":
+      - /url: /records/corrections/SVR-RCR-00900170
+      - generic: Overview
+    - link "Response History":
+      - /url: /records/corrections/SVR-RCR-00900170/history
+      - generic: Response History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record Correction Requests > Clarify document purpose wording > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+      - link "Clarify document purpose wording":
+        - /url: /records/corrections/SVR-RCR-00900170
+      - link "Overview" [disabled]
+  - link "Record Response":
+    - /url: /records/corrections/SVR-RCR-00900170/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Correction Information" [level=2]
+  - term: Correction Request
+  - definition: Clarify document purpose wording
+  - term: Response
+  - definition:
+    - generic "Awaiting Owner":
+      - generic: Awaiting Owner
+  - term: Patient At Capture
+  - definition: Arpita Sen
+  - term: Requested Source Owner
+  - definition: Anjali Sharma
+  - heading "Original Request" [level=2]
+  - term: Exact Source At Capture
+  - definition: previous-report.txt
+  - term: Requester And Stated Authority
+  - definition: Patient requests clearer administrative purpose; no clinical content change requested.
+  - term: Requested Change And Scope
+  - definition: Propose document-purpose clarification only. Retain original file bytes and initial purpose as evidence.
+  - term: Reason And Supporting Context
+  - definition: Distinguish supplied historical copy from a newly issued report.
+  - term: Source Person Or Organisation
+  - definition: Fictional patient administrative request
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Local exercise; no request to alter signed clinical note or source report.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:18 pm · Anjali Sharma
+
+## Original document purpose and receipt unchanged after correction request
+
+- alert: Documents > previous-report.txt > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/documents
+      - generic: Back
+  - generic "previous-report.txt"
+  - list:
+    - link "Overview":
+      - /url: /records/documents/SVR-DOC-00900181
+      - generic: Overview
+    - link "Related Records":
+      - /url: /records/documents/SVR-DOC-00900181/related
+      - generic: Related Records
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Documents > previous-report.txt > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Documents":
+        - /url: /records/documents
+      - link "previous-report.txt":
+        - /url: /records/documents/SVR-DOC-00900181
+      - link "Overview" [disabled]
+  - button "Download Original"
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Document Information" [level=2]
+  - term: File Name
+  - definition: previous-report.txt
+  - term: State
+  - definition:
+    - generic "Received":
+      - generic: Received
+  - term: Patient
+  - definition: Arpita Sen
+  - term: Purpose
+  - definition: Previous report supplied by patient; clinical review pending
+  - term: File Format
+  - definition: text/plain
+  - term: File Size
+  - definition: 1 KB
+  - term: Received At
+  - definition: 7 Dec 2026, 4:52 pm
+  - term: Uploaded By
+  - definition: Dr Nandini Rao
+
+## Fixed chooser ranks Arpita sources and labels patient/file/recorded time or signed version
+
+
+  - generic: Exact Source Record
+  - combobox "Exact Source Record" [expanded] [active]: Arpita
+  - listbox "Suggestions":
+    - option "Arpita Sen · Patient Particulars Revision 2, Not Selected" [selected]:
+      - generic: Arpita Sen · Patient Particulars Revision 2
+    - option "Arpita Sen · previous-report.txt — Recorded 7 Dec 2026, 4:52 pm, Not Selected":
+      - generic: Arpita Sen · previous-report.txt — Recorded 7 Dec 2026, 4:52 pm
+    - option "Arpita Sen · Signed Clinical Note · Version 1 — Recorded 7 Dec 2026, 4:49 pm, Not Selected":
+      - generic: Arpita Sen · Signed Clinical Note · Version 1 — Recorded 7 Dec 2026, 4:49 pm
+    - option "Arpita Sen · Signed Clinical Note · Version 2 — Recorded 7 Dec 2026, 4:50 pm, Not Selected":
+      - generic: Arpita Sen · Signed Clinical Note · Version 2 — Recorded 7 Dec 2026, 4:50 pm
+    - option "Arjun Shah · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+      - generic: Arjun Shah · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am
+    - option "Arjun Menon · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+      - generic: Arjun Menon · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am
+    - option "Aarav Rathore · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+      - generic: Aarav Rathore · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am
+    - option "Aditya Rathore · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+      - generic: Aditya Rathore · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am
+    - option "Anika Rathore · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+      - generic: Anika Rathore · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am
+    - option "Aarav Saxena · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+      - generic: Aarav Saxena · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am
+    - option "Ishaan Shah · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+      - generic: Ishaan Shah · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am
+    - option "Saanvi Shah · Previous Report.txt — Recorded 2 Dec 2026, 9:30 am, Not Selected":
+
+
+## Owner accepts review without silently applying correction
+
+- alert: Record Correction Requests > Clarify document purpose wording > Response History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/corrections
+      - generic: Back
+  - generic "Clarify document purpose wording"
+  - list:
+    - link "Overview":
+      - /url: /records/corrections/SVR-RCR-00900170
+      - generic: Overview
+    - link "Response History" [active]:
+      - /url: /records/corrections/SVR-RCR-00900170/history
+      - generic: Response History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record Correction Requests > Clarify document purpose wording > Response History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+      - link "Clarify document purpose wording":
+        - /url: /records/corrections/SVR-RCR-00900170
+      - link "Response History" [disabled]
+  - link "Record Response":
+    - /url: /records/corrections/SVR-RCR-00900170/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Owner Acceptance" [level=2]
+  - term: Action, Reason And Limits
+  - definition: Accept administrative review of the proposed purpose clarification only; no modification to uploaded bytes or signed notes.
+  - term: Outcome And Remaining Responsibility
+  - definition: Owner review accepted. A separately sourced replacement, if supplied, must be linked later; original remains available.
+  - term: Source Person Or Organisation
+  - definition: Fictional records owner
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Local UI exercise; acceptance is not proof of an applied correction.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:22 pm · Anjali Sharma
+
+## History uses readable result labels, no raw satisfied enum
+
+eports Satisfied
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Assumed bounded evidence for local workflow exercise; not a real policy or legal authority determination.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma
+  - heading "Authority Verification Account" [level=2]
+  - term: Selection Version
+  - definition: "1"
+  - term: Action, Evidence And Limits
+  - definition: Assumed exercise account confirms authority for only this copy to the named recipient; no general onward-sharing rights.
+  - term: Actual Recipient Or Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Source Check Result
+  - definition: Source Reports Satisfied
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Assumed bounded evidence for local workflow exercise; not a real policy or legal authority determination.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma
+  - heading "Recipient Verification Account" [level=2]
+  - term: Selection Version
+  - definition: "1"
+  - term: Action, Evidence And Limits
+  - definition: "Fictional reviewer account: named receiving clinician identity matched the assumed exercise record; limited to selection1."
+  - term: Actual Recipient Or Collector Context
+  - definition: Named receiving clinician at fictional Lakeside Clinic; contact verification pending
+  - term: Source Check Result
+  - definition: Source Reports Satisfied
+  - term: Source Person Or Organisation
+  - definition: Fictional records reviewer
+  - term: Source Event Timing
+  - definition: 7 Dec 2026 afternoon
+  - term: Supporting Evidence
+  - definition: Local test account only; no actual authority decision or transmission.
+  - term: Recorded
+  - definition: 7 Dec 2026, 5:15 pm · Anjali Sharma

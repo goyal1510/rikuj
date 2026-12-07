@@ -1,0 +1,44 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Waiting for memory headroom or an existing development job.
+apps/care/web/src/features/purchasing/request-presentation.ts 21ms
+apps/care/web/src/features/purchasing/request-list.tsx 12ms
+apps/care/web/src/features/workspace/record-context.ts 75ms (unchanged)
+tests/unit/purchasing-local.test.ts 21ms
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  124 passed (124)
+      Tests  661 passed (661)
+   Start at  17:04:14
+   Duration  8.71s (import 68%, tests 26%, transform 4%, worker 2%)
+
+    Isolate  124 workers spawned · ~57ms startup each (spawn + environment, per file)
+             at least ~3.47s faster with isolate: false — reuses workers across files instead of one per file
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ turbo run lint
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running lint in 7 packages
+   • Remote caching disabled
+
+@rikuj/ui:lint: cache hit, replaying logs 274e912099c6f65e
+@rikuj/ui:lint: $ eslint src --max-warnings 0
+@rikuj/database:lint: cache hit, replaying logs 5cfeb9aadfaf886c
+@rikuj/database:lint: $ eslint src --max-warnings 0
+@rikuj/values:lint: cache hit, replaying logs 6f950d3af27b6491
+@rikuj/values:lint: $ eslint src --max-warnings 0
+@rikuj/care-contracts:lint: cache hit, replaying logs 30e6caed49ea6c95
+@rikuj/care-contracts:lint: $ eslint src --max-warnings 0
+@rikuj/care-web:lint: cache miss, executing 2a8de896654054f7
+@rikuj/care-web:lint: $ eslint src --max-warnings 0
+
+ Tasks:    5 successful, 5 total
+Cached:    4 cached, 5 total
+  Time:    11.544s
+
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1643 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.

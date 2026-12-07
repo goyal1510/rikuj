@@ -18,6 +18,7 @@ import { directoryStore } from "../directories/local-repository";
 import { calendarStore, availableSessions } from "../setup/calendar-repository";
 import { formatCivilDate } from "@rikuj/values/civil-date";
 import { setupStore, offeredServices } from "../setup/local-repository";
+import { offeringChoices } from "../setup/offering-choice-labels";
 import { doctors } from "./local-repository";
 export function AppointmentFields({
   initial,
@@ -136,10 +137,7 @@ export function AppointmentFields({
                   },
                 ]
               : []),
-            ...availableOffers.map((offer) => ({
-              value: offer.publicId,
-              label: offer.serviceName,
-            })),
+            ...offeringChoices(availableOffers),
           ]}
           onValueChange={(choice) => {
             setServiceChoice(choice);

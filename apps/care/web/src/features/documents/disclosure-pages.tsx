@@ -7,6 +7,8 @@ import {
   disclosurePacketFields,
   disclosureActivityFields,
   disclosureActivityOptions,
+  disclosureVerificationOptions,
+  disclosureVerificationLabel,
   disclosureStatus,
   disclosureChecks,
   disclosureCheckKinds,
@@ -597,11 +599,7 @@ export function DisclosureDetail({
                           option.value === disclosureCheckKinds[index],
                       )!.label,
                       value: check
-                        ? check.result === "satisfied"
-                          ? "Source Reports Satisfied"
-                          : check.result === "concern"
-                            ? "Concern Recorded"
-                            : "Not Established"
+                        ? disclosureVerificationLabel(check.result)
                         : "Not Recorded",
                     }),
                   )}
@@ -705,7 +703,7 @@ export function DisclosureDetail({
                             {
                               key: "result",
                               label: "Source Check Result",
-                              value: event.result,
+                              value: disclosureVerificationLabel(event.result),
                             },
                           ]
                         : []),
@@ -763,15 +761,7 @@ export function DisclosureDetail({
               {
                 key: "result",
                 label: "Verification Result",
-                options: [
-                  {
-                    value: "not_applicable",
-                    label: "Not A Verification Account",
-                  },
-                  { value: "satisfied", label: "Source Reports Satisfied" },
-                  { value: "concern", label: "Concern Recorded" },
-                  { value: "unestablished", label: "Not Established" },
-                ],
+                options: disclosureVerificationOptions,
               },
               {
                 key: "relatedReleaseId",

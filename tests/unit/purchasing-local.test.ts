@@ -1,3 +1,4 @@
+import { purchaseRequestLabel } from "../../apps/care/web/src/features/purchasing/request-presentation";
 import {
   goodsReceiptStore,
   goodsReceiptRepository,
@@ -415,7 +416,7 @@ it("resolves a purchase request without inventing a patient and retains exact se
     "Related Order Versions",
   ]);
   expect(resolveWorkspaceRecord(nav, context)?.headerTitle).toBe(
-    "Purchase Requests > Clinic Stores · North Counter > Prepare Purchase Order",
+    "Purchase Requests > Gauze Pack · North Counter > Prepare Purchase Order",
   );
   expect(
     resolveWorkspaceRecord(nav, { ...context, facilityId: "hospital" }),
@@ -610,4 +611,32 @@ it("keeps goods acceptance and supplier-return capture on one receipt and delive
   expect(
     pageRegistry.build("purchase.receiptDetail", { receipt: "GRC-1" }),
   ).toBe("/purchasing/receipts/GRC-1");
+});
+
+it("names purchase requests by their items while retaining repeated source lines and quantities", () => {
+  const { request } = setup();
+  const row = {
+    ...request,
+    items: [
+      ...request.items,
+      { ...request.items[0]!, publicId: "second-line", quantity: "5" },
+      {
+        ...request.items[0]!,
+        publicId: "third-line",
+        description: "Examination Gloves",
+      },
+      {
+        ...request.items[0]!,
+        publicId: "fourth-line",
+        description: "Sample Containers",
+      },
+    ],
+  };
+  const before = structuredClone(row);
+  expect(purchaseRequestLabel(request)).toBe("Gauze Pack");
+  expect(purchaseRequestLabel(row)).toBe(
+    "Gauze Pack · Examination Gloves +1 More",
+  );
+  expect(row).toEqual(before);
+  expect(row.items).toHaveLength(4);
 });

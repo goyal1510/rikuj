@@ -47,3 +47,9 @@ Application migration commands now use Drizzle: `pnpm db:generate --check`, `pnp
 Hosted Drizzle work is explicitly invoked with `pnpm db:migrations:check-hosted` or `pnpm db:migrations:apply-hosted`, followed by `--credentials-file /private/path/setup.txt --ca-file /private/path/supabase-ca.crt --project-ref <selected-ref>`. These commands are never install/build/CI side effects. The [migration decision](../docs/decisions/025-drizzle-migration-ownership.md#hosted-operator-controls) owns target/TLS/isolated-file/rollback controls.
 
 `pnpm db:verify-common-local` creates only a new disposable proof database, stages accountable synthetic metadata before the guards, replays all remaining migrations and runs native audit/allocator/idempotency cases. It refuses an existing scratch database and drops only the one it created. `db:verify-structure-local` now also compares native function/trigger/sequence definitions, excluding mutable sequence values. Native constraint probes run at the pre-guard replay stage. Hosted apply requires both current proof reports bound to the exact migration hashes.
+
+
+## Local Development Helpers
+
+- [Care-web launcher](dev/start-care-web.mjs): the app's dev script calls this cross-platform Node entry. It defaults to Webpack, a 3,072 MiB Node heap when no explicit caller limit exists, and loopback binding; forwards port/bundler/options and exit/shutdown signals. It does not install, build, reset caches or touch data. See [current engineering limits](../docs/engineering/README.md#current-development-launcher--7-december-2026).
+- [Memory report](dev/report-memory.py): `pnpm dev:memory` uses macOS vmmap for physical footprint and peak after verifying the listener belongs to this checkout. Read-only; RSS is not its replacement.

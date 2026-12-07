@@ -1,0 +1,1436 @@
+## Held batch quantity is not available supply
+
+- alert: Stock > Examination Gloves · Main Store > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /stock
+      - generic: Back
+  - generic "Examination Gloves · Main Store"
+  - list:
+    - link "Overview":
+      - /url: /stock/batches/SVR-STK-00900037
+      - generic: Overview
+    - link "Movement History":
+      - /url: /stock/batches/SVR-STK-00900037/movements
+      - generic: Movement History
+    - link "Availability":
+      - /url: /stock/batches/SVR-STK-00900037/availability
+      - generic: Availability
+    - link "Counts":
+      - /url: /stock/batches/SVR-STK-00900037/counts
+      - generic: Counts
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Stock > Examination Gloves · Main Store > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Stock":
+        - /url: /stock
+      - link "Examination Gloves · Main Store":
+        - /url: /stock/batches/SVR-STK-00900037
+      - link "Overview" [disabled]
+  - link "Record Source Movement":
+    - /url: /stock/batches/SVR-STK-00900037/movements/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Holding Information" [level=2]
+  - term: Product Or Material
+  - definition: Examination Gloves
+  - term: Holding Place
+  - definition: Main Store
+  - term: Recorded Balance
+  - definition: 199 Pack
+  - term: Source Availability
+  - definition:
+    - generic "Source Hold":
+      - generic: Source Hold
+  - heading "Source Holding Context" [level=2]
+  - term: Source Batch Reference
+  - definition: LOT-536
+  - term: Opening Quantity
+  - definition: "200"
+  - term: Source Opening Timing
+  - definition: 02 Dec 2026 Opening Count
+  - term: Opening Count Source
+  - definition: Store Opening Register
+  - term: Opening Availability Basis
+  - definition: Batch inspection pending
+  - term: Exact Source Expiry Date
+  - definition: 31 Dec 2027
+
+## Movement history
+
+- alert: Stock > Examination Gloves · Main Store > Movement History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /stock
+      - generic: Back
+  - generic "Examination Gloves · Main Store"
+  - list:
+    - link "Overview":
+      - /url: /stock/batches/SVR-STK-00900037
+      - generic: Overview
+    - link "Movement History" [active]:
+      - /url: /stock/batches/SVR-STK-00900037/movements
+      - generic: Movement History
+    - link "Availability":
+      - /url: /stock/batches/SVR-STK-00900037/availability
+      - generic: Availability
+    - link "Counts":
+      - /url: /stock/batches/SVR-STK-00900037/counts
+      - generic: Counts
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Stock > Examination Gloves · Main Store > Movement History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Stock":
+        - /url: /stock
+      - link "Examination Gloves · Main Store":
+        - /url: /stock/batches/SVR-STK-00900037
+      - link "Movement History" [disabled]
+  - link "Record Source Movement":
+    - /url: /stock/batches/SVR-STK-00900037/movements/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Holding Information" [level=2]
+  - term: Product Or Material
+  - definition: Examination Gloves
+  - term: Holding Place
+  - definition: Main Store
+  - term: Recorded Balance
+  - definition: 199 Pack
+  - term: Source Availability
+  - definition:
+    - generic "Source Hold":
+      - generic: Source Hold
+  - heading "Movement History" [level=2]
+  - article:
+    - generic: −1 Pack
+    - paragraph: Department Issue · Main Store · 02 Dec 2026 Morning
+    - paragraph: Department issue slip
+    - paragraph: "Recorded: 2 Dec 2026, 9:30 am"
+
+## Count context and no inferred adjustment
+
+- alert: Stock > Examination Gloves · Main Store > Counts
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /stock
+      - generic: Back
+  - generic "Examination Gloves · Main Store"
+  - list:
+    - link "Overview":
+      - /url: /stock/batches/SVR-STK-00900037
+      - generic: Overview
+    - link "Movement History":
+      - /url: /stock/batches/SVR-STK-00900037/movements
+      - generic: Movement History
+    - link "Availability":
+      - /url: /stock/batches/SVR-STK-00900037/availability
+      - generic: Availability
+    - link "Counts" [active]:
+      - /url: /stock/batches/SVR-STK-00900037/counts
+      - generic: Counts
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Stock > Examination Gloves · Main Store > Counts" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Stock":
+        - /url: /stock
+      - link "Examination Gloves · Main Store":
+        - /url: /stock/batches/SVR-STK-00900037
+      - link "Counts" [disabled]
+  - link "Record Source Movement":
+    - /url: /stock/batches/SVR-STK-00900037/movements/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Holding Information" [level=2]
+  - term: Product Or Material
+  - definition: Examination Gloves
+  - term: Holding Place
+  - definition: Main Store
+  - term: Recorded Balance
+  - definition: 199 Pack
+  - term: Source Availability
+  - definition:
+    - generic "Source Hold":
+      - generic: Source Hold
+  - heading "Count Evidence" [level=2]
+  - link "199 Pack 02 Dec 2026 After Issue":
+    - /url: /stock/counts/SVR-SCN-00900037
+    - generic: 199 Pack
+    - generic: 02 Dec 2026 After Issue
+
+## Exact count comparison
+
+- alert: Stock Counts > Examination Gloves · 199 Pack > Count
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /stock/counts
+      - generic: Back
+  - generic "Examination Gloves · 199 Pack"
+  - list:
+    - link "Count":
+      - /url: /stock/counts/SVR-SCN-00900037
+      - generic: Count
+    - link "Evidence History":
+      - /url: /stock/counts/SVR-SCN-00900037/history
+      - generic: Evidence History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Stock Counts > Examination Gloves · 199 Pack > Count" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Stock Counts":
+        - /url: /stock/counts
+      - link "Examination Gloves · 199 Pack":
+        - /url: /stock/counts/SVR-SCN-00900037
+      - link "Count" [disabled]
+  - link "Correct Count Evidence":
+    - /url: /stock/counts/SVR-SCN-00900037/correction/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Count Information" [level=2]
+  - term: Current Holding Context
+  - definition: Examination Gloves · Main Store
+  - term: Source Count
+  - definition: 199 Pack
+  - term: Recorded Balance At Capture
+  - definition: 199 Pack
+  - term: Count Less Captured Balance
+  - definition: 0 Pack
+  - heading "Source Count Evidence" [level=2]
+  - term: Count Scope And Holding Association
+  - definition: Same holding and source stock unit
+  - term: Counting Source
+  - definition: Store Count Team
+  - term: Source Count Timing
+  - definition: 02 Dec 2026 After Issue
+  - term: Count Evidence
+  - definition: Physical stock count register
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Captured Comparison Basis" [level=2]
+  - term: Opening Quantity In Basis
+  - definition: 200 Pack
+  - term: Comparison Captured
+  - definition: 2 Dec 2026, 12:30 pm
+  - heading "Included Source Movements" [level=3]
+  - list:
+    - listitem: −1 Pack · Department Issue — Recorded 2 Dec 2026, 9:30 am
+
+## Queue finding: repeated requester names hide requested item identity
+
+Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900012
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Stores · Main Store Stores Main Store 1 Not Stated 1":
+        - cell "Select Stores · Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900017
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Stores · Main Store Stores Main Store 1 Not Stated 1":
+        - cell "Select Stores · Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900022
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Stores · Main Store Stores Main Store 1 Not Stated 1":
+        - cell "Select Stores · Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900027
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Stores · Main Store Stores Main Store 1 Not Stated 1":
+        - cell "Select Stores · Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900032
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Stores · Main Store Stores Main Store 1 Not Stated 1":
+        - cell "Select Stores · Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900037
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Stores · Main Store Stores Main Store 1 Not Stated 1":
+        - cell "Select Stores · Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900042
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Stores · Main Store Stores Main Store 1 Not Stated 1":
+        - cell "Select Stores · Main Store":
+          - checkbox "Select Stores · Main Store"
+        - cell "Stores":
+          - link "Stores":
+            - /url: /purchasing/requests/SVR-PRQ-00900047
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+  - generic: 18 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 2
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next"
+  - button "Last Page":
+
+## Purchase request actual item and source quantity
+
+- alert: Purchase Requests > Stores · Main Store > Requested Items
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /purchasing/requests
+      - generic: Back
+  - generic "Stores · Main Store"
+  - list:
+    - link "Overview":
+      - /url: /purchasing/requests/SVR-PRQ-00900037
+      - generic: Overview
+    - link "Requested Items" [active]:
+      - /url: /purchasing/requests/SVR-PRQ-00900037/items
+      - generic: Requested Items
+    - link "Related Order Versions":
+      - /url: /purchasing/requests/SVR-PRQ-00900037/orders
+      - generic: Related Order Versions
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Purchase Requests > Stores · Main Store > Requested Items" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Purchase Requests":
+        - /url: /purchasing/requests
+      - link "Stores · Main Store":
+        - /url: /purchasing/requests/SVR-PRQ-00900037
+      - link "Requested Items" [disabled]
+  - link "Prepare Order":
+    - /url: /purchasing/requests/SVR-PRQ-00900037/orders/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Request Information" [level=2]
+  - term: Requesting Function
+  - definition: Stores
+  - term: Required Location
+  - definition: Main Store
+  - term: Requested Items
+  - definition: "1"
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Requested Items" [level=2]
+  - article:
+    - heading "Examination Gloves" [level=3]
+    - term: Requested Quantity
+    - definition: "20"
+    - term: Requested Unit
+    - definition: Pack
+
+## Related order versions
+
+- alert: Purchase Requests > Stores · Main Store > Related Order Versions
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /purchasing/requests
+      - generic: Back
+  - generic "Stores · Main Store"
+  - list:
+    - link "Overview":
+      - /url: /purchasing/requests/SVR-PRQ-00900037
+      - generic: Overview
+    - link "Requested Items":
+      - /url: /purchasing/requests/SVR-PRQ-00900037/items
+      - generic: Requested Items
+    - link "Related Order Versions" [active]:
+      - /url: /purchasing/requests/SVR-PRQ-00900037/orders
+      - generic: Related Order Versions
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Purchase Requests > Stores · Main Store > Related Order Versions" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Purchase Requests":
+        - /url: /purchasing/requests
+      - link "Stores · Main Store":
+        - /url: /purchasing/requests/SVR-PRQ-00900037
+      - link "Related Order Versions" [disabled]
+  - link "Prepare Order":
+    - /url: /purchasing/requests/SVR-PRQ-00900037/orders/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Request Information" [level=2]
+  - term: Requesting Function
+  - definition: Stores
+  - term: Required Location
+  - definition: Main Store
+  - term: Requested Items
+  - definition: "1"
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Related Order Versions" [level=2]
+  - article:
+    - link "Aravali Medical Supplies · Version 1":
+      - /url: /purchasing/orders/SVR-POR-00900037/versions/1
+    - term: Issue Source
+    - definition: Source Issue Recorded
+    - term: Linked Ordered Items
+    - definition: Examination Gloves
+    - term: Version Recorded
+    - definition: 2 Dec 2026, 9:30 am
+
+## Fixed queue shows requested work, item search finds gloves
+
+"Select Examination Gloves · Main Store":
+          - checkbox "Select Examination Gloves · Main Store"
+        - cell "Examination Gloves":
+          - link "Examination Gloves":
+            - /url: /purchasing/requests/SVR-PRQ-00900002
+        - cell "Stores"
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Examination Gloves · Main Store Examination Gloves Stores Main Store 1 Not Stated 1":
+        - cell "Select Examination Gloves · Main Store":
+          - checkbox "Select Examination Gloves · Main Store"
+        - cell "Examination Gloves":
+          - link "Examination Gloves":
+            - /url: /purchasing/requests/SVR-PRQ-00900027
+        - cell "Stores"
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Examination Gloves · Main Store Examination Gloves Stores Main Store 1 Not Stated 1":
+        - cell "Select Examination Gloves · Main Store":
+          - checkbox "Select Examination Gloves · Main Store"
+        - cell "Examination Gloves":
+          - link "Examination Gloves":
+            - /url: /purchasing/requests/SVR-PRQ-00900037
+        - cell "Stores"
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Examination Gloves · Main Store Examination Gloves Stores Main Store 1 Not Stated 1":
+        - cell "Select Examination Gloves · Main Store":
+          - checkbox "Select Examination Gloves · Main Store"
+        - cell "Examination Gloves":
+          - link "Examination Gloves":
+            - /url: /purchasing/requests/SVR-PRQ-00900062
+        - cell "Stores"
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+      - row "Select Examination Gloves · Main Store Examination Gloves Stores Main Store 1 Not Stated 1":
+        - cell "Select Examination Gloves · Main Store":
+          - checkbox "Select Examination Gloves · Main Store"
+        - cell "Examination Gloves":
+          - link "Examination Gloves":
+            - /url: /purchasing/requests/SVR-PRQ-00900087
+        - cell "Stores"
+        - cell "Main Store"
+        - cell "1"
+        - cell "Not Stated"
+        - cell "1"
+  - generic: 5 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:
+
+## Exact order version and item association, no amount aggregation
+
+- alert: Purchase Orders > Aravali Medical Supplies · Version 1 > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /purchasing/orders
+      - generic: Back
+  - generic "Aravali Medical Supplies · Version 1"
+  - list:
+    - link "Overview":
+      - /url: /purchasing/orders/SVR-POR-00900037/versions/1
+      - generic: Overview
+    - link "Source Issue":
+      - /url: /purchasing/orders/SVR-POR-00900037/versions/1/issue
+      - generic: Source Issue
+    - link "Deliveries":
+      - /url: /purchasing/orders/SVR-POR-00900037/versions/1/deliveries
+      - generic: Deliveries
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Purchase Orders > Aravali Medical Supplies · Version 1 > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Purchase Orders":
+        - /url: /purchasing/orders
+      - link "Aravali Medical Supplies · Version 1":
+        - /url: /purchasing/orders/SVR-POR-00900037/versions/1
+      - link "Overview" [disabled]
+  - link "New Version":
+    - /url: /purchasing/orders/SVR-POR-00900037/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Order Information" [level=2]
+  - term: Supplier For This Version
+  - definition: Aravali Medical Supplies
+  - term: Version
+  - definition: "1"
+  - term: Issue Source
+  - definition: Source Issue Recorded
+  - term: Version Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Order Context" [level=2]
+  - term: Delivery Location
+  - definition: Main Store
+  - term: Order Reference
+  - definition: PO-DEC-1036
+  - term: Terms As Stated
+  - definition: Delivery and invoice subject to receiving checks
+  - heading "Ordered Items" [level=2]
+  - article:
+    - heading "Examination Gloves" [level=3]
+    - term: Ordered Quantity
+    - definition: "20"
+    - term: Ordered Unit
+    - definition: Pack
+    - term: Unit Price If Stated
+    - definition: "25"
+    - term: Price Currency
+    - definition: INR
+    - term: Actual Price Basis
+    - definition: Per Pack
+    - term: Request Association Basis
+    - definition: Replenishment request for the same product and source unit
+    - link "Stores · Examination Gloves":
+      - /url: /purchasing/requests/SVR-PRQ-00900037/items
+
+## Delivery source acceptance and exact order basis
+
+- alert: Goods Receipts > Examination Gloves > Delivery
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /purchasing/receipts
+      - generic: Back
+  - generic "Examination Gloves"
+  - list:
+    - link "Delivery":
+      - /url: /purchasing/receipts/SVR-GRN-00900037
+      - generic: Delivery
+    - link "Source Acceptance":
+      - /url: /purchasing/receipts/SVR-GRN-00900037/acceptance
+      - generic: Source Acceptance
+    - link "Supplier Returns":
+      - /url: /purchasing/receipts/SVR-GRN-00900037/returns
+      - generic: Supplier Returns
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Goods Receipts > Examination Gloves > Delivery" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Goods Receipts":
+        - /url: /purchasing/receipts
+      - link "Examination Gloves":
+        - /url: /purchasing/receipts/SVR-GRN-00900037
+      - link "Delivery" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Delivery Information" [level=2]
+  - term: Delivered Item
+  - definition: Examination Gloves
+  - term: Reported Delivery Quantity
+  - definition: 20 Pack
+  - term: Source Order Context
+  - definition: Aravali Medical Supplies · Version 1 · Examination Gloves
+  - term: Acceptance Source
+  - definition: Source Acceptance Recorded
+  - heading "Recorded Delivery Source" [level=2]
+  - term: Order Association Basis
+  - definition: Delivery note names this order line
+  - term: Delivery Reference
+  - definition: DEL-1036
+  - term: Receiving Location And Custody
+  - definition: Main Store Receiving Counter
+  - term: Receiving Source
+  - definition: Care Coordination Register
+  - term: Source Delivery Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Delivery Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+
+## Pharmacy supply references exact issued prescription version
+
+- alert: Dispensing > Oral Care Product > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /pharmacy/dispensing
+      - generic: Back
+  - generic "Oral Care Product"
+  - list:
+    - link "Overview":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - generic: Overview
+    - link "Handover":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/handover
+      - generic: Handover
+    - link "Stock Context":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/stock
+      - generic: Stock Context
+    - link "Returns":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/returns
+      - generic: Returns
+    - link "Collection And Delivery":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/fulfilment
+      - generic: Collection And Delivery
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Dispensing > Oral Care Product > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Dispensing":
+        - /url: /pharmacy/dispensing
+      - link "Oral Care Product":
+        - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - link "Overview" [disabled]
+  - link "Record Return Request":
+    - /url: /pharmacy/supplies/SVR-DSP-00900052/returns/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Supply Information" [level=2]
+  - term: Patient
+  - definition: Mira Bansal
+  - term: Supplied Product
+  - definition: Oral Care Product
+  - term: Recorded State
+  - definition:
+    - generic "Handover Recorded":
+      - generic: Handover Recorded
+  - term: Prepared Quantity
+  - definition: 1 Pack
+  - heading "Exact Issued Instruction" [level=2]
+  - link "Prescription · Version 1":
+    - /url: /clinical/prescriptions/SVR-RXP-00900052/versions/1/detail
+  - paragraph: Oral Care Product
+  - paragraph: Follow the written product instructions recorded with the issued source prescription.
+  - paragraph: "Prescribed: 1 Pack"
+  - heading "Preparation Source" [level=2]
+  - term: Preparing Source Party
+  - definition: Pharmacy Counter
+  - term: Source Preparation Timing
+  - definition: 02 Dec 2026 Morning
+  - term: Preparation Source
+  - definition: Preparation register
+  - term: Instruction And Product Association Basis
+  - definition: Prepared item names the issued instruction line
+  - paragraph: "Recorded: 2 Dec 2026, 9:30 am"
+
+## Handover is source quantity and recipient evidence
+
+- alert: Dispensing > Oral Care Product > Handover
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /pharmacy/dispensing
+      - generic: Back
+  - generic "Oral Care Product"
+  - list:
+    - link "Overview":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - generic: Overview
+    - link "Handover" [active]:
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/handover
+      - generic: Handover
+    - link "Stock Context":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/stock
+      - generic: Stock Context
+    - link "Returns":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/returns
+      - generic: Returns
+    - link "Collection And Delivery":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/fulfilment
+      - generic: Collection And Delivery
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Dispensing > Oral Care Product > Handover" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Dispensing":
+        - /url: /pharmacy/dispensing
+      - link "Oral Care Product":
+        - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - link "Handover" [disabled]
+  - link "Record Return Request":
+    - /url: /pharmacy/supplies/SVR-DSP-00900052/returns/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Supply Information" [level=2]
+  - term: Patient
+  - definition: Mira Bansal
+  - term: Supplied Product
+  - definition: Oral Care Product
+  - term: Recorded State
+  - definition:
+    - generic "Handover Recorded":
+      - generic: Handover Recorded
+  - term: Prepared Quantity
+  - definition: 1 Pack
+  - heading "Recorded Handover" [level=2]
+  - term: Source Party
+  - definition: Pharmacy Counter
+  - term: Source Handover Timing
+  - definition: 02 Dec 2026 Afternoon
+  - term: Recipient Context
+  - definition: Mira Bansal
+  - term: Handover Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded At
+  - definition: 2 Dec 2026, 12:30 pm
+
+## No guessed supply-to-stock association
+
+- alert: Dispensing > Oral Care Product > Stock Context
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /pharmacy/dispensing
+      - generic: Back
+  - generic "Oral Care Product"
+  - list:
+    - link "Overview":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - generic: Overview
+    - link "Handover":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/handover
+      - generic: Handover
+    - link "Stock Context" [active]:
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/stock
+      - generic: Stock Context
+    - link "Returns":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/returns
+      - generic: Returns
+    - link "Collection And Delivery":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/fulfilment
+      - generic: Collection And Delivery
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Dispensing > Oral Care Product > Stock Context" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Dispensing":
+        - /url: /pharmacy/dispensing
+      - link "Oral Care Product":
+        - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - link "Stock Context" [disabled]
+  - link "Record Return Request":
+    - /url: /pharmacy/supplies/SVR-DSP-00900052/returns/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Supply Information" [level=2]
+  - term: Patient
+  - definition: Mira Bansal
+  - term: Supplied Product
+  - definition: Oral Care Product
+  - term: Recorded State
+  - definition:
+    - generic "Handover Recorded":
+      - generic: Handover Recorded
+  - term: Prepared Quantity
+  - definition: 1 Pack
+  - heading "Stock Association" [level=2]
+  - paragraph: No Stock Holding Linked
+
+## Return request retains source supply; no automatic stock/refund completion
+
+- alert: Pharmacy Returns > Oral Care Product · Return > Request
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /pharmacy/returns
+      - generic: Back
+  - generic "Oral Care Product · Return"
+  - list:
+    - link "Request":
+      - /url: /pharmacy/returns/SVR-RET-00900052
+      - generic: Request
+    - link "Receipt":
+      - /url: /pharmacy/returns/SVR-RET-00900052/receipt
+      - generic: Receipt
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Pharmacy Returns > Oral Care Product · Return > Request" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Pharmacy Returns":
+        - /url: /pharmacy/returns
+      - link "Oral Care Product · Return":
+        - /url: /pharmacy/returns/SVR-RET-00900052
+      - link "Request" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Return Information" [level=2]
+  - term: Patient
+  - definition: Mira Bansal
+  - term: Original Product
+  - definition: Oral Care Product
+  - term: Requested Return Quantity
+  - definition: 1 Pack
+  - term: Recorded State
+  - definition:
+    - generic "Request Recorded":
+      - generic: Request Recorded
+  - heading "Source Return Request" [level=2]
+  - paragraph: "Original Handover: 1 Pack · Oral Care Product"
+  - term: Requesting Source Party
+  - definition: Mira Bansal
+  - term: Source Request Timing
+  - definition: 02 Dec 2026 Afternoon
+  - term: Return Reason As Supplied
+  - definition: Unopened pack return enquiry
+  - term: Return Request Source
+  - definition: Patient request; receipt and acceptance remain separate
+  - paragraph: "Recorded: 2 Dec 2026, 9:30 am"
+
+## Source movement is not availability-gated dispensing
+A source-only Department Issue account for1Pack was recorded on held SVR-STK-00900037. Balance now198Pack and Source Hold remains; do not describe this as a rejected issue or released dispensing. Request evidence text says Held-source negative action check; no release authority supplied. The historical account is retained pending owner-contract review; no reset or destructive undo.
+- alert: Stock > Examination Gloves · Main Store > Movement History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /stock
+      - generic: Back
+  - generic "Examination Gloves · Main Store"
+  - list:
+    - link "Overview":
+      - /url: /stock/batches/SVR-STK-00900037
+      - generic: Overview
+    - link "Movement History":
+      - /url: /stock/batches/SVR-STK-00900037/movements
+      - generic: Movement History
+    - link "Availability":
+      - /url: /stock/batches/SVR-STK-00900037/availability
+      - generic: Availability
+    - link "Counts":
+      - /url: /stock/batches/SVR-STK-00900037/counts
+      - generic: Counts
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Stock > Examination Gloves · Main Store > Movement History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Stock":
+        - /url: /stock
+      - link "Examination Gloves · Main Store":
+        - /url: /stock/batches/SVR-STK-00900037
+      - link "Movement History" [disabled]
+  - link "Record Source Movement":
+    - /url: /stock/batches/SVR-STK-00900037/movements/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Holding Information" [level=2]
+  - term: Product Or Material
+  - definition: Examination Gloves
+  - term: Holding Place
+  - definition: Main Store
+  - term: Recorded Balance
+  - definition: 198 Pack
+  - term: Source Availability
+  - definition:
+    - generic "Source Hold":
+      - generic: Source Hold
+  - heading "Movement History" [level=2]
+  - article:
+    - generic: −1 Pack
+    - paragraph: Department Issue · Main Store · 02 Dec 2026 Morning
+    - paragraph: Department issue slip
+    - paragraph: "Recorded: 2 Dec 2026, 9:30 am"
+  - article:
+    - generic: −1 Pack
+    - paragraph: Department Issue · North Store Review · 07 Dec 2026 review
+    - paragraph: Held-source negative action check; no release authority supplied
+    - paragraph: "Recorded: 7 Dec 2026, 5:55 pm"
+
+## Normal correction of the audit movement
+Explicitly selected only7Dec17:55 entry; recorded separate reversal with audit mistake reason. Original2Dec movement retained. Net holding returns199Pack; Source Hold unchanged. This verifies source correction/history, not hold enforcement on operational dispensing.
+- alert: Stock > Examination Gloves · Main Store > Movement History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /stock
+      - generic: Back
+  - generic "Examination Gloves · Main Store"
+  - list:
+    - link "Overview":
+      - /url: /stock/batches/SVR-STK-00900037
+      - generic: Overview
+    - link "Movement History":
+      - /url: /stock/batches/SVR-STK-00900037/movements
+      - generic: Movement History
+    - link "Availability":
+      - /url: /stock/batches/SVR-STK-00900037/availability
+      - generic: Availability
+    - link "Counts":
+      - /url: /stock/batches/SVR-STK-00900037/counts
+      - generic: Counts
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Stock > Examination Gloves · Main Store > Movement History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Stock":
+        - /url: /stock
+      - link "Examination Gloves · Main Store":
+        - /url: /stock/batches/SVR-STK-00900037
+      - link "Movement History" [disabled]
+  - link "Record Source Movement":
+    - /url: /stock/batches/SVR-STK-00900037/movements/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Holding Information" [level=2]
+  - term: Product Or Material
+  - definition: Examination Gloves
+  - term: Holding Place
+  - definition: Main Store
+  - term: Recorded Balance
+  - definition: 199 Pack
+  - term: Source Availability
+  - definition:
+    - generic "Source Hold":
+      - generic: Source Hold
+  - heading "Movement History" [level=2]
+  - article:
+    - generic: −1 Pack
+    - paragraph: Department Issue · Main Store · 02 Dec 2026 Morning
+    - paragraph: Department issue slip
+    - paragraph: "Recorded: 2 Dec 2026, 9:30 am"
+  - article:
+    - generic: −1 Pack
+    - paragraph: Department Issue · North Store Review · 07 Dec 2026 review
+    - paragraph: Held-source negative action check; no release authority supplied
+    - paragraph: "Recorded: 7 Dec 2026, 5:55 pm"
+  - article:
+    - generic: +1 Pack
+    - paragraph: Count Correction · Local UI Audit · 07 Dec 2026 same-session correction
+    - paragraph: "Audit entry correction: source-recording form was mistaken for an operational issue command; no physical stock moved."
+    - paragraph: "Reverses Source Movement: −1 Pack · Department Issue — Recorded 7 Dec 2026, 5:55 pm"
+    - paragraph: "Recorded: 7 Dec 2026, 5:56 pm"
+
+## Return receipt missing evidence blocked
+- alert: Pharmacy Returns > Oral Care Product · Return > Receipt
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /pharmacy/returns
+      - generic: Back
+  - generic "Oral Care Product · Return"
+  - list:
+    - link "Request":
+      - /url: /pharmacy/returns/SVR-RET-00900052
+      - generic: Request
+    - link "Receipt":
+      - /url: /pharmacy/returns/SVR-RET-00900052/receipt
+      - generic: Receipt
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Pharmacy Returns > Oral Care Product · Return > Receipt" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Pharmacy Returns":
+        - /url: /pharmacy/returns
+      - link "Oral Care Product · Return":
+        - /url: /pharmacy/returns/SVR-RET-00900052
+      - link "Receipt" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Return Information" [level=2]
+  - term: Patient
+  - definition: Mira Bansal
+  - term: Original Product
+  - definition: Oral Care Product
+  - term: Requested Return Quantity
+  - definition: 1 Pack
+  - term: Recorded State
+  - definition:
+    - generic "Request Recorded":
+      - generic: Request Recorded
+  - heading "Record Receipt Source" [level=2]
+  - generic: Received Quantity
+  - textbox "Received Quantity"
+  - paragraph: Enter A Positive Exact Received Quantity
+  - generic: Received Unit
+  - textbox "Received Unit"
+  - paragraph: Record The Received Unit
+  - generic: Receiving Source Party
+  - textbox "Receiving Source Party"
+  - paragraph: Record The Receiving Source Party
+  - generic: Source Receipt Timing
+  - textbox "Source Receipt Timing"
+  - paragraph: Record The Source Receipt Timing
+  - generic: Condition As Supplied
+  - textbox "Condition As Supplied"
+  - paragraph: Record The Received Condition As Supplied
+  - generic: Source Custody Context
+  - textbox "Source Custody Context"
+  - paragraph: Record The Source Custody Context
+  - generic: Receipt Evidence
+  - textbox "Receipt Evidence"
+  - paragraph: Record The Receipt Evidence
+  - button "Record Return Receipt" [active]
+
+## Return custody receipt retained after reload
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /pharmacy/returns
+      - generic: Back
+  - generic "Oral Care Product · Return"
+  - list:
+    - link "Request":
+      - /url: /pharmacy/returns/SVR-RET-00900052
+      - generic: Request
+    - link "Receipt":
+      - /url: /pharmacy/returns/SVR-RET-00900052/receipt
+      - generic: Receipt
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Pharmacy Returns > Oral Care Product · Return > Receipt" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Pharmacy Returns":
+        - /url: /pharmacy/returns
+      - link "Oral Care Product · Return":
+        - /url: /pharmacy/returns/SVR-RET-00900052
+      - link "Receipt" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Return Information" [level=2]
+  - term: Patient
+  - definition: Mira Bansal
+  - term: Original Product
+  - definition: Oral Care Product
+  - term: Requested Return Quantity
+  - definition: 1 Pack
+  - term: Recorded State
+  - definition:
+    - generic "Receipt Recorded":
+      - generic: Receipt Recorded
+  - heading "Received Return Source" [level=2]
+  - term: Received Quantity
+  - definition: "1"
+  - term: Received Unit
+  - definition: Pack
+  - term: Receiving Source Party
+  - definition: North Pharmacy Counter
+  - term: Source Receipt Timing
+  - definition: 07 Dec 2026 local review
+  - term: Condition As Supplied
+  - definition: Unopened as reported; suitability not determined
+  - term: Source Custody Context
+  - definition: Received into separate review custody; no restocking or supply decision
+  - term: Receipt Evidence
+  - definition: Fictional counter receipt account linked to original Mira Bansal return request
+  - paragraph: "Recorded: 7 Dec 2026, 5:57 pm"
+
+## Original handover retained after return receipt
+- alert: Dispensing > Oral Care Product > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /pharmacy/dispensing
+      - generic: Back
+  - generic "Oral Care Product"
+  - list:
+    - link "Overview":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - generic: Overview
+    - link "Handover":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/handover
+      - generic: Handover
+    - link "Stock Context":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/stock
+      - generic: Stock Context
+    - link "Returns":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/returns
+      - generic: Returns
+    - link "Collection And Delivery":
+      - /url: /pharmacy/supplies/SVR-DSP-00900052/fulfilment
+      - generic: Collection And Delivery
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Dispensing > Oral Care Product > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Dispensing":
+        - /url: /pharmacy/dispensing
+      - link "Oral Care Product":
+        - /url: /pharmacy/supplies/SVR-DSP-00900052
+      - link "Overview" [disabled]
+  - link "Record Return Request":
+    - /url: /pharmacy/supplies/SVR-DSP-00900052/returns/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Supply Information" [level=2]
+  - term: Patient
+  - definition: Mira Bansal
+  - term: Supplied Product
+  - definition: Oral Care Product
+  - term: Recorded State
+  - definition:
+    - generic "Handover Recorded":
+      - generic: Handover Recorded
+  - term: Prepared Quantity
+  - definition: 1 Pack
+  - heading "Exact Issued Instruction" [level=2]
+  - link "Prescription · Version 1":
+    - /url: /clinical/prescriptions/SVR-RXP-00900052/versions/1/detail
+  - paragraph: Oral Care Product
+  - paragraph: Follow the written product instructions recorded with the issued source prescription.
+  - paragraph: "Prescribed: 1 Pack"
+  - heading "Preparation Source" [level=2]
+  - term: Preparing Source Party
+  - definition: Pharmacy Counter
+  - term: Source Preparation Timing
+  - definition: 02 Dec 2026 Morning
+  - term: Preparation Source
+  - definition: Preparation register
+  - term: Instruction And Product Association Basis
+  - definition: Prepared item names the issued instruction line
+  - paragraph: "Recorded: 2 Dec 2026, 9:30 am"

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-07",
+  "ref": "refs/checkpoints/ui-expansion-181-2026-12-07",
+  "commit": "ed956822ba8f1870a527de71230d165f497354cf",
+  "scope": "Local nonignored recovery snapshot only; actual branch/index unchanged; no push; continued UI goal unfinished. Receipt saved after snapshot.",
+  "checks": {
+    "scope": "Local dev launcher and runtime reliability; no new domain policy or production change",
+    "launcher": "Normal pnpm dev starts pinned Next16.4.6 Webpack on loopback; port forwarding verified",
+    "heap": "3072MiB Node old-space default; explicit caller heap and other NODE_OPTIONS preserved; not total physical-memory cap",
+    "baseline": "Turbopack process95637 vmmap current1.5G/peak10.0G during short cold-entry/cache run",
+    "comparison": "Webpack current2.2G/peak2.4G before shared-provider rebuild; current3.3G/peak3.4G after; comment-only provider probe restored byte-for-byte",
+    "default_run": "Normal launcher current2.5G/peak2.7G after login, two rounds of four queue/report routes, direct plan and refresh",
+    "browser": "93documents/36claims/18purchase requests and retained Arpita plan; no console errors on inspected paths",
+    "cli": "Node syntax passed; --help exit0, unknown option exit1",
+    "boundaries": "7 workspaces/1643modules passed",
+    "catalogue": "30exact direct pins passed",
+    "docs": "414Markdown/15200local links/zero errors",
+    "prior_validation": "Expansion180 663tests/124files, production build/lint/typecheck remain application-source proof; not rerun for dev-only script",
+    "limits": "Short cache-dependent samples, not matched benchmark or long-session leak proof; no route/storage reset; existing Turbopack controls retained",
+    "goal": "active; wider190-destination coverage review continues; no DB/API/migration/auth/hosting/push",
+    "protected_database_files": "unchanged from goal baseline"
+  }
+}

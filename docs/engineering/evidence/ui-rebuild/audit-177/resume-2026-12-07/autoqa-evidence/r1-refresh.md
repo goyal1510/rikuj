@@ -1,0 +1,33 @@
+## Document queue remains populated after reload
+
+  - /url: /records/documents/SVR-DOC-00900019
+        - cell "Pranav Shah":
+          - link "Pranav Shah":
+            - /url: /patients/SVR-PAT-00900019/documents
+        - cell "Supporting Care Record"
+        - cell "2 Dec 2026, 9:30 am"
+        - cell "Received":
+          - generic "Received":
+            - generic: Received
+      - row "Select Referral Letter.txt Referral Letter.txt Ananya Rathore Supporting Care Record 2 Dec 2026, 9:30 am Received":
+        - cell "Select Referral Letter.txt":
+          - checkbox "Select Referral Letter.txt"
+        - cell "Referral Letter.txt":
+          - link "Referral Letter.txt":
+            - /url: /records/documents/SVR-DOC-00900022
+        - cell "Ananya Rathore":
+          - link "Ananya Rathore":
+            - /url: /patients/SVR-PAT-00900022/documents
+        - cell "Supporting Care Record"
+        - cell "2 Dec 2026, 9:30 am"
+        - cell "Received":
+          - generic "Received":
+            - generic: Received
+  - generic: 93 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 10
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next"
+  - button "Last Page":

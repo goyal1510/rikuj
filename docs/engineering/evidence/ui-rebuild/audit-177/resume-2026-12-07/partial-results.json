@@ -1,0 +1,89 @@
+{
+  "H1": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/h1-health.txt"
+  },
+  "B06": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b06-flow.md"
+  },
+  "B07": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b07-flow.md"
+  },
+  "B08": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b08-flow.md"
+  },
+  "B09": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b09-flow.md"
+  },
+  "B10": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b10-flow.md",
+    "scope": "Source-account trace, reversal history, exact issued prescription, return receipt validation/persistence; no certified operational stock release or restocking."
+  },
+  "D01": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/d01-scope.md"
+  },
+  "D03": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/d03-table.md"
+  },
+  "R1": {
+    "result": "UNTESTED",
+    "witness": "autoqa-evidence/r1-refresh.md"
+  },
+  "D02": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/d02-capture.md"
+  },
+  "B11": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b11-flow.md",
+    "scope": "SMOKE only; no clinical execution or transfer inferred"
+  },
+  "B12": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b12-flow.md"
+  },
+  "B13": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b13-flow.md"
+  },
+  "B14": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b14-flow.md"
+  },
+  "D04": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/d04-dates.md"
+  },
+  "D05": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/d05-navigation.md",
+    "scope": "Local fake-profile restrictions and native confirm cancel/accept; not production authorisation."
+  },
+  "B15": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/b15-shell.md",
+    "scope": "Shared shell keyboard resize/collapse, grouped search, notification/read history, My Work and390px layout; not every page at every size."
+  },
+  "D07": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/d07-validation.txt",
+    "scope": "Nine executable collection ownership and My Day scope regressions; no financial posting."
+  },
+  "D06": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/d06-recovery.md",
+    "scope": "One-shot server fault restricted to fictional Arpita; actual Try Again failed before retry fix, recovered after; source route restored byte-for-byte."
+  },
+  "D08": {
+    "result": "PASS",
+    "witness": "autoqa-evidence/final-validation-180.txt",
+    "scope": "663 tests/124 files, type contracts, lint, boundaries7workspaces/1643modules,30exact pins, production build and whole-workspace typecheck after retry fix; docs separately verified."
+  }
+}

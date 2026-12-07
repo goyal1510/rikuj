@@ -1,0 +1,640 @@
+## Collection reported5000, evidenced4800, difference200 remains for Finance
+
+- alert: Collections > Sanjay Garg > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /billing/collections
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /billing/collections/SVR-COL-00000001
+      - generic: Overview
+    - link "Original Collection Report":
+      - /url: /billing/collections/SVR-COL-00000001/source
+      - generic: Original Collection Report
+    - link "Receipt Evidence History":
+      - /url: /billing/collections/SVR-COL-00000001/history
+      - generic: Receipt Evidence History
+    - link "Related Credit And Refund Requests":
+      - /url: /billing/collections/SVR-COL-00000001/refunds
+      - generic: Related Credit And Refund Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Collections > Sanjay Garg > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Collections":
+        - /url: /billing/collections
+      - link "Sanjay Garg":
+        - /url: /billing/collections/SVR-COL-00000001
+      - link "Overview" [disabled]
+  - link "Record Receipt Evidence":
+    - /url: /billing/collections/SVR-COL-00000001/evidence/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Collection Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: Originally Reported Amount
+  - definition: 5000 INR
+  - term: Reported Paying Party
+  - definition: Patient relative as named in source advice
+  - term: Latest Receipt Source Context
+  - definition: Receipt Confirmed
+  - heading "Reported Purpose And Receipt" [level=2]
+  - term: Payment Or Advance Purpose
+  - definition: Reported advance for described hospital care
+  - term: Intended Receiving Account Or Counter
+  - definition: Jaipur Collection Account Alias B
+  - term: Latest Evidenced Amount
+  - definition: 4800 INR
+  - term: Established Facts And Open Differences
+  - definition: 4800 receipt is evidenced; 200 INR difference from original 5000 report remains for Jaipur Finance. No fee, adjustment or patient liability assumed.
+  - heading "Open Collection Review" [level=2]
+  - list:
+    - listitem: Evidenced Amount Or Currency Differs From The Original Report
+
+## Receipt evidence history
+
+- alert: Collections > Sanjay Garg > Receipt Evidence History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /billing/collections
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /billing/collections/SVR-COL-00000001
+      - generic: Overview
+    - link "Original Collection Report":
+      - /url: /billing/collections/SVR-COL-00000001/source
+      - generic: Original Collection Report
+    - link "Receipt Evidence History" [active]:
+      - /url: /billing/collections/SVR-COL-00000001/history
+      - generic: Receipt Evidence History
+    - link "Related Credit And Refund Requests":
+      - /url: /billing/collections/SVR-COL-00000001/refunds
+      - generic: Related Credit And Refund Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Collections > Sanjay Garg > Receipt Evidence History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Collections":
+        - /url: /billing/collections
+      - link "Sanjay Garg":
+        - /url: /billing/collections/SVR-COL-00000001
+      - link "Receipt Evidence History" [disabled]
+  - link "Record Receipt Evidence":
+    - /url: /billing/collections/SVR-COL-00000001/evidence/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Collection Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: Originally Reported Amount
+  - definition: 5000 INR
+  - term: Reported Paying Party
+  - definition: Patient relative as named in source advice
+  - term: Latest Receipt Source Context
+  - definition: Receipt Confirmed
+  - heading "Receipt Confirmed" [level=2]
+  - term: Evidenced Amount If Established
+  - definition: "4800"
+  - term: Evidenced Currency
+  - definition: INR
+  - term: Evidenced Receiving Account Or Counter
+  - definition: Jaipur Collection Account Alias B
+  - term: Confirmation Or Exception Source
+  - definition: Supplied Receiving Account Statement
+  - term: Source Confirmation Or Exception Timing
+  - definition: After reported transfer; precise receiving source time unknown
+  - term: Supporting Confirmation Or Exception Evidence
+  - definition: Statement copy identifies TX-JP-207 but records receipt of 4800 INR.
+  - term: Established Facts And Open Differences
+  - definition: 4800 receipt is evidenced; 200 INR difference from original 5000 report remains for Jaipur Finance. No fee, adjustment or patient liability assumed.
+  - term: Recorded
+  - definition: 4 Dec 2026, 4:57 am · Anjali Sharma
+
+## No refund request linked; no refund inferred from receipt discrepancy
+
+- alert: Collections > Sanjay Garg > Related Credit And Refund Requests
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /billing/collections
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /billing/collections/SVR-COL-00000001
+      - generic: Overview
+    - link "Original Collection Report":
+      - /url: /billing/collections/SVR-COL-00000001/source
+      - generic: Original Collection Report
+    - link "Receipt Evidence History":
+      - /url: /billing/collections/SVR-COL-00000001/history
+      - generic: Receipt Evidence History
+    - link "Related Credit And Refund Requests" [active]:
+      - /url: /billing/collections/SVR-COL-00000001/refunds
+      - generic: Related Credit And Refund Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Collections > Sanjay Garg > Related Credit And Refund Requests" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Collections":
+        - /url: /billing/collections
+      - link "Sanjay Garg":
+        - /url: /billing/collections/SVR-COL-00000001
+      - link "Related Credit And Refund Requests" [disabled]
+  - link "Record Receipt Evidence":
+    - /url: /billing/collections/SVR-COL-00000001/evidence/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Collection Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: Originally Reported Amount
+  - definition: 5000 INR
+  - term: Reported Paying Party
+  - definition: Patient relative as named in source advice
+  - term: Latest Receipt Source Context
+  - definition: Receipt Confirmed
+  - paragraph: No Credit Or Refund Request Linked
+
+## Existing Sanjay claim source in current clinic
+
+plied Query 0":
+        - cell "Select CL-SRC-JP-206 · Source Insurer Coordination Desk · Hospital Cashless As Described By Source":
+          - checkbox "Select CL-SRC-JP-206 · Source Insurer Coordination Desk · Hospital Cashless As Described By Source"
+        - cell "Sanjay Garg":
+          - link "Sanjay Garg":
+            - /url: /billing/claims/SVR-CLM-00000001
+        - cell "CL-SRC-JP-206"
+        - cell "Hospital Cashless As Described By Source"
+        - cell "Source Insurer Coordination Desk"
+        - cell "12000 INR"
+        - cell "Supplied Query":
+          - generic "Supplied Query":
+            - generic: Supplied Query
+        - cell "0"
+  - generic: 1 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:
+
+## Separate claim12000 is not approved amount, patient liability or receipt
+
+- alert: Claims And Payer Queries > CL-SRC-JP-206 > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /billing/claims
+      - generic: Back
+  - generic "CL-SRC-JP-206"
+  - list:
+    - link "Overview":
+      - /url: /billing/claims/SVR-CLM-00000001
+      - generic: Overview
+    - link "Original Claim Source":
+      - /url: /billing/claims/SVR-CLM-00000001/source
+      - generic: Original Claim Source
+    - link "Captured Funding Scope":
+      - /url: /billing/claims/SVR-CLM-00000001/funding
+      - generic: Captured Funding Scope
+    - link "Source Activity History":
+      - /url: /billing/claims/SVR-CLM-00000001/history
+      - generic: Source Activity History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Claims And Payer Queries > CL-SRC-JP-206 > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Claims And Payer Queries":
+        - /url: /billing/claims
+      - link "CL-SRC-JP-206":
+        - /url: /billing/claims/SVR-CLM-00000001
+      - link "Overview" [disabled]
+  - link "Record Source Activity":
+    - /url: /billing/claims/SVR-CLM-00000001/activity/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Claim Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: Supplied Claim Reference And Issuer
+  - definition: CL-SRC-JP-206 · Supplied Claims Desk
+  - term: Payer Or Administrator
+  - definition: Source Insurer Coordination Desk
+  - term: Latest Source Activity
+  - definition: Supplied Query
+  - heading "Claim Scope" [level=2]
+  - term: Claim Route As Supplied
+  - definition: Hospital Cashless As Described By Source
+  - term: Claim Made By
+  - definition: Hospital named in supplied claim copy
+  - term: Intended Payment Recipient Or Uncertainty
+  - definition: Savera Health as reported; payment entitlement and bank receipt unverified.
+  - term: Source Claim Scope
+  - definition: Supplied claim concerns the same described hospital service packet; funding query remains open.
+  - term: Amount Claimed As Supplied
+  - definition: 12000 INR
+  - term: Claimed Amount Meaning And Limits
+  - definition: Claimed amount only, not approved amount, patient liability or hospital receipt.
+
+## Refund1000 request has no guessed collection link or payout
+
+- alert: Credits And Refunds > Sanjay Garg > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /billing/refunds
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /billing/refunds/SVR-RFD-00000001
+      - generic: Overview
+    - link "Original Request":
+      - /url: /billing/refunds/SVR-RFD-00000001/source
+      - generic: Original Request
+    - link "Captured Collection":
+      - /url: /billing/refunds/SVR-RFD-00000001/collection
+      - generic: Captured Collection
+    - link "Source Activity History":
+      - /url: /billing/refunds/SVR-RFD-00000001/history
+      - generic: Source Activity History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Credits And Refunds > Sanjay Garg > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Credits And Refunds":
+        - /url: /billing/refunds
+      - link "Sanjay Garg":
+        - /url: /billing/refunds/SVR-RFD-00000001
+      - link "Overview" [disabled]
+  - link "Record Source Activity":
+    - /url: /billing/refunds/SVR-RFD-00000001/activity/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Request Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: Requested Action
+  - definition: Refund Request
+  - term: Requested Amount As Supplied
+  - definition: 1000 INR
+  - term: Latest Source Activity
+  - definition: Supplied Decision
+  - heading "Request Scope" [level=2]
+  - term: Reason And Unverified Details
+  - definition: Reported excess advance; entitlement and original receipt remain for review.
+  - term: Requested Recipient Or Uncertainty
+  - definition: Requested patient recipient; payout authority and destination not established.
+  - term: Patient And Collection Association
+  - definition: Supplied request names Sanjay; original collection not yet matched.
+  - term: Requested By
+  - definition: Sanjay as named in supplied request
+  - heading "Source Review" [level=2]
+  - list:
+    - listitem: Original Collection Is Not Linked
+
+## Recorded refund decision does not invent payout
+
+- alert: Credits And Refunds > Sanjay Garg > Source Activity History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /billing/refunds
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /billing/refunds/SVR-RFD-00000001
+      - generic: Overview
+    - link "Original Request":
+      - /url: /billing/refunds/SVR-RFD-00000001/source
+      - generic: Original Request
+    - link "Captured Collection":
+      - /url: /billing/refunds/SVR-RFD-00000001/collection
+      - generic: Captured Collection
+    - link "Source Activity History" [active]:
+      - /url: /billing/refunds/SVR-RFD-00000001/history
+      - generic: Source Activity History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Credits And Refunds > Sanjay Garg > Source Activity History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Credits And Refunds":
+        - /url: /billing/refunds
+      - link "Sanjay Garg":
+        - /url: /billing/refunds/SVR-RFD-00000001
+      - link "Source Activity History" [disabled]
+  - link "Record Source Activity":
+    - /url: /billing/refunds/SVR-RFD-00000001/activity/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Request Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: Requested Action
+  - definition: Refund Request
+  - term: Requested Amount As Supplied
+  - definition: 1000 INR
+  - term: Latest Source Activity
+  - definition: Supplied Decision
+  - heading "Source Activity History" [level=2]
+  - generic: Supplied Decision
+  - paragraph: Supplied decision discusses 600 INR only; remaining requested portion and original collection need clarification. No payout reported.
+  - paragraph: "Source Amount: 600 INR"
+  - paragraph: Decision amount as reported in source, not money paid or a verified entitlement.
+  - paragraph: "Source Recipient: Sanjay named by source; destination and recipient receipt unverified."
+  - paragraph: DEC-JP-206 · Supplied Jaipur Finance Note
+  - paragraph: Supplied Partial Decision Copy · After REF-JP-206; precise decision time unknown
+  - paragraph: Copy refers to 600 INR against the original 1000 INR request without payout evidence.
+  - paragraph: Recorded 4 Dec 2026, 4:40 am · Anjali Sharma
+
+## Separate settlement gross5000 fee20 net4980, bank reversed and unresolved; no guessed collection link
+
+- alert: Collection Settlement > JP-CARD-206 > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /accounts/settlements
+      - generic: Back
+  - generic "JP-CARD-206"
+  - list:
+    - link "Overview":
+      - /url: /accounts/settlements/SVR-SET-00000001
+      - generic: Overview
+    - link "Batch Source":
+      - /url: /accounts/settlements/SVR-SET-00000001/source
+      - generic: Batch Source
+    - link "Captured Collections":
+      - /url: /accounts/settlements/SVR-SET-00000001/collections
+      - generic: Captured Collections
+    - link "Evidence And Review History":
+      - /url: /accounts/settlements/SVR-SET-00000001/history
+      - generic: Evidence And Review History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Collection Settlement > JP-CARD-206 > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Collection Settlement":
+        - /url: /accounts/settlements
+      - link "JP-CARD-206":
+        - /url: /accounts/settlements/SVR-SET-00000001
+      - link "Overview" [disabled]
+  - link "Record Comparison Review":
+    - /url: /accounts/settlements/SVR-SET-00000001/reviews/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Settlement Information" [level=2]
+  - term: Batch Or Custody Source
+  - definition: JP-CARD-206 · Supplied Card Processor
+  - term: Provider Or Cash Custodian
+  - definition: Jaipur Card Processor Source
+  - term: Receiving Entity And Account
+  - definition: Savera Health · Jaipur Settlement Account Alias A
+  - term: Latest Comparison Review
+  - definition: Unresolved
+  - heading "Source Comparison" [level=2]
+  - term: Reported Gross
+  - definition: 5000 INR
+  - term: Reported Fees
+  - definition: 20 INR
+  - term: Reported Net
+  - definition: 4980 INR
+  - term: Gross Less Fees
+  - definition: 4980 INR
+  - term: Captured Collection Receipt Total
+  - definition: Not Established
+  - term: Reported Bank Less Net
+  - definition: Not Established
+  - heading "Evidence Review" [level=2]
+  - list:
+    - listitem: Later Source Reports A Bank Reversal
+    - listitem: Bank Comparison Not Established
+    - listitem: No Local Collection Association
+    - listitem: Comparison Remains Unresolved
+    - listitem: Newer Evidence Requires Another Review
+
+## Bank evidence and comparison history retained
+
+- alert: Collection Settlement > JP-CARD-206 > Evidence And Review History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /accounts/settlements
+      - generic: Back
+  - generic "JP-CARD-206"
+  - list:
+    - link "Overview":
+      - /url: /accounts/settlements/SVR-SET-00000001
+      - generic: Overview
+    - link "Batch Source":
+      - /url: /accounts/settlements/SVR-SET-00000001/source
+      - generic: Batch Source
+    - link "Captured Collections":
+      - /url: /accounts/settlements/SVR-SET-00000001/collections
+      - generic: Captured Collections
+    - link "Evidence And Review History" [active]:
+      - /url: /accounts/settlements/SVR-SET-00000001/history
+      - generic: Evidence And Review History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Collection Settlement > JP-CARD-206 > Evidence And Review History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Collection Settlement":
+        - /url: /accounts/settlements
+      - link "JP-CARD-206":
+        - /url: /accounts/settlements/SVR-SET-00000001
+      - link "Evidence And Review History" [disabled]
+  - link "Record Bank Or Custody Evidence":
+    - /url: /accounts/settlements/SVR-SET-00000001/activity/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Settlement Information" [level=2]
+  - term: Batch Or Custody Source
+  - definition: JP-CARD-206 · Supplied Card Processor
+  - term: Provider Or Cash Custodian
+  - definition: Jaipur Card Processor Source
+  - term: Receiving Entity And Account
+  - definition: Savera Health · Jaipur Settlement Account Alias A
+  - term: Latest Comparison Review
+  - definition: Unresolved
+  - heading "Bank And Custody History" [level=2]
+  - generic: Bank Credit As Reported
+  - paragraph: Source statement reports 4980 INR credited to Account Alias A; collection association remains open.
+  - paragraph: "Source Amount: 4980 INR"
+  - paragraph: Reported bank credit for this batch, not a second patient collection.
+  - paragraph: "Source Recipient: Savera Health · Jaipur Settlement Account Alias A"
+  - paragraph: BANK-JP-206 · Supplied Bank Statement
+  - paragraph: Supplied Jaipur Bank Credit Copy · After processor batch; precise source credit time unknown
+  - paragraph: Copy pairs BANK-JP-206 with JP-CARD-206 and 4980 INR.
+  - paragraph: Recorded 4 Dec 2026, 4:25 am · Anjali Sharma
+  - generic: Bank Reversal As Reported
+  - paragraph: Later source reports reversal of the earlier 4980 INR credit; reason and fresh realisation remain open.
+  - paragraph: "Source Amount: 4980 INR"
+  - paragraph: Source reversal amount; no payment execution or patient refund.
+  - paragraph: "Source Recipient: Savera Health · Jaipur Settlement Account Alias A"
+  - paragraph: REV-JP-206 · Supplied Bank Statement
+  - paragraph: Supplied Jaipur Bank Reversal Copy · After the credit and earlier comparison review; precise source time unknown
+  - paragraph: Reversal copy refers to BANK-JP-206 and JP-CARD-206.
+  - paragraph: Recorded 4 Dec 2026, 4:26 am · Anjali Sharma
+  - heading "Comparison Reviews" [level=2]
+  - paragraph: Unresolved
+  - term: Source Comparison Basis
+  - definition: Compared JP-CARD-206 and BANK-JP-206 source references, currency, Account Alias A and 4980 INR net.
+  - term: Remaining Work Or Explanation Limits
+  - definition: Local collection association and source authority remain unresolved; matching arithmetic is not financial closure.
+  - term: Review Source
+  - definition: Jaipur Finance Source Review
+  - term: Source Timing
+  - definition: After supplied credit evidence, precise review source time unknown
+  - term: Supporting Evidence
+  - definition: Review considered the supplied processor statement and bank credit copy only.
+  - term: Recorded
+  - definition: 4 Dec 2026, 4:26 am · Anjali Sharma
+  - paragraph: Bank And Custody Evidence At Review
+  - paragraph: Bank Credit As Reported · Supplied Jaipur Bank Credit Copy · After processor batch; precise source credit time unknown

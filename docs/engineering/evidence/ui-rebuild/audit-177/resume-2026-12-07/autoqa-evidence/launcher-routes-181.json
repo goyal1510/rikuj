@@ -1,0 +1,70 @@
+[
+  {
+    "round": 1,
+    "page": "Documents",
+    "elapsedToolMs": 1124,
+    "ready": true,
+    "counts": [
+      "  - generic: 93 Records"
+    ]
+  },
+  {
+    "round": 1,
+    "page": "Claims And Payer Queries",
+    "elapsedToolMs": 935,
+    "ready": true,
+    "counts": [
+      "  - generic: 36 Records"
+    ]
+  },
+  {
+    "round": 1,
+    "page": "Management Overview",
+    "elapsedToolMs": 1136,
+    "ready": true,
+    "counts": []
+  },
+  {
+    "round": 1,
+    "page": "Purchase Requests",
+    "elapsedToolMs": 1138,
+    "ready": true,
+    "counts": [
+      "  - generic: 18 Records"
+    ]
+  },
+  {
+    "round": 2,
+    "page": "Documents",
+    "elapsedToolMs": 665,
+    "ready": true,
+    "counts": [
+      "  - generic: 93 Records"
+    ]
+  },
+  {
+    "round": 2,
+    "page": "Claims And Payer Queries",
+    "elapsedToolMs": 560,
+    "ready": true,
+    "counts": [
+      "  - generic: 36 Records"
+    ]
+  },
+  {
+    "round": 2,
+    "page": "Management Overview",
+    "elapsedToolMs": 723,
+    "ready": true,
+    "counts": []
+  },
+  {
+    "round": 2,
+    "page": "Purchase Requests",
+    "elapsedToolMs": 538,
+    "ready": true,
+    "counts": [
+      "  - generic: 18 Records"
+    ]
+  }
+]

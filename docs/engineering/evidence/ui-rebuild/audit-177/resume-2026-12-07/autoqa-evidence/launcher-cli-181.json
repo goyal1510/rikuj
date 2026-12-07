@@ -1,0 +1,25 @@
+[
+  {
+    "arguments": [
+      "--help"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": [
+      "Usage: next dev [directory] [options]",
+      "",
+      "Starts Next.js in development mode with hot-code reloading, error reporting,",
+      "and more."
+    ]
+  },
+  {
+    "arguments": [
+      "--not-a-valid-next-option"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": [
+      "error: unknown option '--not-a-valid-next-option'"
+    ]
+  }
+]

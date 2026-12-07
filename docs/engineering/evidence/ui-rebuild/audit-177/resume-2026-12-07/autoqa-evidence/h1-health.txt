@@ -1,0 +1,2 @@
+Owned dev server Ready (server log /tmp/rikuj-ui-resume-2026-12-07-server.log).
+GET http://127.0.0.1:3191/api/health → HTTP200.

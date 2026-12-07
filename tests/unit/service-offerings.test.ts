@@ -1,4 +1,5 @@
 import { pageRegistry } from "../../apps/care/web/src/config/navigation";
+import { offeringChoices } from "../../apps/care/web/src/features/setup/offering-choice-labels";
 import {
   displayCapabilities,
   enabledModules,
@@ -28,6 +29,40 @@ const admin = {
   facilityId: "north",
   actorId: "administrator",
 };
+it("distinguishes repeated offering names by effective date without changing their saved service labels or exposing references", () => {
+  const offers = [
+    {
+      publicId: "offer-original",
+      serviceName: "General Consultation",
+      effectiveFrom: "2026-12-01",
+    },
+    {
+      publicId: "offer-later",
+      serviceName: "General Consultation",
+      effectiveFrom: "2026-12-04",
+    },
+    {
+      publicId: "offer-dental",
+      serviceName: "Dental Consultation",
+      effectiveFrom: "2026-12-01",
+    },
+  ];
+  const before = structuredClone(offers),
+    options = offeringChoices(offers);
+  expect(options.map((option) => option.label)).toEqual([
+    "General Consultation · From 01 Dec 2026",
+    "General Consultation · From 04 Dec 2026",
+    "Dental Consultation",
+  ]);
+  expect(options.map((option) => option.value)).toEqual(
+    offers.map((offer) => offer.publicId),
+  );
+  expect(new Set(options.map((option) => option.label)).size).toBe(3);
+  expect(options.every((option) => !option.label.includes("offer-"))).toBe(
+    true,
+  );
+  expect(offers).toEqual(before);
+});
 const initial = [
   setupStore.read(),
   directoryStore.read(),

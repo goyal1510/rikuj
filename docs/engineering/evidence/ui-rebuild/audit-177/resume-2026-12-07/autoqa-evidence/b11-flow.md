@@ -1,0 +1,573 @@
+## Preserved Sanjay stay actual admission and bed, nursing receipt unrecorded
+
+- alert: Admissions > Sanjay Garg > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /hospital/admissions
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /hospital/stays/SVR-STY-00000001
+      - generic: Overview
+    - link "Stay Care Record":
+      - /url: /hospital/stays/SVR-STY-00000001/care
+      - generic: Stay Care Record
+    - link "Stay Medicine Record":
+      - /url: /hospital/stays/SVR-STY-00000001/medicines
+      - generic: Stay Medicine Record
+    - link "Stay Discharge":
+      - /url: /hospital/stays/SVR-STY-00000001/discharge
+      - generic: Stay Discharge
+    - link "Stay History":
+      - /url: /hospital/stays/SVR-STY-00000001/history
+      - generic: Stay History
+    - link "Account":
+      - /url: /hospital/stays/SVR-STY-00000001/account
+      - generic: Account
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Admissions > Sanjay Garg > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Admissions":
+        - /url: /hospital/admissions
+      - link "Sanjay Garg":
+        - /url: /hospital/stays/SVR-STY-00000001
+      - link "Overview" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Stay Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: State
+  - definition:
+    - generic "Admitted":
+      - generic: Admitted
+  - heading "Admission" [level=2]
+  - paragraph: Admission Recommendation Supplied With Referral
+  - paragraph: Admission Recorded · 4 Dec 2026, 1:16 am
+  - heading "Bed And Movement" [level=2]
+  - term: Latest Allocation
+  - definition: General Ward · Bed 01
+  - term: Actual Bed Occupancy
+  - definition: General Ward · Bed 01
+  - combobox "Available Bed":
+    - generic: Available Bed
+  - button "Allocate Move Destination" [disabled]
+  - list:
+    - listitem: General Ward · Bed 01 · Current Occupancy
+  - heading "Nursing Receipt" [level=2]
+  - paragraph: No Nursing Receipt Recorded
+  - link "Open Bed Turnover And Readiness":
+    - /url: /hospital/bed-readiness
+
+## Same-stay investigations keep original/amended review and separate pending item
+
+- alert: Admissions > Sanjay Garg > Stay Care Record
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /hospital/admissions
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /hospital/stays/SVR-STY-00000001
+      - generic: Overview
+    - link "Stay Care Record" [active]:
+      - /url: /hospital/stays/SVR-STY-00000001/care
+      - generic: Stay Care Record
+    - link "Stay Medicine Record":
+      - /url: /hospital/stays/SVR-STY-00000001/medicines
+      - generic: Stay Medicine Record
+    - link "Stay Discharge":
+      - /url: /hospital/stays/SVR-STY-00000001/discharge
+      - generic: Stay Discharge
+    - link "Stay History":
+      - /url: /hospital/stays/SVR-STY-00000001/history
+      - generic: Stay History
+    - link "Account":
+      - /url: /hospital/stays/SVR-STY-00000001/account
+      - generic: Account
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Admissions > Sanjay Garg > Stay Care Record" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Admissions":
+        - /url: /hospital/admissions
+      - link "Sanjay Garg":
+        - /url: /hospital/stays/SVR-STY-00000001
+      - link "Stay Care Record" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Stay Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: State
+  - definition:
+    - generic "Admitted":
+      - generic: Admitted
+  - heading "Investigations" [level=2]
+  - link "Open Investigation Request":
+    - /url: /clinical/investigations/SVR-INV-00000001
+  - generic: Investigation A
+  - generic "Reviewed":
+    - generic: Reviewed
+  - button "Record Investigation A Report Receipt"
+  - generic: "Version 1 · Lakeside-Report-A-01 · Reviewed: Received source version reviewed for the local walkthrough; separate follow-up remains to be arranged. No treatment completion recorded."
+  - generic: "Version 2 · Lakeside-Report-A-01-Amended · Reviewed: Reviewed the amended source version. Follow-up information remains to be documented separately."
+  - generic: Investigation B
+  - generic "Report Pending":
+    - generic: Report Pending
+  - button "Record Investigation B Report Receipt"
+  - generic: Report Source Reference
+  - textbox "Report Source Reference"
+
+## Same-stay medicine source without invented administration
+
+- alert: Admissions > Sanjay Garg > Stay Medicine Record
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /hospital/admissions
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /hospital/stays/SVR-STY-00000001
+      - generic: Overview
+    - link "Stay Care Record":
+      - /url: /hospital/stays/SVR-STY-00000001/care
+      - generic: Stay Care Record
+    - link "Stay Medicine Record" [active]:
+      - /url: /hospital/stays/SVR-STY-00000001/medicines
+      - generic: Stay Medicine Record
+    - link "Stay Discharge":
+      - /url: /hospital/stays/SVR-STY-00000001/discharge
+      - generic: Stay Discharge
+    - link "Stay History":
+      - /url: /hospital/stays/SVR-STY-00000001/history
+      - generic: Stay History
+    - link "Account":
+      - /url: /hospital/stays/SVR-STY-00000001/account
+      - generic: Account
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Admissions > Sanjay Garg > Stay Medicine Record" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Admissions":
+        - /url: /hospital/admissions
+      - link "Sanjay Garg":
+        - /url: /hospital/stays/SVR-STY-00000001
+      - link "Stay Medicine Record" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Stay Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: State
+  - definition:
+    - generic "Admitted":
+      - generic: Admitted
+  - heading "Medicines" [level=2]
+  - paragraph: No Medicine Order Recorded
+
+## No discharge decision or departure invented
+
+- alert: Admissions > Sanjay Garg > Stay Discharge
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /hospital/admissions
+      - generic: Back
+  - generic "Sanjay Garg"
+  - list:
+    - link "Overview":
+      - /url: /hospital/stays/SVR-STY-00000001
+      - generic: Overview
+    - link "Stay Care Record":
+      - /url: /hospital/stays/SVR-STY-00000001/care
+      - generic: Stay Care Record
+    - link "Stay Medicine Record":
+      - /url: /hospital/stays/SVR-STY-00000001/medicines
+      - generic: Stay Medicine Record
+    - link "Stay Discharge" [active]:
+      - /url: /hospital/stays/SVR-STY-00000001/discharge
+      - generic: Stay Discharge
+    - link "Stay History":
+      - /url: /hospital/stays/SVR-STY-00000001/history
+      - generic: Stay History
+    - link "Account":
+      - /url: /hospital/stays/SVR-STY-00000001/account
+      - generic: Account
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Admissions > Sanjay Garg > Stay Discharge" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Admissions":
+        - /url: /hospital/admissions
+      - link "Sanjay Garg":
+        - /url: /hospital/stays/SVR-STY-00000001
+      - link "Stay Discharge" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Stay Information" [level=2]
+  - term: Patient
+  - definition: Sanjay Garg
+  - term: State
+  - definition:
+    - generic "Admitted":
+      - generic: Admitted
+  - heading "Clinical Discharge Decision" [level=2]
+  - generic "Decision Not Recorded":
+    - generic: Decision Not Recorded
+  - heading "Physical Departure" [level=2]
+  - button "Record Physical Departure"
+
+## Nursing work queue for same stay
+
+box "Group By":
+    - generic: Group By
+  - combobox "Row Density":
+    - generic: Comfortable Rows
+  - button "Reset View"
+  - table:
+    - rowgroup:
+      - row "Select This Page Sort Patient Sort State Sort Admission Sort Ward Sort Actual Bed Sort Current Bed Receipt":
+        - columnheader "Select This Page":
+          - checkbox "Select This Page"
+        - columnheader "Sort Patient":
+          - button "Sort Patient":
+            - text: Patient
+        - columnheader "Sort State":
+          - button "Sort State":
+            - text: State
+        - columnheader "Sort Admission":
+          - button "Sort Admission":
+            - text: Admission
+        - columnheader "Sort Ward":
+          - button "Sort Ward":
+            - text: Ward
+        - columnheader "Sort Actual Bed":
+          - button "Sort Actual Bed":
+            - text: Actual Bed
+        - columnheader "Sort Current Bed Receipt":
+          - button "Sort Current Bed Receipt":
+            - text: Current Bed Receipt
+    - rowgroup:
+      - row "Select Sanjay Garg Sanjay Garg Admitted 4 Dec 2026, 1:16 am General Ward General Ward · Bed 01 Not Recorded":
+        - cell "Select Sanjay Garg":
+          - checkbox "Select Sanjay Garg"
+        - cell "Sanjay Garg":
+          - link "Sanjay Garg":
+            - /url: /hospital/stays/SVR-STY-00000001
+        - cell "Admitted":
+          - generic "Admitted":
+            - generic: Admitted
+        - cell "4 Dec 2026, 1:16 am"
+        - cell "General Ward"
+        - cell "General Ward · Bed 01"
+        - cell "Not Recorded"
+  - generic: 1 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:
+
+## Emergency source context is not automatic assessment/acceptance
+
+- alert: Emergency And Casualty > Emergency Desk Coordination > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /care/emergency
+      - generic: Back
+  - generic "Emergency Desk Coordination"
+  - list:
+    - link "Overview":
+      - /url: /care/emergency/SVR-EMW-00900122
+      - generic: Overview
+    - link "Source Accounts":
+      - /url: /care/emergency/SVR-EMW-00900122/accounts
+      - generic: Source Accounts
+    - link "Record Account":
+      - /url: /care/emergency/SVR-EMW-00900122/activity
+      - generic: Record Account
+    - link "Patient Records":
+      - /url: /care/emergency/SVR-EMW-00900122/patient-records
+      - generic: Patient Records
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Emergency And Casualty > Emergency Desk Coordination > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Emergency And Casualty":
+        - /url: /care/emergency
+      - link "Emergency Desk Coordination":
+        - /url: /care/emergency/SVR-EMW-00900122
+      - link "Overview" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Original Source Context" [level=2]
+  - term: Patient At Capture
+  - definition: Ananya Kulkarni
+  - term: Source Identity And Uncertainty
+  - definition: Ananya Kulkarni
+  - term: Source Arrival, Mode And Entrance Receipt
+  - definition: Reported arrival enquiry; clinical assessment not implied
+  - term: Source Clinical Team And Responsibility Context
+  - definition: Receiving Team Confirmation Pending
+  - term: Source Papers, Versions And Missing Information
+  - definition: Referral paperwork requested
+  - term: Pending Work And Next Responsible Function
+  - definition: Confirm receiving responsibility
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+
+## Theatre source proposal retains pending slot and missing procedure evidence
+
+- alert: Operation Theatre > Procedure Readiness Review > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /care/operation-theatre
+      - generic: Back
+  - generic "Procedure Readiness Review"
+  - list:
+    - link "Overview":
+      - /url: /care/operation-theatre/SVR-OTW-00900122
+      - generic: Overview
+    - link "Source Accounts":
+      - /url: /care/operation-theatre/SVR-OTW-00900122/accounts
+      - generic: Source Accounts
+    - link "Record Account":
+      - /url: /care/operation-theatre/SVR-OTW-00900122/activity
+      - generic: Record Account
+    - link "Related Records":
+      - /url: /care/operation-theatre/SVR-OTW-00900122/related
+      - generic: Related Records
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Operation Theatre > Procedure Readiness Review > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Operation Theatre":
+        - /url: /care/operation-theatre
+      - link "Procedure Readiness Review":
+        - /url: /care/operation-theatre/SVR-OTW-00900122
+      - link "Overview" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Documentary Follow-Up" [level=2]
+  - list:
+    - listitem: Existing Clinical Work Not Referenced
+  - heading "Original Procedure Context" [level=2]
+  - term: Patient At Capture
+  - definition: Ananya Kulkarni
+  - term: Proposed Procedure And Anatomical Scope As Supplied
+  - definition: Procedure paperwork coordination only
+  - term: Requested Or Arranged Slot, Room And Timing
+  - definition: Operating slot not yet confirmed
+  - term: Proposed Team And Responsibility Context
+  - definition: Procedure Coordination Team
+  - term: Source Readiness, Consent And Missing Evidence
+  - definition: Supporting documents under review
+  - term: Remaining Work And Next Responsible Function
+  - definition: Confirm readiness and scheduling separately
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+
+## Critical-care request is not an ICU transfer; actual ward context retained
+
+- alert: Critical Care > Care Team Handoff Review > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: Jaipur Hospital
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /care/critical-care
+      - generic: Back
+  - generic "Care Team Handoff Review"
+  - list:
+    - link "Overview":
+      - /url: /care/critical-care/SVR-CCW-00900102
+      - generic: Overview
+    - link "Source Accounts":
+      - /url: /care/critical-care/SVR-CCW-00900102/accounts
+      - generic: Source Accounts
+    - link "Record Account":
+      - /url: /care/critical-care/SVR-CCW-00900102/activity
+      - generic: Record Account
+    - link "Stay Records":
+      - /url: /care/critical-care/SVR-CCW-00900102/stay-records
+      - generic: Stay Records
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Critical Care > Care Team Handoff Review > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Critical Care":
+        - /url: /care/critical-care
+      - link "Care Team Handoff Review":
+        - /url: /care/critical-care/SVR-CCW-00900102
+      - link "Overview" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Documentary Follow-Up" [level=2]
+  - list:
+    - listitem: Source Team Responsibility Not Recorded
+  - heading "Original Stay And Source Context" [level=2]
+  - term: Patient At Capture
+  - definition: Ananya Chauhan
+  - term: Stay Location At Capture
+  - definition: General Ward · Bed 14
+  - term: Admission At Capture
+  - definition: 2 Dec 2026, 9:30 am
+  - term: Hospital Departure At Capture
+  - definition: Not Recorded
+  - term: Source Requested Or Receiving Unit And Scope
+  - definition: Requested Higher-Acuity Review; Transfer Not Established
+  - term: Source Responsible Clinical And Nursing Teams
+  - definition: Primary Clinical And Nursing Teams
+  - term: Source Current Care Record And Known Limits
+  - definition: Care coordination account linked to the current stay
+  - term: Pending Work, Reports And Next Responsible Function
+  - definition: Confirm accepting unit and remaining work
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma

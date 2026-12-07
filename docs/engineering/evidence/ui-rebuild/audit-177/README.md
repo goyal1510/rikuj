@@ -1,6 +1,10 @@
-# Paused Staff UI Audit — 4 December 2026
+# Staff UI Audit — Resumed 7 December 2026
 
 This checkpoint preserves the implemented fake-data staff web UI through expansion 176 and the **partial** audit 177. It is not a completed release or real backend integration.
+
+## Current Resume
+
+The user resumed the continuous local UI goal. [Current report and witnesses](resume-2026-12-07/README.md) record B06–B09, B11 (smoke), B12–B14, D01, D03 and D04 passing. D08 final validation passed after the retry fix. Combined dated evidence now supports **23/23 bounded executable checks**, with wider coverage review paused by Jayant and no final release-readiness verdict. The 4 December pause and list below are retained history; they no longer stop the authorised local work. Database/API integration and further hosting/push operations remain deferred.
 
 ## Implemented and previously verified
 

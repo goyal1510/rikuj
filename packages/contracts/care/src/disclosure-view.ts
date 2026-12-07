@@ -78,6 +78,19 @@ export const disclosureActivityFields = [
     mode: "area",
   },
 ] as const;
+export const disclosureVerificationOptions = [
+  { value: "not_applicable", label: "Not A Verification Account" },
+  { value: "satisfied", label: "Source Reports Satisfied" },
+  { value: "concern", label: "Concern Recorded" },
+  { value: "unestablished", label: "Not Established" },
+] as const;
+export function disclosureVerificationLabel(
+  result: (typeof disclosureVerificationOptions)[number]["value"],
+) {
+  return disclosureVerificationOptions.find(
+    (option) => option.value === result,
+  )!.label;
+}
 export const disclosureActivitySchema = sourceEvidenceSchema
   .extend({
     kind: z.enum([

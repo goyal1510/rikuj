@@ -161,6 +161,12 @@ The later explicit removal request supersedes the running component-reference pr
 
 [Implemented contracts and proof](evidence/ui-rebuild/README.md#registry-and-shared-shell-foundation). Root remains blank; `/dev/shell` is a local-only minimal assembly and production404. Shared exports own metadata/paths, shell slots, page header/layout and mobile focus restoration.25unit tests plus compile-time route cases pass. Full sidebar behaviour is still pending; no login or business pages restored.
 
+## Current Development Launcher — 7 December 2026
+
+`pnpm --filter @rikuj/care-web dev --port 3191` now runs [the portable care-web launcher](../../scripts/dev/start-care-web.mjs). It selects Webpack for local development and defaults Node old-space to 3,072 MiB because the pinned Next CLI otherwise selects half the machine RAM before native/compiler costs. Caller NODE_OPTIONS instrumentation and explicit heap settings are preserved; an existing lower limit is not raised. The heap default is not a total memory cap. Arguments and shutdown signals/exit status pass through to Next; the app stays bound to 127.0.0.1. Ordinary build/start commands and production .next-build output are unchanged.
+
+For a deliberate compiler comparison, pass `--turbopack` after the dev command; the launcher does not also add --webpack. Existing Turbopack eviction/cache/GC options remain configured. Short repeated-route/rebuild measurements and their limits are in the [dated comparison](evidence/ui-rebuild/audit-177/resume-2026-12-07/README.md#local-development-compiler-comparison--expansion181). Do not interpret a short sample as a long-session leak fix or disable the workstation resource guard. Heavy builds/tests still use the shared queue; persistent dev runs separately.
+
 ## Development Memory Controls — 3 December 2026
 
 Long UI sessions use the pinned Next.js 16.4.6 compiler. `apps/care/web/next.config.ts` keeps development output in `.next` (normalised by Next to `.next/dev`) and production output in `.next-build`. Development now explicitly enables the filesystem cache, full memory eviction after persisted snapshots, and garbage collection with a 60-second TTL for unanchored compiler roots. This does not expire application records, local browser data or active routes. The settings are phase-specific; production configuration is unchanged.

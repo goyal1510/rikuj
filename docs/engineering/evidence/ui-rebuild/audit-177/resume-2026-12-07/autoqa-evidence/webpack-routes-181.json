@@ -1,0 +1,36 @@
+[
+  {
+    "page": "Documents",
+    "toolElapsedMs": 1428,
+    "url": "http://localhost:3191/records/documents",
+    "visible": true,
+    "recordCounts": [
+      "  - generic: 93 Records"
+    ]
+  },
+  {
+    "page": "Claims And Payer Queries",
+    "toolElapsedMs": 1150,
+    "url": "http://localhost:3191/billing/claims",
+    "visible": true,
+    "recordCounts": [
+      "  - generic: 36 Records"
+    ]
+  },
+  {
+    "page": "Management Overview",
+    "toolElapsedMs": 2112,
+    "url": "http://localhost:3191/reports/overview",
+    "visible": true,
+    "recordCounts": []
+  },
+  {
+    "page": "Purchase Requests",
+    "toolElapsedMs": 1195,
+    "url": "http://localhost:3191/purchasing/requests",
+    "visible": true,
+    "recordCounts": [
+      "  - generic: 18 Records"
+    ]
+  }
+]

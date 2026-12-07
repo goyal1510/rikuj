@@ -1,0 +1,2118 @@
+## Keyboard Enter opens role-filtered grouped page search over unsaved form
+
+ic: Arpita Sen
+  - generic: Clinical Context
+  - combobox "Clinical Context":
+    - generic: Consultation · Started 7 Dec 2026, 4:49 pm
+  - generic: Clinical Context Note
+  - textbox "Clinical Context Note": Unsaved source-context note for navigation guard check.
+  - heading "Investigation 1" [level=2]
+  - generic: Investigation
+  - combobox "Investigation":
+    - generic: Enter Description
+  - generic: Investigation Description
+  - textbox "Investigation Description"
+  - generic: Request Note
+  - textbox "Request Note"
+  - button "Add Investigation"
+  - link "Cancel":
+    - /url: /clinical/investigations
+  - button "Record Request"
+- dialog:
+  - generic: Page Search
+  - combobox "Page Search" [expanded] [active]
+  - listbox "Suggestions":
+    - option "My Day" [selected]
+    - option "My Work"
+    - generic: Patients
+    - group "Patients":
+      - option "Patient Directory"
+    - generic: Scheduling
+    - group "Scheduling":
+      - option "Appointment Requests"
+      - option "Appointments"
+      - option "Arrivals"
+    - generic: Clinical
+    - group "Clinical":
+      - option "Consultations"
+      - option "Treatment Plans"
+      - option "Recorded Clinical Work"
+      - option "Investigation Requests"
+      - option "Prescriptions"
+      - option "Results Awaiting Review"
+      - option "Follow-Up Work"
+      - option "Maternity And Newborn"
+      - option "Dialysis Sessions"
+    - generic: Home Services
+    - group "Home Services":
+      - option "My Field Work"
+      - option "Pending Handovers And Cover"
+      - option "Equipment Supply And Custody"
+    - generic: Records And Coordination
+    - group "Records And Coordination":
+      - option "Referrals And Transfers"
+      - option "Documents"
+      - option "Record-Sharing Requests"
+      - option "Record Correction Requests"
+    - generic: Facilities And Services
+    - group "Facilities And Services":
+      - option "Incidents"
+      - option "Grievances"
+    - generic: Operations
+    - group "Operations":
+      - option "Requests"
+    - generic: Directories
+    - group "Directories":
+      - option "Clinics And Hospitals"
+      - option "Doctors And Staff"
+      - option "Services And Procedures"
+      - option "Tests And Panels"
+      - option "Products And Devices"
+      - option "Payers Schemes And Employers"
+      - option "Partner Businesses"
+      - option "Classifications And Terminology"
+
+## Failure reproduction before navigation
+
+ls And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+      - link "New Investigation Request" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "New Investigation Request" [level=1]
+  - heading "Request Context" [level=2]
+  - generic: Patient
+  - combobox "Patient":
+    - generic: Arpita Sen
+  - generic: Clinical Context
+  - combobox "Clinical Context":
+    - generic: Consultation · Started 7 Dec 2026, 4:49 pm
+  - generic: Clinical Context Note
+  - textbox "Clinical Context Note" [active]: Unsaved source-context note for navigation guard check.
+  - heading "Investigation 1" [level=2]
+  - generic: Investigation
+  - combobox "Investigation":
+    - generic: Enter Description
+  - generic: Investigation Description
+  - textbox "Investigation Description"
+  - generic: Request Note
+  - textbox "Request Note"
+  - button "Add Investigation"
+  - link "Cancel":
+    - /url: /clinical/investigations
+  - button "Record Request"
+
+## FAIL: no confirmation, navigated to directory and discarded unsaved note
+URL: http://localhost:3191/patients
+Dialog: undefined
+iew":
+            - generic: Needs Review
+      - row "Select Vivek Rao Vivek Rao Male 15 Oct 1984 Not Recorded Registered":
+        - cell "Select Vivek Rao":
+          - checkbox "Select Vivek Rao"
+        - cell "Vivek Rao":
+          - link "Vivek Rao":
+            - /url: /patients/SVR-PAT-00000010
+        - cell "Male"
+        - cell "15 Oct 1984"
+        - cell "Not Recorded"
+        - cell "Registered":
+          - generic "Registered":
+            - generic: Registered
+  - generic: 119 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 12
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next"
+  - button "Last Page":
+
+## Diagnosis correction: application guard did open; runner accepted native dialog
+CDP Page.javascriptDialogOpening sequence11395: confirm, message Discard Unsaved Changes?, from investigation create route.
+CDP Page.javascriptDialogClosed sequence11396: result true.
+Earlier no-confirmation classification is superseded: getJsDialog did not expose a pending handle because confirmation was automatically accepted by the browser runner. No application guard change made. Cancel branch remains unverified until explicitly dismissed.
+
+
+## Cancel branch PASS via explicit native dialog response
+Page.javascriptDialogOpening11442: Discard Unsaved Changes?
+Page.handleJavaScriptDialog accept=false succeeded; Closed11443 result=false.
+URL retained: http://localhost:3191/clinical/investigations/new?patient=SVR-PAT-00000037&consultation=SVR-CON-00900151
+c: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+      - link "New Investigation Request" [disabled]
+  - button "Search Pages" [expanded]:
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "New Investigation Request" [level=1]
+  - heading "Request Context" [level=2]
+  - generic: Patient
+  - combobox "Patient":
+    - generic: Arpita Sen
+  - generic: Clinical Context
+  - combobox "Clinical Context":
+    - generic: Consultation · Started 7 Dec 2026, 4:49 pm
+  - generic: Clinical Context Note
+  - textbox "Clinical Context Note": Unsaved cancel-path diagnostic
+  - heading "Investigation 1" [level=2]
+  - generic: Investigation
+  - combobox "Investigation":
+    - generic: Enter Description
+  - generic: Investigation Description
+  - textbox "Investigation Description"
+  - generic: Request Note
+  - textbox "Request Note"
+  - button "Add Investigation"
+  - link "Cancel":
+    - /url: /clinical/investigations
+  - button "Record Request"
+- dialog:
+  - generic: Page Search
+  - combobox "Page Search" [expanded]: Patient Directory
+  - listbox "Suggestions" [active]:
+    - generic: Patients
+    - group "Patients":
+      - option "Patient Directory" [selected]
+
+## Accepted branch PASS via explicit native response
+Opening11455 confirm Discard Unsaved Changes?; handleJavaScriptDialog accept=true; Closed11456 result=true; URL http://localhost:3191/patients.
+No application source changes were needed for the guard.
+
+
+## Legacy connection alias / Anjali
+URL http://localhost:3191/administration/connections/SVR-IFC-00900021
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /administration/connections
+      - generic: Back
+  - generic "Laboratory Exchange"
+  - list:
+    - link "Overview":
+      - /url: /administration/connections/SVR-IFC-00900021
+      - generic: Overview
+    - link "Delivery Exceptions":
+      - /url: /administration/connections/SVR-IFC-00900021/exceptions
+      - generic: Delivery Exceptions
+    - link "Metadata History":
+      - /url: /administration/connections/SVR-IFC-00900021/history
+      - generic: Metadata History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Connections > Laboratory Exchange > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Connections":
+        - /url: /administration/connections
+      - link "Laboratory Exchange":
+        - /url: /administration/connections/SVR-IFC-00900021
+      - link "Overview" [disabled]
+  - link "Revise Metadata":
+    - /url: /administration/connections/SVR-IFC-00900021/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Connection Metadata Information" [level=2]
+  - term: Connection Name
+  - definition: Laboratory Exchange
+  - term: Provider And Service Purpose
+  - definition: External Service Partner
+  - term: HTTPS Origin If Known
+  - definition: Not Supplied
+  - term: Account Alias And Owning Entity
+  - definition: Clinic Service Account Alias
+  - term: Permitted Transaction Scope As Supplied
+  - definition: Documented connection configuration; no live calls enabled
+  - term: Source Configuration And Verification Limits
+  - definition: Configuration Review Pending
+  - term: Metadata Version
+  - definition: "1"
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Source Evidence" [level=2]
+  - term: Source Person Or Organisation
+  - definition: Care Coordination Register
+  - term: Source Event Timing
+  - definition: 02 Dec 2026, Morning
+  - term: Supporting Evidence
+  - definition: Recorded supporting account retained for review.
+
+## Doctor legacy route denied
+URL http://localhost:3191/my-day
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - link "My Day":
+      - /url: /my-day
+      - generic: My Day
+    - link "My Work":
+      - /url: /my-work
+      - generic: My Work
+    - button "Patients" [expanded]:
+      - generic: Patients
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+        - generic: Patient Directory
+    - button "Scheduling":
+      - generic: Scheduling
+    - button "Clinical" [expanded]:
+      - generic: Clinical
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+        - generic: Consultations
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+        - generic: Treatment Plans
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+        - generic: Recorded Clinical Work
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+        - generic: Investigation Requests
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+        - generic: Prescriptions
+      - link "Results Awaiting Review":
+        - /url: /clinical/results-review
+        - generic: Results Awaiting Review
+      - link "Follow-Up Work":
+        - /url: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - generic: My Day
+  - button "Search Pages":
+    - generic: Search Pages
+  - button "Notifications":
+  - heading "My Day" [level=1]
+  - paragraph: 02 Dec 2026
+  - generic: Appointments Today
+  - paragraph: "69"
+  - generic: Waiting To Be Seen
+  - paragraph: "11"
+  - generic: Patients
+  - paragraph: "119"
+  - generic: Unsigned Notes
+  - paragraph: "16"
+  - heading "Schedule" [level=2]
+  - article:
+    - generic: Arjun Rathore
+    - generic: 09:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900029
+  - article:
+    - generic: Dev Bansal
+    - generic: 09:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900057
+  - article:
+    - generic: Vihaan Saxena
+    - generic: 09:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900085
+  - article:
+    - generic: Ananya Shah
+    - generic: 09:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900002
+  - article:
+    - generic: Anika Rathore
+    - generic: 09:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900030
+  - article:
+    - generic: Naina Bansal
+    - generic: 09:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900058
+  - article:
+    - generic: Ishaan Shah
+    - generic: 09:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900003
+  - article:
+    - generic: Pranav Bansal
+    - generic: 09:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900059
+  - article:
+    - generic: Aditya Saxena
+    - generic: 09:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900087
+  - article:
+    - generic: Diya Shah
+    - generic: 09:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900004
+  - article:
+    - generic: Mira Rathore
+    - generic: 09:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900032
+  - article:
+    - generic: Sana Bansal
+    - generic: 09:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900060
+  - article:
+    - generic: Riya Saxena
+    - generic: 09:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900088
+  - article:
+    - generic: Reena Roy
+    - generic: 10:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00000004
+  - article:
+    - generic: Vihaan Shah
+    - generic: 10:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900005
+  - article:
+    - generic: Kunal Rathore
+    - generic: 10:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900033
+  - article:
+    - generic: Arjun Saxena
+    - generic: 10:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900089
+  - article:
+    - generic: Ira Rathore
+    - generic: 10:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900034
+  - article:
+    - generic: Ananya Menon
+    - generic: 10:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900062
+  - article:
+    - generic: Anika Saxena
+    - generic: 10:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900090
+  - article:
+    - generic: Asha Sharma
+    - generic: 10:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00000001
+  - article:
+    - generic: Aditya Shah
+    - generic: 10:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900007
+  - article:
+    - generic: Nikhil Rathore
+    - generic: 10:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900035
+  - article:
+    - generic: Ishaan Menon
+    - generic: 10:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900063
+  - article:
+    - generic: Riya Shah
+    - generic: 10:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900008
+  - article:
+    - generic: Diya Menon
+    - generic: 10:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900064
+  - article:
+    - generic: Arjun Shah
+    - generic: 11:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900009
+  - article:
+    - generic: Dev Rathore
+    - generic: 11:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900037
+  - article:
+    - generic: Vihaan Menon
+    - generic: 11:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900065
+  - article:
+    - generic: Anika Shah
+    - generic: 11:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900010
+  - article:
+    - generic: Naina Rathore
+    - generic: 11:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900038
+  - article:
+    - generic: Pranav Rathore
+    - generic: 11:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900039
+  - article:
+    - generic: Aditya Menon
+    - generic: 11:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900067
+  - article:
+    - generic: Mira Shah
+    - generic: 11:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900012
+  - article:
+    - generic: Riya Menon
+    - generic: 11:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900068
+  - article:
+    - generic: Kunal Shah
+    - generic: 12:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900013
+  - article:
+    - generic: Arjun Menon
+    - generic: 12:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900069
+  - article:
+    - generic: Ananya Bansal
+    - generic: 12:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900042
+  - article:
+    - generic: Anika Menon
+    - generic: 12:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900070
+  - article:
+    - generic: Nikhil Shah
+    - generic: 12:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900015
+  - article:
+    - generic: Ishaan Bansal
+    - generic: 12:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900043
+  - article:
+    - generic: Diya Bansal
+    - generic: 12:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900044
+  - article:
+    - generic: Mira Menon
+    - generic: 12:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900072
+  - article:
+    - generic: Dev Shah
+    - generic: 13:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900017
+  - article:
+    - generic: Vihaan Bansal
+    - generic: 13:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900045
+  - article:
+    - generic: Kunal Menon
+    - generic: 13:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900073
+  - article:
+    - generic: Naina Shah
+    - generic: 13:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900018
+  - article:
+    - generic: Ira Menon
+    - generic: 13:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900074
+  - article:
+    - generic: Pranav Shah
+    - generic: 13:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900019
+  - article:
+    - generic: Aditya Bansal
+    - generic: 13:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900047
+  - article:
+    - generic: Nikhil Menon
+    - generic: 13:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900075
+  - article:
+    - generic: Sana Shah
+    - generic: 13:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900020
+  - article:
+    - generic: Riya Bansal
+    - generic: 13:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900048
+  - article:
+    - generic: Arjun Bansal
+    - generic: 14:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900049
+  - article:
+    - generic: Dev Menon
+    - generic: 14:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900077
+  - article:
+    - generic: Ananya Rathore
+    - generic: 14:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900022
+  - article:
+    - generic: Anika Bansal
+    - generic: 14:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900050
+  - article:
+    - generic: Naina Menon
+    - generic: 14:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900078
+  - article:
+    - generic: Ishaan Rathore
+    - generic: 14:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900023
+  - article:
+    - generic: Diya Rathore
+    - generic: 14:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900024
+  - article:
+    - generic: Mira Bansal
+    - generic: 14:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900052
+  - article:
+    - generic: Sana Menon
+    - generic: 14:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900080
+  - article:
+    - generic: Vihaan Rathore
+    - generic: 15:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900025
+  - article:
+    - generic: Ira Bansal
+    - generic: 15:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900054
+  - article:
+    - generic: Ananya Saxena
+    - generic: 15:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900082
+  - article:
+    - generic: Nikhil Bansal
+    - generic: 15:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900055
+  - article:
+    - generic: Ishaan Saxena
+    - generic: 15:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900083
+  - article:
+    - generic: Riya Rathore
+    - generic: 15:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900028
+  - article:
+    - generic: Diya Saxena
+    - generic: 15:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900084
+  - heading "Today's Tasks" [level=2]
+  - article:
+    - generic: Qasim Khan
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00000001/edit
+  - article:
+    - generic: Kabir Singh
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00000004/edit
+  - article:
+    - generic: Diya Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900004/edit
+  - article:
+    - generic: Aditya Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900007/edit
+  - article:
+    - generic: Arjun Shah
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900009/edit
+  - article:
+    - generic: Anika Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900010/edit
+  - article:
+    - generic: Kunal Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900013/edit
+  - article:
+    - generic: Dev Shah
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900017/edit
+  - article:
+    - generic: Pranav Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900019/edit
+  - article:
+    - generic: Vihaan Rathore
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900025/edit
+  - article:
+    - generic: Riya Rathore
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900028/edit
+  - article:
+    - generic: Kunal Rathore
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900033/edit
+  - article:
+    - generic: Ira Rathore
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900034/edit
+  - article:
+    - generic: Dev Rathore
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900037/edit
+  - article:
+    - generic: Arjun Bansal
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900049/edit
+  - article:
+    - generic: Mira Bansal
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900052/edit
+  - article:
+    - generic: Nikhil Bansal
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900055/edit
+  - article:
+    - generic: Naina Bansal
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900058/edit
+  - article:
+    - generic: Vihaan Menon
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900065/edit
+  - article:
+    - generic: Aditya Menon
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900067/edit
+  - article:
+    - generic: Anika Menon
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900070/edit
+  - article:
+    - generic: Kunal Menon
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900073/edit
+  - article:
+    - generic: Ananya Saxena
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900082/edit
+  - article:
+    - generic: Riya Saxena
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900088/edit
+  - article:
+    - generic: Arjun Saxena
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900089/edit
+  - article:
+    - generic: Asha Sharma
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Riya Shah
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Nikhil Shah
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Ananya Rathore
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Arjun Rathore
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Ishaan Bansal
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Anika Bansal
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Dev Bansal
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Diya Menon
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Naina Menon
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Vihaan Saxena
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Ishaan Shah
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900003/items/SVR-INI-00900003/reports/1
+  - article:
+    - generic: Arjun Shah
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900009/items/SVR-INI-00900009/reports/1
+  - article:
+    - generic: Mira Shah
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900012/items/SVR-INI-00900012/reports/1
+  - article:
+    - generic: Naina Shah
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900018/items/SVR-INI-00900018/reports/1
+  - article:
+    - generic: Diya Rathore
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900024/items/SVR-INI-00900024/reports/1
+  - article:
+    - generic: Anika Rathore
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900030/items/SVR-INI-00900030/reports/1
+  - article:
+    - generic: Kunal Rathore
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900033/items/SVR-INI-00900033/reports/1
+  - article:
+    - generic: Pranav Rathore
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900039/items/SVR-INI-00900039/reports/1
+  - article:
+    - generic: Ananya Bansal
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900042/items/SVR-INI-00900042/reports/1
+  - article:
+    - generic: Vihaan Bansal
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900045/items/SVR-INI-00900045/reports/1
+  - article:
+    - generic: Riya Bansal
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900048/items/SVR-INI-00900048/reports/1
+  - article:
+    - generic: Ira Bansal
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900054/items/SVR-INI-00900054/reports/1
+  - article:
+    - generic: Sana Bansal
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900060/items/SVR-INI-00900060/reports/1
+  - article:
+    - generic: Ishaan Menon
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900063/items/SVR-INI-00900063/reports/1
+  - article:
+    - generic: Arjun Menon
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900069/items/SVR-INI-00900069/reports/1
+  - article:
+    - generic: Mira Menon
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900072/items/SVR-INI-00900072/reports/1
+  - article:
+    - generic: Nikhil Menon
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900075/items/SVR-INI-00900075/reports/1
+  - article:
+    - generic: Diya Saxena
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900084/items/SVR-INI-00900084/reports/1
+  - article:
+    - generic: Aditya Saxena
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900087/items/SVR-INI-00900087/reports/1
+  - article:
+    - generic: Anika Saxena
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900090/items/SVR-INI-00900090/reports/1
+  - article:
+    - generic: Ananya Shah
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900002
+  - article:
+    - generic: Diya Shah
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900004
+  - article:
+    - generic: Anika Shah
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900010
+  - article:
+    - generic: Mira Shah
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900012
+  - article:
+    - generic: Naina Shah
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900018
+  - article:
+    - generic: Sana Shah
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900020
+  - article:
+    - generic: Diya Rathore
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900024
+  - article:
+    - generic: Riya Rathore
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900028
+  - article:
+    - generic: Anika Rathore
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900030
+  - article:
+    - generic: Mira Rathore
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900032
+  - article:
+    - generic: Ira Rathore
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900034
+  - article:
+    - generic: Naina Rathore
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900038
+  - article:
+    - generic: Ananya Bansal
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900042
+  - article:
+    - generic: Diya Bansal
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900044
+  - article:
+    - generic: Riya Bansal
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900048
+  - article:
+    - generic: Mira Bansal
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900052
+  - article:
+    - generic: Ira Bansal
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900054
+  - article:
+    - generic: Naina Bansal
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900058
+  - article:
+    - generic: Sana Bansal
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900060
+  - article:
+    - generic: Ananya Menon
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900062
+  - article:
+    - generic: Riya Menon
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900068
+  - article:
+    - generic: Anika Menon
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900070
+  - article:
+    - generic: Mira Menon
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900072
+  - article:
+    - generic: Ira Menon
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900074
+  - article:
+    - generic: Sana Menon
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900080
+  - article:
+    - generic: Ananya Saxena
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900082
+  - article:
+    - generic: Diya Saxena
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900084
+  - article:
+    - generic: Riya Saxena
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900088
+  - article:
+    - generic: Anika Saxena
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900090
+  - article:
+    - generic: Kabir Singh
+    - generic: Confirm Referral Documents
+    - link "Open Request":
+      - /url: /coordination/requests/SVR-REQ-00000002
+
+## Search excludes administration connection destination
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - link "My Day":
+      - /url: /my-day
+      - generic: My Day
+    - link "My Work":
+      - /url: /my-work
+      - generic: My Work
+    - button "Patients" [expanded]:
+      - generic: Patients
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+        - generic: Patient Directory
+    - button "Scheduling":
+      - generic: Scheduling
+    - button "Clinical" [expanded]:
+      - generic: Clinical
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+        - generic: Consultations
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+        - generic: Treatment Plans
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+        - generic: Recorded Clinical Work
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+        - generic: Investigation Requests
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+        - generic: Prescriptions
+      - link "Results Awaiting Review":
+        - /url: /clinical/results-review
+        - generic: Results Awaiting Review
+      - link "Follow-Up Work":
+        - /url: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - generic: My Day
+  - button "Search Pages" [expanded]:
+    - generic: Search Pages
+  - button "Notifications":
+  - heading "My Day" [level=1]
+  - paragraph: 02 Dec 2026
+  - generic: Appointments Today
+  - paragraph: "69"
+  - generic: Waiting To Be Seen
+  - paragraph: "11"
+  - generic: Patients
+  - paragraph: "119"
+  - generic: Unsigned Notes
+  - paragraph: "16"
+  - heading "Schedule" [level=2]
+  - article:
+    - generic: Arjun Rathore
+    - generic: 09:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900029
+  - article:
+    - generic: Dev Bansal
+    - generic: 09:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900057
+  - article:
+    - generic: Vihaan Saxena
+    - generic: 09:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900085
+  - article:
+    - generic: Ananya Shah
+    - generic: 09:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900002
+  - article:
+    - generic: Anika Rathore
+    - generic: 09:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900030
+  - article:
+    - generic: Naina Bansal
+    - generic: 09:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900058
+  - article:
+    - generic: Ishaan Shah
+    - generic: 09:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900003
+  - article:
+    - generic: Pranav Bansal
+    - generic: 09:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900059
+  - article:
+    - generic: Aditya Saxena
+    - generic: 09:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900087
+  - article:
+    - generic: Diya Shah
+    - generic: 09:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900004
+  - article:
+    - generic: Mira Rathore
+    - generic: 09:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900032
+  - article:
+    - generic: Sana Bansal
+    - generic: 09:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900060
+  - article:
+    - generic: Riya Saxena
+    - generic: 09:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900088
+  - article:
+    - generic: Reena Roy
+    - generic: 10:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00000004
+  - article:
+    - generic: Vihaan Shah
+    - generic: 10:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900005
+  - article:
+    - generic: Kunal Rathore
+    - generic: 10:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900033
+  - article:
+    - generic: Arjun Saxena
+    - generic: 10:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900089
+  - article:
+    - generic: Ira Rathore
+    - generic: 10:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900034
+  - article:
+    - generic: Ananya Menon
+    - generic: 10:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900062
+  - article:
+    - generic: Anika Saxena
+    - generic: 10:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900090
+  - article:
+    - generic: Asha Sharma
+    - generic: 10:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00000001
+  - article:
+    - generic: Aditya Shah
+    - generic: 10:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900007
+  - article:
+    - generic: Nikhil Rathore
+    - generic: 10:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900035
+  - article:
+    - generic: Ishaan Menon
+    - generic: 10:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900063
+  - article:
+    - generic: Riya Shah
+    - generic: 10:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900008
+  - article:
+    - generic: Diya Menon
+    - generic: 10:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900064
+  - article:
+    - generic: Arjun Shah
+    - generic: 11:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900009
+  - article:
+    - generic: Dev Rathore
+    - generic: 11:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900037
+  - article:
+    - generic: Vihaan Menon
+    - generic: 11:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900065
+  - article:
+    - generic: Anika Shah
+    - generic: 11:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900010
+  - article:
+    - generic: Naina Rathore
+    - generic: 11:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900038
+  - article:
+    - generic: Pranav Rathore
+    - generic: 11:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900039
+  - article:
+    - generic: Aditya Menon
+    - generic: 11:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900067
+  - article:
+    - generic: Mira Shah
+    - generic: 11:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900012
+  - article:
+    - generic: Riya Menon
+    - generic: 11:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900068
+  - article:
+    - generic: Kunal Shah
+    - generic: 12:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900013
+  - article:
+    - generic: Arjun Menon
+    - generic: 12:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900069
+  - article:
+    - generic: Ananya Bansal
+    - generic: 12:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900042
+  - article:
+    - generic: Anika Menon
+    - generic: 12:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900070
+  - article:
+    - generic: Nikhil Shah
+    - generic: 12:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900015
+  - article:
+    - generic: Ishaan Bansal
+    - generic: 12:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900043
+  - article:
+    - generic: Diya Bansal
+    - generic: 12:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900044
+  - article:
+    - generic: Mira Menon
+    - generic: 12:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900072
+  - article:
+    - generic: Dev Shah
+    - generic: 13:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900017
+  - article:
+    - generic: Vihaan Bansal
+    - generic: 13:00 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900045
+  - article:
+    - generic: Kunal Menon
+    - generic: 13:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900073
+  - article:
+    - generic: Naina Shah
+    - generic: 13:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900018
+  - article:
+    - generic: Ira Menon
+    - generic: 13:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900074
+  - article:
+    - generic: Pranav Shah
+    - generic: 13:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900019
+  - article:
+    - generic: Aditya Bansal
+    - generic: 13:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900047
+  - article:
+    - generic: Nikhil Menon
+    - generic: 13:30 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900075
+  - article:
+    - generic: Sana Shah
+    - generic: 13:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900020
+  - article:
+    - generic: Riya Bansal
+    - generic: 13:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900048
+  - article:
+    - generic: Arjun Bansal
+    - generic: 14:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900049
+  - article:
+    - generic: Dev Menon
+    - generic: 14:00 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900077
+  - article:
+    - generic: Ananya Rathore
+    - generic: 14:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900022
+  - article:
+    - generic: Anika Bansal
+    - generic: 14:15 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900050
+  - article:
+    - generic: Naina Menon
+    - generic: 14:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900078
+  - article:
+    - generic: Ishaan Rathore
+    - generic: 14:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900023
+  - article:
+    - generic: Diya Rathore
+    - generic: 14:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900024
+  - article:
+    - generic: Mira Bansal
+    - generic: 14:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900052
+  - article:
+    - generic: Sana Menon
+    - generic: 14:45 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900080
+  - article:
+    - generic: Vihaan Rathore
+    - generic: 15:00 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900025
+  - article:
+    - generic: Ira Bansal
+    - generic: 15:15 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900054
+  - article:
+    - generic: Ananya Saxena
+    - generic: 15:15 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900082
+  - article:
+    - generic: Nikhil Bansal
+    - generic: 15:30 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900055
+  - article:
+    - generic: Ishaan Saxena
+    - generic: 15:30 · Dental Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900083
+  - article:
+    - generic: Riya Rathore
+    - generic: 15:45 · General Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900028
+  - article:
+    - generic: Diya Saxena
+    - generic: 15:45 · Follow-Up Consultation
+    - link "Open":
+      - /url: /appointments/SVR-APT-00900084
+  - heading "Today's Tasks" [level=2]
+  - article:
+    - generic: Qasim Khan
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00000001/edit
+  - article:
+    - generic: Kabir Singh
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00000004/edit
+  - article:
+    - generic: Diya Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900004/edit
+  - article:
+    - generic: Aditya Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900007/edit
+  - article:
+    - generic: Arjun Shah
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900009/edit
+  - article:
+    - generic: Anika Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900010/edit
+  - article:
+    - generic: Kunal Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900013/edit
+  - article:
+    - generic: Dev Shah
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900017/edit
+  - article:
+    - generic: Pranav Shah
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900019/edit
+  - article:
+    - generic: Vihaan Rathore
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900025/edit
+  - article:
+    - generic: Riya Rathore
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900028/edit
+  - article:
+    - generic: Kunal Rathore
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900033/edit
+  - article:
+    - generic: Ira Rathore
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900034/edit
+  - article:
+    - generic: Dev Rathore
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900037/edit
+  - article:
+    - generic: Arjun Bansal
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900049/edit
+  - article:
+    - generic: Mira Bansal
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900052/edit
+  - article:
+    - generic: Nikhil Bansal
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900055/edit
+  - article:
+    - generic: Naina Bansal
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900058/edit
+  - article:
+    - generic: Vihaan Menon
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900065/edit
+  - article:
+    - generic: Aditya Menon
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900067/edit
+  - article:
+    - generic: Anika Menon
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900070/edit
+  - article:
+    - generic: Kunal Menon
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900073/edit
+  - article:
+    - generic: Ananya Saxena
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900082/edit
+  - article:
+    - generic: Riya Saxena
+    - generic: Review The Saved Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900088/edit
+  - article:
+    - generic: Arjun Saxena
+    - generic: Write The Consultation Note
+    - link "Open Note":
+      - /url: /clinical/consultations/SVR-CON-00900089/edit
+  - article:
+    - generic: Asha Sharma
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Riya Shah
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Nikhil Shah
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Ananya Rathore
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Arjun Rathore
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Ishaan Bansal
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Anika Bansal
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Dev Bansal
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Diya Menon
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Naina Menon
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Vihaan Saxena
+    - generic: Waiting To Start Consultation
+    - link "Open Consultations":
+      - /url: /clinical/consultations
+  - article:
+    - generic: Ishaan Shah
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900003/items/SVR-INI-00900003/reports/1
+  - article:
+    - generic: Arjun Shah
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900009/items/SVR-INI-00900009/reports/1
+  - article:
+    - generic: Mira Shah
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900012/items/SVR-INI-00900012/reports/1
+  - article:
+    - generic: Naina Shah
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900018/items/SVR-INI-00900018/reports/1
+  - article:
+    - generic: Diya Rathore
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900024/items/SVR-INI-00900024/reports/1
+  - article:
+    - generic: Anika Rathore
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900030/items/SVR-INI-00900030/reports/1
+  - article:
+    - generic: Kunal Rathore
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900033/items/SVR-INI-00900033/reports/1
+  - article:
+    - generic: Pranav Rathore
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900039/items/SVR-INI-00900039/reports/1
+  - article:
+    - generic: Ananya Bansal
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900042/items/SVR-INI-00900042/reports/1
+  - article:
+    - generic: Vihaan Bansal
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900045/items/SVR-INI-00900045/reports/1
+  - article:
+    - generic: Riya Bansal
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900048/items/SVR-INI-00900048/reports/1
+  - article:
+    - generic: Ira Bansal
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900054/items/SVR-INI-00900054/reports/1
+  - article:
+    - generic: Sana Bansal
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900060/items/SVR-INI-00900060/reports/1
+  - article:
+    - generic: Ishaan Menon
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900063/items/SVR-INI-00900063/reports/1
+  - article:
+    - generic: Arjun Menon
+    - generic: Complete Blood Count · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900069/items/SVR-INI-00900069/reports/1
+  - article:
+    - generic: Mira Menon
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900072/items/SVR-INI-00900072/reports/1
+  - article:
+    - generic: Nikhil Menon
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900075/items/SVR-INI-00900075/reports/1
+  - article:
+    - generic: Diya Saxena
+    - generic: Previous Imaging Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900084/items/SVR-INI-00900084/reports/1
+  - article:
+    - generic: Aditya Saxena
+    - generic: Blood Glucose Report · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900087/items/SVR-INI-00900087/reports/1
+  - article:
+    - generic: Anika Saxena
+    - generic: Routine Urine Examination · Report Version 1
+    - link "Review Result":
+      - /url: /clinical/investigations/SVR-INV-00900090/items/SVR-INI-00900090/reports/1
+  - article:
+    - generic: Ananya Shah
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900002
+  - article:
+    - generic: Diya Shah
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900004
+  - article:
+    - generic: Anika Shah
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900010
+  - article:
+    - generic: Mira Shah
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900012
+  - article:
+    - generic: Naina Shah
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900018
+  - article:
+    - generic: Sana Shah
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900020
+  - article:
+    - generic: Diya Rathore
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900024
+  - article:
+    - generic: Riya Rathore
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900028
+  - article:
+    - generic: Anika Rathore
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900030
+  - article:
+    - generic: Mira Rathore
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900032
+  - article:
+    - generic: Ira Rathore
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900034
+  - article:
+    - generic: Naina Rathore
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900038
+  - article:
+    - generic: Ananya Bansal
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900042
+  - article:
+    - generic: Diya Bansal
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900044
+  - article:
+    - generic: Riya Bansal
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900048
+  - article:
+    - generic: Mira Bansal
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900052
+  - article:
+    - generic: Ira Bansal
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900054
+  - article:
+    - generic: Naina Bansal
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900058
+  - article:
+    - generic: Sana Bansal
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900060
+  - article:
+    - generic: Ananya Menon
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900062
+  - article:
+    - generic: Riya Menon
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900068
+  - article:
+    - generic: Anika Menon
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900070
+  - article:
+    - generic: Mira Menon
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900072
+  - article:
+    - generic: Ira Menon
+    - generic: Arrange Follow-Up
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900074
+  - article:
+    - generic: Sana Menon
+    - generic: Arrange Follow-Up
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900080
+  - article:
+    - generic: Ananya Saxena
+    - generic: Obtain Previous Report
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900082
+  - article:
+    - generic: Diya Saxena
+    - generic: Clarify Referral Details
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900084
+  - article:
+    - generic: Riya Saxena
+    - generic: Obtain Previous Report
+    - link "Accept Follow-Up Work":
+      - /url: /clinical/follow-up/SVR-FUP-00900088
+  - article:
+    - generic: Anika Saxena
+    - generic: Clarify Referral Details
+    - link "Open Follow-Up":
+      - /url: /clinical/follow-up/SVR-FUP-00900090
+  - article:
+    - generic: Kabir Singh
+    - generic: Confirm Referral Documents
+    - link "Open Request":
+      - /url: /coordination/requests/SVR-REQ-00000002
+- dialog:
+  - generic: Page Search
+  - combobox "Page Search" [expanded] [active]: Connections
+  - listbox "Suggestions":
+    - generic: Clinical
+    - group "Clinical":
+      - option "Investigation Requests" [selected]
+      - option "Prescriptions"
+    - generic: Records And Coordination
+    - group "Records And Coordination":
+      - option "Record Correction Requests"
+      - option "Referrals And Transfers"
+    - generic: Directories
+    - group "Directories":
+      - option "Classifications And Terminology"
+      - option "Doctors And Staff"

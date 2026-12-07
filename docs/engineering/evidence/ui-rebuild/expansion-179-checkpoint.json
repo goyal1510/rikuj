@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "ref": "refs/checkpoints/ui-expansion-179-2026-12-07",
+  "commit": "62f2b9de00a2badb5c15b155911a62f014ebfd3c",
+  "scope": "Local nonignored recovery snapshot only; actual branch/index unchanged; no push; continued UI goal unfinished. Receipt saved after snapshot.",
+  "checks": {
+    "unit": "661 tests / 124 files passed",
+    "test_types": "passed",
+    "lint": "passed",
+    "boundaries": "7 workspaces / 1643 source modules passed",
+    "build": "production build passed",
+    "typecheck": "whole workspace passed",
+    "catalogue": "30 exact pins passed",
+    "docs": "403 Markdown / zero errors",
+    "browser": "B06 B07 B09 D03 passed in resumed audit; B08 B10 D01 R1 partial; combined original audit9/23",
+    "source_fixes": [
+      "duplicate service labels distinguished by effective dates",
+      "purchase requests use item summary in queue and record context; all descriptions searchable"
+    ],
+    "open_finding": "direct-entry development reload loop; normal fake entry works; root cause unresolved",
+    "goal": "active; no DB/API/migrations/hosting/push",
+    "protected_database_files": "unchanged from goal baseline"
+  }
+}

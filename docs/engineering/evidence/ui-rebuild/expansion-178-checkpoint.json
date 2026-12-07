@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "ref": "refs/checkpoints/ui-expansion-178-2026-12-07",
+  "commit": "f8d325663fae8088d12d7dbaed3988c133796381",
+  "scope": "Local nonignored recovery snapshot only; actual branch/index unchanged; no push; continued UI goal unfinished. Receipt saved after snapshot.",
+  "checks": {
+    "targeted_unit": "19 tests / 6 files passed",
+    "test_types": "passed",
+    "lint": "passed",
+    "docs": "401 Markdown / zero errors",
+    "browser": "B06 B07 D03 passed; B08 D01 R1 partial; full goal remains active",
+    "hosting": "not changed",
+    "source_fix": "duplicate offering labels distinguished by effective date",
+    "protected_database_files": "unchanged from goal baseline"
+  }
+}

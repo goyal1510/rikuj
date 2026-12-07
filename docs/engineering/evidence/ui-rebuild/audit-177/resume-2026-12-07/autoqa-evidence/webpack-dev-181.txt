@@ -1,0 +1,21 @@
+$ next dev --hostname 127.0.0.1 --webpack --port 3191
+▲ Next.js 16.4.6 (webpack)
+- Local:         http://127.0.0.1:3191
+- Network:       http://127.0.0.1:3191
+✓ Ready in 163ms
+✓ Running next.config.ts took 16ms
+
+○ Compiling /login/page ...
+ GET /login 200 in 311ms (next.js: 142ms, application-code: 169ms)
+ GET /my-day 200 in 129ms (next.js: 93ms, application-code: 36ms)
+ GET /my-day 200 in 15ms (next.js: 1.9ms, application-code: 14ms)
+ GET /clinical/plans/SVR-PLN-00900151 200 in 404ms (next.js: 280ms, application-code: 124ms)
+ GET /records/documents 200 in 129ms (next.js: 41ms, application-code: 89ms)
+ GET /billing/claims 200 in 121ms (next.js: 32ms, application-code: 89ms)
+ GET /reports/overview 200 in 243ms (next.js: 67ms, application-code: 176ms)
+ GET /purchasing/requests 200 in 189ms (next.js: 51ms, application-code: 138ms)
+ GET /purchasing/requests 200 in 15ms (next.js: 0.5ms, application-code: 14ms)
+ GET /purchasing/requests 200 in 159ms (next.js: 86ms, application-code: 73ms)
+ GET /purchasing/requests 200 in 109ms (next.js: 53ms, application-code: 56ms)
+ GET /purchasing/requests 200 in 79ms (next.js: 31ms, application-code: 49ms)
+[?25h

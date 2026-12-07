@@ -106,6 +106,7 @@ import { supplierReturnStore } from "../purchasing/supplier-return-repository";
 import { goodsReceiptStore } from "../purchasing/receipt-repository";
 import { purchaseOrderStore } from "../purchasing/order-repository";
 import { purchaseRequestStore } from "../purchasing/request-repository";
+import { purchaseRequestLabel } from "../purchasing/request-presentation";
 import { stockCountStore } from "../stock/count-repository";
 import { stockStore } from "../stock/local-repository";
 import {
@@ -1147,7 +1148,7 @@ export function resolveWorkspaceRecord(
         (r) => r.publicId === navigation.recordId && inLocalScope(r, context),
       );
     recordName = row
-      ? `${row.requestingFunction} · ${row.destinationText}`
+      ? `${purchaseRequestLabel(row)} · ${row.destinationText}`
       : undefined;
     permitsNoPatientLink = Boolean(row);
   }

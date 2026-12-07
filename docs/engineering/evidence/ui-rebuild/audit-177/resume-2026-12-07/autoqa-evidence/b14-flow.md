@@ -1,0 +1,353 @@
+## Applied7–8Dec range matches one arrival/consultation and excludes cancelled future appointment
+
+ [level=1]
+  - heading "Patient Flow" [level=2]
+  - generic: From
+  - textbox "From": 2026-12-07
+  - generic: Through
+  - textbox "Through": 2026-12-08
+  - button "Apply Range"
+  - paragraph: Asia/Kolkata
+  - generic: Confirmed Appointments
+  - paragraph:
+    - link "0 Confirmed Appointments — Open Report":
+      - /url: /reports/patient-flow?from=2026-12-07&through=2026-12-08&cohort=appointments
+      - text: "0"
+      - generic: Confirmed Appointments — Open Report
+  - button "Definition For Confirmed Appointments": Definition
+  - generic: Recorded Arrivals
+  - paragraph:
+    - link "1 Recorded Arrivals — Open Report":
+      - /url: /reports/patient-flow?from=2026-12-07&through=2026-12-08&cohort=arrivals
+      - text: "1"
+      - generic: Recorded Arrivals — Open Report
+  - button "Definition For Recorded Arrivals": Definition
+  - generic: Consultations Started
+  - paragraph:
+    - link "1 Consultations Started — Open Report":
+      - /url: /reports/patient-flow?from=2026-12-07&through=2026-12-08&cohort=consultations
+      - text: "1"
+      - generic: Consultations Started — Open Report
+  - button "Definition For Consultations Started": Definition
+  - generic: Unsigned Latest Notes
+  - paragraph:
+    - link "0 Unsigned Latest Notes — Open Report":
+      - /url: /reports/patient-flow?from=2026-12-07&through=2026-12-08&cohort=unsigned
+      - text: "0"
+      - generic: Unsigned Latest Notes — Open Report
+  - button "Definition For Unsigned Latest Notes": Definition
+  - link "Open Report":
+    - /url: /reports/patient-flow?from=2026-12-07&through=2026-12-08&cohort=all
+  - heading "Current Work Backlog" [level=2]
+  - generic: Open Follow-Up Records
+  - paragraph:
+    - link "43 Open Follow-Up Records — Open Report":
+      - /url: /reports/work?cohort=open_followup
+      - text: "43"
+      - generic: Open Follow-Up Records — Open Report
+  - button "Definition For Open Follow-Up Records": Definition
+  - generic: Awaiting Follow-Up Acceptance
+  - paragraph:
+    - link "29 Awaiting Follow-Up Acceptance — Open Report":
+      - /url: /reports/work?cohort=proposed
+      - text: "29"
+      - generic: Awaiting Follow-Up Acceptance — Open Report
+  - button "Definition For A
+
+## Metric drilldown preserves range/cohort; Run Report returns exact one Arpita attendance
+
+ize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Reports":
+        - /url: /reports
+      - link "Patient Flow Reports" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Patient Flow Reports" [level=1]
+  - button "Save View"
+  - generic: From
+  - textbox "From": 2026-12-07
+  - generic: Through
+  - textbox "Through": 2026-12-08
+  - button "Run Report" [active]
+  - generic: 07 Dec 2026 – 08 Dec 2026
+  - generic: Asia/Kolkata
+  - generic: Snapshot 7 Dec 2026, 5:33 pm
+  - generic: Confirmed Appointments
+  - paragraph: "0"
+  - button "View Records"
+  - button "Definition For Confirmed Appointments": Definition
+  - generic: Recorded Arrivals
+  - paragraph: "1"
+  - button "View Records"
+  - button "Definition For Recorded Arrivals": Definition
+  - generic: Consultations Started
+  - paragraph: "1"
+  - button "View Records"
+  - button "Definition For Consultations Started": Definition
+  - generic: Unsigned Latest Notes
+  - paragraph: "0"
+  - button "View Records"
+  - button "Definition For Unsigned Latest Notes": Definition
+  - textbox "Search Records":
+    - /placeholder: Search Records...
+  - combobox "Included Records":
+    - generic: Recorded Arrivals
+  - combobox "Columns":
+    - generic: Columns
+  - combobox "Group By":
+    - generic: Group By
+  - combobox "Row Density":
+    - generic: Comfortable Rows
+  - button "Reset View"
+  - table:
+    - rowgroup:
+      - row "Select This Page Sort Patient Sort Record Type Sort Metric Date Basis Sort Source Context":
+        - columnheader "Select This Page":
+          - checkbox "Select This Page"
+        - columnheader "Sort Patient":
+          - button "Sort Patient":
+            - text: Patient
+        - columnheader "Sort Record Type":
+          - button "Sort Record Type":
+            - text: Record Type
+        - columnheader "Sort Metric Date Basis":
+          - button "Sort Metric Date Basis":
+            - text: Metric Date Basis
+        - columnheader "Sort Source Context":
+          - button "Sort Source Context":
+            - text: Source Context
+    - rowgroup:
+      - row "Select Arpita Sen · Attendance · 7 Dec 2026, 4:48 pm Arpita Sen Attendance 7 Dec 2026, 4:48 pm Walk-In":
+        - cell "Select Arpita Sen · Attendance · 7 Dec 2026, 4:48 pm":
+          - checkbox "Select Arpita Sen · Attendance · 7 Dec 2026, 4:48 pm"
+        - cell "Arpita Sen":
+          - link "Arpita Sen":
+            - /url: /patients/SVR-PAT-00000037/appointments
+        - cell "Attendance"
+        - cell "7 Dec 2026, 4:48 pm"
+        - cell "Walk-In":
+          - generic "Walk-In":
+            - generic: Walk-In
+  - generic: 1 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:
+
+## Own saved selection exact range/cohort
+
+    - generic: Active Views
+  - combobox "Report Type":
+    - generic: All Report Types
+  - combobox "Columns":
+    - generic: Columns
+  - combobox "Group By":
+    - generic: Group By
+  - combobox "Row Density":
+    - generic: Comfortable Rows
+  - button "Reset View"
+  - table:
+    - rowgroup:
+      - row "Select This Page Sort Name Sort Report Sort Saved Selection Sort State Sort Version":
+        - columnheader "Select This Page":
+          - checkbox "Select This Page"
+        - columnheader "Sort Name":
+          - button "Sort Name":
+            - text: Name
+        - columnheader "Sort Report":
+          - button "Sort Report":
+            - text: Report
+        - columnheader "Sort Saved Selection":
+          - button "Sort Saved Selection":
+            - text: Saved Selection
+        - columnheader "Sort State":
+          - button "Sort State":
+            - text: State
+        - columnheader "Sort Version":
+          - button "Sort Version":
+            - text: Version
+        - columnheader
+    - rowgroup:
+      - row "Select December Arrival Review December Arrival Review Patient Flow 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals Active 1 Actions For December Arrival Review":
+        - cell "Select December Arrival Review":
+          - checkbox "Select December Arrival Review"
+        - cell "December Arrival Review":
+          - link "December Arrival Review":
+            - /url: /reports/saved/SVR-RPV-00900049
+        - cell "Patient Flow"
+        - cell "07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals"
+        - cell "Active":
+          - generic "Active":
+            - generic: Active
+        - cell "1"
+        - cell "Actions For December Arrival Review":
+          - button "Actions For December Arrival Review": Actions
+  - generic: 1 Records
+  - combobox "Rows Per Page":
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+  - button "Last Page" [disabled]:
+
+## Archived view retains selection as version2
+
+eports
+      - link [disabled]: Saved Report Views
+  - button:
+    - generic: Search Pages
+  - button:
+    - generic: "2"
+  - heading [level=1]: Saved Report Views
+  - generic: Active Saved Views
+  - paragraph: "9"
+  - generic: Archived Saved Views
+  - paragraph: "2"
+  - textbox:
+    - /placeholder: Search Records...
+    - text: December Arrival Review
+  - combobox:
+    - generic: Archived Views
+  - combobox:
+    - generic: All Report Types
+  - combobox:
+    - generic: Columns
+  - combobox:
+    - generic: Group By
+  - combobox:
+    - generic: Comfortable Rows
+  - button: Reset View
+  - table:
+    - rowgroup:
+      - row:
+        - columnheader:
+          - checkbox
+        - columnheader:
+          - button:
+            - text: Name
+        - columnheader:
+          - button:
+            - text: Report
+        - columnheader:
+          - button:
+            - text: Saved Selection
+        - columnheader:
+          - button:
+            - text: State
+        - columnheader:
+          - button:
+            - text: Version
+        - columnheader
+    - rowgroup:
+      - row:
+        - cell:
+          - checkbox
+        - cell:
+          - link:
+            - /url: /reports/saved/SVR-RPV-00900049
+            - text: December Arrival Review
+        - cell: Patient Flow
+        - cell: 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals
+        - cell:
+          - generic: Archived
+        - cell: "2"
+        - cell:
+          - button [expanded]: Actions
+  - generic: 1 Records
+  - combobox:
+    - generic: "Rows: 10"
+  - generic: Page 1 Of 1
+  - button [disabled]:
+  - button [disabled]: Previous
+  - button [disabled]: Next
+  - button [disabled]:
+- menu "Actions For December Arrival Review" [active]:
+  - menuitem "Saved Selection"
+  - menuitem "Version History"
+  - menuitem "Restore"
+
+## One saved-view identity retains active v1 archived v2 restored v3
+
+- alert: Saved Report Views > December Arrival Review > Version History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /reports/saved
+      - generic: Back
+  - generic "December Arrival Review"
+  - list:
+    - link "Current Selection":
+      - /url: /reports/saved/SVR-RPV-00900049
+      - generic: Current Selection
+    - link "Version History" [active]:
+      - /url: /reports/saved/SVR-RPV-00900049/history
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Saved Report Views > December Arrival Review > Version History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Saved Report Views":
+        - /url: /reports/saved
+      - link "December Arrival Review":
+        - /url: /reports/saved/SVR-RPV-00900049
+      - link "Version History" [disabled]
+  - button "Rename"
+  - link "Open Report With Selection":
+    - /url: /reports/patient-flow?from=2026-12-07&through=2026-12-08&cohort=arrivals
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Personal Selection Versions" [level=2]
+  - table:
+    - rowgroup:
+      - row "Version Details Recorded":
+        - columnheader "Version"
+        - columnheader "Details"
+        - columnheader "Recorded"
+    - rowgroup:
+      - row "Version 3 December Arrival Review · Active · 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals 7 Dec 2026, 5:34 pm · Anjali Sharma":
+        - cell "Version 3":
+          - link "Version 3":
+            - /url: /reports/saved/SVR-RPV-00900049/versions/3
+        - cell "December Arrival Review · Active · 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals"
+        - cell "7 Dec 2026, 5:34 pm · Anjali Sharma"
+      - row "Version 2 December Arrival Review · Archived · 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals 7 Dec 2026, 5:34 pm · Anjali Sharma":
+        - cell "Version 2":
+          - link "Version 2":
+            - /url: /reports/saved/SVR-RPV-00900049/versions/2
+        - cell "December Arrival Review · Archived · 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals"
+        - cell "7 Dec 2026, 5:34 pm · Anjali Sharma"
+      - row "Version 1 December Arrival Review · Active · 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals 7 Dec 2026, 5:33 pm · Anjali Sharma":
+        - cell "Version 1":
+          - link "Version 1":
+            - /url: /reports/saved/SVR-RPV-00900049/versions/1
+        - cell "December Arrival Review · Active · 07 Dec 2026 – 08 Dec 2026 · Recorded Arrivals"
+        - cell "7 Dec 2026, 5:33 pm · Anjali Sharma"

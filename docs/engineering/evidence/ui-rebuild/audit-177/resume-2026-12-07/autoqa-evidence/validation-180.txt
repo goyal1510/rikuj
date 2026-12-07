@@ -1,0 +1,38 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+apps/care/web/src/features/documents/correction-sources.ts 31ms (unchanged)
+apps/care/web/src/features/documents/correction-pages.tsx 29ms
+apps/care/web/src/features/documents/disclosure-pages.tsx 25ms
+packages/contracts/care/src/disclosure-view.ts 13ms
+tests/unit/record-correction-local.test.ts 19ms
+tests/unit/disclosure-local.test.ts 14ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  17:25:47
+   Duration  262ms (tests 36%, transform 34%, import 29%, worker 1%)
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ turbo run lint
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running lint in 7 packages
+   • Remote caching disabled
+
+@rikuj/values:lint: cache hit, replaying logs 6f950d3af27b6491
+@rikuj/values:lint: $ eslint src --max-warnings 0
+@rikuj/ui:lint: cache hit, replaying logs 274e912099c6f65e
+@rikuj/ui:lint: $ eslint src --max-warnings 0
+@rikuj/database:lint: cache hit, replaying logs 5cfeb9aadfaf886c
+@rikuj/database:lint: $ eslint src --max-warnings 0
+@rikuj/care-contracts:lint: cache miss, executing 82b5fc94bcc6d7b7
+@rikuj/care-contracts:lint: $ eslint src --max-warnings 0
+@rikuj/care-web:lint: cache miss, executing 37cd8af06b63ab76
+@rikuj/care-web:lint: $ eslint src --max-warnings 0
+
+ Tasks:    5 successful, 5 total
+Cached:    3 cached, 5 total
+  Time:    11.647s

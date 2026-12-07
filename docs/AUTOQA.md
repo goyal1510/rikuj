@@ -6,9 +6,9 @@ Use the latest user instruction and [active checklist](product/implementation-ch
 
 - Current personal checkout; preserve all local/untracked changes. No automatic new checkout or branch.
 - Declared tools: Node 26.13.1 and pnpm 12.23.0. The Mac's project-local toolchain is under $HOME/.cache/rikuj-toolchain; do not replace system runtimes.
-- From repository root: `pnpm --filter @rikuj/care-web dev --port 3191`. The package script binds 127.0.0.1. Wait for Ready before visiting localhost. If occupied, identify the owner; do not kill an unrelated process.
+- From repository root: `pnpm --filter @rikuj/care-web dev --port 3191`. The package script uses the shared portable launcher, defaults to Webpack and 3,072 MiB Node old-space (unless the caller explicitly selects a limit), and binds 127.0.0.1. Wait for Ready before visiting localhost. If occupied, identify the owner; do not kill an unrelated process.
 - UI-only entry needs no actual authentication/password. Do not print/read credential files to test the fake UI.
-- Development .next and production .next-build remain separate. Stop only the owned dev process before a serial production build. Keep the installed memory-eviction/GC configuration intact.
+- Development .next and production .next-build remain separate. Stop only the owned dev process before a serial production build. Keep the installed memory-eviction/GC configuration intact for explicit Turbopack comparisons; it is not the default dev compiler.
 
 ## Entry and scope
 

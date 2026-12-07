@@ -1,0 +1,317 @@
+## Reload retains manual draft for routed Arpita arrival
+
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /clinical/consultations
+      - generic: Back
+  - generic "Arpita Sen"
+  - list:
+    - link "Overview":
+      - /url: /clinical/consultations/SVR-CON-00900151
+      - generic: Overview
+    - link "Notes And Addenda":
+      - /url: /clinical/consultations/SVR-CON-00900151/notes
+      - generic: Notes And Addenda
+    - link "Documents":
+      - /url: /clinical/consultations/SVR-CON-00900151/documents
+      - generic: Documents
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Consultations > Arpita Sen > Consultation Note" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+      - link "Arpita Sen":
+        - /url: /clinical/consultations/SVR-CON-00900151
+      - link "Consultation Note" [disabled]
+  - link "Open Patient":
+    - /url: /patients/SVR-PAT-00000037
+  - button "Search Pages":
+  - button "Notifications":
+  - generic: Arpita Sen
+  - generic: Dr Nandini Rao
+  - generic "Draft":
+    - generic: Draft
+  - heading "Manual Note" [level=2]
+  - generic: Clinical Note
+  - textbox "Clinical Note":
+    - /placeholder: "Presenting Concern\nHistory\nExamination\nAssessment\nPlan"
+    - text: "Fictional workflow review. Presenting Concern: Review of existing records. History: Patient reports previous documents will be supplied. Examination: No clinical findings supplied in this exercise. Assessment: Awaiting supporting records; no diagnosis inferred. Plan: Obtain previous report and arrange a further review."
+  - button "Save Draft"
+  - button "Review Saved Version"
+  - heading "Documents" [level=2]
+  - paragraph: No Documents Added
+  - generic: Choose Document
+  - button "Choose Document"
+  - generic: Document Purpose
+  - textbox "Document Purpose"
+  - button "Add Document"
+
+## Signed original and separate signed correction
+
+- alert: Consultations > Arpita Sen > Notes And Addenda
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /clinical/consultations
+      - generic: Back
+  - generic "Arpita Sen"
+  - list:
+    - link "Overview":
+      - /url: /clinical/consultations/SVR-CON-00900151
+      - generic: Overview
+    - link "Notes And Addenda" [active]:
+      - /url: /clinical/consultations/SVR-CON-00900151/notes
+      - generic: Notes And Addenda
+    - link "Documents":
+      - /url: /clinical/consultations/SVR-CON-00900151/documents
+      - generic: Documents
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Consultations > Arpita Sen > Notes And Addenda" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Consultations":
+        - /url: /clinical/consultations
+      - link "Arpita Sen":
+        - /url: /clinical/consultations/SVR-CON-00900151
+      - link "Notes And Addenda" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Notes And Addenda" [level=2]
+  - table:
+    - rowgroup:
+      - row "Version Details Recorded Reason":
+        - columnheader "Version"
+        - columnheader "Details"
+        - columnheader "Recorded"
+        - columnheader "Reason"
+    - rowgroup:
+      - row "Version 2 Addendum · Signed 7 Dec 2026, 4:50 pm Clarify the source of the pending report":
+        - cell "Version 2":
+          - link "Version 2":
+            - /url: /clinical/consultations/SVR-CON-00900151/notes/SVR-NTE-00900153
+        - cell "Addendum · Signed"
+        - cell "7 Dec 2026, 4:50 pm"
+        - cell "Clarify the source of the pending report"
+      - row "Version 1 Consultation Note · Signed 7 Dec 2026, 4:49 pm Original Note":
+        - cell "Version 1":
+          - link "Version 1":
+            - /url: /clinical/consultations/SVR-CON-00900151/notes/SVR-NTE-00900152
+        - cell "Consultation Note · Signed"
+        - cell "7 Dec 2026, 4:49 pm"
+        - cell "Original Note"
+
+## Source-linked future plan
+
+- alert: Treatment Plans > Supporting Record Review > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /clinical/plans
+      - generic: Back
+  - generic "Supporting Record Review"
+  - list:
+    - link "Overview":
+      - /url: /clinical/plans/SVR-PLN-00900151
+      - generic: Overview
+    - link "Versions":
+      - /url: /clinical/plans/SVR-PLN-00900151/versions
+      - generic: Versions
+    - link "Related Work":
+      - /url: /clinical/plans/SVR-PLN-00900151/work
+      - generic: Related Work
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Treatment Plans > Supporting Record Review > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+      - link "Supporting Record Review":
+        - /url: /clinical/plans/SVR-PLN-00900151
+      - link "Overview" [disabled]
+  - link "Revise Plan":
+    - /url: /clinical/plans/SVR-PLN-00900151/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - button "Notifications":
+  - combobox "Plan Version":
+    - generic: Version 1
+  - heading "Plan Context" [level=2]
+  - term: Related Consultation
+  - definition:
+    - link "Started 7 Dec 2026, 4:49 pm":
+      - /url: /clinical/consultations/SVR-CON-00900151
+  - term: Patient
+  - definition: Arpita Sen
+  - term: Plan
+  - definition: Supporting Record Review
+  - term: State
+  - definition: Draft
+  - term: Recorded By
+  - definition: Dr Nandini Rao
+  - term: Recorded At
+  - definition: 7 Dec 2026, 4:51 pm
+  - term: Revision Reason
+  - definition: Initial Draft
+  - heading "Proposed Work" [level=2]
+  - table:
+    - rowgroup:
+      - row "Planned Work Catalogue Service Target Or Scope Instructions Replaces Intent Work":
+        - columnheader "Planned Work"
+        - columnheader "Catalogue Service"
+        - columnheader "Target Or Scope"
+        - columnheader "Instructions"
+        - columnheader "Replaces Intent"
+        - columnheader "Work"
+    - rowgroup:
+      - row "Review Previous Report Not Linked Previous consultation documentation Arrange review when the previous report is received. No procedure has been performed. — Record Work":
+        - cell "Review Previous Report"
+        - cell "Not Linked"
+        - cell "Previous consultation documentation"
+        - cell "Arrange review when the previous report is received. No procedure has been performed."
+        - cell "—"
+        - cell "Record Work":
+          - link "Record Work":
+            - /url: /clinical/plans/SVR-PLN-00900151/versions/1/items/SVR-PIV-00900153/record-work
+
+## Post-build normal entry retains plan; narrow390×844 no body overflow and sidebar opens
+
+- alert: Treatment Plans > Supporting Record Review > Overview
+- link:
+  - /url: "#page-content"
+  - text: Skip To Content
+- main:
+  - button:
+    - generic: Toggle Sidebar
+  - heading [level=1]: Treatment Plans > Supporting Record Review > Overview
+  - navigation:
+    - list:
+      - link:
+        - /url: /clinical/plans
+        - text: Treatment Plans
+      - link:
+        - /url: /clinical/plans/SVR-PLN-00900151
+        - text: Supporting Record Review
+      - link [disabled]: Overview
+  - button:
+    - text: Actions
+  - button:
+  - button:
+    - generic: "2"
+  - combobox:
+    - generic: Version 1
+  - heading [level=2]: Plan Context
+  - term: Related Consultation
+  - definition:
+    - link:
+      - /url: /clinical/consultations/SVR-CON-00900151
+      - text: Started 7 Dec 2026, 4:49 pm
+  - term: Patient
+  - definition: Arpita Sen
+  - term: Plan
+  - definition: Supporting Record Review
+  - term: State
+  - definition: Draft
+  - term: Recorded By
+  - definition: Dr Nandini Rao
+  - term: Recorded At
+  - definition: 7 Dec 2026, 4:51 pm
+  - term: Revision Reason
+  - definition: Initial Draft
+  - heading [level=2]: Proposed Work
+  - table:
+    - rowgroup:
+      - row:
+        - columnheader: Planned Work
+        - columnheader: Catalogue Service
+        - columnheader: Target Or Scope
+        - columnheader: Instructions
+        - columnheader: Replaces Intent
+        - columnheader: Work
+    - rowgroup:
+      - row:
+        - cell: Review Previous Report
+        - cell: Not Linked
+        - cell: Previous consultation documentation
+        - cell: Arrange review when the previous report is received. No procedure has been performed.
+        - cell: —
+        - cell
+- dialog "Sidebar":
+  - heading "Sidebar" [level=2]
+  - paragraph: Displays the mobile sidebar.
+  - img "Rikuj"
+  - combobox "Organisation" [active]:
+    - generic: Savera Health
+  - combobox "Clinic Or Hospital":
+    - generic: North Clinic
+  - navigation "Main Navigation":
+    - list:
+      - button "Main Navigation":
+        - generic: Main Navigation
+      - link "Back":
+        - /url: /clinical/plans
+        - generic: Back
+    - generic "Supporting Record Review"
+    - list:
+      - link "Overview":
+        - /url: /clinical/plans/SVR-PLN-00900151
+        - generic: Overview
+      - link "Versions":
+        - /url: /clinical/plans/SVR-PLN-00900151/versions
+        - generic: Versions
+      - link "Related Work":
+        - /url: /clinical/plans/SVR-PLN-00900151/work
+        - generic: Related Work
+  - button "Anjali Sharma account menu":
+    - generic: AS
+    - generic: Anjali Sharma

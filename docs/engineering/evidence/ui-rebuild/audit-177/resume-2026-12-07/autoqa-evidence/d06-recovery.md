@@ -1,0 +1,464 @@
+## One-shot server fault, only Arpita
+- button "Open issues overlay":
+  - generic: "0"
+  - generic: "1"
+  - generic: Issue
+- button "Collapse issues badge":
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /patients
+      - generic: Back
+  - generic "Arpita Sen"
+  - list:
+    - link "Overview":
+      - /url: /patients/SVR-PAT-00000037
+      - generic: Overview
+    - link "Registration History":
+      - /url: /patients/SVR-PAT-00000037/registration-history
+      - generic: Registration History
+    - link "People And Contacts":
+      - /url: /patients/SVR-PAT-00000037/people
+      - generic: People And Contacts
+    - link "Identifiers":
+      - /url: /patients/SVR-PAT-00000037/identifiers
+      - generic: Identifiers
+    - link "Appointments":
+      - /url: /patients/SVR-PAT-00000037/appointments
+      - generic: Appointments
+    - link "Clinical History":
+      - /url: /patients/SVR-PAT-00000037/clinical-records
+      - generic: Clinical History
+    - link "Plans":
+      - /url: /patients/SVR-PAT-00000037/plans
+      - generic: Plans
+    - link "Documents":
+      - /url: /patients/SVR-PAT-00000037/documents
+      - generic: Documents
+    - link "Funding":
+      - /url: /patients/SVR-PAT-00000037/funding
+      - generic: Funding
+    - link "Account":
+      - /url: /patients/SVR-PAT-00000037/account
+      - generic: Account
+    - link "Requests":
+      - /url: /patients/SVR-PAT-00000037/requests
+      - generic: Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Patient Directory > Arpita Sen > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+      - link "Arpita Sen":
+        - /url: /patients/SVR-PAT-00000037
+      - link "Overview" [disabled]
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - alert:
+    - paragraph: Unable To Open Page
+    - button "Try Again"
+
+## Before fix: reset leaves server error displayed
+- button "Open issues overlay":
+  - generic: "0"
+  - generic: "1"
+  - generic: Issue
+- button "Collapse issues badge":
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /patients
+      - generic: Back
+  - generic "Arpita Sen"
+  - list:
+    - link "Overview":
+      - /url: /patients/SVR-PAT-00000037
+      - generic: Overview
+    - link "Registration History":
+      - /url: /patients/SVR-PAT-00000037/registration-history
+      - generic: Registration History
+    - link "People And Contacts":
+      - /url: /patients/SVR-PAT-00000037/people
+      - generic: People And Contacts
+    - link "Identifiers":
+      - /url: /patients/SVR-PAT-00000037/identifiers
+      - generic: Identifiers
+    - link "Appointments":
+      - /url: /patients/SVR-PAT-00000037/appointments
+      - generic: Appointments
+    - link "Clinical History":
+      - /url: /patients/SVR-PAT-00000037/clinical-records
+      - generic: Clinical History
+    - link "Plans":
+      - /url: /patients/SVR-PAT-00000037/plans
+      - generic: Plans
+    - link "Documents":
+      - /url: /patients/SVR-PAT-00000037/documents
+      - generic: Documents
+    - link "Funding":
+      - /url: /patients/SVR-PAT-00000037/funding
+      - generic: Funding
+    - link "Account":
+      - /url: /patients/SVR-PAT-00000037/account
+      - generic: Account
+    - link "Requests":
+      - /url: /patients/SVR-PAT-00000037/requests
+      - generic: Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Patient Directory > Arpita Sen > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+      - link "Arpita Sen":
+        - /url: /patients/SVR-PAT-00000037
+      - link "Overview" [disabled]
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - alert:
+    - paragraph: Unable To Open Page
+    - button "Try Again"
+
+## After fix: Try Again refetches and restores same patient
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /patients
+      - generic: Back
+  - generic "Arpita Sen"
+  - list:
+    - link "Overview":
+      - /url: /patients/SVR-PAT-00000037
+      - generic: Overview
+    - link "Registration History":
+      - /url: /patients/SVR-PAT-00000037/registration-history
+      - generic: Registration History
+    - link "People And Contacts":
+      - /url: /patients/SVR-PAT-00000037/people
+      - generic: People And Contacts
+    - link "Identifiers":
+      - /url: /patients/SVR-PAT-00000037/identifiers
+      - generic: Identifiers
+    - link "Appointments":
+      - /url: /patients/SVR-PAT-00000037/appointments
+      - generic: Appointments
+    - link "Clinical History":
+      - /url: /patients/SVR-PAT-00000037/clinical-records
+      - generic: Clinical History
+    - link "Plans":
+      - /url: /patients/SVR-PAT-00000037/plans
+      - generic: Plans
+    - link "Documents":
+      - /url: /patients/SVR-PAT-00000037/documents
+      - generic: Documents
+    - link "Funding":
+      - /url: /patients/SVR-PAT-00000037/funding
+      - generic: Funding
+    - link "Account":
+      - /url: /patients/SVR-PAT-00000037/account
+      - generic: Account
+    - link "Requests":
+      - /url: /patients/SVR-PAT-00000037/requests
+      - generic: Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Patient Directory > Arpita Sen > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+      - link "Arpita Sen":
+        - /url: /patients/SVR-PAT-00000037
+      - link "Overview" [disabled]
+  - link "Edit Details":
+    - /url: /patients/SVR-PAT-00000037/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Patient Information" [level=2]
+  - term: Full Name
+  - definition:
+    - text: Arpita Sen
+    - 'button "Registration Status: Registered"':
+  - term: Date Of Birth
+  - definition: Not Recorded
+  - term: Gender
+  - definition: Female
+  - term: Reported Age
+  - definition: Not Recorded
+  - term: Age Reference
+  - definition: Not Recorded
+  - term: Sex As Reported
+  - definition: Not Recorded
+  - term: Preferred Language
+  - definition: Hindi And English
+  - heading "Contacts" [level=2]
+  - term: Phone Number
+  - definition: +91 90000 44001
+  - term: Contact Purpose
+  - definition: Patient Contact
+  - term: Email
+  - definition: Not Recorded
+  - term: Address
+  - definition: 14 Garden Road, Jaipur
+  - heading "Related People" [level=2]
+  - generic: Dev Sen
+  - generic: Brother · Accompanying Person Contact · +91 90000 44002
+
+## Original route restored and normal reload passes
+Original SHA256 c36380846f58e3f810c7cfaba599729a916e02486cdc44a8d9526000aaf54b77 verified byte-for-byte in shell. No probe strings remain under application source.
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /patients
+      - generic: Back
+  - generic "Arpita Sen"
+  - list:
+    - link "Overview":
+      - /url: /patients/SVR-PAT-00000037
+      - generic: Overview
+    - link "Registration History":
+      - /url: /patients/SVR-PAT-00000037/registration-history
+      - generic: Registration History
+    - link "People And Contacts":
+      - /url: /patients/SVR-PAT-00000037/people
+      - generic: People And Contacts
+    - link "Identifiers":
+      - /url: /patients/SVR-PAT-00000037/identifiers
+      - generic: Identifiers
+    - link "Appointments":
+      - /url: /patients/SVR-PAT-00000037/appointments
+      - generic: Appointments
+    - link "Clinical History":
+      - /url: /patients/SVR-PAT-00000037/clinical-records
+      - generic: Clinical History
+    - link "Plans":
+      - /url: /patients/SVR-PAT-00000037/plans
+      - generic: Plans
+    - link "Documents":
+      - /url: /patients/SVR-PAT-00000037/documents
+      - generic: Documents
+    - link "Funding":
+      - /url: /patients/SVR-PAT-00000037/funding
+      - generic: Funding
+    - link "Account":
+      - /url: /patients/SVR-PAT-00000037/account
+      - generic: Account
+    - link "Requests":
+      - /url: /patients/SVR-PAT-00000037/requests
+      - generic: Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Patient Directory > Arpita Sen > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+      - link "Arpita Sen":
+        - /url: /patients/SVR-PAT-00000037
+      - link "Overview" [disabled]
+  - link "Edit Details":
+    - /url: /patients/SVR-PAT-00000037/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Patient Information" [level=2]
+  - term: Full Name
+  - definition:
+    - text: Arpita Sen
+    - 'button "Registration Status: Registered"':
+  - term: Date Of Birth
+  - definition: Not Recorded
+  - term: Gender
+  - definition: Female
+  - term: Reported Age
+  - definition: Not Recorded
+  - term: Age Reference
+  - definition: Not Recorded
+  - term: Sex As Reported
+  - definition: Not Recorded
+  - term: Preferred Language
+  - definition: Hindi And English
+  - heading "Contacts" [level=2]
+  - term: Phone Number
+  - definition: +91 90000 44001
+  - term: Contact Purpose
+  - definition: Patient Contact
+  - term: Email
+  - definition: Not Recorded
+  - term: Address
+  - definition: 14 Garden Road, Jaipur
+  - heading "Related People" [level=2]
+  - generic: Dev Sen
+  - generic: Brother · Accompanying Person Contact · +91 90000 44002
+
+## Different fictional patient remains available
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /patients
+      - generic: Back
+  - generic "Asha Sharma"
+  - list:
+    - link "Overview":
+      - /url: /patients/SVR-PAT-00000001
+      - generic: Overview
+    - link "Registration History":
+      - /url: /patients/SVR-PAT-00000001/registration-history
+      - generic: Registration History
+    - link "People And Contacts":
+      - /url: /patients/SVR-PAT-00000001/people
+      - generic: People And Contacts
+    - link "Identifiers":
+      - /url: /patients/SVR-PAT-00000001/identifiers
+      - generic: Identifiers
+    - link "Appointments":
+      - /url: /patients/SVR-PAT-00000001/appointments
+      - generic: Appointments
+    - link "Clinical History":
+      - /url: /patients/SVR-PAT-00000001/clinical-records
+      - generic: Clinical History
+    - link "Plans":
+      - /url: /patients/SVR-PAT-00000001/plans
+      - generic: Plans
+    - link "Documents":
+      - /url: /patients/SVR-PAT-00000001/documents
+      - generic: Documents
+    - link "Funding":
+      - /url: /patients/SVR-PAT-00000001/funding
+      - generic: Funding
+    - link "Account":
+      - /url: /patients/SVR-PAT-00000001/account
+      - generic: Account
+    - link "Requests":
+      - /url: /patients/SVR-PAT-00000001/requests
+      - generic: Requests
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Patient Directory > Asha Sharma > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Patient Directory":
+        - /url: /patients
+      - link "Asha Sharma":
+        - /url: /patients/SVR-PAT-00000001
+      - link "Overview" [disabled]
+  - link "Edit Details":
+    - /url: /patients/SVR-PAT-00000001/edit
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Patient Information" [level=2]
+  - term: Full Name
+  - definition:
+    - text: Asha Sharma
+    - 'button "Registration Status: Needs Review"':
+  - term: Date Of Birth
+  - definition: Not Recorded
+  - term: Gender
+  - definition: Female
+  - term: Reported Age
+  - definition: Not Recorded
+  - term: Age Reference
+  - definition: Not Recorded
+  - term: Sex As Reported
+  - definition: Not Recorded
+  - term: Preferred Language
+  - definition: English
+  - heading "Contacts" [level=2]
+  - term: Phone Number
+  - definition: Not Recorded
+  - term: Contact Purpose
+  - definition: Not Recorded
+  - term: Email
+  - definition: Not Recorded
+  - term: Address
+  - definition: 1, Lake Road, Jaipur
+  - heading "Related People" [level=2]
+  - paragraph: No Related People Recorded

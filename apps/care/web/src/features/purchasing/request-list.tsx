@@ -17,6 +17,7 @@ import { useScopedTableView } from "../workspace/use-table-view";
 import { useLocalActionContext } from "../local/use-action-context";
 import { pageRegistry } from "../../config/navigation";
 import { purchaseRequestStore } from "./request-repository";
+import { purchaseRequestLabel } from "./request-presentation";
 const helper = createColumnHelper<DataTableFeatures, Row>();
 export function PurchaseRequestList() {
   const context = useLocalActionContext();
@@ -25,21 +26,28 @@ export function PurchaseRequestList() {
     w = useWorkspace();
   const rows = purchaseRequestRows(state.requests, orders.orders, context);
   const columns = helper.columns([
+    helper.accessor(
+      (r) => r.record.items.map((item) => item.description).join(" · "),
+      {
+        id: "requestedWork",
+        header: "Requested Work",
+        enableHiding: false,
+        cell: ({ row }) => (
+          <WorkspaceLink
+            className="font-medium text-primary hover:underline"
+            href={pageRegistry.build("purchase.requestDetail", {
+              request: row.original.record.publicId,
+            })}
+          >
+            {purchaseRequestLabel(row.original.record)}
+          </WorkspaceLink>
+        ),
+      },
+    ),
     helper.accessor((r) => r.record.requestingFunction, {
       id: "requestingFunction",
       header: "Requesting Function",
       enableGrouping: true,
-      enableHiding: false,
-      cell: ({ row, getValue }) => (
-        <WorkspaceLink
-          className="font-medium text-primary hover:underline"
-          href={pageRegistry.build("purchase.requestDetail", {
-            request: row.original.record.publicId,
-          })}
-        >
-          {getValue()}
-        </WorkspaceLink>
-      ),
     }),
     helper.accessor((r) => r.record.destinationText, {
       id: "destinationText",
@@ -61,6 +69,7 @@ export function PurchaseRequestList() {
   const { view, onViewChange } = useScopedTableView(
     "purchase.requests",
     [
+      "requestedWork",
       "requestingFunction",
       "destinationText",
       "items",
@@ -105,9 +114,10 @@ export function PurchaseRequestList() {
         data={rows}
         getRowId={(row) => row.record.publicId}
         rowLabel={(row) =>
-          `${row.record.requestingFunction} · ${row.record.destinationText}`
+          `${purchaseRequestLabel(row.record)} · ${row.record.destinationText}`
         }
         labels={{
+          requestedWork: "Requested Work",
           linkedVersions: "Linked Versions",
           requestingFunction: "Requesting Function",
           destinationText: "Required Location",

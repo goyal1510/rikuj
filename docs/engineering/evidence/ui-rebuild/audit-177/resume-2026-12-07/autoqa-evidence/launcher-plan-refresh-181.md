@@ -1,0 +1,83 @@
+- alert
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /clinical/plans
+      - generic: Back
+  - generic "Supporting Record Review"
+  - list:
+    - link "Overview":
+      - /url: /clinical/plans/SVR-PLN-00900151
+      - generic: Overview
+    - link "Versions":
+      - /url: /clinical/plans/SVR-PLN-00900151/versions
+      - generic: Versions
+    - link "Related Work":
+      - /url: /clinical/plans/SVR-PLN-00900151/work
+      - generic: Related Work
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Treatment Plans > Supporting Record Review > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+      - link "Supporting Record Review":
+        - /url: /clinical/plans/SVR-PLN-00900151
+      - link "Overview" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - combobox "Plan Version":
+    - generic: Version 1
+  - heading "Plan Context" [level=2]
+  - term: Related Consultation
+  - definition:
+    - link "Started 7 Dec 2026, 4:49 pm":
+      - /url: /clinical/consultations/SVR-CON-00900151
+  - term: Patient
+  - definition: Arpita Sen
+  - term: Plan
+  - definition: Supporting Record Review
+  - term: State
+  - definition: Draft
+  - term: Recorded By
+  - definition: Dr Nandini Rao
+  - term: Recorded At
+  - definition: 7 Dec 2026, 4:51 pm
+  - term: Revision Reason
+  - definition: Initial Draft
+  - heading "Proposed Work" [level=2]
+  - table:
+    - rowgroup:
+      - row "Planned Work Catalogue Service Target Or Scope Instructions Replaces Intent Work":
+        - columnheader "Planned Work"
+        - columnheader "Catalogue Service"
+        - columnheader "Target Or Scope"
+        - columnheader "Instructions"
+        - columnheader "Replaces Intent"
+        - columnheader "Work"
+    - rowgroup:
+      - row "Review Previous Report Not Linked Previous consultation documentation Arrange review when the previous report is received. No procedure has been performed. —":
+        - cell "Review Previous Report"
+        - cell "Not Linked"
+        - cell "Previous consultation documentation"
+        - cell "Arrange review when the previous report is received. No procedure has been performed."
+        - cell "—"
+        - cell

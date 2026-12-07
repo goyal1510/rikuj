@@ -15,6 +15,13 @@ import {
   inLocalScope,
   type LocalActionContext,
 } from "../local/action-context";
+
+/** Preserve exact source values while identifying whose record is being selected. */
+export function correctionSourceChoiceLabel(source: CorrectionSnapshot) {
+  return source.source.kind === "patient"
+    ? source.label
+    : `${source.patientName} · ${source.label}`;
+}
 export function correctionSources(
   context: LocalActionContext,
   patientId?: string,
@@ -47,7 +54,7 @@ export function correctionSources(
         source: { kind: "document", id: doc.publicId },
         patientId: patient.publicId,
         patientName: patientDisplayName(patient),
-        label: doc.name,
+        label: formatRecordedLabel(doc.name, doc.at, zone),
         stamp: JSON.stringify([doc.hash, doc.name, doc.purpose]),
         authorId: doc.actorId,
       });

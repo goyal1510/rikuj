@@ -11,19 +11,9 @@ import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { Button } from "@rikuj/ui/button";
 import { SelectionChip } from "@rikuj/ui/chips";
-import {
-  DataTable,
-  createColumnHelper,
-  type DataTableFeatures,
-} from "@rikuj/ui/data-table";
-import { StatusBadge } from "@rikuj/ui/chips";
 import { formatInstant } from "@rikuj/values/instant";
-import { formatCivilDate } from "@rikuj/values/civil-date";
 import { pageRegistry } from "../../config/navigation";
-import { profiles } from "../../config/workspace";
-import { WorkspaceLink } from "../workspace/workspace-link";
 import { PageBreadcrumbs } from "../workspace/page-breadcrumbs";
-import { useScopedTableView } from "../workspace/use-table-view";
 import {
   buildWorkReportRows,
   workReportFingerprint,
@@ -32,7 +22,7 @@ import {
 } from "./work-projection";
 import { MetricDefinition } from "./metric-definition";
 import { useWorkReportSources } from "./report-sources";
-const helper = createColumnHelper<DataTableFeatures, WorkReportRow>();
+import { WorkItemsTable } from "../start/work-items-table";
 type Snapshot = {
   rows: WorkReportRow[];
   excludedLinks: number;
@@ -52,67 +42,6 @@ export function WorkReport() {
         "all",
       ),
     );
-  const columns = helper.columns([
-    helper.accessor("kind", {
-      header: "Record Type",
-      enableGrouping: true,
-      cell: ({ getValue }) =>
-        getValue() === "followup" ? "Follow-Up" : "Request Conversation",
-    }),
-    helper.accessor("patientName", { header: "Patient" }),
-    helper.accessor("title", {
-      header: "Recorded Work",
-      enableHiding: false,
-      cell: ({ row, getValue }) => (
-        <WorkspaceLink
-          className="font-medium text-primary hover:underline"
-          href={
-            row.original.kind === "followup"
-              ? pageRegistry.build("clinical.followUpDetail", {
-                  followup: row.original.sourceId,
-                })
-              : pageRegistry.build("records.request", {
-                  request: row.original.sourceId,
-                })
-          }
-        >
-          {getValue()}
-        </WorkspaceLink>
-      ),
-    }),
-    helper.accessor(
-      (row) =>
-        profiles.find((profile) => profile.id === row.ownerId)?.name ??
-        "Recorded Owner Unavailable",
-      { id: "owner", header: "Recorded Owner", enableGrouping: true },
-    ),
-    helper.accessor("stateLabel", {
-      header: "Recorded State",
-      enableGrouping: true,
-      cell: ({ getValue }) => (
-        <StatusBadge tone="neutral">{getValue()}</StatusBadge>
-      ),
-    }),
-    helper.accessor("intendedOn", {
-      header: "Stated Intended Date",
-      cell: ({ getValue }) =>
-        getValue() ? formatCivilDate(getValue()!) : "Not Stated",
-    }),
-    helper.accessor("revision", { header: "Captured Revision" }),
-  ]);
-  const { view, onViewChange } = useScopedTableView(
-    "management.work",
-    [
-      "kind",
-      "patientName",
-      "title",
-      "owner",
-      "stateLabel",
-      "intendedOn",
-      "revision",
-    ],
-    ["kind", "owner", "stateLabel"],
-  );
   return (
     <PageLayout width="full">
       <PageHeader
@@ -177,7 +106,9 @@ export function WorkReport() {
               Unavailable Patient Links: {report.excludedLinks}
             </p>
           )}
-          <DataTable
+          <WorkItemsTable
+            viewKey="management.work"
+            rows={workReportCohortRows(report.rows, cohort)}
             filters={
               <div className="w-full sm:w-72">
                 <SelectionChip
@@ -196,21 +127,6 @@ export function WorkReport() {
                 />
               </div>
             }
-            columns={columns}
-            data={workReportCohortRows(report.rows, cohort)}
-            getRowId={(row) => row.id}
-            rowLabel={(row) => `${row.patientName} · ${row.title}`}
-            view={view}
-            onViewChange={onViewChange}
-            labels={{
-              kind: "Record Type",
-              patientName: "Patient",
-              title: "Recorded Work",
-              owner: "Recorded Owner",
-              stateLabel: "Recorded State",
-              intendedOn: "Stated Intended Date",
-              revision: "Captured Revision",
-            }}
           />
         </>
       )}

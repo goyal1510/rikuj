@@ -1,0 +1,528 @@
+## Investigation from signed Arpita consultation
+
+URL: http://localhost:3191/clinical/investigations/new?patient=SVR-PAT-00000037&consultation=SVR-CON-00900151
+over
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+      - link "New Investigation Request" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "New Investigation Request" [level=1]
+  - heading "Request Context" [level=2]
+  - generic: Patient
+  - combobox "Patient":
+    - generic: Arpita Sen
+  - generic: Clinical Context
+  - combobox "Clinical Context":
+    - generic: Consultation · Started 7 Dec 2026, 4:49 pm
+  - generic: Clinical Context Note
+  - textbox "Clinical Context Note"
+  - heading "Investigation 1" [level=2]
+  - generic: Investigation
+  - combobox "Investigation":
+    - generic: Enter Description
+  - generic: Investigation Description
+  - textbox "Investigation Description"
+  - generic: Request Note
+  - textbox "Request Note"
+  - button "Add Investigation"
+  - link "Cancel":
+    - /url: /clinical/investigations
+  - button "Record Request"
+
+## prescription valid preset
+URL: http://localhost:3191/clinical/prescriptions/new?patient=SVR-PAT-00000037&consultation=SVR-CON-00900151
+rl: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+      - link "New Prescription" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "New Prescription" [level=1]
+  - heading "Prescription Context" [level=2]
+  - generic: Patient
+  - combobox "Patient":
+    - generic: Arpita Sen
+  - generic: Authoring Date
+  - textbox "Authoring Date": 2026-12-02
+  - generic: Related Consultation
+  - combobox "Related Consultation":
+    - generic: Consultation · Started 7 Dec 2026, 4:49 pm
+  - heading "Prescribed Items" [level=2]
+  - group "Prescription Item 1":
+    - generic: Prescription Item 1
+    - generic: Catalogue Reference
+    - combobox "Catalogue Reference":
+      - generic: Not Linked
+    - generic: Medicine Or Product
+    - textbox "Medicine Or Product"
+    - generic: Strength As Written
+    - textbox "Strength As Written"
+    - generic: Form As Written
+    - textbox "Form As Written"
+    - generic: Dose As Written
+    - textbox "Dose As Written"
+    - generic: Route As Written
+    - textbox "Route As Written"
+    - generic: Frequency As Written
+    - textbox "Frequency As Written"
+    - generic: Duration As Written
+    - textbox "Duration As Written"
+    - generic: Prescribed Quantity
+    - textbox "Prescribed Quantity"
+    - generic: Quantity Unit
+    - textbox "Quantity Unit"
+    - generic: Prescriber's Directions
+    - textbox "Prescriber's Directions"
+    - button "Remove Item"
+  - button "Add Prescription Item"
+  - button "Cancel"
+  - button "Save Draft"
+
+## performed-work valid preset
+URL: http://localhost:3191/clinical/performed-work/new?patient=SVR-PAT-00000037&consultation=SVR-CON-00900151
+n":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+      - link "Record Clinical Work" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Record Clinical Work" [level=1]
+  - heading "Work Account" [level=2]
+  - generic: Patient
+  - combobox "Patient":
+    - generic: Arpita Sen
+  - generic: Recorded Work
+  - textbox "Recorded Work"
+  - generic: Completion As Recorded
+  - combobox "Completion As Recorded":
+    - generic: Reported / Unknown
+  - generic: Actual Work And Known Limits
+  - textbox "Actual Work And Known Limits"
+  - generic: Related Consultation
+  - combobox "Related Consultation":
+    - generic: Consultation · Started 7 Dec 2026, 4:49 pm
+  - generic: Source Of This Account
+  - textbox "Source Of This Account"
+  - heading "Actual Performer" [level=2]
+  - generic: Performer Identification
+  - combobox "Performer Identification":
+    - generic: Not Recorded
+  - heading "Source Timing And Quantity" [level=2]
+  - generic: Source Date From
+  - textbox "Source Date From"
+  - generic: Source Date Through (Inclusive)
+  - textbox "Source Date Through (Inclusive)"
+  - generic: Timing Context Or Uncertainty
+  - textbox "Timing Context Or Uncertainty"
+  - generic: Quantity As Supplied
+  - textbox "Quantity As Supplied"
+  - generic: Quantity Unit
+  - textbox "Quantity Unit"
+  - heading "Plan Associations" [level=2]
+  - button "Add Plan Association"
+  - heading "Supporting Documents" [level=2]
+  - generic: Source Documents
+  - combobox "Source Documents":
+    - generic: Source Documents
+  - button "Cancel"
+  - button "Record Work Account"
+
+## plan valid preset
+URL: http://localhost:3191/clinical/plans/new?patient=SVR-PAT-00000037&consultation=SVR-CON-00900151
+linical Work":
+        - /url: /clinical/performed-work
+        - generic: Recorded Clinical Work
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+        - generic: Investigation Requests
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+        - generic: Prescriptions
+      - link "Results Awaiting Review":
+        - /url: /clinical/results-review
+        - generic: Results Awaiting Review
+      - link "Follow-Up Work":
+        - /url: /clinical/follow-up
+        - generic: Follow-Up Work
+      - link "Maternity And Newborn":
+        - /url: /care/maternity-newborn
+        - generic: Maternity And Newborn
+      - link "Dialysis Sessions":
+        - /url: /care/dialysis
+        - generic: Dialysis Sessions
+    - button "Home Services" [expanded]:
+      - generic: Home Services
+    - list:
+      - link "My Field Work":
+        - /url: /home-services/my-work
+        - generic: My Field Work
+      - link "Pending Handovers And Cover":
+        - /url: /home-services/handovers
+        - generic: Pending Handovers And Cover
+      - link "Equipment Supply And Custody":
+        - /url: /home-services/equipment
+        - generic: Equipment Supply And Custody
+    - button "Records And Coordination" [expanded]:
+      - generic: Records And Coordination
+    - list:
+      - link "Referrals And Transfers":
+        - /url: /coordination/referrals
+        - generic: Referrals And Transfers
+      - link "Documents":
+        - /url: /records/documents
+        - generic: Documents
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+        - generic: Record-Sharing Requests
+      - link "Record Correction Requests":
+        - /url: /records/corrections
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+      - link "New Treatment Plan" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "New Treatment Plan" [level=1]
+  - heading "Plan Context" [level=2]
+  - generic: Patient
+  - combobox "Patient":
+    - generic: Arpita Sen
+  - generic: Plan Title
+  - textbox "Plan Title"
+  - generic: Related Consultation
+  - combobox "Related Consultation":
+    - generic: Consultation · Started 7 Dec 2026, 4:49 pm
+  - heading "Proposed Work" [level=2]
+  - group "Planned Item 1":
+    - generic: Planned Item 1
+    - generic: Planned Work
+    - textbox "Planned Work"
+    - generic: Catalogue Service
+    - combobox "Catalogue Service":
+      - generic: Not Linked
+    - generic: Anatomical Target Or Service Scope
+    - textbox "Anatomical Target Or Service Scope"
+    - generic: Plan Instructions
+    - textbox "Plan Instructions"
+    - button "Remove From This Revision"
+  - button "Add Planned Item"
+  - button "Cancel"
+  - button "Save Draft Revision"
+
+## investigation cross-patient source rejected
+URL: http://localhost:3191/clinical/investigations/new?patient=SVR-PAT-00000001&consultation=SVR-CON-00900151
+cord Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Investigation Requests":
+        - /url: /clinical/investigations
+      - link "New Investigation Request" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Request Context Is Unavailable" [level=1]
+
+## prescription cross-patient source rejected
+URL: http://localhost:3191/clinical/prescriptions/new?patient=SVR-PAT-00000001&consultation=SVR-CON-00900151
+ - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Prescriptions":
+        - /url: /clinical/prescriptions
+      - link "New Prescription" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Prescription Context Is Unavailable" [level=1]
+
+## performed-work cross-patient source rejected
+URL: http://localhost:3191/clinical/performed-work/new?patient=SVR-PAT-00000001&consultation=SVR-CON-00900151
+ord Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Recorded Clinical Work":
+        - /url: /clinical/performed-work
+      - link "Record Clinical Work" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Clinical Work Context Is Unavailable" [level=1]
+
+## plan cross-patient source rejected
+URL: http://localhost:3191/clinical/plans/new?patient=SVR-PAT-00000001&consultation=SVR-CON-00900151
+ions
+        - generic: Record Correction Requests
+    - button "Facilities And Services" [expanded]:
+      - generic: Facilities And Services
+    - list:
+      - link "Incidents":
+        - /url: /support/incidents
+        - generic: Incidents
+      - link "Grievances":
+        - /url: /support/grievances
+        - generic: Grievances
+    - button "Operations":
+      - generic: Operations
+    - button "Directories":
+      - generic: Directories
+- button "Dr Nandini Rao account menu":
+  - generic: NR
+  - generic: Dr Nandini Rao
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - navigation "Page Navigation":
+    - list:
+      - link "Treatment Plans":
+        - /url: /clinical/plans
+      - link "New Treatment Plan" [disabled]
+  - button "Search Pages":
+    - generic: Search Pages
+  - 'button "Notifications: 1 Unread"':
+    - generic: "1"
+  - heading "Plan Context Is Unavailable" [level=1]

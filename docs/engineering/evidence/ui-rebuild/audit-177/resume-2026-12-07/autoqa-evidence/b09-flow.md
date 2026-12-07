@@ -1,0 +1,771 @@
+## Request source Saanvi Rathore
+
+- alert: Laboratory Requests > Saanvi Rathore > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/requests
+      - generic: Back
+  - generic "Saanvi Rathore"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - generic: Overview
+    - link "Requested Tests":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/items
+      - generic: Requested Tests
+    - link "Specimens":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens
+      - generic: Specimens
+    - link "Recorded Work":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/work
+      - generic: Recorded Work
+    - link "Reports":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/reports
+      - generic: Reports
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Laboratory Requests > Saanvi Rathore > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Laboratory Requests":
+        - /url: /diagnostics/laboratory/requests
+      - link "Saanvi Rathore":
+        - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - link "Overview" [disabled]
+  - link "Record Collection":
+    - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Request Context" [level=2]
+  - term: Patient
+  - definition: Saanvi Rathore
+  - term: Request Source
+  - definition: Consultation Investigation Request
+  - term: Requesting Doctor
+  - definition: Consulting Doctor
+  - term: Source Date
+  - definition: 02 Dec 2026
+  - term: Source Timing
+  - definition: Morning Consultation
+  - heading "Outside Laboratory Work" [level=2]
+  - paragraph: No Outside Laboratory Work Recorded
+  - list
+
+## Requested item
+
+- alert: Laboratory Requests > Saanvi Rathore > Requested Tests
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/requests
+      - generic: Back
+  - generic "Saanvi Rathore"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - generic: Overview
+    - link "Requested Tests" [active]:
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/items
+      - generic: Requested Tests
+    - link "Specimens":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens
+      - generic: Specimens
+    - link "Recorded Work":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/work
+      - generic: Recorded Work
+    - link "Reports":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/reports
+      - generic: Reports
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Laboratory Requests > Saanvi Rathore > Requested Tests" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Laboratory Requests":
+        - /url: /diagnostics/laboratory/requests
+      - link "Saanvi Rathore":
+        - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - link "Requested Tests" [disabled]
+  - link "Record Collection":
+    - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Requested Tests" [level=2]
+  - article:
+    - heading "Complete Blood Count" [level=3]
+    - generic "Accepted":
+      - generic: Accepted
+    - link "Refer Test":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/items/SVR-LBI-00900026/referral/new
+    - paragraph: "Testing: Savera Laboratory"
+    - paragraph: "Reporting: Savera Laboratory"
+    - paragraph: Blood Sample
+    - paragraph: Request accepted for the stated test
+    - paragraph: "Decision Source: Laboratory Reception"
+
+## Specimen receipt account
+
+- alert: Laboratory Requests > Saanvi Rathore > Specimens
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/requests
+      - generic: Back
+  - generic "Saanvi Rathore"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - generic: Overview
+    - link "Requested Tests":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/items
+      - generic: Requested Tests
+    - link "Specimens" [active]:
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens
+      - generic: Specimens
+    - link "Recorded Work":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/work
+      - generic: Recorded Work
+    - link "Reports":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/reports
+      - generic: Reports
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Laboratory Requests > Saanvi Rathore > Specimens" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Laboratory Requests":
+        - /url: /diagnostics/laboratory/requests
+      - link "Saanvi Rathore":
+        - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - link "Specimens" [disabled]
+  - link "Record Collection":
+    - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Recorded Specimens" [level=2]
+  - list:
+    - link "SAMPLE-2025":
+      - /url: /diagnostics/laboratory/specimens/SVR-SPC-00900026
+
+## Recorded work
+
+- alert: Laboratory Requests > Saanvi Rathore > Recorded Work
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/requests
+      - generic: Back
+  - generic "Saanvi Rathore"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - generic: Overview
+    - link "Requested Tests":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/items
+      - generic: Requested Tests
+    - link "Specimens":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens
+      - generic: Specimens
+    - link "Recorded Work" [active]:
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/work
+      - generic: Recorded Work
+    - link "Reports":
+      - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/reports
+      - generic: Reports
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Laboratory Requests > Saanvi Rathore > Recorded Work" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Laboratory Requests":
+        - /url: /diagnostics/laboratory/requests
+      - link "Saanvi Rathore":
+        - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026
+      - link "Recorded Work" [disabled]
+  - link "Record Collection":
+    - /url: /diagnostics/laboratory/requests/SVR-LAB-00900026/specimens/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Recorded Laboratory Work" [level=2]
+  - article:
+    - heading "Complete Blood Count" [level=3]
+    - paragraph: Supporting result record available; interpretation belongs to the reviewing clinician.
+    - paragraph: "Source Outcome: Completed"
+    - paragraph: Laboratory Team · 02 Dec 2026 Morning
+    - paragraph: "Suitability Basis: Sample accepted under the recorded source check"
+    - paragraph: "Method: Method as stated on the source report"
+    - link "SAMPLE-2025":
+      - /url: /diagnostics/laboratory/specimens/SVR-SPC-00900026
+
+## Issued report exact work
+
+- alert: Report Review And Release > Blood Count Report > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/report-release
+      - generic: Back
+  - generic "Blood Count Report"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026
+      - generic: Overview
+    - link "Version History":
+      - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026/versions
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Report Review And Release > Blood Count Report > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Report Review And Release":
+        - /url: /diagnostics/laboratory/report-release
+      - link "Blood Count Report":
+        - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026
+      - link "Overview" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Report Information" [level=2]
+  - term: Patient
+  - definition: Saanvi Rathore
+  - term: Report Title
+  - definition: Blood Count Report
+  - term: Version
+  - definition:
+    - combobox "Report Version":
+      - generic: Version 1 · Issued
+  - term: Source State
+  - definition:
+    - generic "Issue Recorded":
+      - generic: Issue Recorded
+  - heading "Report Context" [level=2]
+  - term: Author As Supplied
+  - definition: Reporting Laboratory
+  - term: Source Reference
+  - definition: LAB-REPORT-2025
+  - term: Source And Version Context
+  - definition: Current laboratory source report
+  - term: Version Change Reason
+  - definition: Not Recorded
+  - term: Recorded At
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Report Content" [level=2]
+  - generic: Laboratory result account retained with the source work. No clinical interpretation is generated.
+  - heading "Exact Source Work" [level=2]
+  - article:
+    - heading "Complete Blood Count" [level=3]
+    - paragraph: Supporting result record available; interpretation belongs to the reviewing clinician.
+    - paragraph: Laboratory Team · 02 Dec 2026 Morning
+  - heading "Source Verification" [level=2]
+  - paragraph: Care Coordination Register · 02 Dec 2026, Morning
+  - paragraph: Recorded supporting account retained for review.
+  - paragraph: "Recorded: 2 Dec 2026, 12:30 pm · Anjali Sharma"
+  - heading "Source Issue" [level=2]
+  - paragraph: Care Coordination Register · 02 Dec 2026, Morning
+  - paragraph: Recorded supporting account retained for review.
+  - paragraph: "Recorded: 2 Dec 2026, 12:30 pm · Anjali Sharma"
+
+## Revised version2 starts draft, no prior verification/issue carried forward
+
+- alert: Report Review And Release > Blood Count Report > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/report-release
+      - generic: Back
+  - generic "Blood Count Report"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026
+      - generic: Overview
+    - link "Version History":
+      - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026/versions
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Report Review And Release > Blood Count Report > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Report Review And Release":
+        - /url: /diagnostics/laboratory/report-release
+      - link "Blood Count Report":
+        - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026
+      - link "Overview" [disabled]
+  - link "Record Source Verification":
+    - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026/versions/2/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Report Information" [level=2]
+  - term: Patient
+  - definition: Saanvi Rathore
+  - term: Report Title
+  - definition: Blood Count Report
+  - term: Version
+  - definition:
+    - combobox "Report Version":
+      - generic: Version 2
+  - term: Source State
+  - definition:
+    - generic "Draft":
+      - generic: Draft
+  - heading "Report Context" [level=2]
+  - term: Author As Supplied
+  - definition: Reporting Laboratory
+  - term: Source Reference
+  - definition: LAB-REPORT-2025
+  - term: Source And Version Context
+  - definition: Revised source copy awaiting separate verification and issue
+  - term: Version Change Reason
+  - definition: Clarify specimen receipt wording on the supplied copy
+  - term: Recorded At
+  - definition: 7 Dec 2026, 5:00 pm · Anjali Sharma
+  - heading "Report Content" [level=2]
+  - generic: "Revised source account: specimen receipt wording clarified. No laboratory values or clinical interpretation added."
+  - heading "Exact Source Work" [level=2]
+  - article:
+    - heading "Complete Blood Count" [level=3]
+    - paragraph: Supporting result record available; interpretation belongs to the reviewing clinician.
+    - paragraph: Laboratory Team · 02 Dec 2026 Morning
+
+## Prior version1 remains issued with original content
+
+- alert: Report Review And Release > Blood Count Report > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/report-release
+      - generic: Back
+  - generic "Blood Count Report"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026
+      - generic: Overview
+    - link "Version History":
+      - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026/versions
+      - generic: Version History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Report Review And Release > Blood Count Report > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Report Review And Release":
+        - /url: /diagnostics/laboratory/report-release
+      - link "Blood Count Report":
+        - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026
+      - link "Overview" [disabled]
+  - link "Record Source Verification":
+    - /url: /diagnostics/laboratory/reports/SVR-LBR-00900026/versions/2/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Report Information" [level=2]
+  - term: Patient
+  - definition: Saanvi Rathore
+  - term: Report Title
+  - definition: Blood Count Report
+  - term: Version
+  - definition:
+    - combobox "Report Version" [active]:
+      - generic: Version 2
+  - term: Source State
+  - definition:
+    - generic "Draft":
+      - generic: Draft
+  - heading "Report Context" [level=2]
+  - term: Author As Supplied
+  - definition: Reporting Laboratory
+  - term: Source Reference
+  - definition: LAB-REPORT-2025
+  - term: Source And Version Context
+  - definition: Revised source copy awaiting separate verification and issue
+  - term: Version Change Reason
+  - definition: Clarify specimen receipt wording on the supplied copy
+  - term: Recorded At
+  - definition: 7 Dec 2026, 5:00 pm · Anjali Sharma
+  - heading "Report Content" [level=2]
+  - generic: "Revised source account: specimen receipt wording clarified. No laboratory values or clinical interpretation added."
+  - heading "Exact Source Work" [level=2]
+  - article:
+    - heading "Complete Blood Count" [level=3]
+    - paragraph: Supporting result record available; interpretation belongs to the reviewing clinician.
+    - paragraph: Laboratory Team · 02 Dec 2026 Morning
+
+## Specimen receipt history
+
+- alert: Collection Work > SAMPLE-2025 > Receipt History
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/laboratory/collections
+      - generic: Back
+  - generic "SAMPLE-2025"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/laboratory/specimens/SVR-SPC-00900026
+      - generic: Overview
+    - link "Receipt History" [active]:
+      - /url: /diagnostics/laboratory/specimens/SVR-SPC-00900026/history
+      - generic: Receipt History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Collection Work > SAMPLE-2025 > Receipt History" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Collection Work":
+        - /url: /diagnostics/laboratory/collections
+      - link "SAMPLE-2025":
+        - /url: /diagnostics/laboratory/specimens/SVR-SPC-00900026
+      - link "Receipt History" [disabled]
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Specimen Information" [level=2]
+  - term: Patient
+  - definition: Saanvi Rathore
+  - term: Specimen Label
+  - definition: SAMPLE-2025
+  - term: Receiving Account
+  - definition:
+    - generic "Receipt Recorded":
+      - generic: Receipt Recorded
+  - heading "Receipt And Disposition History" [level=2]
+  - article:
+    - heading "Receipt Recorded" [level=3]
+    - paragraph: Laboratory Reception · 02 Dec 2026 Morning
+    - paragraph: "Recorded: 2 Dec 2026, 9:30 am · Anjali Sharma"
+
+## Independent imaging request context
+
+- alert: Imaging Requests > Rohan Rathore > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/imaging/requests
+      - generic: Back
+  - generic "Rohan Rathore"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/imaging/requests/SVR-IMQ-00900031
+      - generic: Overview
+    - link "Recorded Studies":
+      - /url: /diagnostics/imaging/requests/SVR-IMQ-00900031/studies
+      - generic: Recorded Studies
+    - link "Request History":
+      - /url: /diagnostics/imaging/requests/SVR-IMQ-00900031/history
+      - generic: Request History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Imaging Requests > Rohan Rathore > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Imaging Requests":
+        - /url: /diagnostics/imaging/requests
+      - link "Rohan Rathore":
+        - /url: /diagnostics/imaging/requests/SVR-IMQ-00900031
+      - link "Overview" [disabled]
+  - link "Record Request Event":
+    - /url: /diagnostics/imaging/requests/SVR-IMQ-00900031/activity
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Request Information" [level=2]
+  - term: Patient
+  - definition: Rohan Rathore
+  - term: Requested Examination
+  - definition: Previous Imaging Review
+  - term: Latest Source Event
+  - definition: Acceptance Recorded
+  - heading "Request Context" [level=2]
+  - term: Requested Anatomy
+  - definition: As Described In Referral
+  - term: Requesting Doctor
+  - definition: Consulting Doctor
+  - term: Source Timing
+  - definition: 02 Dec 2026
+  - term: Source Context
+  - definition: Received imaging referral
+
+## Imaging report source account
+
+- alert: Imaging Reporting > Source Imaging Study > Supplied Reports
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/imaging/reporting
+      - generic: Back
+  - generic "Source Imaging Study"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/imaging/studies/SVR-IMS-00900031
+      - generic: Overview
+    - link "Supplied Reports" [active]:
+      - /url: /diagnostics/imaging/studies/SVR-IMS-00900031/reports
+      - generic: Supplied Reports
+    - link "Correction History":
+      - /url: /diagnostics/imaging/studies/SVR-IMS-00900031/corrections
+      - generic: Correction History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Imaging Reporting > Source Imaging Study > Supplied Reports" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Imaging Reporting":
+        - /url: /diagnostics/imaging/reporting
+      - link "Source Imaging Study":
+        - /url: /diagnostics/imaging/studies/SVR-IMS-00900031
+      - link "Supplied Reports" [disabled]
+  - link "Record Supplied Report":
+    - /url: /diagnostics/imaging/studies/SVR-IMS-00900031/reports/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Study Information" [level=2]
+  - term: Patient
+  - definition: Rohan Rathore
+  - term: Source Examination
+  - definition: Source Imaging Study
+  - term: Source Outcome
+  - definition:
+    - generic "Completed":
+      - generic: Completed
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Supplied Reports" [level=2]
+  - list:
+    - link "Imaging Report · Original Report":
+      - /url: /diagnostics/imaging/reports/SVR-IMR-00900031
+
+## Original imaging report exact study
+
+- alert: Imaging Reporting > Imaging Report > Overview
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic: Savera Health
+- combobox "Clinic Or Hospital":
+  - generic: North Clinic
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /diagnostics/imaging/reporting
+      - generic: Back
+  - generic "Imaging Report"
+  - list:
+    - link "Overview":
+      - /url: /diagnostics/imaging/reports/SVR-IMR-00900031
+      - generic: Overview
+    - link "Related Reports":
+      - /url: /diagnostics/imaging/reports/SVR-IMR-00900031/related
+      - generic: Related Reports
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Imaging Reporting > Imaging Report > Overview" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Imaging Reporting":
+        - /url: /diagnostics/imaging/reporting
+      - link "Imaging Report":
+        - /url: /diagnostics/imaging/reports/SVR-IMR-00900031
+      - link "Overview" [disabled]
+  - link "Record Another Report":
+    - /url: /diagnostics/imaging/studies/SVR-IMS-00900031/reports/new
+  - button "Actions":
+    - text: Actions
+  - button "Search Pages":
+  - 'button "Notifications: 2 Unread"':
+    - generic: "2"
+  - heading "Report Information" [level=2]
+  - term: Patient
+  - definition: Rohan Rathore
+  - term: Report Title
+  - definition: Imaging Report
+  - term: Source Version Context
+  - definition: Original Report
+  - term: Issuing Organisation
+  - definition: Imaging Department
+  - heading "Report Context" [level=2]
+  - term: Source Report Reference
+  - definition: Not Recorded
+  - term: Reporting Doctor As Supplied
+  - definition: Not Recorded
+  - term: Source Issue Context
+  - definition: Supplied report record; receipt is not clinical review
+  - term: Recorded
+  - definition: 2 Dec 2026, 9:30 am · Anjali Sharma
+  - heading "Supplied Report Content" [level=2]
+  - generic: Source imaging report account retained. Clinical interpretation is not generated by the application.
