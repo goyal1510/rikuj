@@ -1,3 +1,13 @@
+import type {
+  ClinicalObservation,
+  ObservationVersion,
+} from "./clinical-observation-view";
+import type {
+  ClinicalAssessment,
+  AssessmentVersion,
+} from "./clinical-assessment-view";
+export type StayClinicalSourceVersion = ObservationVersion | AssessmentVersion;
+export type StayClinicalReceipt = { signature: string; recordId: string };
 import { z } from "zod";
 import { sourceEvidenceSchema } from "./source-evidence-view";
 /** Local intake projection; supplied recommendation is not actual admission. */
@@ -72,6 +82,9 @@ export type HospitalCaseView = {
     actorId: string;
   }[];
   careNotes?: StayCareNoteView[];
+  observations?: ClinicalObservation[];
+  assessments?: ClinicalAssessment[];
+  clinicalReceipts?: Record<string, StayClinicalReceipt>;
   nursingReceipts: { at: string; actorId: string; bedId: string }[];
   decision?: { at: string; actorId: string };
   summaries: {

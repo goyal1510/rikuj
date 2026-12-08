@@ -1,0 +1,33 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+tests/unit/patient-stay-care.test.ts 26ms
+apps/care/web/src/features/hospital/presentation.ts 7ms
+apps/care/web/src/features/hospital/hospital-queue.tsx 10ms
+apps/care/web/src/features/hospital/patient-care-table.tsx 6ms
+apps/care/web/src/features/hospital/stay-page.tsx 3ms (unchanged)
+apps/care/web/src/features/hospital/hospital-detail.tsx 8ms (unchanged)
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  21:26:09
+   Duration  340ms (import 46%, transform 45%, tests 9%, worker 1%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+
+/Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web/src/features/hospital/hospital-detail.tsx
+  25:25  warning  'hospitalStateTone' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+ESLint found too many warnings (maximum: 0).
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web
+

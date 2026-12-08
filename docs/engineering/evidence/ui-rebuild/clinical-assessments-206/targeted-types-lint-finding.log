@@ -1,0 +1,34 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+tests/unit/clinical-assessments.test.ts 45ms
+packages/web/ui/src/components/versioned-record-list.tsx 7ms
+apps/care/web/src/features/clinical/assessment-editor.tsx 14ms (unchanged)
+packages/contracts/care/src/clinical-assessment-view.ts 5ms (unchanged)
+apps/care/web/src/features/clinical/local-repository.ts 14ms (unchanged)
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  5 passed (5)
+      Tests  23 passed (23)
+   Start at  20:43:56
+   Duration  347ms (import 42%, transform 30%, tests 25%, worker 2%)
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ tsc --noEmit
+$ eslint src --max-warnings 0
+
+/Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web/src/features/clinical/local-repository.ts
+  345:30  warning  '_refs' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+ESLint found too many warnings (maximum: 0).
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web
+

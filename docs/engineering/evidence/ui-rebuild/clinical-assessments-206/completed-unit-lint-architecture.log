@@ -1,0 +1,20 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ eslint src --max-warnings 0
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1698 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  138 passed (138)
+      Tests  737 passed (737)
+   Start at  20:53:29
+   Duration  9.15s (import 65%, tests 30%, transform 3%, worker 2%)
+
+    Isolate  138 workers spawned · ~53ms startup each (spawn + environment, per file)
+             at least ~3.59s faster with isolate: false — reuses workers across files instead of one per file
+

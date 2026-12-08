@@ -1,0 +1,37 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+tests/unit/stay-clinical-records.test.ts 40ms
+apps/care/web/src/features/hospital/clinical-record-repository.ts 15ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/stay-clinical-records.test.ts (5 tests | 1 failed) 44ms
+   × rejects ambiguous historical references and does not mutate a foreign scope with the same parent reference 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/stay-clinical-records.test.ts > rejects ambiguous historical references and does not mutate a foreign scope with the same parent reference
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/unit/stay-clinical-records.test.ts:341:5
+    339|       reason: "Source clarification",
+    340|     }),
+    341|   ).toThrow(/Not In This Stay/);
+       |     ^
+    342| });
+    343|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:07:10
+   Duration  433ms (import 48%, transform 33%, tests 18%, worker 1%)
+

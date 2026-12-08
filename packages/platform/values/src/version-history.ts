@@ -39,3 +39,25 @@ export function recordVersionFromParameter(value: string): number | undefined {
     ? version
     : undefined;
 }
+
+/** Select one exact record/version from an already-scoped collection; never guess through ambiguity. */
+export function selectRecordVersion<T extends { version: number }>(
+  records: readonly { publicId: string; versions: readonly T[] }[],
+  recordId: string,
+  parameter: string | undefined,
+): { value: T; hasLaterVersion: boolean } | undefined {
+  const version =
+    parameter === undefined ? undefined : recordVersionFromParameter(parameter);
+  if (!recordId || version === undefined) return undefined;
+  const matches = records.filter((row) => row.publicId === recordId);
+  if (matches.length !== 1) return undefined;
+  const values = matches[0]!.versions.filter((row) => row.version === version);
+  return values.length === 1
+    ? {
+        value: values[0]!,
+        hasLaterVersion: matches[0]!.versions.some(
+          (row) => row.version > version,
+        ),
+      }
+    : undefined;
+}

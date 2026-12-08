@@ -94,6 +94,20 @@ export function clinicalRecordedChanges(
           }),
         );
       }
+    for (const assessment of contact.assessments ?? [])
+      for (const value of assessment.versions)
+        add(
+          `assessment/${assessment.publicId}/${value.version}`,
+          value.recordedAt,
+          value.recordedBy,
+          "Assessment",
+          `Assessment ${value.version === 1 ? "Recorded" : "Updated"} · Version ${value.version}`,
+          pageRegistry.build("clinical.assessmentVersion", {
+            consultation: contact.publicId,
+            assessment: assessment.publicId,
+            version: String(value.version),
+          }),
+        );
     for (const statement of contact.historyStatements ?? [])
       for (const value of statement.versions) {
         const label =

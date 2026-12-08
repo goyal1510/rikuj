@@ -22,7 +22,7 @@ import {
   currentBed,
   occupiedBy,
 } from "./local-repository";
-import { hospitalLabel } from "./presentation";
+import { hospitalLabel, hospitalStateTone } from "./presentation";
 import { formatInstant } from "@rikuj/values/instant";
 import { profiles } from "../../config/workspace";
 export function HospitalDetail({ publicId }: { publicId: string }) {
@@ -91,15 +91,7 @@ export function HospitalDetail({ publicId }: { publicId: string }) {
               key: "state",
               label: "State",
               value: (
-                <StatusBadge
-                  tone={
-                    record.departure
-                      ? "neutral"
-                      : record.admission
-                        ? "success"
-                        : "warning"
-                  }
-                >
+                <StatusBadge tone={hospitalStateTone(hospitalLabel(record))}>
                   {hospitalLabel(record)}
                 </StatusBadge>
               ),

@@ -2499,3 +2499,23 @@ Increment182 browser evidence remains in its linked owner. The new handover slic
 ## Prior Patient History Across Consultations — Expansion204
 
 [Patient-scoped source reuse, origin ownership and returning-patient walkthrough](clinical-history-203/reuse-204/README.md) close203local reuse gap without copying statements.18targeted tests/types/lint/boundaries and new walk-in→doctor→prior-version review proof pass. Full724-test suite and type contracts pass; optimized build interrupted by system memory pressure, production gate open.
+
+
+## Clinical Recorded Changes — Expansion 205
+
+[Exact-version clinical source review](clinical-changes-205/README.md) connects explicit note/signature/observation/history/review recording facts to their actual sources without exposing body values in the changes queue. Legacy events are not inferred. Current optimized build remains open.
+
+
+## Manual Clinical Assessments — Expansion 206 In Progress
+
+[Current implementation and partial browser proof](clinical-assessments-206/README.md) retain assessment history, actual source snapshots and note independence. Current validation and final responsive/source checks remain pending; no production or all-workflow completion claim.
+
+
+## Structured Hospital Care Sources — Expansion207
+
+[Hospital observation/assessment proof](stay-clinical-207/README.md) reuses the clinical contracts, source editors and exact-version selection without creating a consultation for the stay.742tests/139files, full optimized build and built hospital/clinic browser checks pass. Patient-context hospital aggregation is the next source-link gap; staff/shift assignment and real access/integration remain separate.
+
+
+## Patient Hospital Care — Expansion208
+
+[Patient/stay summary and source drill-through](patient-hospital-care-208/README.md) connects the actual hospital care records into Patient Clinical History without creating consultations.745tests and complete feature build/browser proof pass. A later one-line shared singular-count copy fix awaits final rendered verification after its build yielded; no post-copy build pass is claimed.

@@ -31,8 +31,15 @@ type ValueKind = ObservationInput["valueKind"];
 export function ObservationEditor({
   contact,
   original,
+  onRecord,
 }: {
-  contact: ConsultationView;
+  contact: Pick<ConsultationView, "publicId">;
+  onRecord?: (
+    input: ObservationInput,
+    expected: number,
+    key: string,
+    correction?: { observationId: string; reason: string },
+  ) => void;
   original?: ClinicalObservation;
 }) {
   const w = useWorkspace(),
@@ -121,8 +128,23 @@ export function ObservationEditor({
                   ...sourceEvidenceFieldDefinitions,
                 ].map((field) => [field.key, values[field.key] ?? ""]),
               );
-              clinicalRepository.recordObservation(
-                contact.publicId,
+              const record =
+                onRecord ??
+                ((
+                  input: ObservationInput,
+                  expected: number,
+                  key: string,
+                  correction?: { observationId: string; reason: string },
+                ) =>
+                  clinicalRepository.recordObservation(
+                    contact.publicId,
+                    input,
+                    expected,
+                    context,
+                    key,
+                    correction,
+                  ));
+              record(
                 {
                   ...payload,
                   valueKind: kind,
@@ -138,7 +160,6 @@ export function ObservationEditor({
                     : {}),
                 } as ObservationInput,
                 expected,
-                context,
                 key,
                 original
                   ? {

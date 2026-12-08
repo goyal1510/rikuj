@@ -1,3 +1,4 @@
+import { stayClinicalSourceHref } from "./clinical-source-links";
 import type {
   HospitalCaseView,
   BedView,
@@ -9,6 +10,7 @@ export type StayHistoryItem = {
   actorId?: string;
   context: string;
   careNoteId?: string;
+  sourceHref?: string;
 };
 export function stayBedLabel(
   id: string,
@@ -93,6 +95,25 @@ export function stayHistory(
       actorId: note.recordedBy,
       context: note.sourceAuthor + " · " + note.sourceTimingText,
     });
+  for (const [kind, sources] of [
+    ["observation", record.observations ?? []],
+    ["assessment", record.assessments ?? []],
+  ] as const)
+    for (const source of sources)
+      for (const value of source.versions)
+        rows.push({
+          id: `${kind}/${source.publicId}/${value.version}`,
+          label: `${kind === "observation" ? "Observation" : "Assessment"} ${value.version === 1 ? "Recorded" : "Updated"}`,
+          at: value.recordedAt,
+          actorId: value.recordedBy,
+          context: `Version ${value.version}`,
+          sourceHref: stayClinicalSourceHref(
+            kind,
+            record.publicId,
+            source.publicId,
+            value.version,
+          ),
+        });
   if (record.decision)
     add(
       "discharge-decision",

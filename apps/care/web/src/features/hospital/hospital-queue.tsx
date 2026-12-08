@@ -14,6 +14,7 @@ import { WorkspaceLink } from "../workspace/workspace-link";
 import { useScopedTableView } from "../workspace/use-table-view";
 import { patientStore } from "../patients/local-repository";
 import { pageRegistry } from "../../config/navigation";
+import { hospitalStateTone } from "./presentation";
 import { hospitalStore } from "./local-repository";
 import { hospitalQueueRows, type HospitalQueueRow } from "./queue-projection";
 
@@ -54,15 +55,7 @@ export function HospitalQueue({ pageKey }: { pageKey: QueueKey }) {
       header: "State",
       enableGrouping: true,
       cell: ({ getValue }) => (
-        <StatusBadge
-          tone={
-            getValue() === "Admitted"
-              ? "success"
-              : getValue() === "Departed"
-                ? "neutral"
-                : "warning"
-          }
-        >
+        <StatusBadge tone={hospitalStateTone(getValue())}>
           {getValue()}
         </StatusBadge>
       ),

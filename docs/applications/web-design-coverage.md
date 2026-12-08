@@ -944,3 +944,15 @@ Clinical history continuation (8 December,203): consultation overview now captur
 
 
 Patient history continuation (8 December,204): current clinical context reads prior statements for the exact same patient/business/clinic, with original source links and separate current-contact reviews. Per-contact Captured Statements counts stay source-owned. [Reuse proof](../engineering/evidence/ui-rebuild/clinical-history-203/reuse-204/README.md). No cross-clinic sharing or new real grants.
+
+
+Recorded Changes now has [explicit clinical source events and exact read-only version routes](../engineering/evidence/ui-rebuild/clinical-changes-205/README.md). Registry/mount count663 is not663 accepted workflows. Legacy missing recording metadata is not backfilled; real access and API integration remain deferred.
+
+
+Manual assessment capture is [in progress with partial browser evidence](../engineering/evidence/ui-rebuild/clinical-assessments-206/README.md). It uses shared field metadata, version-list layout and exact source routes. Queued validation and final historical/responsive checks must pass before accepting this increment.
+
+
+Hospital Stay Care now has [independent structured source observations/assessments](../engineering/evidence/ui-rebuild/stay-clinical-207/README.md), retained corrections/snapshots and exact history links.742tests and current optimized/build-browser proof pass.666mounts are structural evidence, not666accepted workflows; patient-chart aggregation remains open.
+
+
+[Patient Clinical History now includes the actual scoped Hospital Care](../engineering/evidence/ui-rebuild/patient-hospital-care-208/README.md), with per-record counts, readable source-section links and no cross-clinic aggregate. Full feature build/745tests and built desktop/narrow checks pass; final shared singular-count copy rendering remains open after a later interruption.

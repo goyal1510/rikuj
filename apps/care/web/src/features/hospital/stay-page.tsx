@@ -1,4 +1,5 @@
 "use client";
+import { StayClinicalRecords } from "./clinical-records";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -17,7 +18,7 @@ import { MedicationPanel } from "../pharmacy/medication-panel";
 import { HospitalFinancePanel } from "../finance/hospital-finance-panel";
 import { hospitalStore } from "./local-repository";
 import { HospitalDischargePanel } from "./discharge-panel";
-import { hospitalLabel } from "./presentation";
+import { hospitalLabel, hospitalStateTone } from "./presentation";
 import { StayCareNotes } from "./care-notes";
 import { StayHistory } from "./stay-history";
 import type { StaySection } from "./hospital-navigation";
@@ -71,7 +72,7 @@ export function HospitalStayPage({
               key: "state",
               label: "State",
               value: (
-                <StatusBadge tone="neutral">
+                <StatusBadge tone={hospitalStateTone(hospitalLabel(record))}>
                   {hospitalLabel(record)}
                 </StatusBadge>
               ),
@@ -88,6 +89,7 @@ export function HospitalStayPage({
       ) : section === "hospital.care" ? (
         <>
           <StayCareNotes record={record} />
+          <StayClinicalRecords record={record} />
           <InvestigationPanel caseId={publicId} />
         </>
       ) : section === "hospital.medicines" ? (

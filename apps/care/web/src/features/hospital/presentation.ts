@@ -8,6 +8,15 @@ export function hospitalLabel(record: HospitalCaseView) {
       : "Recommendation Recorded";
 }
 
+/** Shared current local presentation; persisted option/colour configuration remains an integration concern. */
+export function hospitalStateTone(label: string) {
+  return label === "Admitted"
+    ? ("success" as const)
+    : label === "Departed"
+      ? ("neutral" as const)
+      : ("warning" as const);
+}
+
 /** Receipt must concern the current occupancy, not an earlier spell in the same bed. */
 export function currentNursingReceipt(record: HospitalCaseView) {
   const bed = record.movements

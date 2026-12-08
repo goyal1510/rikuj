@@ -30,7 +30,14 @@ export function StayHistory({
       header: "Activity",
       enableHiding: false,
       cell: ({ row, getValue }) =>
-        row.original.careNoteId ? (
+        row.original.sourceHref ? (
+          <WorkspaceLink
+            className="text-primary hover:underline"
+            href={row.original.sourceHref}
+          >
+            {getValue()}
+          </WorkspaceLink>
+        ) : row.original.careNoteId ? (
           <WorkspaceLink
             className="text-primary hover:underline"
             href={

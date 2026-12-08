@@ -17,7 +17,7 @@ export function StayCareNotes({ record }: { record: HospitalCaseView }) {
   const notes = record.careNotes ?? [],
     writable = canRecordStayCareNote(context);
   return (
-    <FormSection title="Care Notes">
+    <FormSection id="care-notes" title="Care Notes">
       {writable && (
         <div>
           <StayCareNoteEditor record={record} />

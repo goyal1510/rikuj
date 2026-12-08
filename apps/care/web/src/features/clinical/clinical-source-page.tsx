@@ -12,6 +12,7 @@ import {
   type ClinicalSourceKind,
 } from "./clinical-source-selection";
 import { patientHistoryStatementSources } from "./history-statement-sources";
+import { AssessmentVersionDetails } from "./assessment-version-details";
 import { ObservationVersionDetails } from "./observation-version-details";
 import { HistoryVersionDetails } from "./history-version-details";
 import { MedicineReviewDetails } from "./medicine-review-details";
@@ -38,11 +39,13 @@ export function ClinicalSourcePage({
       <UnavailablePage title="Source Record Not Available In This Workspace" />
     );
   const key =
-    kind === "observation"
-      ? "clinical.observationVersion"
-      : kind === "history"
-        ? "clinical.historyVersion"
-        : "clinical.medicineReview";
+    kind === "assessment"
+      ? "clinical.assessmentVersion"
+      : kind === "observation"
+        ? "clinical.observationVersion"
+        : kind === "history"
+          ? "clinical.historyVersion"
+          : "clinical.medicineReview";
   return (
     <PageLayout width="standard">
       <PageHeader title={pageRegistry.get(key).title} reference={record} />
@@ -60,12 +63,19 @@ export function ClinicalSourcePage({
         </FormSection>
       ) : (
         <FormSection
-          title={`${selected.kind === "observation" ? selected.value.label : historyStatementLabel(selected.value)} · Version ${selected.value.version}`}
+          title={`${selected.kind === "assessment" ? selected.value.certaintyText : selected.kind === "observation" ? selected.value.label : historyStatementLabel(selected.value)} · Version ${selected.value.version}`}
         >
           {selected.hasLaterVersion && (
             <StatusBadge tone="neutral">Later Version Exists</StatusBadge>
           )}
-          {selected.kind === "observation" ? (
+          {selected.kind === "assessment" ? (
+            <AssessmentVersionDetails
+              value={selected.value}
+              consultation={contact.publicId}
+              observations={contact.observations ?? []}
+              expanded
+            />
+          ) : selected.kind === "observation" ? (
             <ObservationVersionDetails value={selected.value} />
           ) : (
             <HistoryVersionDetails value={selected.value} />

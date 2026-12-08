@@ -1,0 +1,6 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+[resource-guard] Stopping only this managed development job: yielded-to-rcm-priority (standard, limit 4096 MiB, observed 259 MiB, pressure 1). RCM work has priority; this interrupted job must be rerun later, not counted as passed.

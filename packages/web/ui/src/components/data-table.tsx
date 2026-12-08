@@ -418,7 +418,7 @@ export function DataTable<T extends RowData>({
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <span className="text-muted-foreground">
-          {count} Records
+          {count} {count === 1 ? "Record" : "Records"}
           {Object.values(selection).some(Boolean)
             ? ` · ${table.getFilteredSelectedRowModel().flatRows.length} Selected`
             : ""}

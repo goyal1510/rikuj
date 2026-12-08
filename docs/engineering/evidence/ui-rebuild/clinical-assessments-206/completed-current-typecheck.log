@@ -1,0 +1,5 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully

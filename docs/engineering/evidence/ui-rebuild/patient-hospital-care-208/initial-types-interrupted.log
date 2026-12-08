@@ -1,0 +1,10 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+apps/care/web/src/features/hospital/patient-care-projection.ts 25ms
+apps/care/web/src/features/hospital/patient-care-table.tsx 10ms
+apps/care/web/src/features/patients/patient-care.tsx 11ms
+apps/care/web/src/features/hospital/care-notes.tsx 5ms (unchanged)
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+[resource-guard] Stopping only this managed development job: yielded-to-rcm-priority (standard, limit 4096 MiB, observed 1252 MiB, pressure 1). RCM work has priority; this interrupted job must be rerun later, not counted as passed.

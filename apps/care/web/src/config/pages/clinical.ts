@@ -415,6 +415,16 @@ export const clinicalPages = {
     module: "clinical",
     access: { allOf: ["care.clinical.consultations.detail"] },
   },
+  "clinical.assessmentVersion": {
+    title: "Assessment Version",
+    path: "/clinical/consultations/[consultation]/assessments/[assessment]/versions/[version]",
+    parent: "clinical.detail",
+    pattern: "detail",
+    layout: "workspace",
+    availability: "enabled",
+    module: "clinical",
+    access: { allOf: ["care.clinical.consultations.detail"] },
+  },
   "clinical.observationVersion": {
     title: "Observation Version",
     path: "/clinical/consultations/[consultation]/observations/[observation]/versions/[version]",

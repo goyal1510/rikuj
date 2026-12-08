@@ -1,0 +1,20 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+packages/contracts/care/src/clinical-assessment-view.ts 30ms
+packages/contracts/care/src/clinical-view.ts 2ms (unchanged)
+apps/care/web/src/features/clinical/assessment-editor.tsx 15ms
+apps/care/web/src/features/clinical/assessment-version-details.tsx 6ms
+apps/care/web/src/features/clinical/assessments.tsx 2ms
+apps/care/web/src/features/clinical/versioned-clinical-records.tsx 1ms
+apps/care/web/src/features/clinical/observations.tsx 1ms
+apps/care/web/src/features/clinical/local-repository.ts 15ms
+apps/care/web/src/features/clinical/clinical-source-page.tsx 2ms
+apps/care/web/src/features/clinical/clinical-source-selection.ts 4ms
+apps/care/web/src/features/clinical/consultation-review.tsx 9ms
+apps/care/web/src/features/patients/patient-care.tsx 6ms
+apps/care/web/src/features/setup/clinical-change-rows.ts 4ms
+apps/care/web/src/config/pages/clinical.ts 14ms
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+[resource-guard] Stopping only this managed development job: yielded-to-rcm-priority (standard, limit 4096 MiB, observed 1312 MiB, pressure 1). RCM work has priority; this interrupted job must be rerun later, not counted as passed.

@@ -1,4 +1,8 @@
 "use client";
+import { hospitalStore } from "../hospital/local-repository";
+import { patientStore } from "./local-repository";
+import { patientStayCareRows } from "../hospital/patient-care-projection";
+import { PatientHospitalCareTable } from "../hospital/patient-care-table";
 import { InvestigationList } from "../diagnostics/investigation-list";
 import {
   DataTable,
@@ -22,6 +26,22 @@ const helper = createColumnHelper<DataTableFeatures, ConsultationView>();
 export function PatientCare({ publicId }: { publicId: string }) {
   const w = useWorkspace();
   const state = clinicalStore.useValue();
+  const hospital = hospitalStore.useValue(),
+    patients = patientStore.useValue();
+  const hospitalVisible = pageRegistry.isVisible(
+    "hospital.care",
+    w.displayContext,
+  );
+  const hospitalRows = patientStayCareRows(
+    hospital.cases,
+    patients.patients,
+    publicId,
+    {
+      organizationId: w.organization.id,
+      facilityId: w.facility.id,
+      actorId: w.profile.id,
+    },
+  );
   const rows = state.consultations.filter(
     (row) =>
       row.patientId === publicId &&
@@ -88,6 +108,21 @@ export function PatientCare({ publicId }: { publicId: string }) {
           "None Recorded"
         ),
     }),
+    helper.accessor((row) => row.assessments?.length ?? 0, {
+      id: "assessments",
+      header: "Assessments",
+      cell: ({ row, getValue }) =>
+        getValue() ? (
+          <WorkspaceLink
+            className="text-primary hover:underline"
+            href={`${pageRegistry.build("clinical.detail", { consultation: row.original.publicId })}#assessments`}
+          >
+            {getValue()} {getValue() === 1 ? "Assessment" : "Assessments"}
+          </WorkspaceLink>
+        ) : (
+          "Not Recorded"
+        ),
+    }),
     helper.accessor((row) => row.historyStatements?.length ?? 0, {
       id: "historyStatements",
       header: "Captured Statements",
@@ -115,6 +150,7 @@ export function PatientCare({ publicId }: { publicId: string }) {
       "clinicianId",
       "state",
       "observations",
+      "assessments",
       "historyStatements",
       "versions",
     ],
@@ -122,9 +158,15 @@ export function PatientCare({ publicId }: { publicId: string }) {
   );
   return (
     <PatientPage publicId={publicId} pageKey="patient.care">
-      <Tabs defaultValue="consultations">
+      <Tabs
+        key={`${w.scopeKey}/${publicId}`}
+        defaultValue={hospitalRows.length ? "hospital" : "consultations"}
+      >
         <TabsList className="max-w-full overflow-x-auto">
           <TabsTrigger value="consultations">Consultations</TabsTrigger>
+          {hospitalVisible && (
+            <TabsTrigger value="hospital">Hospital Care</TabsTrigger>
+          )}
           <TabsTrigger value="work">Recorded Work</TabsTrigger>
           <TabsTrigger value="prescriptions">Prescriptions</TabsTrigger>
           <TabsTrigger value="investigations">Investigations</TabsTrigger>
@@ -143,12 +185,18 @@ export function PatientCare({ publicId }: { publicId: string }) {
               state: "Note State",
               versions: "Note Versions",
               observations: "Observations",
+              assessments: "Assessments",
               historyStatements: "Captured Statements",
             }}
             view={view}
             onViewChange={onViewChange}
           />
         </TabsContent>
+        {hospitalVisible && (
+          <TabsContent value="hospital" className="mt-5">
+            <PatientHospitalCareTable rows={hospitalRows} />
+          </TabsContent>
+        )}
         <TabsContent value="work" className="mt-5">
           <PerformedWorkList patientId={publicId} embedded />
         </TabsContent>

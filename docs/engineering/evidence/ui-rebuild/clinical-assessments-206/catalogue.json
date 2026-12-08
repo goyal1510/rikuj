@@ -1,0 +1,1670 @@
+{
+  "limits": "Static catalogue/metadata/mount trace only; no browser, field/action, authority or full workflow certification.",
+  "catalogue": 190,
+  "inScope": 161,
+  "deferred": 29,
+  "runtimePages": 664,
+  "mountedPages": 664,
+  "missing": [],
+  "rows": [
+    {
+      "key": "access.login",
+      "state": "Connected Local: `access.login`",
+      "kind": "route",
+      "runtimeKey": "access.login",
+      "path": "/login",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/login/page.tsx"
+    },
+    {
+      "key": "access.context",
+      "state": "Partial Embedded: Sidebar Context; Primary On Entry",
+      "kind": "embedded",
+      "host": {
+        "host": "start.day",
+        "kind": "embedded",
+        "reason": "Primary context on entry; organisation/clinic switching belongs to the shared sidebar",
+        "feature": "apps/care/web/src/features/workspace/workspace-shell.tsx"
+      },
+      "runtimeKey": "start.day",
+      "path": "/my-day",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/my-day/page.tsx"
+    },
+    {
+      "key": "start.day",
+      "state": "Connected Local: `start.day`",
+      "kind": "route",
+      "runtimeKey": "start.day",
+      "path": "/my-day",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/my-day/page.tsx"
+    },
+    {
+      "key": "start.work",
+      "state": "Partial Local: clinical/follow-up work, personal home-service allocations/handovers and assigned request tabs; wider module allocation pending",
+      "kind": "route",
+      "runtimeKey": "start.work",
+      "path": "/my-work",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/my-work/page.tsx"
+    },
+    {
+      "key": "start.team",
+      "state": "Partial Local: lead workload view using canonical work-read/team-backlog preset, readable follow-up/request sources, owner/type/state sheet, exact source links and live owner updates. Follow-up handover proposals, acceptance/decline and stale-root protection now have local unit/browser proof; separate Home Services tab adds readable allocations/handovers without changing coordination reports; other work types and temporary cover remain open. [Queue proof](../engineering/evidence/ui-rebuild/team-work-182/README.md), [handover proof](../engineering/evidence/ui-rebuild/handover-183/README.md)",
+      "kind": "route",
+      "runtimeKey": "start.team",
+      "path": "/team-work",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/team-work/page.tsx"
+    },
+    {
+      "key": "personal.inbox",
+      "state": "Partial Local — scoped conversation and involved-participant handover updates, own read/unread state, bell and exact source links; no external delivery",
+      "kind": "route",
+      "runtimeKey": "personal.inbox",
+      "path": "/notifications",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/notifications/page.tsx"
+    },
+    {
+      "key": "personal.preferences",
+      "state": "Partial Local — per-user table defaults, independent saved page views and reset; broader preferences deferred",
+      "kind": "route",
+      "runtimeKey": "personal.preferences",
+      "path": "/preferences",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/preferences/page.tsx"
+    },
+    {
+      "key": "personal.help",
+      "state": "Partial Local — searchable role-filtered guidance, own request capture/history/notes, reasoned withdrawal/reopening and scoped related-page links. Shared queue controls include state/type filters; external support service and real access remain deferred",
+      "kind": "route",
+      "runtimeKey": "personal.help",
+      "path": "/help",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/help/page.tsx"
+    },
+    {
+      "key": "patient.list",
+      "state": "Connected Local: `patient.list`",
+      "kind": "route",
+      "runtimeKey": "patient.list",
+      "path": "/patients",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/page.tsx"
+    },
+    {
+      "key": "patient.new",
+      "state": "Connected Local: `patient.new`",
+      "kind": "route",
+      "runtimeKey": "patient.new",
+      "path": "/patients/new",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/new/page.tsx"
+    },
+    {
+      "key": "patient.detail",
+      "state": "Connected Local: `patient.detail`",
+      "kind": "route",
+      "runtimeKey": "patient.detail",
+      "path": "/patients/[patient]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/page.tsx"
+    },
+    {
+      "key": "patient.edit",
+      "state": "Connected Local: `patient.edit`",
+      "kind": "route",
+      "runtimeKey": "patient.edit",
+      "path": "/patients/[patient]/edit",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/edit/page.tsx"
+    },
+    {
+      "key": "patient.people",
+      "state": "Connected Local: Existing Purpose-Specific Contacts; Canonical Registration Correction",
+      "kind": "route",
+      "runtimeKey": "patient.people",
+      "path": "/patients/[patient]/people",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/people/page.tsx"
+    },
+    {
+      "key": "patient.references",
+      "state": "Connected Local: Issuer-Scoped Supplied References And Review Flags; No Automatic Identity Match",
+      "kind": "route",
+      "runtimeKey": "patient.references",
+      "path": "/patients/[patient]/identifiers",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/identifiers/page.tsx"
+    },
+    {
+      "key": "patient.appointments",
+      "state": "Connected Local: Same Appointment Records And Shared Table Preferences",
+      "kind": "route",
+      "runtimeKey": "patient.appointments",
+      "path": "/patients/[patient]/appointments",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/appointments/page.tsx"
+    },
+    {
+      "key": "patient.care",
+      "state": "Connected Local: Scoped Consultation History, Signed Note/Addendum Links; Wider Clinical History Deferred",
+      "kind": "route",
+      "runtimeKey": "patient.care",
+      "path": "/patients/[patient]/clinical-records",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/clinical-records/page.tsx"
+    },
+    {
+      "key": "patient.plans",
+      "state": "Partial Local: Author-Owned Drafts, Immutable Revisions, Stable/Replacement Intent And Actual-Work Links; Decision/Consent Policy Deferred",
+      "kind": "route",
+      "runtimeKey": "patient.plans",
+      "path": "/patients/[patient]/plans",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/plans/page.tsx"
+    },
+    {
+      "key": "patient.documents",
+      "state": "Connected Local: Dedicated Context Page And Existing Local Attachment Flow",
+      "kind": "route",
+      "runtimeKey": "patient.documents",
+      "path": "/patients/[patient]/documents",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/documents/page.tsx"
+    },
+    {
+      "key": "patient.funding",
+      "state": "Partial Local: Multiple Supplied Arrangements, Exact Source Links And Immutable Revisions; Verification/Approval Deferred",
+      "kind": "route",
+      "runtimeKey": "patient.funding",
+      "path": "/patients/[patient]/funding",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/funding/page.tsx"
+    },
+    {
+      "key": "patient.account",
+      "state": "Partial Local: Estimate/Charge/Bill Review Drafts, Reported Collections And Supplied Hospital Financial Summaries; No Inferred Ledger Posting",
+      "kind": "route",
+      "runtimeKey": "patient.account",
+      "path": "/patients/[patient]/account",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/account/page.tsx"
+    },
+    {
+      "key": "patient.requests",
+      "state": "Connected Local: Scoped Conversation, Recipient And Exact Patient/Stay/Consultation/Document Context",
+      "kind": "route",
+      "runtimeKey": "patient.requests",
+      "path": "/patients/[patient]/requests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/requests/page.tsx"
+    },
+    {
+      "key": "patient.uncertainty",
+      "state": "Partial Local: Source-Bound Review Notes And Canonical Correction Links; No Merge/Resolution Policy",
+      "kind": "route",
+      "runtimeKey": "patient.uncertainty",
+      "path": "/patients/registration-review",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/patients/registration-review/page.tsx"
+    },
+    {
+      "key": "schedule.calendar",
+      "state": "Connected Local: `schedule.calendar`",
+      "kind": "route",
+      "runtimeKey": "schedule.calendar",
+      "path": "/appointments",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/appointments/page.tsx"
+    },
+    {
+      "key": "schedule.requests",
+      "state": "Partial Local — request intake/detail, clarification/withdrawal history and same-source arranged appointment; no outbound messaging",
+      "kind": "route",
+      "runtimeKey": "schedule.requests",
+      "path": "/appointments/requests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/appointments/requests/page.tsx"
+    },
+    {
+      "key": "schedule.new",
+      "state": "Connected Local: `schedule.new`",
+      "kind": "route",
+      "runtimeKey": "schedule.new",
+      "path": "/appointments/new",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/appointments/new/page.tsx"
+    },
+    {
+      "key": "schedule.detail",
+      "state": "Connected Local: `schedule.detail`",
+      "kind": "route",
+      "runtimeKey": "schedule.detail",
+      "path": "/appointments/[appointment]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/appointments/[appointment]/page.tsx"
+    },
+    {
+      "key": "schedule.change",
+      "state": "Partial Embedded: Appointment Detail — Reschedule Sheet",
+      "kind": "embedded",
+      "host": {
+        "host": "schedule.detail",
+        "kind": "embedded",
+        "reason": "Reschedule/cancel actions use the existing appointment detail and sheet",
+        "feature": "apps/care/web/src/features/scheduling/appointment-detail.tsx"
+      },
+      "runtimeKey": "schedule.detail",
+      "path": "/appointments/[appointment]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/appointments/[appointment]/page.tsx"
+    },
+    {
+      "key": "schedule.arrivals",
+      "state": "Connected Local: `schedule.arrivals`",
+      "kind": "route",
+      "runtimeKey": "schedule.arrivals",
+      "path": "/arrivals",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/arrivals/page.tsx"
+    },
+    {
+      "key": "schedule.attendance",
+      "state": "Partial Embedded: Arrivals — Separate Routing",
+      "kind": "embedded",
+      "host": {
+        "host": "schedule.arrivalDetail",
+        "kind": "embedded",
+        "reason": "Actual attendance and separate routing use the scoped arrival record",
+        "feature": "apps/care/web/src/features/scheduling/arrival-detail.tsx"
+      },
+      "runtimeKey": "schedule.arrivalDetail",
+      "path": "/arrivals/[attendance]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/arrivals/[attendance]/page.tsx"
+    },
+    {
+      "key": "clinical.work",
+      "state": "Connected Local: `clinical.work`",
+      "kind": "route",
+      "runtimeKey": "clinical.work",
+      "path": "/clinical/consultations",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/page.tsx"
+    },
+    {
+      "key": "clinical.detail",
+      "state": "Connected Local: `clinical.detail`",
+      "kind": "route",
+      "runtimeKey": "clinical.detail",
+      "path": "/clinical/consultations/[consultation]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/[consultation]/page.tsx"
+    },
+    {
+      "key": "clinical.edit",
+      "state": "Connected Local: `clinical.edit`",
+      "kind": "route",
+      "runtimeKey": "clinical.edit",
+      "path": "/clinical/consultations/[consultation]/edit",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/[consultation]/edit/page.tsx"
+    },
+    {
+      "key": "clinical.amend",
+      "state": "Partial Embedded: Consultation Editor — Addendum; independent observation correction preserves prior source versions without rewriting signed notes",
+      "kind": "embedded",
+      "host": {
+        "host": "clinical.edit",
+        "kind": "embedded",
+        "reason": "Signed-note amendment uses the same consultation editor with a separate addendum reason",
+        "feature": "apps/care/web/src/features/clinical/consultation-editor.tsx"
+      },
+      "runtimeKey": "clinical.edit",
+      "path": "/clinical/consultations/[consultation]/edit",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/[consultation]/edit/page.tsx"
+    },
+    {
+      "key": "clinical.plan",
+      "state": "Partial Local: Exact Plan Versions And Separately Recorded Actual Work; Drafts Only",
+      "kind": "route",
+      "runtimeKey": "clinical.plan",
+      "path": "/clinical/plans/[plan]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/plans/[plan]/page.tsx"
+    },
+    {
+      "key": "clinical.planedit",
+      "state": "Connected Local: Immutable Draft Revisions, Explicit Future-Intent Replacement And Revision Reason",
+      "kind": "route",
+      "runtimeKey": "clinical.planedit",
+      "path": "/clinical/plans/[plan]/edit",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/plans/[plan]/edit/page.tsx"
+    },
+    {
+      "key": "clinical.workrecord",
+      "state": "Partial Local: Actual/Partial/Nonperformed Source Accounts, Corrections And Exact Plan Associations; Wider Specialty Detail Pending",
+      "kind": "route",
+      "runtimeKey": "clinical.workrecord",
+      "path": "/clinical/performed-work/[work]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/performed-work/[work]/page.tsx"
+    },
+    {
+      "key": "clinical.prescription",
+      "state": "Partial Local: Manual Draft/Review/Issue And Preserved Instruction Versions; No Dispensing Or Clinical Safety Certification",
+      "kind": "route",
+      "runtimeKey": "clinical.prescription",
+      "path": "/clinical/prescriptions/[prescription]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/prescriptions/[prescription]/page.tsx"
+    },
+    {
+      "key": "clinical.investigations",
+      "state": "Partial Local: Patient/Consultation And Hospital Investigation Capture, Item Cancellation And Source Report Receipt; Explicit Native Laboratory/Imaging Receipt And Independent Review",
+      "kind": "route",
+      "runtimeKey": "clinical.investigations",
+      "path": "/clinical/investigations",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/investigations/page.tsx"
+    },
+    {
+      "key": "clinical.request",
+      "state": "Partial Local: Patient/Consultation Or Hospital Request Context, Item Cancellation, Source Report Receipt And History; Explicit Native Laboratory/Imaging Receipt And Independent Review",
+      "kind": "route",
+      "runtimeKey": "clinical.request",
+      "path": "/clinical/investigations/[request]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/investigations/[request]/page.tsx"
+    },
+    {
+      "key": "clinical.results",
+      "state": "Partial Local: Exact Received Report Versions Without Review; Broader Diagnostic Sources Pending",
+      "kind": "route",
+      "runtimeKey": "clinical.results",
+      "path": "/clinical/results-review",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/results-review/page.tsx"
+    },
+    {
+      "key": "clinical.review",
+      "state": "Partial Local: Exact Report-Version Review At Explicit Request/Item/Version Route; No Fabricated Review ID",
+      "kind": "renamed",
+      "host": {
+        "host": "clinical.reportReview",
+        "kind": "renamed",
+        "reason": "Review addresses the exact request/item/report version; no invented review ID"
+      },
+      "runtimeKey": "clinical.reportReview",
+      "path": "/clinical/investigations/[request]/items/[item]/reports/[version]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/investigations/[request]/items/[item]/reports/[version]/page.tsx"
+    },
+    {
+      "key": "clinical.followup",
+      "state": "Partial Local: Exact-Source Proposal, Named Receiver Acceptance, Progress/Resolution Evidence And Preserved History; Real Delegation Deferred",
+      "kind": "route",
+      "runtimeKey": "clinical.followup",
+      "path": "/clinical/follow-up",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/clinical/follow-up/page.tsx"
+    },
+    {
+      "key": "records.documents",
+      "state": "Partial Local: Received Document Queue; Wider Indexing/Version/Release Work Deferred",
+      "kind": "route",
+      "runtimeKey": "records.documents",
+      "path": "/records/documents",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/records/documents/page.tsx"
+    },
+    {
+      "key": "records.document",
+      "state": "Partial Local: Exact Received File Metadata And Integrity-Checked Download; Release Policy Deferred",
+      "kind": "route",
+      "runtimeKey": "records.document",
+      "path": "/records/documents/[document]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/records/documents/[document]/page.tsx"
+    },
+    {
+      "key": "records.referrals",
+      "state": "Partial Local — source request, exact document selection, independent receiving response/departure/arrival/responsibility evidence and history; no outbound sharing or admission",
+      "kind": "route",
+      "runtimeKey": "records.referrals",
+      "path": "/coordination/referrals",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/coordination/referrals/page.tsx"
+    },
+    {
+      "key": "records.referral",
+      "state": "Partial Local — source request, exact document selection, independent receiving response/departure/arrival/responsibility evidence and history; no outbound sharing or admission",
+      "kind": "route",
+      "runtimeKey": "records.referral",
+      "path": "/coordination/referrals/[referral]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/coordination/referrals/[referral]/page.tsx"
+    },
+    {
+      "key": "records.requests",
+      "state": "Connected Local: Participant Queue At Existing `/operations/requests` URL",
+      "kind": "renamed",
+      "host": {
+        "host": "operations.requests",
+        "kind": "renamed",
+        "reason": "Participant requests retain the existing operations URL"
+      },
+      "runtimeKey": "operations.requests",
+      "path": "/operations/requests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/operations/requests/page.tsx"
+    },
+    {
+      "key": "records.request",
+      "state": "Connected Local: Replies, Scoped Attachments, Explicit Closure/Reopening And Preserved History",
+      "kind": "route",
+      "runtimeKey": "records.request",
+      "path": "/coordination/requests/[request]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/coordination/requests/[request]/page.tsx"
+    },
+    {
+      "key": "records.release",
+      "state": "Partial — scoped local request queue/capture with shared selection-account toolbar; participant review only; no actual release or server enforcement",
+      "kind": "route",
+      "runtimeKey": "records.release",
+      "path": "/records/sharing",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/records/sharing/page.tsx"
+    },
+    {
+      "key": "records.releasedetail",
+      "state": "Partial — versioned exact metadata selection, reviewer checks/approval and separately linked release/receipt accounts; real files and authority policy deferred",
+      "kind": "route",
+      "runtimeKey": "records.releasedetail",
+      "path": "/records/sharing/[request]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/records/sharing/[request]/page.tsx"
+    },
+    {
+      "key": "records.corrections",
+      "state": "Partial — Local scoped correction queue with linked-result/response toolbar, patient/document-context capture, exact source revision/hash basis, source-owner responses and later compatible result links; no universal source overwrite. Broader sources, delegated policy and files remain",
+      "kind": "route",
+      "runtimeKey": "records.corrections",
+      "path": "/records/corrections",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/records/corrections/page.tsx"
+    },
+    {
+      "key": "hospital.admissions",
+      "state": "Connected Local: `hospital.admissions`",
+      "kind": "route",
+      "runtimeKey": "hospital.admissions",
+      "path": "/hospital/admissions",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/admissions/page.tsx"
+    },
+    {
+      "key": "hospital.new",
+      "state": "Partial Local — source recommendation intake for scoped hospital patient; actual admission remains separate",
+      "kind": "route",
+      "runtimeKey": "hospital.new",
+      "path": "/hospital/admissions/new",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/admissions/new/page.tsx"
+    },
+    {
+      "key": "hospital.stay",
+      "state": "Connected Local: `hospital.detail`",
+      "kind": "renamed",
+      "host": {
+        "host": "hospital.detail",
+        "kind": "renamed",
+        "reason": "Contextual stay detail is the current canonical runtime key"
+      },
+      "runtimeKey": "hospital.detail",
+      "path": "/hospital/stays/[stay]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/page.tsx"
+    },
+    {
+      "key": "hospital.wards",
+      "state": "Partial Local — same-source bed board, allocation versus occupancy and ward links",
+      "kind": "route",
+      "runtimeKey": "hospital.wards",
+      "path": "/hospital/wards",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/wards/page.tsx"
+    },
+    {
+      "key": "hospital.ward",
+      "state": "Partial Local — scoped ward-label bed view; staff allocation and full ward work remain",
+      "kind": "route",
+      "runtimeKey": "hospital.ward",
+      "path": "/hospital/wards/[ward]/detail",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/wards/[ward]/detail/page.tsx"
+    },
+    {
+      "key": "hospital.nursing",
+      "state": "Partial Local — active stays, current occupancy and current-bed nursing receipt; individual duty assignment remains",
+      "kind": "route",
+      "runtimeKey": "hospital.nursing",
+      "path": "/hospital/nursing",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/nursing/page.tsx"
+    },
+    {
+      "key": "hospital.care",
+      "state": "Partial Local — dedicated same-stay investigation page; wider nursing/clinical capture remains",
+      "kind": "route",
+      "runtimeKey": "hospital.care",
+      "path": "/hospital/stays/[stay]/care",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/care/page.tsx"
+    },
+    {
+      "key": "hospital.medicines",
+      "state": "Partial Local — dedicated original medicine order/supply/administration panel; broader medicine records remain",
+      "kind": "route",
+      "runtimeKey": "hospital.medicines",
+      "path": "/hospital/stays/[stay]/medicines",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/medicines/page.tsx"
+    },
+    {
+      "key": "hospital.movement",
+      "state": "Partial Embedded: Stay Detail — Allocation/Actual Movement",
+      "kind": "embedded",
+      "host": {
+        "host": "hospital.detail",
+        "kind": "embedded",
+        "reason": "Bed allocation and actual movement stay on the same hospital record",
+        "feature": "apps/care/web/src/features/hospital/hospital-detail.tsx"
+      },
+      "runtimeKey": "hospital.detail",
+      "path": "/hospital/stays/[stay]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/page.tsx"
+    },
+    {
+      "key": "hospital.dischargework",
+      "state": "Connected Local: `hospital.discharges`",
+      "kind": "renamed",
+      "host": {
+        "host": "hospital.discharges",
+        "kind": "renamed",
+        "reason": "Discharge queue retains its current runtime key"
+      },
+      "runtimeKey": "hospital.discharges",
+      "path": "/hospital/discharges",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/discharges/page.tsx"
+    },
+    {
+      "key": "hospital.discharge",
+      "state": "Partial Local — dedicated decision, versioned summary and departure controls using original owner",
+      "kind": "route",
+      "runtimeKey": "hospital.discharge",
+      "path": "/hospital/stays/[stay]/discharge",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/discharge/page.tsx"
+    },
+    {
+      "key": "hospital.readiness",
+      "state": "Partial Local — dedicated vacancy/cleaning/ready-check history and scoped capacity view; wider support readiness remains",
+      "kind": "route",
+      "runtimeKey": "hospital.readiness",
+      "path": "/hospital/bed-readiness",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/hospital/bed-readiness/page.tsx"
+    },
+    {
+      "key": "lab.requests",
+      "state": "Connected Local: scoped intake queue with source-only or local patient context and independent item decisions",
+      "kind": "route",
+      "runtimeKey": "lab.requests",
+      "path": "/diagnostics/laboratory/requests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/requests/page.tsx"
+    },
+    {
+      "key": "lab.new",
+      "state": "Connected Local: manual source request with multiple items and separate testing/reporting organisations",
+      "kind": "route",
+      "runtimeKey": "lab.new",
+      "path": "/diagnostics/laboratory/requests/new",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/requests/new/page.tsx"
+    },
+    {
+      "key": "lab.request",
+      "state": "Connected Local: request/item decisions, specimens, source work and report history",
+      "kind": "route",
+      "runtimeKey": "lab.request",
+      "path": "/diagnostics/laboratory/requests/[request]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/requests/[request]/page.tsx"
+    },
+    {
+      "key": "lab.collection",
+      "state": "Connected Local: accepted-item queue; recorded/rejected specimens remain independent",
+      "kind": "route",
+      "runtimeKey": "lab.collection",
+      "path": "/diagnostics/laboratory/collections",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/collections/page.tsx"
+    },
+    {
+      "key": "lab.specimen",
+      "state": "Partial Local: collection, separate receipt/rejection and explicit recollection; transport/custody lineage remain",
+      "kind": "route",
+      "runtimeKey": "lab.specimen",
+      "path": "/diagnostics/laboratory/specimens/[specimen]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/specimens/[specimen]/page.tsx"
+    },
+    {
+      "key": "lab.processing",
+      "state": "Partial Local: accepted-item work queue and source outcome capture; source suitability basis required for performed work; own analytical/QC systems remain",
+      "kind": "route",
+      "runtimeKey": "lab.processing",
+      "path": "/diagnostics/laboratory/work",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/work/page.tsx"
+    },
+    {
+      "key": "lab.reportedit",
+      "state": "Partial Local: immutable source report versions bound to exact source work; amendment reason/stale/retry guards",
+      "kind": "route",
+      "runtimeKey": "lab.reportedit",
+      "path": "/diagnostics/laboratory/reports/[report]/edit",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/reports/[report]/edit/page.tsx"
+    },
+    {
+      "key": "lab.releasework",
+      "state": "Partial Local: source verification/issue queue; clinical signatory privileges and actual delivery remain deferred",
+      "kind": "route",
+      "runtimeKey": "lab.releasework",
+      "path": "/diagnostics/laboratory/report-release",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/report-release/page.tsx"
+    },
+    {
+      "key": "lab.report",
+      "state": "Partial Local: exact historical content and source verification/issue events; version selection uses exact URLs",
+      "kind": "route",
+      "runtimeKey": "lab.report",
+      "path": "/diagnostics/laboratory/reports/[report]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/reports/[report]/page.tsx"
+    },
+    {
+      "key": "lab.referral",
+      "state": "Partial — accepted-item outside-work queue/capture, separate dispatch/receipt, source report/amendment and query/reply history; no local testing or clinical review inference",
+      "kind": "route",
+      "runtimeKey": "lab.referral",
+      "path": "/diagnostics/laboratory/referrals",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/referrals/page.tsx"
+    },
+    {
+      "key": "imaging.requests",
+      "state": "Connected Local: scoped source intake queue and request event history; requested imaging remains separate from studies",
+      "kind": "route",
+      "runtimeKey": "imaging.requests",
+      "path": "/diagnostics/imaging/requests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/requests/page.tsx"
+    },
+    {
+      "key": "imaging.study",
+      "state": "Partial Local: source acquisition/outcome, actual target/side/performer uncertainty, issuer/reference and correction history; PACS/protocol integration remains",
+      "kind": "route",
+      "runtimeKey": "imaging.study",
+      "path": "/diagnostics/imaging/studies/[study]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/studies/[study]/page.tsx"
+    },
+    {
+      "key": "imaging.reports",
+      "state": "Partial Local: recorded-study queue and supplied report artifact links; own reporting/signatory/delivery workflow remains",
+      "kind": "route",
+      "runtimeKey": "imaging.reports",
+      "path": "/diagnostics/imaging/reporting",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/reporting/page.tsx"
+    },
+    {
+      "key": "imaging.report",
+      "state": "Partial Local: immutable supplied report, explicit amendment predecessor/successor and same-patient source document link; no clinical review inferred",
+      "kind": "route",
+      "runtimeKey": "imaging.report",
+      "path": "/diagnostics/imaging/reports/[report]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/reports/[report]/page.tsx"
+    },
+    {
+      "key": "pharmacy.work",
+      "state": "Partial Local: exact issued-instruction and recorded-supply queues, same-version/unit handover quantities; no automatic remaining entitlement",
+      "kind": "route",
+      "runtimeKey": "pharmacy.work",
+      "path": "/pharmacy/dispensing",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/dispensing/page.tsx"
+    },
+    {
+      "key": "pharmacy.new",
+      "state": "Partial Local: preparation linked to an exact issued prescription line and optional stock holding; external sale/prescription and operational pharmacist approval remain",
+      "kind": "route",
+      "runtimeKey": "pharmacy.new",
+      "path": "/pharmacy/supplies/new",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/supplies/new/page.tsx"
+    },
+    {
+      "key": "pharmacy.detail",
+      "state": "Partial Local: preparation, exact instruction, separate evidenced source handover and existing stock movement links; pricing/billing/clinical supply authority remain",
+      "kind": "route",
+      "runtimeKey": "pharmacy.detail",
+      "path": "/pharmacy/supplies/[supply]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/supplies/[supply]/page.tsx"
+    },
+    {
+      "key": "pharmacy.returns",
+      "state": "Partial Local: scoped return requests and distinct source receipts, linked original handover; no automatic restock, refund or return entitlement",
+      "kind": "route",
+      "runtimeKey": "pharmacy.returns",
+      "path": "/pharmacy/returns",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/returns/page.tsx"
+    },
+    {
+      "key": "pharmacy.fulfilment",
+      "state": "Partial — supply-linked collection/delivery requests, source handoff/receipt/return accounts, exact-unit evidence review and preserved corrections; no stock, refund or clinical action",
+      "kind": "route",
+      "runtimeKey": "pharmacy.fulfilment",
+      "path": "/pharmacy/fulfilment",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/fulfilment/page.tsx"
+    },
+    {
+      "key": "stock.balance",
+      "state": "Partial Local: scoped source holding/balance queue, exact same-unit quantities and latest recorded availability; certified warehouse balance remains",
+      "kind": "route",
+      "runtimeKey": "stock.balance",
+      "path": "/stock",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/stock/page.tsx"
+    },
+    {
+      "key": "stock.batch",
+      "state": "Partial Local: opening context, source movements/reversals and availability history in guarded tabs; no inferred supplier or patient transaction",
+      "kind": "route",
+      "runtimeKey": "stock.batch",
+      "path": "/stock/batches/[batch]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/stock/batches/[batch]/page.tsx"
+    },
+    {
+      "key": "stock.expiry",
+      "state": "Partial Local: source hold/unknown-availability and negative-balance exceptions; configured expiry/recall/quality policies remain",
+      "kind": "route",
+      "runtimeKey": "stock.expiry",
+      "path": "/stock/exceptions",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/stock/exceptions/page.tsx"
+    },
+    {
+      "key": "purchase.requests",
+      "state": "Partial Local: scoped purchase requests with independently identified items, catalogue optional, requested purpose/quantity/unit and bidirectional order context; approvals and wider fulfilment remain",
+      "kind": "route",
+      "runtimeKey": "purchase.requests",
+      "path": "/purchasing/requests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/requests/page.tsx"
+    },
+    {
+      "key": "purchase.orders",
+      "state": "Partial Local: scoped order queue with latest version/source-issue context and shared table controls; own approval/issuance/vendor commitment remains",
+      "kind": "route",
+      "runtimeKey": "purchase.orders",
+      "path": "/purchasing/orders",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/orders/page.tsx"
+    },
+    {
+      "key": "purchase.new",
+      "state": "Partial Local: versioned order draft with exact requested-item associations, separate unit price/currency/basis and reasoned revision; no send, stock or payable side effects",
+      "kind": "route",
+      "runtimeKey": "purchase.new",
+      "path": "/purchasing/orders/new",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/orders/new/page.tsx"
+    },
+    {
+      "key": "purchase.order",
+      "state": "Partial Local: immutable exact-version routes, documentary source issue, prior-version history and linked deliveries; actual approval/contract and remaining-obligation calculations remain",
+      "kind": "route",
+      "runtimeKey": "purchase.order",
+      "path": "/purchasing/orders/[order]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/orders/[order]/page.tsx"
+    },
+    {
+      "key": "purchase.receipts",
+      "state": "Partial Local: delivered item/quantity/unit/custody/source, exact issued order version and separately evidenced accepted/rejected/held portions; unmatched delivery, corrections/inspection authority, stock receipt and supplier finance remain",
+      "kind": "route",
+      "runtimeKey": "purchase.receipts",
+      "path": "/purchasing/receipts",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/receipts/page.tsx"
+    },
+    {
+      "key": "stock.movements",
+      "state": "Partial Local: scoped source movement/reversal queue with exact numeric sorting/grouping; paired transfers/receipts/reservations remain",
+      "kind": "route",
+      "runtimeKey": "stock.movements",
+      "path": "/stock/movements",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/stock/movements/page.tsx"
+    },
+    {
+      "key": "stock.counts",
+      "state": "Partial Local: scoped source physical counts with captured opening/movement comparison basis, exact same-unit difference and linked source corrections; no automatic stock adjustment or quality change",
+      "kind": "route",
+      "runtimeKey": "stock.counts",
+      "path": "/stock/counts",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/stock/counts/page.tsx"
+    },
+    {
+      "key": "purchase.returns",
+      "state": "Partial Local: exact goods-receipt link, return request, independent source handover and supplier receipt evidence; no automatic restock, outflow, supplier acceptance/credit, entitlement or refund",
+      "kind": "route",
+      "runtimeKey": "purchase.returns",
+      "path": "/purchasing/returns",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/returns/page.tsx"
+    },
+    {
+      "key": "finance.estimates",
+      "state": "Partial Local: scoped patient-linked estimate queue with version and unpriced-item context; own quotation issue/acceptance and wider estimates remain",
+      "kind": "route",
+      "runtimeKey": "finance.estimates",
+      "path": "/billing/estimates",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/estimates/page.tsx"
+    },
+    {
+      "key": "finance.estimate",
+      "state": "Partial Local: exact planned-item/version links, explicit pricing assumptions and stated amounts, unknowns retained, independent stated total versus known line sum and immutable revisions; no completion, bill or posting inferred",
+      "kind": "route",
+      "runtimeKey": "finance.estimate",
+      "path": "/billing/estimates/[estimate]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/estimates/[estimate]/page.tsx"
+    },
+    {
+      "key": "finance.charges",
+      "state": "Partial Local: service-charge drafts from current complete/partial clinical work; explicit scope/pricing, exact work version, revisions and missing-price/newer-source/overlap review context; other charge types and approval/filing remain",
+      "kind": "route",
+      "runtimeKey": "finance.charges",
+      "path": "/billing/charges",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/charges/page.tsx"
+    },
+    {
+      "key": "finance.bills",
+      "state": "Partial Local: patient-scoped bill review drafts with selected-charge totals and draft/frozen context; actual issued bills, interim/consolidated/tax/numbering/authority and balance projections remain",
+      "kind": "route",
+      "runtimeKey": "finance.bills",
+      "path": "/billing/bills",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/bills/page.tsx"
+    },
+    {
+      "key": "finance.bill",
+      "state": "Partial Local: exact charge/work snapshots, immutable versions and local freeze-for-review with price/currency/source/duplicate holds; freeze creates no invoice issue, payer liability, collection, allocation or posting",
+      "kind": "route",
+      "runtimeKey": "finance.bill",
+      "path": "/billing/bills/[bill]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/bills/[bill]/page.tsx"
+    },
+    {
+      "key": "finance.funding",
+      "state": "Partial Local — scoped source funding work, exact optional arrangement version, independent queries/responses/decisions and review context; no live payer work",
+      "kind": "route",
+      "runtimeKey": "finance.funding",
+      "path": "/billing/funding",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/funding/page.tsx"
+    },
+    {
+      "key": "finance.fundingcase",
+      "state": "Partial Local — original source scope, immutable arrangement snapshot, attributed activity/window/amount context and patient links; no entitlement, submission, posting or liability inference",
+      "kind": "route",
+      "runtimeKey": "finance.fundingcase",
+      "path": "/billing/funding/[case]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/funding/[case]/page.tsx"
+    },
+    {
+      "key": "finance.claims",
+      "state": "Partial Local — supplied claim queue/intake with issuer-scoped reference, payer/claimant/recipient, optional funding context and source activity; no own outgoing submission",
+      "kind": "route",
+      "runtimeKey": "finance.claims",
+      "path": "/billing/claims",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/claims/page.tsx"
+    },
+    {
+      "key": "finance.claim",
+      "state": "Partial Local — immutable reported claim, captured funding context and independent source receipt/query/decision/payout evidence with patient links; no invoice, posting, live filing or final status policy",
+      "kind": "route",
+      "runtimeKey": "finance.claim",
+      "path": "/billing/claims/[claim]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/claims/[claim]/page.tsx"
+    },
+    {
+      "key": "finance.collections",
+      "state": "Partial Local: patient-linked/unmatched reported payment/advance queue, separately evidenced receipt and exception context, issuer-scoped reference warnings and patient-account links; no automatic collection posting or bill allocation",
+      "kind": "route",
+      "runtimeKey": "finance.collections",
+      "path": "/billing/collections",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/collections/page.tsx"
+    },
+    {
+      "key": "finance.collection",
+      "state": "Partial Local: original payment report, actual receipt/exception evidence, amount/currency differences and append-only clarification/reversal history; one collection is not summed again for each evidence record; receipt production, allocation, refund and settlement authority remain",
+      "kind": "route",
+      "runtimeKey": "finance.collection",
+      "path": "/billing/collections/[collection]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/collections/[collection]/page.tsx"
+    },
+    {
+      "key": "finance.applications",
+      "state": "Partial Local UI: scoped supplied-summary review, source controls and actual patient-account links; unknown dates/balances remain unknown. No posting or collection authority.",
+      "kind": "route",
+      "runtimeKey": "finance.applications",
+      "path": "/billing/allocations",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/allocations/page.tsx"
+    },
+    {
+      "key": "finance.receivables",
+      "state": "Partial Local UI: scoped supplied-summary review, source controls and actual patient-account links; unknown dates/balances remain unknown. No posting or collection authority.",
+      "kind": "route",
+      "runtimeKey": "finance.receivables",
+      "path": "/accounts/receivables",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/accounts/receivables/page.tsx"
+    },
+    {
+      "key": "finance.payables",
+      "state": "Partial Local UI: supplied obligation intake/detail, exact order and receipt snapshots, separate acceptance/dispute/credit/payment evidence and history; no inferred balance, posting or actual payment.",
+      "kind": "route",
+      "runtimeKey": "finance.payables",
+      "path": "/accounts/payables",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/accounts/payables/page.tsx"
+    },
+    {
+      "key": "finance.refunds",
+      "state": "Partial Local — scoped credit/refund source request queue/intake, optional patient/collection association and independent source progress; no live approval or payout",
+      "kind": "route",
+      "runtimeKey": "finance.refunds",
+      "path": "/billing/refunds",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/refunds/page.tsx"
+    },
+    {
+      "key": "finance.refund",
+      "state": "Partial Local — original request and exact collection evidence at capture, supplied decision/internal credit/reported payout/recipient evidence history and patient/collection links; no money posting",
+      "kind": "route",
+      "runtimeKey": "finance.refund",
+      "path": "/billing/refunds/[refund]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/billing/refunds/[refund]/page.tsx"
+    },
+    {
+      "key": "finance.settlement",
+      "state": "Partial Local UI: scoped settlement-source intake, original collection snapshots, independent bank/custody evidence, exact numeric comparisons and attributable review/history; no posting, inferred match or period close.",
+      "kind": "route",
+      "runtimeKey": "finance.settlement",
+      "path": "/accounts/settlements",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/accounts/settlements/page.tsx"
+    },
+    {
+      "key": "finance.reconciliation",
+      "state": "Partial Local UI: scoped settlement-source intake, original collection snapshots, independent bank/custody evidence, exact numeric comparisons and attributable review/history; no posting, inferred match or period close.",
+      "kind": "route",
+      "runtimeKey": "finance.reconciliation",
+      "path": "/accounts/reconciliation",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/accounts/reconciliation/page.tsx"
+    },
+    {
+      "key": "finance.period",
+      "state": "Partial — scoped signed-position snapshots, exact source comparison, settlement evidence and version-bound review/close/reopen accounts; no ledger posting, lock or accounting approval",
+      "kind": "route",
+      "runtimeKey": "finance.period",
+      "path": "/accounts/periods/[period]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/accounts/periods/[period]/page.tsx"
+    },
+    {
+      "key": "people.staff",
+      "state": "Partial Local UI: administrative staff/person views reuse scoped professional-directory records and canonical fields; formal engagement, responsibility, credentials, attendance and restricted pay remain separate pending work.",
+      "kind": "route",
+      "runtimeKey": "people.staff",
+      "path": "/people/staff",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/people/staff/page.tsx"
+    },
+    {
+      "key": "people.person",
+      "state": "Partial Local UI: administrative staff/person views reuse scoped professional-directory records and canonical fields; formal engagement, responsibility, credentials, attendance and restricted pay remain separate pending work.",
+      "kind": "route",
+      "runtimeKey": "people.person",
+      "path": "/people/staff/[person]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/people/staff/[person]/page.tsx"
+    },
+    {
+      "key": "people.assignments",
+      "state": "Partial Local: independent clinic responsibilities and cover source context; exact engagement basis, immutable revisions; no roster or grants",
+      "kind": "route",
+      "runtimeKey": "people.assignments",
+      "path": "/people/assignments",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/people/assignments/page.tsx"
+    },
+    {
+      "key": "people.attendance",
+      "state": "Partial Local: source-attributed attendance, declaration and duty-plan records with corrections; exact responsibility links; no roster, hours or payroll certification",
+      "kind": "route",
+      "runtimeKey": "people.attendance",
+      "path": "/people/attendance",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/people/attendance/page.tsx"
+    },
+    {
+      "key": "people.payroll",
+      "state": "Partial — restricted exact-engagement pay-input versions and separate external result/instruction/debit/credit/return source accounts; late evidence stays on its original input; no calculation or payment",
+      "kind": "route",
+      "runtimeKey": "people.payroll",
+      "path": "/people/payroll",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/people/payroll/page.tsx"
+    },
+    {
+      "key": "support.equipment",
+      "state": "Partial Local: physical-unit identity, optional catalogue snapshot, service/check/custody/availability source history; later activity review; no technical or clinical certification",
+      "kind": "route",
+      "runtimeKey": "support.equipment",
+      "path": "/support/equipment",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/support/equipment/page.tsx"
+    },
+    {
+      "key": "support.facilities",
+      "state": "Partial Local: fault/request, responsibility acceptance, repair/check/closure and recurring-problem evidence; no safety or resource-readiness certification",
+      "kind": "route",
+      "runtimeKey": "support.facilities",
+      "path": "/support/facilities",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/support/facilities/page.tsx"
+    },
+    {
+      "key": "support.services",
+      "state": "Partial Local: linen and waste custody, source comparisons, plus versioned sterile-set definitions, physical packs, processing evidence, source dispositions and separate handoff/use/return accounts; dietary requests/instruction changes/meal-source handoffs included; patient-transport request/journey-source pages linked; verified technical decisions, dietary clinical/contractor and real transport controls unfinished",
+      "kind": "route",
+      "runtimeKey": "support.services",
+      "path": "/support/services",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/support/services/page.tsx"
+    },
+    {
+      "key": "support.incidents",
+      "state": "Partial — reporter/receiver-scoped report queue/capture/detail, restricted investigation/action/effectiveness accounts and exact source links; no clinical or statutory decision",
+      "kind": "route",
+      "runtimeKey": "support.incidents",
+      "path": "/support/incidents",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/support/incidents/page.tsx"
+    },
+    {
+      "key": "support.grievances",
+      "state": "Partial — separate grievance queue/capture/detail, owner-only versus shared accounts, linked questions/replies and response/receipt history; real field/access enforcement deferred",
+      "kind": "route",
+      "runtimeKey": "support.grievances",
+      "path": "/support/grievances",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/support/grievances/page.tsx"
+    },
+    {
+      "key": "management.overview",
+      "state": "Partial Local: `management.overview` now mounts at `/reports/overview` with existing scoped flow/work/stock/financial definitions and related report links; broader trends, metrics and exports remain open.",
+      "kind": "route",
+      "runtimeKey": "management.overview",
+      "path": "/reports/overview",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/reports/overview/page.tsx"
+    },
+    {
+      "key": "management.flow",
+      "state": "Partial Local UI: bounded date-range snapshots with explicit cohort definitions, site-timezone date bases, current latest-note distinctions and same-record drill-downs; not a historical funnel or complete hospital flow report.",
+      "kind": "route",
+      "runtimeKey": "management.flow",
+      "path": "/reports/patient-flow",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/reports/patient-flow/page.tsx"
+    },
+    {
+      "key": "management.finance",
+      "state": "Partial Local UI: scoped financial-source snapshot, separate supported patient/employer summary balances and unsummed source-report index with original-record links; revenue, aging, cashflow and period close remain open.",
+      "kind": "route",
+      "runtimeKey": "management.finance",
+      "path": "/reports/finance",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/reports/finance/page.tsx"
+    },
+    {
+      "key": "management.resources",
+      "state": "Partial Local UI: scoped immutable report snapshots, explicit stock or follow-up/conversation cohort definitions, source refresh signalling and same-record drill-downs; wider resource/exception reporting remains.",
+      "kind": "route",
+      "runtimeKey": "management.resources",
+      "path": "/reports/resources",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/reports/resources/page.tsx"
+    },
+    {
+      "key": "management.work",
+      "state": "Partial Local UI: scoped immutable report snapshots, explicit stock or follow-up/conversation cohort definitions, source refresh signalling and same-record drill-downs; wider resource/exception reporting remains.",
+      "kind": "route",
+      "runtimeKey": "management.work",
+      "path": "/reports/work",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/reports/work/page.tsx"
+    },
+    {
+      "key": "management.saved",
+      "state": "Partial Local UI: actor/clinic-owned saved date/cohort selections, validated normal-report URLs, rename/archive/restore and version history; results, sharing and exports remain separate and open.",
+      "kind": "route",
+      "runtimeKey": "management.saved",
+      "path": "/reports/saved",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/reports/saved/page.tsx"
+    },
+    {
+      "key": "directory.organisations",
+      "state": "Connected Local: `directory.facilities`",
+      "kind": "renamed",
+      "host": {
+        "host": "directory.facilities",
+        "kind": "renamed",
+        "reason": "Organisation/facility directory uses the current facilities key"
+      },
+      "runtimeKey": "directory.facilities",
+      "path": "/directories/facilities",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/facilities/page.tsx"
+    },
+    {
+      "key": "directory.doctors",
+      "state": "Connected Local: `directory.professionals`",
+      "kind": "renamed",
+      "host": {
+        "host": "directory.professionals",
+        "kind": "renamed",
+        "reason": "Professional directory uses the current doctors/staff key"
+      },
+      "runtimeKey": "directory.professionals",
+      "path": "/directories/professionals",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/professionals/page.tsx"
+    },
+    {
+      "key": "directory.services",
+      "state": "Connected Local: `directory.services`",
+      "kind": "route",
+      "runtimeKey": "directory.services",
+      "path": "/directories/services",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/services/page.tsx"
+    },
+    {
+      "key": "directory.tests",
+      "state": "Connected Local: `directory.tests`",
+      "kind": "route",
+      "runtimeKey": "directory.tests",
+      "path": "/directories/tests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/tests/page.tsx"
+    },
+    {
+      "key": "directory.products",
+      "state": "Connected Local: `directory.products`",
+      "kind": "route",
+      "runtimeKey": "directory.products",
+      "path": "/directories/products",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/products/page.tsx"
+    },
+    {
+      "key": "directory.payers",
+      "state": "Connected Local: `directory.payers`",
+      "kind": "route",
+      "runtimeKey": "directory.payers",
+      "path": "/directories/funding-parties",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/funding-parties/page.tsx"
+    },
+    {
+      "key": "directory.partners",
+      "state": "Connected Local: `directory.partners`",
+      "kind": "route",
+      "runtimeKey": "directory.partners",
+      "path": "/directories/partners",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/partners/page.tsx"
+    },
+    {
+      "key": "directory.codes",
+      "state": "Connected Local: `directory.codes`",
+      "kind": "route",
+      "runtimeKey": "directory.codes",
+      "path": "/directories/classifications",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/classifications/page.tsx"
+    },
+    {
+      "key": "directory.detail",
+      "state": "Connected Local: `directory.detail`",
+      "kind": "route",
+      "runtimeKey": "directory.detail",
+      "path": "/directories/[kind]/[entry]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/directories/[kind]/[entry]/page.tsx"
+    },
+    {
+      "key": "admin.facility",
+      "state": "Partial Local: Facility Context And Service Offerings",
+      "kind": "route",
+      "runtimeKey": "admin.facility",
+      "path": "/administration/facility",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/facility/page.tsx"
+    },
+    {
+      "key": "admin.schedules",
+      "state": "Connected Local: Dated Sessions, Linked Booking Capacity, Close/Reopen; Earlier Unlinked Bookings Explicit",
+      "kind": "route",
+      "runtimeKey": "admin.schedules",
+      "path": "/administration/schedules",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/schedules/page.tsx"
+    },
+    {
+      "key": "admin.rates",
+      "state": "Partial Local: Supplied Version And Immutable Decimal-Preserving Draft Revisions; Publication/Funding Policies Deferred",
+      "kind": "route",
+      "runtimeKey": "admin.rates",
+      "path": "/administration/rates",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/rates/page.tsx"
+    },
+    {
+      "key": "admin.users",
+      "state": "Partial Local: Scoped Fictional Account/Page Visibility; No Real Grant Changes",
+      "kind": "renamed",
+      "host": {
+        "host": "administration.access",
+        "kind": "renamed",
+        "reason": "Fixture user/page access presentation uses the current access key"
+      },
+      "runtimeKey": "administration.access",
+      "path": "/administration/access",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/access/page.tsx"
+    },
+    {
+      "key": "admin.templates",
+      "state": "Partial — versioned plain-text message and option-set definitions, allowlisted previews, semantic chip tones and exact-version approval accounts; no active workflow binding or dispatch",
+      "kind": "route",
+      "runtimeKey": "admin.templates",
+      "path": "/administration/templates",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/templates/page.tsx"
+    },
+    {
+      "key": "admin.integrations",
+      "state": "Partial — versioned connection metadata and source delivery-exception queue/history, exact captured version, uncertainty/retry-review accounts; no credentials, probes or provider sends",
+      "kind": "route",
+      "runtimeKey": "admin.integrations",
+      "path": "/administration/connections",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/connections/page.tsx"
+    },
+    {
+      "key": "admin.audit",
+      "state": "Partial Local: Scoped Directory/Calendar/Tariff/Appointment Changes; Access/Export Audit Deferred",
+      "kind": "route",
+      "runtimeKey": "admin.audit",
+      "path": "/administration/audit",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/audit/page.tsx"
+    },
+    {
+      "key": "admin.stewardship",
+      "state": "Partial: local preservation/retention/export/recovery review queue, capture and source history; exact document metadata and linked evidence gaps tested. No actual holds, exports, destruction or restores.",
+      "kind": "route",
+      "runtimeKey": "admin.stewardship",
+      "path": "/administration/data-stewardship",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/administration/data-stewardship/page.tsx"
+    },
+    {
+      "key": "home.intake",
+      "state": "Partial — Local scoped queue/capture, optional patient and source context; query/reply and bounded acceptance browser-proven. Real routing/assessment/files remain",
+      "kind": "route",
+      "runtimeKey": "home.intake",
+      "path": "/home-services/requests",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/requests/page.tsx"
+    },
+    {
+      "key": "home.request",
+      "state": "Partial — Local detail/history/activity, independent decision accounts and exact earlier-account links; no automatic booking, assignment, clinical or financial action",
+      "kind": "route",
+      "runtimeKey": "home.request",
+      "path": "/home-services/requests/[request]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/requests/[request]/page.tsx"
+    },
+    {
+      "key": "home.agreements",
+      "state": "Partial — Local scoped arrangement queue/capture, readable links and source account/version context; real commercial execution and scheduling remain",
+      "kind": "route",
+      "runtimeKey": "home.agreements",
+      "path": "/home-services/arrangements",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/arrangements/page.tsx"
+    },
+    {
+      "key": "home.arrangement",
+      "state": "Partial — Versioned source scope, exact request acceptance snapshot, explained revisions and newer-request notices; actual authority, files and billing remain",
+      "kind": "route",
+      "runtimeKey": "home.arrangement",
+      "path": "/home-services/arrangements/[arrangement]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/arrangements/[arrangement]/page.tsx"
+    },
+    {
+      "key": "home.schedule",
+      "state": "Partial — Local scoped allocation list/capture/revise, exact arrangement version and explicit local date range; real capacity/competence and operational booking controls remain",
+      "kind": "route",
+      "runtimeKey": "home.schedule",
+      "path": "/home-services/schedule",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/schedule/page.tsx"
+    },
+    {
+      "key": "home.field",
+      "state": "Partial — Current assignee-only field queue, separate own acceptance/contribution accounts and readable links; real field access, offline and location functions remain",
+      "kind": "route",
+      "runtimeKey": "home.field",
+      "path": "/home-services/my-work",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/my-work/page.tsx"
+    },
+    {
+      "key": "home.service",
+      "state": "Partial — Allocation/source-version history, independent acceptance/arrival/work/interruption/departure and cancellation accounts, stale guards; full clinical documentation/files and handover acceptance remain",
+      "kind": "route",
+      "runtimeKey": "home.service",
+      "path": "/home-services/services/[service]",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/services/[service]/page.tsx"
+    },
+    {
+      "key": "home.pending",
+      "state": "Partial — Local pending/all-handovers queue, service-version context, sender request, named-receiver acceptance/decline/progress/completion and retained source history. Actual cover assignment, general files and real access remain",
+      "kind": "route",
+      "runtimeKey": "home.pending",
+      "path": "/home-services/handovers",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/handovers/page.tsx"
+    },
+    {
+      "key": "home.equipment",
+      "state": "Partial — Local supply/custody queue, optional exact service/unit snapshots and independent delivery/receipt/use/return/check accounts. Linked receipt-gap checks retain source history; actual device-use/technical decisions, rental finance and files remain",
+      "kind": "route",
+      "runtimeKey": "home.equipment",
+      "path": "/home-services/equipment",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/home-services/equipment/page.tsx"
+    },
+    {
+      "key": "specialty.emergency",
+      "state": "Partial: hospital source-context queue/capture/detail; independent entrance/team/packet/work handoffs and patient-record navigation tested. No triage, clinical decision or automatic admission.",
+      "kind": "route",
+      "runtimeKey": "specialty.emergency",
+      "path": "/care/emergency",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/care/emergency/page.tsx"
+    },
+    {
+      "key": "specialty.ot",
+      "state": "Partial: local procedure-coordination queue/capture/detail, exact plan/work-version snapshots, schedule changes and linked recovery-source accounts. No operative/anaesthesia or readiness/consent decisions.",
+      "kind": "route",
+      "runtimeKey": "specialty.ot",
+      "path": "/care/operation-theatre",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/care/operation-theatre/page.tsx"
+    },
+    {
+      "key": "specialty.critical",
+      "state": "Partial: exact stay-basis source-context queue/capture/detail, independent team/task/transfer accounts and existing care/medicine links. No ICU admission, clinical monitoring/escalation or automatic movement.",
+      "kind": "route",
+      "runtimeKey": "specialty.critical",
+      "path": "/care/critical-care",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/care/critical-care/page.tsx"
+    },
+    {
+      "key": "specialty.maternity",
+      "state": "Partial: maternal/child source-context queue/capture/detail; separate provisional registration, explicit child associations, retained clarification history and independent patient availability. Full clinical/civil workflows remain open.",
+      "kind": "route",
+      "runtimeKey": "specialty.maternity",
+      "path": "/care/maternity-newborn",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/care/maternity-newborn/page.tsx"
+    },
+    {
+      "key": "specialty.blood",
+      "state": "Partial: local request capture, supplier-scoped component references, exact linked issue/ward receipt, unused-return and notification accounts with preserved history. Shared contextual shell; no compatibility, clinical issue approval, donor access or stock/transfusion engine.",
+      "kind": "route",
+      "runtimeKey": "specialty.blood",
+      "path": "/care/blood-centre",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/care/blood-centre/page.tsx"
+    },
+    {
+      "key": "specialty.dialysis",
+      "state": "Partial: outpatient-capable source session queue/capture/detail, exact plan/work snapshots, interruptions/end and independent duration evidence. No treatment, completed-course count, machine readiness or automatic charges.",
+      "kind": "route",
+      "runtimeKey": "specialty.dialysis",
+      "path": "/care/dialysis",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/care/dialysis/page.tsx"
+    },
+    {
+      "key": "specialty.death",
+      "state": "Partial: local request/declaration-reference capture, separately linked forwarding/decision/custody/hold/handover/civil accounts and preserved history. Shared contextual shell; no declaration, release permission or civil/legal certification.",
+      "kind": "route",
+      "runtimeKey": "specialty.death",
+      "path": "/care/death-mortuary",
+      "availability": "enabled",
+      "source": "apps/care/web/src/app/(workspace)/care/death-mortuary/page.tsx"
+    },
+    {
+      "key": "portal.login",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.context",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.home",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.appointments",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.book",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.appointment",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.records",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.document",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.money",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.bill",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.requests",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.request",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.services",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "portal.profile",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "partner.login",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "partner.work",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "partner.detail",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "partner.documents",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "partner.finance",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "company.login",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "company.customers",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "company.customer",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "company.support",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "company.health",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "company.access",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "public.home",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "public.services",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "public.locations",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    },
+    {
+      "key": "public.enquiry",
+      "state": "Deferred Audience",
+      "kind": "deferred"
+    }
+  ]
+}

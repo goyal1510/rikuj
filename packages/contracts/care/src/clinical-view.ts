@@ -1,3 +1,4 @@
+import type { ClinicalAssessment } from "./clinical-assessment-view";
 import type {
   ClinicalHistoryStatement,
   MedicineReviewView,
@@ -32,6 +33,7 @@ export type ConsultationView = {
   startedAt: string;
   notes: NoteVersionView[];
   observations?: ClinicalObservation[];
+  assessments?: ClinicalAssessment[];
   historyStatements?: ClinicalHistoryStatement[];
   medicineReviews?: MedicineReviewView[];
 };

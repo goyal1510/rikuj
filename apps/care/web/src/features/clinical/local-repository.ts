@@ -5,6 +5,13 @@ import {
   type ObservationVersion,
 } from "@rikuj/care-contracts/clinical-observation-view";
 import { z } from "zod";
+import { appendVersion } from "@rikuj/values/version-history";
+import {
+  assessmentSchema,
+  snapshotAssessmentObservations,
+  type AssessmentInput,
+  type AssessmentVersion,
+} from "@rikuj/care-contracts/clinical-assessment-view";
 import type {
   ConsultationView,
   NoteVersionView,
@@ -236,7 +243,11 @@ export const clinicalRepository = {
     };
     const saved = {
       publicId: observationId,
-      versions: [...(original?.versions ?? []), version],
+      versions: appendVersion<ObservationVersion>(
+        original?.versions ?? [],
+        expectedVersion,
+        version,
+      ),
     };
     clinicalStore.write({
       ...state,
@@ -256,6 +267,101 @@ export const clinicalRepository = {
       receipts: {
         ...state.receipts,
         [key]: { signature, recordId: publicId, versionId: observationId },
+      },
+    });
+    return saved;
+  },
+  recordAssessment(
+    publicId: string,
+    input: AssessmentInput,
+    expectedVersion: number,
+    context: PatientActionContext,
+    key: string,
+    correction?: { assessmentId: string; reason: string },
+  ) {
+    const data = assessmentSchema.parse(input);
+    z.number()
+      .int()
+      .nonnegative()
+      .max(Number.MAX_SAFE_INTEGER)
+      .parse(expectedVersion);
+    if (correction)
+      z.object({
+        assessmentId: z.string().min(1),
+        reason: z
+          .string()
+          .trim()
+          .min(1, "Record A Correction Reason")
+          .max(5000),
+      })
+        .strict()
+        .parse(correction);
+    const state = clinicalStore.read();
+    const contact = getAssignedLocalClinicalContact(state, publicId, context);
+    const signature = JSON.stringify({
+      op: "assessment",
+      publicId,
+      data,
+      expectedVersion,
+      context,
+      correction,
+    });
+    const receipt = replay(state, key, signature);
+    if (receipt) {
+      const saved = contact.assessments?.find(
+        (row) => row.publicId === receipt.versionId,
+      );
+      if (!saved) throw new Error("Assessment Is Unavailable");
+      return saved;
+    }
+    const original = correction
+      ? contact.assessments?.find(
+          (row) => row.publicId === correction.assessmentId,
+        )
+      : undefined;
+    if (correction && !original)
+      throw new Error("Original Assessment Is Unavailable");
+    if ((original?.versions.at(-1)?.version ?? 0) !== expectedVersion)
+      throw new Error("Assessment Changed; Reopen The Current Version");
+    const { observationRefs, ...fields } = data;
+    const observations = snapshotAssessmentObservations(
+      contact.observations ?? [],
+      observationRefs,
+    );
+    const assessmentId = original?.publicId ?? reference("ASM", state, context);
+    const next: Omit<AssessmentVersion, "version"> = {
+      ...fields,
+      observations,
+      recordedAt: new Date().toISOString(),
+      recordedBy: context.actorId,
+      ...(correction ? { correctionReason: correction.reason.trim() } : {}),
+    };
+    const saved = {
+      publicId: assessmentId,
+      versions: appendVersion<AssessmentVersion>(
+        original?.versions ?? [],
+        expectedVersion,
+        next,
+      ),
+    };
+    clinicalStore.write({
+      ...state,
+      next: original ? state.next : state.next + 1,
+      consultations: state.consultations.map((row) =>
+        row.publicId === publicId
+          ? {
+              ...row,
+              assessments: original
+                ? (row.assessments ?? []).map((item) =>
+                    item.publicId === assessmentId ? saved : item,
+                  )
+                : [...(row.assessments ?? []), saved],
+            }
+          : row,
+      ),
+      receipts: {
+        ...state.receipts,
+        [key]: { signature, recordId: publicId, versionId: assessmentId },
       },
     });
     return saved;

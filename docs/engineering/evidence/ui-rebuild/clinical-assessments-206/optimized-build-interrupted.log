@@ -1,0 +1,11 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ next build --webpack
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 100ms
+- Experiments (use with caution):
+  · cpus: 1
+  ✓ webpackMemoryOptimizations
+
+  Creating an optimized production build ...
+[resource-guard] Stopping only this managed development job: yielded-to-rcm-priority (healthy-memory, limit 5120 MiB, observed 3122 MiB, pressure 1). RCM work has priority; this interrupted job must be rerun later, not counted as passed.

@@ -1,5 +1,6 @@
 "use client";
 import { ConsultationHistoryStatements } from "./history-statements";
+import { ConsultationAssessments } from "./assessments";
 import { ConsultationObservations } from "./observations";
 import { clinicalCaptureHref } from "./capture-context";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -243,6 +244,12 @@ export function ConsultationReview({
       {!versionId && (
         <ConsultationHistoryStatements
           key={`history/${contact.publicId}`}
+          contact={contact}
+        />
+      )}
+      {!versionId && (
+        <ConsultationAssessments
+          key={`assessment/${contact.publicId}`}
           contact={contact}
         />
       )}
