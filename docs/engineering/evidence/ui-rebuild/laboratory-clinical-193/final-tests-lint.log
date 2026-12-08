@@ -1,0 +1,41 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  130 passed (130)
+      Tests  696 passed (696)
+   Start at  17:06:43
+   Duration  8.39s (import 65%, tests 29%, transform 4%, worker 2%)
+
+    Isolate  130 workers spawned · ~52ms startup each (spawn + environment, per file)
+             at least ~3.31s faster with isolate: false — reuses workers across files instead of one per file
+
+$ turbo run lint --concurrency=1
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running lint in 7 packages
+   • Remote caching disabled
+
+@rikuj/database:lint: cache hit, replaying logs 5cfeb9aadfaf886c
+@rikuj/database:lint: $ eslint src --max-warnings 0
+@rikuj/values:lint: cache hit, replaying logs 6f950d3af27b6491
+@rikuj/values:lint: $ eslint src --max-warnings 0
+@rikuj/ui:lint: cache miss, executing 9bd594652d09bfa5
+@rikuj/ui:lint: $ eslint src --max-warnings 0
+@rikuj/care-contracts:lint: cache miss, executing 7115a7a8ed47228f
+@rikuj/care-contracts:lint: $ eslint src --max-warnings 0
+@rikuj/care-web:lint: cache miss, executing 9557b475c0e7d2cb
+@rikuj/care-web:lint: $ eslint src --max-warnings 0
+
+ Tasks:    5 successful, 5 total
+Cached:    2 cached, 5 total
+  Time:    12.23s
+
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1660 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.

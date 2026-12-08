@@ -2,7 +2,9 @@
 
 ## Current UI Work
 
-[Current catalogue coverage and remaining verification gates](engineering/evidence/ui-rebuild/catalogue-review-187/README.md) reconciles161staff/conditional destinations,29deferred audiences and the658mounted runtime patterns. This is structural coverage, not full workflow completion. The local goal remains active; full production validation remains open under the memory guard.
+The latest requested direct-main save is `b2d5422`. The goal continues locally with [patient scheduling and core-flow regression](engineering/evidence/ui-rebuild/core-regression-188/README.md); subsequent changes are not automatically pushed. Historical progress entries below retain their dates.
+
+[Current catalogue coverage and remaining verification gates](engineering/evidence/ui-rebuild/catalogue-review-187/README.md) reconciles161staff/conditional destinations,29deferred audiences and the earlier658mounted runtime patterns. This is structural coverage, not full workflow completion. The local goal remains active; the later patient-context additions bring current runtime patterns to 660. The guarded explicit Webpack build and bounded optimized smoke now pass; wider regression remains active.
 
 **Direct-Main Save — 8 December 2026:** Jayant requested saving all current local work directly to `main`. This includes Team Work and the in-progress follow-up handover slice: proposal, named receiver acceptance/decline, lead withdrawal, stale-revision protection and My Work links. The later [handover browser review](engineering/evidence/ui-rebuild/handover-183/README.md) verifies acceptance/decline and fixes narrow header crowding; broader allocation/temporary-cover behaviour remains pending. This save does not certify those workflows as finished. Database/API integration and further hosting work remain deferred.
 
@@ -76,3 +78,12 @@ These are design contracts, not a running application, created project or implem
 [Manual-flow contracts](architecture/execution/manual-flow-contract.md) resolve nine design gaps behind the saved web direction; optional AI remains deferred. The [active checklist](product/implementation-checklist.md) distinguishes these static contracts from pending visual review, implementation and runtime proof.
 
 [Monorepo and database execution plan](product/foundation-execution-plan.md) expands the active checklist with concrete file paths, local full-schema construction, Drizzle/migration ownership, permissions, CI and hosted handoff. Corrected screen images do not block the monorepo/database foundation; they gate the corresponding UI.
+
+
+Current connected-flow evidence: [consultation source](engineering/evidence/ui-rebuild/consultation-source-189/README.md), [attachments](engineering/evidence/ui-rebuild/consultation-documents-190/README.md) and [financial drafts/optimized validation](engineering/evidence/ui-rebuild/financial-drafts-191/README.md). Latest full suite:691tests; the explicit Webpack build and bounded optimized smoke pass. Continue the final coverage/evidence reconciliation locally.
+
+
+[Current requirement audit](engineering/evidence/ui-rebuild/catalogue-review-187/audit-192.md): 692 tests, 82-owner reload/replay preservation, current 660-pattern trace and readable hospital financial source pass. Next connecting gap: exact native laboratory report receipt into clinical investigation review. Goal active; integration/hosting deferred.
+
+
+[Laboratory clinical receipt](engineering/evidence/ui-rebuild/laboratory-clinical-193/README.md) now has exact source snapshots, separate doctor review, preserved amendments,696passing tests and browser flow proof. Final breadcrumb/picker visual validation remains open because the production build yielded to office-priority work. No guard bypass or further push.

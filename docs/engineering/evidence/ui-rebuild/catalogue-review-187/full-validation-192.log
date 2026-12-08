@@ -1,0 +1,14 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  129 passed (129)
+      Tests  692 passed (692)
+   Start at  16:26:46
+   Duration  8.52s (import 65%, tests 29%, transform 3%, worker 2%)
+
+    Isolate  129 workers spawned · ~53ms startup each (spawn + environment, per file)
+             at least ~3.39s faster with isolate: false — reuses workers across files instead of one per file

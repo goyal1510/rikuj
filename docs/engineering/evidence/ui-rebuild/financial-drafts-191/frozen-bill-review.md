@@ -1,0 +1,26 @@
+Toggle Sidebar
+Bills > Consultation Bill > Overview
+Bills
+Consultation Bill
+Overview
+New Draft Version
+Actions
+4
+Bill Draft Information
+Patient
+Ananya Shah
+Draft Title
+Consultation Bill
+Version
+1
+Review State
+Frozen For Review
+Selected Charge Total
+750 INR
+Recorded
+2 Dec 2026, 9:30 am · Anjali Sharma
+Frozen
+8 Dec 2026, 4:20 pm · Anjali Sharma
+Draft Scope
+
+Consultation charge only

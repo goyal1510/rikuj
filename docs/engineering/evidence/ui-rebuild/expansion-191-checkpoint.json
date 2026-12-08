@@ -1,0 +1,19 @@
+{
+  "ref": "refs/checkpoints/ui-expansion-191-2026-12-08",
+  "commit": "627692ba43ce0540444701c197b483adbb33f928",
+  "parent": "b2d542204499f6d098e3f0cba1865c9a3b0f9788",
+  "scope": "All local source/documentation through188-191; preserves consultation-arrival navigation, attachment and financial workflow proof. Actual main/index unchanged; no push. Receipt follows snapshot.",
+  "checks": {
+    "unit": "691tests/128files passed",
+    "types": "whole workspace/type contracts passed188; app types passed189; build TypeScript passed191",
+    "lint": "workspace passed188; app passed189",
+    "boundaries": "7workspaces/1658modules passed189",
+    "catalogue": "30exact pins passed188; runtime mount/metadata gate included in691tests",
+    "docs": "476Markdown/15316local links;zeroerrors",
+    "build": "explicit build:webpack passed under memory guard with2static workers",
+    "browser": "same-patient booking/walk-in/routing/manual draft; exact source return; attachment273-byteSHA256match; estimate v1unknown/v2tentative; capturedbill version freeze separated from posting;390x844checks;optimized localsmoke; no consoleerrors",
+    "protected_database_paths": "unchanged",
+    "limitations": "DefaultTurbopack not re-run; exhaustive states not claimed; realauth/API/database/migrations/hosting/liveactions deferred"
+  },
+  "next": "Consolidated requirement/evidence audit against161staff/conditional catalogue and existing23-case family proof. Goal remains active."
+}

@@ -1,0 +1,17 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  16:10:52
+   Duration  233ms (transform 49%, import 42%, tests 8%, worker 1%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1658 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.

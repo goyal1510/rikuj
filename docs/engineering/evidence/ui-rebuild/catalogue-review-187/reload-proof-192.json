@@ -1,0 +1,596 @@
+{
+  "limits": "Isolated fictional-store reload and retry proof, not browser IndexedDB, real API or concurrent multi-tab certification.",
+  "commands": [
+    "patient update",
+    "walk-in and routing",
+    "consultation start and saved draft",
+    "bill review freeze",
+    "personal preferences"
+  ],
+  "checks": [
+    "exact owner state retained after module reload",
+    "command receipts replay without duplicate writes",
+    "incomplete-install marker replay preserves all existing owner states"
+  ],
+  "owners": [
+    {
+      "owner": "deliveryCaseStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "b00a957c72df126b88b99367256efc37b04088b6943be0f3e183d38416e3c798"
+    },
+    {
+      "owner": "sterilePackStore",
+      "arrayRows": {
+        "rows": 24
+      },
+      "sha256": "debbd0a430f8c692c6c4821e92f696c29dfb1508091e13f39aec747093210e57"
+    },
+    {
+      "owner": "packDispositionStore",
+      "arrayRows": {
+        "rows": 24
+      },
+      "sha256": "70d12bfcb09f6525528a092499f521eab4e00e96b56ac11dad756f3d9eb7675a"
+    },
+    {
+      "owner": "bloodRequestStore",
+      "arrayRows": {
+        "rows": 2
+      },
+      "sha256": "fc2dffa50b0b9220afb65705ed3ea5709a4afd68d29a484c01ab7bc0d536f53a"
+    },
+    {
+      "owner": "followUpStore",
+      "arrayRows": {
+        "items": 95
+      },
+      "sha256": "72392b2baf4e18c791ff6aad286010dbd1abc5d20985f78bd271c87e3fba7676"
+    },
+    {
+      "owner": "clinicalStore",
+      "arrayRows": {
+        "consultations": 96
+      },
+      "sha256": "1d6dbe6d846fd9eb7d682e7779805173735b48cf6c3d597dcb9387835ce16942"
+    },
+    {
+      "owner": "performedWorkStore",
+      "arrayRows": {
+        "records": 72
+      },
+      "sha256": "f9a383d46185924e12158b695d294859bc684bffee8a68b1fe0653431c638cf4"
+    },
+    {
+      "owner": "planStore",
+      "arrayRows": {
+        "plans": 95
+      },
+      "sha256": "761267f1026e1721dcf5e9242fa968cbb1c1496a9971841cc45ded2dd442e409"
+    },
+    {
+      "owner": "prescriptionStore",
+      "arrayRows": {
+        "prescriptions": 95
+      },
+      "sha256": "45dc9cbc07078f1039d2dee81d487a20068693bbb1b5db27cf4757c75a8d928b"
+    },
+    {
+      "owner": "connectionStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "d3a38d5464129bab700cc67b291d37b0e9b132f9807a15218e54e473680de978"
+    },
+    {
+      "owner": "presentationStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "84e979ad0e797ff88bd21a798155ae95d85405ab71676c59a425acdf7ffd3153"
+    },
+    {
+      "owner": "stewardshipStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "6fdc58a8ded29ee1883a3333bde8102add0978be3f71f84158eb23fb212e0d90"
+    },
+    {
+      "owner": "conversationStore",
+      "arrayRows": {
+        "conversations": 45
+      },
+      "sha256": "efe65007645d25bbb50159bda764f7c29f5cb9258b3d2b45925e8c9fabf0efd7"
+    },
+    {
+      "owner": "referralStore",
+      "arrayRows": {
+        "rows": 45
+      },
+      "sha256": "27726874271398841e7e4c9db8b95917ace810652c7395313c3979310b519a65"
+    },
+    {
+      "owner": "transportStore",
+      "arrayRows": {
+        "rows": 15
+      },
+      "sha256": "bf8c8735fa4751f1f4775fee1d3343d88973cc99c0c94aa2786825e613ff5f79"
+    },
+    {
+      "owner": "criticalCareStore",
+      "arrayRows": {
+        "rows": 8
+      },
+      "sha256": "800df8e260a0272a5aa4fd78051cba14ee17f9f9a42569e80d7915e717379d3e"
+    },
+    {
+      "owner": "diagnosticsStore",
+      "arrayRows": {
+        "requests": 95
+      },
+      "sha256": "643b932852a95b711f2ea24f5610b2d29ed175fadce7710cc7fd05e15a2e0b2d"
+    },
+    {
+      "owner": "dialysisStore",
+      "arrayRows": {
+        "rows": 11
+      },
+      "sha256": "1f50cb732b8d5b476851001b984bfb945a6f969bd1b6ab62ec266be6f87be3f1"
+    },
+    {
+      "owner": "directoryStore",
+      "arrayRows": {
+        "entries": 78
+      },
+      "sha256": "98a79b89f084cfe00b69128fea960e032e4d6db982211020e44973a79de156c3"
+    },
+    {
+      "owner": "correctionStore",
+      "arrayRows": {
+        "rows": 15
+      },
+      "sha256": "6d970aa8245bc6d136df6a42294485ffaf5f167e1ad295e5bef1ac7957766b5c"
+    },
+    {
+      "owner": "disclosureStore",
+      "arrayRows": {
+        "rows": 15
+      },
+      "sha256": "29e01246857733ae3af8c90bc1c4d24bfb8cf0d94f64d0c31482f597069a39b6"
+    },
+    {
+      "owner": "documentStore",
+      "arrayRows": {
+        "documents": 180
+      },
+      "sha256": "df20fe4815b5369ebaaf3e9b55c5bc4cd5bd5e9a09e074bdbd23c0e3218433ed"
+    },
+    {
+      "owner": "emergencyStore",
+      "arrayRows": {
+        "rows": 11
+      },
+      "sha256": "a547422352b27e8e6ed8baeba1f821cd5db30cd04564afa9e7ebc5427b9a3491"
+    },
+    {
+      "owner": "billDraftStore",
+      "arrayRows": {
+        "bills": 72
+      },
+      "sha256": "f42c076e8a27afbbd44945cc29a4c53063b6b35444b29964358ec298fdd16b22"
+    },
+    {
+      "owner": "chargeStore",
+      "arrayRows": {
+        "charges": 72
+      },
+      "sha256": "e78ac37659319b4114708fcbdd7082ddeef39e028a16d82f5e44418ce3e157a6"
+    },
+    {
+      "owner": "claimSourceStore",
+      "arrayRows": {
+        "rows": 72
+      },
+      "sha256": "03e667eebdd7cd68d690a8210f5b951e5f25c5a38070ecf8d8a8d3e2e159cd04"
+    },
+    {
+      "owner": "collectionStore",
+      "arrayRows": {
+        "collections": 72
+      },
+      "sha256": "be5722f2af3dec2914d60778982adcb92c92c0b0e6d1a998001bb86589016f41"
+    },
+    {
+      "owner": "estimateStore",
+      "arrayRows": {
+        "estimates": 72
+      },
+      "sha256": "362d1c9a3e5cb9bcab7f87d952dcc1e576ee6e11cc92361cc535e759ee061efb"
+    },
+    {
+      "owner": "fundingCaseStore",
+      "arrayRows": {
+        "rows": 72
+      },
+      "sha256": "4c70c78c4779c74bbf7004f45c4c66a87a9a7c4e308999e7556636c1e1dd3b89"
+    },
+    {
+      "owner": "fundingIntakeStore",
+      "arrayRows": {
+        "arrangements": 72
+      },
+      "sha256": "b35c233d122f4ce1e2330c8b7175ae004cf23b147fa6a11b0825171bf0221fdf"
+    },
+    {
+      "owner": "financeStore",
+      "arrayRows": {
+        "records": 28
+      },
+      "sha256": "b40c564ba76a365847de9258ba32ba24471f5c3c49fcd930f57143f6436b9f63"
+    },
+    {
+      "owner": "payableSourceStore",
+      "arrayRows": {
+        "rows": 36
+      },
+      "sha256": "38c20f57d10d124ef0cf821de6e1ffe392b46aae589a7edcbf288d17d61a642a"
+    },
+    {
+      "owner": "periodReviewStore",
+      "arrayRows": {
+        "rows": 3
+      },
+      "sha256": "7d7fbc368b4cd3067734cc3b36aed3b72ad9a387654ecd0b1d7b31d84f3e709d"
+    },
+    {
+      "owner": "refundSourceStore",
+      "arrayRows": {
+        "rows": 24
+      },
+      "sha256": "07f3b3d77707edf336a82378a16f89ad7c87187dd231f7685be84299575ef1be"
+    },
+    {
+      "owner": "settlementStore",
+      "arrayRows": {
+        "rows": 24
+      },
+      "sha256": "32ed4b5548630c2204cde9f4be6e8f5003f8fb6dc6647d37a40f4204f2dcf394"
+    },
+    {
+      "owner": "homeArrangementStore",
+      "arrayRows": {
+        "rows": 15
+      },
+      "sha256": "5465ef309e9847cddf490b5e1c040c944eeb23338611e4c1b6de952c470532c7"
+    },
+    {
+      "owner": "homeEquipmentStore",
+      "arrayRows": {
+        "rows": 15
+      },
+      "sha256": "b8b3e8f692887976e4fca8476b5901141228e54247cf23c986b5a3bc369e539c"
+    },
+    {
+      "owner": "homeHandoverStore",
+      "arrayRows": {
+        "rows": 13
+      },
+      "sha256": "83d702e3a126eb76bbf7e20c076cdb73de6e0e0922922d616915a38794790970"
+    },
+    {
+      "owner": "homeRequestStore",
+      "arrayRows": {
+        "rows": 15
+      },
+      "sha256": "fd2fa5516216b1d4c7356e57ba6fb67a7acb0a0904a4fcc23d4050579a83679f"
+    },
+    {
+      "owner": "homeServiceStore",
+      "arrayRows": {
+        "rows": 13
+      },
+      "sha256": "b1c5632a831c3a7f1a32456c1ec9e3553c111f5c80bbb4047155409268846f81"
+    },
+    {
+      "owner": "hospitalStore",
+      "arrayRows": {
+        "cases": 29,
+        "beds": 34
+      },
+      "sha256": "98e6e5a9d27abbfa609ac188b3dc4ca98b167c23f504caf612a1288934eba48d"
+    },
+    {
+      "owner": "imagingStore",
+      "arrayRows": {
+        "requests": 36,
+        "studies": 18,
+        "reports": 18
+      },
+      "sha256": "b1b908e3685609ab58d2278138630b8c7567c8ba1d3ff0a6e67c42c3b3abc958"
+    },
+    {
+      "owner": "laboratoryStore",
+      "arrayRows": {
+        "requests": 36,
+        "work": 32,
+        "specimens": 36
+      },
+      "sha256": "d5b7d3839d488eac6283fb6abdef0c01dfaef7e37a34a2733648e105a67f0b1a"
+    },
+    {
+      "owner": "labReferralStore",
+      "arrayRows": {
+        "rows": 2
+      },
+      "sha256": "96aa18cee391496024e69651b02a013bcffa9ef648b3fb6523d4324d0e5635a5"
+    },
+    {
+      "owner": "labReportStore",
+      "arrayRows": {
+        "reports": 32
+      },
+      "sha256": "4db31188744deba2207c868dc78472bd635121291d51905ccdbd2838f5d17b4b"
+    },
+    {
+      "owner": "maternityStore",
+      "arrayRows": {
+        "rows": 5
+      },
+      "sha256": "c9d366d3750f3d067fe271229f8a28369c46db58c11c21482a95cc85c2f436a5"
+    },
+    {
+      "owner": "mortuaryStore",
+      "arrayRows": {
+        "rows": 2
+      },
+      "sha256": "2598adef69403019fbe48b21c1318d9166c91fad952994c416a277cc23df8089"
+    },
+    {
+      "owner": "patientStore",
+      "arrayRows": {
+        "patients": 224,
+        "history": 181
+      },
+      "sha256": "1f0f4cc639580c1f5ca8f24e4f505a1f37835053d1cc247ad1aa88c696d5d419"
+    },
+    {
+      "owner": "referenceStore",
+      "arrayRows": {
+        "references": 45
+      },
+      "sha256": "ac761a5059c5043e5d066de6900c2ededfba141eb2858b3074b6d206a1c0ab8f"
+    },
+    {
+      "owner": "registrationReviewStore",
+      "arrayRows": {
+        "notes": 0
+      },
+      "sha256": "5b13cd86e87c2400d6f849073d3e6a057469ca04a687da1b09856a743fca9413"
+    },
+    {
+      "owner": "assignmentStore",
+      "arrayRows": {
+        "rows": 36
+      },
+      "sha256": "59529aee9c7d57c84498438a3f5fc91eaf5d179956bb33f8ad2c9545e97ec0f0"
+    },
+    {
+      "owner": "workforceAttendanceStore",
+      "arrayRows": {
+        "rows": 36
+      },
+      "sha256": "bfd9ae30eab18a47fcfa2f831d5c10bdc15804e039a4e3ca9b18c305252d5fcb"
+    },
+    {
+      "owner": "engagementStore",
+      "arrayRows": {
+        "rows": 36
+      },
+      "sha256": "0c9d6b945a63c1f11d6c618ab859950f11ec0ef04a732eae60f5860472aac84f"
+    },
+    {
+      "owner": "payrollStore",
+      "arrayRows": {
+        "rows": 36
+      },
+      "sha256": "5d16756538a3aa86e90280189f4d75b8a3af07fbf451d7ead55dd564bc555c9f"
+    },
+    {
+      "owner": "inboxReadStore",
+      "arrayRows": {},
+      "sha256": "51043ca515b03f6c8295069c8cba6d11ac5574d243221d043a88c022418d6106"
+    },
+    {
+      "owner": "personalPreferencesStore",
+      "arrayRows": {},
+      "sha256": "963d578cb747a4bdee905bb3127a59ba49865bbfb7da76475bebc7a803f92e5b"
+    },
+    {
+      "owner": "fulfilmentStore",
+      "arrayRows": {
+        "rows": 25
+      },
+      "sha256": "95d342ad9553a356c02994e2a52d94f8613bf5b6f68ace2714d1a744506cd7ef"
+    },
+    {
+      "owner": "pharmacyStore",
+      "arrayRows": {
+        "records": 28
+      },
+      "sha256": "0c27b4d42ed624869aa561c848f2c933e628ab88772386f176f4d305906d5369"
+    },
+    {
+      "owner": "supplyReturnStore",
+      "arrayRows": {
+        "requests": 13
+      },
+      "sha256": "a0340999bc33ab2a6e8aebee7f01a948593f8d4f17a8192ae2b31bce7e956479"
+    },
+    {
+      "owner": "supplyStore",
+      "arrayRows": {
+        "supplies": 25
+      },
+      "sha256": "c9a56067232a0095d03cc82a8e04a04c435b8d96413e1ac962ea4a89fa37bda4"
+    },
+    {
+      "owner": "purchaseOrderStore",
+      "arrayRows": {
+        "orders": 36
+      },
+      "sha256": "1cfde492e8540a5e992cf437413105fd37067dd64b38bbd540b38614389722e6"
+    },
+    {
+      "owner": "goodsReceiptStore",
+      "arrayRows": {
+        "deliveries": 36
+      },
+      "sha256": "9206cbd3fcc0a7e51661cccfcbd8bd4629e1008f6b6184a5a4cc5137830bc1bf"
+    },
+    {
+      "owner": "purchaseRequestStore",
+      "arrayRows": {
+        "requests": 36
+      },
+      "sha256": "dcb8dc4f4aa303e8371f0179f25710b6cea35e0f58fb8f036112b1752884950d"
+    },
+    {
+      "owner": "supplierReturnStore",
+      "arrayRows": {
+        "returns": 36
+      },
+      "sha256": "0d4bacbc57c3d782dc825c9d61ddf6a30abb1dda18e599863cd0d0c1de3c2760"
+    },
+    {
+      "owner": "savedReportStore",
+      "arrayRows": {
+        "views": 24
+      },
+      "sha256": "96d8a2a7707ff7d1dfedd8255ecd8bba39c8ea4d5b7c53371e107b2f1bdf1857"
+    },
+    {
+      "owner": "schedulingStore",
+      "arrayRows": {
+        "appointments": 181,
+        "attendances": 134
+      },
+      "sha256": "32e234cc6392a5bafd058fcd28612c2d9e26f7e315013e593d16c128a2a2d5fd"
+    },
+    {
+      "owner": "appointmentRequestStore",
+      "arrayRows": {
+        "rows": 45
+      },
+      "sha256": "779025a7cd7fe5fecc9dfad42a769655c0680b3029d372e2f87e6ec127cd34b2"
+    },
+    {
+      "owner": "calendarStore",
+      "arrayRows": {
+        "sessions": 6
+      },
+      "sha256": "3e7cde83c38a465416b9b102a511a7c6e324cd42a55889ab1104dddf7a1c3a20"
+    },
+    {
+      "owner": "setupStore",
+      "arrayRows": {
+        "offers": 6
+      },
+      "sha256": "fd0ec9d14abff5e5c980894b52b3d2cd6ea77063418f0831127e534be232fd60"
+    },
+    {
+      "owner": "tariffStore",
+      "arrayRows": {
+        "tariffs": 1
+      },
+      "sha256": "c960162b7265af22a716b25a3262f7888f32ae7931fb9f5730a56a56c697c587"
+    },
+    {
+      "owner": "stockCountStore",
+      "arrayRows": {
+        "counts": 36
+      },
+      "sha256": "dbb6333cfba073b048002ee230fb0d77a0af25984012337b966ab0c02d6356fe"
+    },
+    {
+      "owner": "stockStore",
+      "arrayRows": {
+        "holdings": 36,
+        "movements": 36,
+        "conditions": 0
+      },
+      "sha256": "25e38bc1914eec3cf59861875253defc5fe5f323d532bc2dd14da6afa5ed0c8f"
+    },
+    {
+      "owner": "supportCaseStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "fa4048115ecffac67d647b59b319d56cf82c8974d7e7296a8ff26729a401dbf9"
+    },
+    {
+      "owner": "dietaryStore",
+      "arrayRows": {
+        "rows": 11
+      },
+      "sha256": "70369dfb430dea4056717793de1e326ef176b2bc3113acddbed0c079a469aeb7"
+    },
+    {
+      "owner": "equipmentStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "15b46f1dd47ee60d51ef0ec5cbebf083ad39885ad001201a00b0e947c593fbd0"
+    },
+    {
+      "owner": "facilityWorkStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "52c23bbbfcc77fc024750b8dd1b55c8aae7da48afb5f4c776e373cd00a0f53ef"
+    },
+    {
+      "owner": "linenStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "2b6c1067a971692c8cffc3b1817553047dc0810ee7d235c2d9f483eafb1a4140"
+    },
+    {
+      "owner": "packHandoffStore",
+      "arrayRows": {
+        "rows": 24
+      },
+      "sha256": "abc1ab02df11023f9453465df5105bba2c6045a68866fa4a541324e05017f612"
+    },
+    {
+      "owner": "sterileCycleStore",
+      "arrayRows": {
+        "rows": 24
+      },
+      "sha256": "efc955dd4a1ecf86362c3bf043ab8d43155040231094217244320b9ed5a92233"
+    },
+    {
+      "owner": "sterileSetStore",
+      "arrayRows": {
+        "rows": 24
+      },
+      "sha256": "43f40ff56fba1f6b44c2711e331907807b229d0b0de21346b90a3ec293acf852"
+    },
+    {
+      "owner": "wasteStore",
+      "arrayRows": {
+        "rows": 23
+      },
+      "sha256": "60acf43cd05448b3b71882d80072cb5b24fbcabee37cbec2126dd5977d3b8c2f"
+    },
+    {
+      "owner": "theatreStore",
+      "arrayRows": {
+        "rows": 11
+      },
+      "sha256": "2fbf2cb060e27ae04b03db91e9e140416c02c58b44e53285cdbc35138585f207"
+    }
+  ]
+}

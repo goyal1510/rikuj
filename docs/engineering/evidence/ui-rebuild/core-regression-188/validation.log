@@ -1,0 +1,66 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  128 passed (128)
+      Tests  690 passed (690)
+   Start at  16:05:57
+   Duration  8.17s (import 67%, tests 27%, transform 4%, worker 2%)
+
+    Isolate  128 workers spawned · ~52ms startup each (spawn + environment, per file)
+             at least ~3.29s faster with isolate: false — reuses workers across files instead of one per file
+
+$ turbo run typecheck --concurrency=1
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running typecheck in 7 packages
+   • Remote caching disabled
+
+@rikuj/database:typecheck: cache hit, replaying logs cbbda7c03f9e126b
+@rikuj/database:typecheck: $ tsc --noEmit
+@rikuj/ui:typecheck: cache hit, replaying logs 6145f46288aabdea
+@rikuj/ui:typecheck: $ tsc --noEmit
+@rikuj/values:typecheck: cache hit, replaying logs 14a8bbae839585a0
+@rikuj/values:typecheck: $ tsc --noEmit
+@rikuj/care-contracts:typecheck: cache hit, replaying logs f7a5d7f5c6072652
+@rikuj/care-contracts:typecheck: $ tsc --noEmit
+@rikuj/care-web:typecheck: cache miss, executing d36d8bd34e8d0e63
+@rikuj/care-web:typecheck: $ next typegen && tsc --noEmit
+@rikuj/care-web:typecheck: Generating route types...
+@rikuj/care-web:typecheck: ✓ Types generated successfully
+
+ Tasks:    5 successful, 5 total
+Cached:    4 cached, 5 total
+  Time:    10.773s
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ turbo run lint --concurrency=1
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running lint in 7 packages
+   • Remote caching disabled
+
+@rikuj/database:lint: cache hit, replaying logs 5cfeb9aadfaf886c
+@rikuj/database:lint: $ eslint src --max-warnings 0
+@rikuj/ui:lint: cache hit, replaying logs 2d66ff3a5b5cba6e
+@rikuj/ui:lint: $ eslint src --max-warnings 0
+@rikuj/values:lint: cache hit, replaying logs 6f950d3af27b6491
+@rikuj/values:lint: $ eslint src --max-warnings 0
+@rikuj/care-contracts:lint: cache hit, replaying logs 929469b68c6e0d36
+@rikuj/care-contracts:lint: $ eslint src --max-warnings 0
+@rikuj/care-web:lint: cache miss, executing 44fc59eb4627aebf
+@rikuj/care-web:lint: $ eslint src --max-warnings 0
+
+ Tasks:    5 successful, 5 total
+Cached:    4 cached, 5 total
+  Time:    11.383s
+
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1657 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.

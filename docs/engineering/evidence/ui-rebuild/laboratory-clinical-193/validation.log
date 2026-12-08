@@ -1,0 +1,21 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  130 passed (130)
+      Tests  696 passed (696)
+   Start at  16:51:42
+   Duration  8.31s (import 65%, tests 29%, transform 3%, worker 2%)
+
+    Isolate  130 workers spawned · ~52ms startup each (spawn + environment, per file)
+             at least ~3.30s faster with isolate: false — reuses workers across files instead of one per file
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1660 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.

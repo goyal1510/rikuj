@@ -1,0 +1,18 @@
+{
+  "ref": "refs/checkpoints/ui-expansion-192-2026-12-08",
+  "commit": "9cd9db86a5a5664708e02e61212306a96c5fca78",
+  "parent": "b2d542204499f6d098e3f0cba1865c9a3b0f9788",
+  "scope": "Current catalogue audit;82-owner reload/receipt proof; hospital financial heading/source visibility fix. Local checkpoint only; no push. Receipt follows snapshot.",
+  "checks": {
+    "unit": "692tests/129files before presentation-only fixes",
+    "catalogue": "190=161staff+29deferred;660mounted/registry;no missing",
+    "reload": "82owning states retained;patient/scheduling/clinical/bill/personal commands and retries;incomplete-install merge preserved",
+    "build": "explicit Webpack build withTypeScript/two staticworkers passed after presentation fixes",
+    "app_lint": "passed",
+    "boundaries": "7workspaces/1658modules",
+    "browser": "financialIDheading replaced,exactstaylink,390x844;manualfile273bytes retained afterrebuild/reload;othercliniclist/directdetail denied;sourcerestored",
+    "docs": "no errors",
+    "protected_database": "unchanged"
+  },
+  "remaining": "Exact native laboratory report-version receipt into clinical investigation review. Goal active; API/database/auth/hosting/liveeffects deferred."
+}

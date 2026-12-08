@@ -1,0 +1,30 @@
+{
+  "origin": "http://localhost:3191",
+  "patient": "Saanvi Shah",
+  "clinic": "North Clinic",
+  "clinical_request_url": "http://localhost:3191/clinical/investigations/SVR-INV-00900151",
+  "laboratory_report_url": "http://localhost:3191/diagnostics/laboratory/reports/SVR-LBR-00900006",
+  "source_reference": "LAB-REPORT-2005",
+  "observed_history": [
+    {
+      "item": "Complete Blood Count",
+      "receipt_version": 1,
+      "laboratory_version": 1,
+      "review": "Reviewed by doctor at4:59pm"
+    },
+    {
+      "item": "Complete Blood Count",
+      "receipt_version": 2,
+      "laboratory_version": 2,
+      "review": "Awaiting Review"
+    },
+    {
+      "item": "Supplied Outside Report",
+      "receipt_version": 1,
+      "source_reference": "FICTIONAL-OUTSIDE-PAPERWORK-193",
+      "review": "Awaiting Review"
+    }
+  ],
+  "last_observed_actor": "Anjali Sharma",
+  "next": "Verify actual fake account/context; finish final built picker/sheet layout and doctor review of receipt2. Keep original receipt1 evidence."
+}

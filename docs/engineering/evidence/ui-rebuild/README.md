@@ -2419,3 +2419,33 @@ Increment182 browser evidence remains in its linked owner. The new handover slic
 ## Catalogue And Remaining UI Gates — Increment187
 
 [Current190-destination accounting, explicit host/rename bindings and remaining gates](catalogue-review-187/README.md) replaces route-count guesses with a structural trace and source-aware scope. Full local production validation remains open; no completion is claimed from mounted pages.
+
+
+## Patient Scheduling Regression — Expansion 188
+
+[Patient-context scheduling and doctor handoff](core-regression-188/README.md) records the actual browser checks, shared form reuse, command guards and remaining production gate.
+
+
+## Consultation Source — Expansion 189
+
+[Exact recorded arrival back-link and round-trip](consultation-source-189/README.md). No inferred arrival or new event.
+
+
+## Consultation Documents — Expansion 190
+
+[Purpose validation, exact-byte retrieval and same-consultation links](consultation-documents-190/README.md); evidence-only review of existing controls.
+
+
+## Financial Drafts — Expansion 191
+
+[Unknown pricing, retained estimate versions and no inferred posted balance](financial-drafts-191/README.md).
+
+
+## Current Requirement Audit — Expansion 192
+
+[Scope, preservation and concrete remaining laboratory handoff](catalogue-review-187/audit-192.md).
+
+
+## Laboratory To Clinical Receipt — Expansion 193
+
+[Explicit received source version, independent clinical review and retained amendments](laboratory-clinical-193/README.md); final visual refinement validation in progress.
