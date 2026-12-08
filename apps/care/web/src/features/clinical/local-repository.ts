@@ -1,4 +1,10 @@
 "use client";
+import {
+  observationSchema,
+  type ObservationInput,
+  type ObservationVersion,
+} from "@rikuj/care-contracts/clinical-observation-view";
+import { z } from "zod";
 import type {
   ConsultationView,
   NoteVersionView,
@@ -45,7 +51,11 @@ function assertClinician(context: PatientActionContext, patientId: string) {
 const scoped = (row: ConsultationView, context: PatientActionContext) =>
   row.organizationId === context.organizationId &&
   row.facilityId === context.facilityId;
-function get(state: State, publicId: string, context: PatientActionContext) {
+export function getAssignedLocalClinicalContact(
+  state: State,
+  publicId: string,
+  context: PatientActionContext,
+) {
   const contact = state.consultations.find(
     (row) => row.publicId === publicId && scoped(row, context),
   );
@@ -117,7 +127,7 @@ export const clinicalRepository = {
     key: string,
   ) {
     const state = clinicalStore.read();
-    const contact = get(state, publicId, context);
+    const contact = getAssignedLocalClinicalContact(state, publicId, context);
     const signature = JSON.stringify({
       op: "save",
       publicId,
@@ -139,6 +149,7 @@ export const clinicalRepository = {
       throw new Error("Signed Notes Can Only Be Corrected Through An Addendum");
     if (input.kind === "addendum" && (!hasSigned || !input.reason?.trim()))
       throw new Error("An Addendum Needs A Signed Note And A Reason");
+    const recordedAt = new Date().toISOString();
     const note: NoteVersionView = {
       publicId: reference("NTE", state, context),
       version: expectedVersion + 1,
@@ -147,7 +158,9 @@ export const clinicalRepository = {
       reason: input.reason?.trim() || undefined,
       previousVersionId: latest?.publicId,
       authorId: context.actorId,
-      authoredAt: new Date().toISOString(),
+      authoredAt: recordedAt,
+      recordedAt,
+      recordedBy: context.actorId,
     };
     clinicalStore.write({
       ...state,
@@ -164,6 +177,89 @@ export const clinicalRepository = {
     });
     return note;
   },
+  recordObservation(
+    publicId: string,
+    input: ObservationInput,
+    expectedVersion: number,
+    context: PatientActionContext,
+    key: string,
+    correction?: { observationId: string; reason: string },
+  ) {
+    const data = observationSchema.parse(input);
+    z.number().int().nonnegative().parse(expectedVersion);
+    if (correction)
+      z.object({
+        observationId: z.string().min(1),
+        reason: z
+          .string()
+          .trim()
+          .min(1, "Record A Correction Reason")
+          .max(5000),
+      })
+        .strict()
+        .parse(correction);
+    const state = clinicalStore.read();
+    const contact = getAssignedLocalClinicalContact(state, publicId, context);
+    const signature = JSON.stringify({
+      op: "observation",
+      publicId,
+      data,
+      expectedVersion,
+      context,
+      correction,
+    });
+    const receipt = replay(state, key, signature);
+    if (receipt) {
+      const saved = contact.observations?.find(
+        (row) => row.publicId === receipt.versionId,
+      );
+      if (!saved) throw new Error("Observation Is Unavailable");
+      return saved;
+    }
+    const original = correction
+      ? contact.observations?.find(
+          (row) => row.publicId === correction.observationId,
+        )
+      : undefined;
+    if (correction && !original)
+      throw new Error("Original Observation Is Unavailable");
+    if ((original?.versions.at(-1)?.version ?? 0) !== expectedVersion)
+      throw new Error("Observation Changed; Reopen The Current Version");
+    const observationId =
+      original?.publicId ?? reference("OBS", state, context);
+    const version: ObservationVersion = {
+      ...data,
+      version: expectedVersion + 1,
+      recordedAt: new Date().toISOString(),
+      recordedBy: context.actorId,
+      ...(correction ? { correctionReason: correction.reason.trim() } : {}),
+    };
+    const saved = {
+      publicId: observationId,
+      versions: [...(original?.versions ?? []), version],
+    };
+    clinicalStore.write({
+      ...state,
+      next: original ? state.next : state.next + 1,
+      consultations: state.consultations.map((row) =>
+        row.publicId === publicId
+          ? {
+              ...row,
+              observations: original
+                ? (row.observations ?? []).map((item) =>
+                    item.publicId === observationId ? saved : item,
+                  )
+                : [...(row.observations ?? []), saved],
+            }
+          : row,
+      ),
+      receipts: {
+        ...state.receipts,
+        [key]: { signature, recordId: publicId, versionId: observationId },
+      },
+    });
+    return saved;
+  },
   sign(
     publicId: string,
     versionId: string,
@@ -171,7 +267,7 @@ export const clinicalRepository = {
     key: string,
   ) {
     const state = clinicalStore.read();
-    const contact = get(state, publicId, context);
+    const contact = getAssignedLocalClinicalContact(state, publicId, context);
     const signature = JSON.stringify({
       op: "sign",
       publicId,
@@ -186,9 +282,15 @@ export const clinicalRepository = {
     if (contact.notes.at(-1)?.publicId !== versionId)
       throw new Error("A Newer Draft Exists. Review It Before Signing.");
     if (note.attestation) return note;
+    const recordedAt = new Date().toISOString();
     const signed = {
       ...note,
-      attestation: { actorId: context.actorId, at: new Date().toISOString() },
+      attestation: {
+        actorId: context.actorId,
+        at: recordedAt,
+        recordedAt,
+        recordedBy: context.actorId,
+      },
     };
     clinicalStore.write({
       ...state,

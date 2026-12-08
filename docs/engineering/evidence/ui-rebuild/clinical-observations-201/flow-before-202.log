@@ -1,0 +1,31 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/flow-report.test.ts (8 tests | 1 failed) 36ms
+   × does not invalidate unchanged patient-flow results for observation corrections or draft-body changes 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/flow-report.test.ts > does not invalidate unchanged patient-flow results for observation corrections or draft-body changes
+AssertionError: expected '{"patients":[{"recordedName":"Asha Sh…' to be '{"patients":[{"recordedName":"Asha Sh…' // Object.is equality
+
+Expected: "{"patients":[{"recordedName":"Asha Sharma","sourceGenderText":"Female","preferredLanguageText":"English","addressText":"1, Lake Road, Jaipur","relatedPeople":[],"publicId":"SVR-PAT-00000001","organizationId":"savera","facilityIds":["north"],"registrationStatus":"needs_review","revision":1,"createdAt":"2026-11-01T04:00:00Z","updatedAt":"2026-12-01T04:00:00Z"}],"appointments":[{"organizationId":"savera","facilityId":"north","publicId":"APT-A","patientId":"SVR-PAT-00000001","service":"Consultation","clinicianId":"doctor","localDate":"2026-12-02","localTime":"09:00","timezone":"Asia/Kolkata","revision":1,"state":"confirmed","changes":[]}],"attendances":[{"organizationId":"savera","facilityId":"north","publicId":"ATT-A","patientId":"SVR-PAT-00000001","entryRoute":"walk_in","recordedAt":"2026-12-01T20:00:00Z","reportedArrivalAt":"2026-12-01T02:00:00Z","recordedBy":"reception","destination":"Consultation","clinicianId":"doctor"}],"consultations":[{"organizationId":"savera","facilityId":"north","publicId":"CON-A","patientId":"SVR-PAT-00000001","attendanceId":"ATT-A","clinicianId":"doctor","startedAt":"2026-12-02T04:00:00Z","notes":[{"publicId":"NOTE-A","version":1,"kind":"consultation","bodyText":"Initial narrative","authorId":"doctor","authoredAt":"2026-12-02T10:00:00Z"}]}]}"
+Received: "{"patients":[{"recordedName":"Asha Sharma","sourceGenderText":"Female","preferredLanguageText":"English","addressText":"1, Lake Road, Jaipur","relatedPeople":[],"publicId":"SVR-PAT-00000001","organizationId":"savera","facilityIds":["north"],"registrationStatus":"needs_review","revision":1,"createdAt":"2026-11-01T04:00:00Z","updatedAt":"2026-12-01T04:00:00Z"}],"appointments":[{"organizationId":"savera","facilityId":"north","publicId":"APT-A","patientId":"SVR-PAT-00000001","service":"Consultation","clinicianId":"doctor","localDate":"2026-12-02","localTime":"09:00","timezone":"Asia/Kolkata","revision":1,"state":"confirmed","changes":[]}],"attendances":[{"organizationId":"savera","facilityId":"north","publicId":"ATT-A","patientId":"SVR-PAT-00000001","entryRoute":"walk_in","recordedAt":"2026-12-01T20:00:00Z","reportedArrivalAt":"2026-12-01T02:00:00Z","recordedBy":"reception","destination":"Consultation","clinicianId":"doctor"}],"consultations":[{"organizationId":"savera","facilityId":"north","publicId":"CON-A","patientId":"SVR-PAT-00000001","attendanceId":"ATT-A","clinicianId":"doctor","startedAt":"2026-12-02T04:00:00Z","notes":[{"publicId":"NOTE-A","version":1,"kind":"consultation","bodyText":"Changed draft narrative, still unsigned","authorId":"doctor","authoredAt":"2026-12-02T10:00:00Z"}],"observations":[{"publicId":"OBS-A","versions":[{"label":"Source observation","valueKind":"text","valueText":"Unknown-unit source value","sourceName":"Prior sheet","sourceTimingText":"Original time unknown","evidence":"Supplied source","version":1,"recordedAt":"2026-12-02T10:00:00Z","recordedBy":"doctor"}]}]}]}"
+
+ ❯ tests/unit/flow-report.test.ts:194:45
+    192|   data.consultations[0]!.notes[0]!.bodyText = "Changed draft narrative…
+    193|   expect(buildFlowReport(scope,range,"Asia/Kolkata",data,generated).ro…
+    194|   expect(flowSourceFingerprint(scope,data)).toBe(before.sourceFingerpr…
+       |                                             ^
+    195|   data.consultations[0]!.notes[0]!.attestation={actorId:"doctor",at:ge…
+    196|   expect(flowSourceFingerprint(scope,data)).not.toBe(before.sourceFing…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  19:03:10
+   Duration  161ms (tests 36%, import 32%, transform 31%, worker 2%)

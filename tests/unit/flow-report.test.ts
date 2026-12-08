@@ -184,3 +184,57 @@ it("rejects invalid ranges and timezone and keeps unusable metric dates out of t
   expect(report.invalidDates).toBe(1);
   expect(flowCohortRows(report, "arrivals")).toEqual([]);
 });
+it("does not invalidate unchanged patient-flow results for observation corrections or draft-body changes", () => {
+  const data = sources();
+  data.consultations[0]!.notes = [
+    {
+      publicId: "NOTE-A",
+      version: 1,
+      kind: "consultation",
+      bodyText: "Initial narrative",
+      authorId: "doctor",
+      authoredAt: generated,
+    },
+  ];
+  const before = buildFlowReport(scope, range, "Asia/Kolkata", data, generated);
+  data.consultations[0]!.observations = [
+    {
+      publicId: "OBS-A",
+      versions: [
+        {
+          label: "Source observation",
+          valueKind: "text",
+          valueText: "Unknown-unit source value",
+          sourceName: "Prior sheet",
+          sourceTimingText: "Original time unknown",
+          evidence: "Supplied source",
+          version: 1,
+          recordedAt: generated,
+          recordedBy: "doctor",
+        },
+      ],
+    },
+  ];
+  const observation = data.consultations[0]!.observations![0]!;
+  observation.versions.push({
+    ...observation.versions[0]!,
+    version: 2,
+    valueKind: "text",
+    valueText: "Corrected source text",
+    correctionReason: "Source transcription corrected",
+  });
+  data.consultations[0]!.notes[0]!.bodyText =
+    "Changed draft narrative, still unsigned";
+  expect(
+    buildFlowReport(scope, range, "Asia/Kolkata", data, generated).rows,
+  ).toEqual(before.rows);
+  expect(flowSourceFingerprint(scope, data)).toBe(before.sourceFingerprint);
+  data.consultations[0]!.notes[0]!.attestation = {
+    actorId: "doctor",
+    at: generated,
+  };
+  expect(flowSourceFingerprint(scope, data)).not.toBe(before.sourceFingerprint);
+  const signed = flowSourceFingerprint(scope, data);
+  data.consultations[0]!.patientId = "missing-patient";
+  expect(flowSourceFingerprint(scope, data)).not.toBe(signed);
+});

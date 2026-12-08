@@ -1,0 +1,25 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+apps/care/web/src/features/clinical/observations.tsx 30ms (unchanged)
+apps/care/web/src/features/patients/patient-care.tsx 11ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  134 passed (134)
+      Tests  717 passed (717)
+   Start at  18:57:05
+   Duration  10.19s (import 63%, tests 33%, transform 3%, worker 2%)
+
+    Isolate  134 workers spawned · ~56ms startup each (spawn + environment, per file)
+             at least ~3.70s faster with isolate: false — reuses workers across files instead of one per file
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1675 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.

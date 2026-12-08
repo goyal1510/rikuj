@@ -130,21 +130,23 @@ export function DisclosureList() {
           }
         />
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Selection Account"
-          value={responseFilter}
-          options={[
-            { value: "all", label: "All Selection Accounts" },
-            ...responses.map((label) => ({
-              value: `response:${label}`,
-              label,
-            })),
-          ]}
-          onValueChange={setResponseFilter}
-        />
-      </div>
       <DataTable
+        filters={
+          <div className="max-w-sm">
+            <SelectionChip
+              label="Selection Account"
+              value={responseFilter}
+              options={[
+                { value: "all", label: "All Selection Accounts" },
+                ...responses.map((label) => ({
+                  value: `response:${label}`,
+                  label,
+                })),
+              ]}
+              onValueChange={setResponseFilter}
+            />
+          </div>
+        }
         columns={columns}
         data={rows}
         getRowId={(row) => row.publicId}

@@ -1,0 +1,16 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+apps/care/web/src/features/reports/flow-projection.ts 31ms
+tests/unit/flow-report.test.ts 11ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  19:03:34
+   Duration  125ms (import 42%, transform 29%, tests 27%, worker 2%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully

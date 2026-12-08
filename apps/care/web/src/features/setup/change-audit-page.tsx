@@ -20,6 +20,7 @@ import { WorkspaceLink } from "../workspace/workspace-link";
 import { directoryStore } from "../directories/local-repository";
 import { tariffStore } from "./tariff-repository";
 import { calendarStore } from "./calendar-repository";
+import { clinicalStore } from "../clinical/local-repository";
 import { schedulingStore } from "../scheduling/local-repository";
 const helper = createColumnHelper<DataTableFeatures, ChangeRow>();
 const recordingAccountName = (actorId: string) =>
@@ -35,6 +36,7 @@ export function ChangeAuditPage() {
   const scheduling = schedulingStore.useValue();
   const setup = setupStore.useValue();
   const patients = patientStore.useValue();
+  const clinical = clinicalStore.useValue();
   const context = {
     organizationId: w.organization.id,
     facilityId: w.facility.id,
@@ -48,6 +50,7 @@ export function ChangeAuditPage() {
       offers: setup.offers,
       appointments: scheduling.appointments,
       patients: patients.patients,
+      consultations: clinical.consultations,
     },
     context,
   );

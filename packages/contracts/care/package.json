@@ -80,7 +80,9 @@
     "./mortuary-view": "./src/mortuary-view.ts",
     "./source-work-view": "./src/source-work-view.ts",
     "./investigation-view": "./src/investigation-view.ts",
-    "./help-request-view": "./src/help-request-view.ts"
+    "./help-request-view": "./src/help-request-view.ts",
+    "./clinical-observation-view": "./src/clinical-observation-view.ts",
+    "./clinical-history-view": "./src/clinical-history-view.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

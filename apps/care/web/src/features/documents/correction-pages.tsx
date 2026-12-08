@@ -22,7 +22,7 @@ import { FormSelection } from "@rikuj/ui/form-selection";
 import { ConfiguredFields } from "@rikuj/ui/configured-fields";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
 import { Button } from "@rikuj/ui/button";
-import { StatusBadge } from "@rikuj/ui/chips";
+import { SelectionChip, StatusBadge } from "@rikuj/ui/chips";
 import { DropdownMenuItem } from "@rikuj/ui/dropdown-menu";
 import {
   DataTable,
@@ -78,9 +78,11 @@ const helper = createColumnHelper<DataTableFeatures, CorrectionView>();
 export function CorrectionList() {
   const context = useLocalActionContext(),
     state = correctionStore.useValue(),
-    [scope, setScope] = useState("pending");
+    [scope, setScope] = useState("pending"),
+    [responseFilter, setResponseFilter] = useState("all");
   patientStore.useValue();
   const allRows = correctionsFor(state, context);
+  const responses = [...new Set(allRows.map(correctionStatus))].sort();
   const linked = allRows.filter((row) =>
     row.events.some((event) => event.kind === "result_linked"),
   ).length;
@@ -140,25 +142,49 @@ export function CorrectionList() {
         />
         <MetricCard label="Result Records Linked" value={linked} />
       </div>
-      <div className="max-w-xs">
-        <FormSelection
-          name="correctionScope"
-          label="Work Scope"
-          value={scope}
-          options={[
-            { value: "pending", label: "Without Linked Result" },
-            { value: "all", label: "All Requests" },
-          ]}
-          onValueChange={setScope}
-        />
-      </div>
       <DataTable
+        filters={
+          <>
+            <div className="w-full sm:w-56">
+              <SelectionChip
+                label="Work Scope"
+                value={scope}
+                options={[
+                  { value: "pending", label: "Without Linked Result" },
+                  { value: "linked", label: "Result Records Linked" },
+                  { value: "all", label: "All Requests" },
+                ]}
+                onValueChange={setScope}
+              />
+            </div>
+            <div className="w-full sm:w-56">
+              <SelectionChip
+                label="Correction Response"
+                value={responseFilter}
+                options={[
+                  { value: "all", label: "All Responses" },
+                  ...responses.map((label) => ({
+                    value: `response:${label}`,
+                    label,
+                  })),
+                ]}
+                onValueChange={setResponseFilter}
+              />
+            </div>
+          </>
+        }
         columns={columns}
-        data={allRows.filter(
-          (row) =>
-            scope === "all" ||
-            !row.events.some((event) => event.kind === "result_linked"),
-        )}
+        data={allRows.filter((row) => {
+          const hasResult = row.events.some(
+            (event) => event.kind === "result_linked",
+          );
+          return (
+            (scope === "all" ||
+              (scope === "linked" ? hasResult : !hasResult)) &&
+            (responseFilter === "all" ||
+              `response:${correctionStatus(row)}` === responseFilter)
+          );
+        })}
         getRowId={(row) => row.publicId}
         rowLabel={(row) => row.title}
         view={view}

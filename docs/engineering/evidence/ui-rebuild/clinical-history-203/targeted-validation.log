@@ -1,0 +1,24 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+packages/contracts/care/src/clinical-history-view.ts 32ms
+apps/care/web/src/features/clinical/history-statements.tsx 14ms
+tests/unit/clinical-history.test.ts 12ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+   Start at  19:11:57
+   Duration  443ms (import 41%, transform 31%, tests 27%, worker 1%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+src/features/clinical/medicine-review-editor.tsx(123,13): error TS2322: Type '{ name: string; label: string; value: string[]; options: { value: string; label: string; version: number; }[]; onValueChange: (value: any) => void; }' is not assignable to type 'IntrinsicAttributes & Omit<{ label: string; options: readonly PickerOption[]; values: readonly string[]; onValuesChange: (values: string[]) => void; multiple?: boolean | undefined; disabled?: boolean | undefined; triggerLabel?: string | undefined; controlProps?: Pick<...> | undefined; }, "multiple" | "controlProps">...'.
+  Property 'value' does not exist on type 'IntrinsicAttributes & Omit<{ label: string; options: readonly PickerOption[]; values: readonly string[]; onValuesChange: (values: string[]) => void; multiple?: boolean | undefined; disabled?: boolean | undefined; triggerLabel?: string | undefined; controlProps?: Pick<...> | undefined; }, "multiple" | "controlProps">...'. Did you mean 'values'?
+src/features/clinical/medicine-review-editor.tsx(125,29): error TS7006: Parameter 'value' implicitly has an 'any' type.
+[ELIFECYCLE] Command failed with exit code 2.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web

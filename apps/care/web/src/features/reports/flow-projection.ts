@@ -47,7 +47,22 @@ export function flowSourceFingerprint(
   scope: PatientScope,
   sources: FlowSources,
 ) {
-  return JSON.stringify(scopeFlowSources(scope, sources));
+  const selected = scopeFlowSources(scope, sources);
+  return JSON.stringify({
+    ...selected,
+    // Patient-flow rows use contact identity/date and the latest note's presence/signature,
+    // not clinical content or independently recorded observations.
+    consultations: selected.consultations.map((row) => ({
+      publicId: row.publicId,
+      patientId: row.patientId,
+      startedAt: row.startedAt,
+      noteState: !row.notes.length
+        ? "not_recorded"
+        : row.notes.at(-1)?.attestation
+          ? "signed"
+          : "unsigned",
+    })),
+  });
 }
 export function buildFlowReport(
   scope: PatientScope,

@@ -1,4 +1,6 @@
 "use client";
+import { ConsultationHistoryStatements } from "./history-statements";
+import { ConsultationObservations } from "./observations";
 import { clinicalCaptureHref } from "./capture-context";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { Button } from "@rikuj/ui/button";
@@ -235,6 +237,15 @@ export function ConsultationReview({
           </div>
         </dl>
       </FormSection>
+      {!versionId && (
+        <ConsultationObservations key={contact.publicId} contact={contact} />
+      )}
+      {!versionId && (
+        <ConsultationHistoryStatements
+          key={`history/${contact.publicId}`}
+          contact={contact}
+        />
+      )}
       {error && <ErrorState title={error} />}
       <div className="grid gap-5">
         {notes.map((note) => (

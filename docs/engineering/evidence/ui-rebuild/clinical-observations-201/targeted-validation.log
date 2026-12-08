@@ -1,0 +1,22 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+packages/contracts/care/src/clinical-observation-view.ts 29ms
+packages/contracts/care/src/clinical-view.ts 2ms (unchanged)
+apps/care/web/src/features/clinical/observation-editor.tsx 11ms
+apps/care/web/src/features/clinical/observations.tsx 6ms
+apps/care/web/src/features/clinical/local-repository.ts 12ms
+apps/care/web/src/features/clinical/consultation-review.tsx 9ms
+apps/care/web/src/features/review-data/clinical.ts 5ms
+tests/unit/clinical-observations.test.ts 6ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  18:56:11
+   Duration  341ms (import 42%, transform 33%, tests 24%, worker 1%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully

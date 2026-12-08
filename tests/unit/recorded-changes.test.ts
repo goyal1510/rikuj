@@ -97,3 +97,163 @@ it("requires the actual scoped patient and preserves separate close/reopen chang
     ),
   ).toBe(false);
 });
+
+it("uses actual recording actors and exact clinical sources without exposing clinical content", () => {
+  const input = fixture(),
+    patient = input.patients.find((row) => row.facilityIds.includes("north"))!;
+  const fact = {
+    recordedAt: "2026-12-08T10:00:00.123456Z",
+    recordedBy: "reception",
+  };
+  const consultation = {
+    ...context,
+    publicId: "CLINICAL",
+    patientId: patient.publicId,
+    attendanceId: "ARRIVAL",
+    clinicianId: "doctor",
+    startedAt: "2026-12-02T04:00:00Z",
+    notes: [
+      {
+        publicId: "NOTE",
+        version: 1,
+        kind: "consultation" as const,
+        authorId: "doctor",
+        authoredAt: "2026-12-01T04:00:00Z",
+        bodyText: "Private clinical narrative",
+        ...fact,
+        attestation: {
+          actorId: "doctor",
+          at: "2026-12-01T05:00:00Z",
+          recordedAt: "2026-12-08T10:00:00.123457Z",
+          recordedBy: "administrator",
+        },
+      },
+    ],
+    observations: [
+      {
+        publicId: "OBS",
+        versions: [
+          {
+            ...fact,
+            label: "Private observation label",
+            valueKind: "text" as const,
+            valueText: "Private clinical value",
+            sourceName: "Private source",
+            sourceTimingText: "Yesterday",
+            evidence: "Private evidence",
+            version: 1,
+          },
+        ],
+      },
+    ],
+    historyStatements: [
+      {
+        publicId: "HISTORY",
+        category: "allergy" as const,
+        versions: [
+          {
+            ...fact,
+            category: "allergy" as const,
+            knowledgeState: "reported" as const,
+            substanceText: "Private substance",
+            reactionText: "Private reaction",
+            statementText: "Private statement",
+            sourceName: "Private source",
+            sourceTimingText: "Yesterday",
+            evidence: "Private evidence",
+            version: 1,
+          },
+        ],
+      },
+    ],
+    medicineReviews: [],
+  };
+  const before = structuredClone(consultation),
+    rows = recordedChanges(
+      { ...input, consultations: [consultation] },
+      context,
+    ).filter((row) => row.area === "Clinical");
+  expect(rows).toHaveLength(4);
+  expect(
+    rows.find((row) => row.action.startsWith("Note Recorded")),
+  ).toMatchObject({
+    actorId: "reception",
+    at: fact.recordedAt,
+    href: "/clinical/consultations/CLINICAL/notes/NOTE",
+  });
+  expect(rows.find((row) => row.action.startsWith("Signature"))).toMatchObject({
+    actorId: "administrator",
+    at: "2026-12-08T10:00:00.123457Z",
+  });
+  expect(rows[0]!.action).toMatch(/Signature/);
+  expect(
+    rows.some(
+      (row) =>
+        row.href ===
+        "/clinical/consultations/CLINICAL/observations/OBS/versions/1",
+    ),
+  ).toBe(true);
+  expect(
+    rows.some(
+      (row) =>
+        row.href ===
+        "/clinical/consultations/CLINICAL/history/HISTORY/versions/1",
+    ),
+  ).toBe(true);
+  expect(JSON.stringify(rows)).not.toContain("Private");
+  expect(consultation).toEqual(before);
+  const legacy = {
+    ...consultation,
+    notes: consultation.notes.map(
+      ({ recordedAt, recordedBy, attestation, ...note }) => ({
+        ...note,
+        attestation: { actorId: attestation.actorId, at: attestation.at },
+      }),
+    ),
+    observations: [],
+    historyStatements: [],
+  };
+  expect(
+    recordedChanges({ ...input, consultations: [legacy] }, context).filter(
+      (row) => row.area === "Clinical",
+    ),
+  ).toEqual([]);
+  for (const denied of [
+    { ...context, facilityId: "hospital" },
+    { ...context, actorId: "reception" },
+    { ...context, actorId: "unknown" },
+  ])
+    expect(
+      recordedChanges(
+        { ...input, consultations: [consultation] },
+        denied,
+      ).filter((row) => row.area === "Clinical"),
+    ).toEqual([]);
+  expect(
+    recordedChanges(
+      { ...input, patients: [], consultations: [consultation] },
+      context,
+    ).filter((row) => row.area === "Clinical"),
+  ).toEqual([]);
+  const invalid = {
+    ...consultation,
+    notes: [],
+    historyStatements: [],
+    observations: [
+      {
+        publicId: "BAD",
+        versions: [
+          {
+            ...consultation.observations[0]!.versions[0]!,
+            recordedAt: "2026-12-08",
+          },
+        ],
+      },
+    ],
+  };
+  expect(
+    recordedChanges({ ...input, consultations: [invalid] }, context).filter(
+      (row) => row.area === "Clinical",
+    ),
+  ).toEqual([]);
+});

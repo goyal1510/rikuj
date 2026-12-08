@@ -11,7 +11,7 @@ import {
   createColumnHelper,
   type DataTableFeatures,
 } from "@rikuj/ui/data-table";
-import { StatusBadge } from "@rikuj/ui/chips";
+import { SelectionChip, StatusBadge } from "@rikuj/ui/chips";
 import { formatInstant } from "@rikuj/values/instant";
 import { useWorkspace } from "../workspace/workspace-provider";
 import { useLocalActionContext } from "../local/use-action-context";
@@ -24,6 +24,8 @@ export function HelpRequests() {
     context = useLocalActionContext(),
     state = helpRequestStore.useValue();
   const [selectedId, setSelectedId] = useState<string>();
+  const [stateFilter, setStateFilter] = useState("all");
+  const [kindFilter, setKindFilter] = useState("all");
   const triggers = useRef(new Map<string, HTMLButtonElement>());
   const table = useRef<HTMLDivElement>(null);
   const rows = helpRequestsFor(state, context);
@@ -79,8 +81,40 @@ export function HelpRequests() {
     <>
       <div ref={table} tabIndex={-1} className="min-w-0">
         <DataTable
+          filters={
+            <>
+              <div className="w-full sm:w-44">
+                <SelectionChip
+                  label="Request State"
+                  value={stateFilter}
+                  onValueChange={setStateFilter}
+                  options={[
+                    { value: "all", label: "All States" },
+                    ...Object.entries(helpRequestStates).map(
+                      ([value, label]) => ({ value, label }),
+                    ),
+                  ]}
+                />
+              </div>
+              <div className="w-full sm:w-44">
+                <SelectionChip
+                  label="Request Type"
+                  value={kindFilter}
+                  onValueChange={setKindFilter}
+                  options={[
+                    { value: "all", label: "All Types" },
+                    ...helpRequestKinds,
+                  ]}
+                />
+              </div>
+            </>
+          }
           columns={columns}
-          data={rows}
+          data={rows.filter(
+            (row) =>
+              (stateFilter === "all" || row.state === stateFilter) &&
+              (kindFilter === "all" || row.kind === kindFilter),
+          )}
           getRowId={(row) => row.publicId}
           rowLabel={(row) => row.subject}
           view={view}

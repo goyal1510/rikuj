@@ -1,0 +1,6 @@
+{
+  "requested": "http://localhost:3191/clinical/consultations/SVR-CON-00900002/history/SVR-CMUS-00900159/versions/1",
+  "result": "http://localhost:3191/my-day",
+  "accountVisible": 1,
+  "medicineVisible": 0
+}

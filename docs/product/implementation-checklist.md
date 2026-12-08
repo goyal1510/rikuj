@@ -965,3 +965,21 @@ Imaging/clinical handoff in progress (8 December,194): same-patient supplied rep
 
 
 197validated: [financial source isolation](../engineering/evidence/ui-rebuild/core-regression-195/report-refresh-197.md),708tests/132files, type contracts, workspace lint, boundaries/catalogue and complete one-worker optimized build pass. Built financial report and exact stay-note source links retain their data;390px smoke clean. Closes current195/196optimized-build gates without claiming every staff workflow done. Existing guard/adaptive allowances unchanged, no production operations or push.
+
+
+198local validation: [Personal Help requests](../engineering/evidence/ui-rebuild/personal-help-198/README.md) now retain own notes/withdrawal/reopening, current-context scope and exact related-page visibility.713tests/133files passed before the final sheet-mount refinement; app checks and complete optimized build passed afterward.199adds shared state/type queue filters; app typecheck/lint,5targeted tests and desktop/narrow browser checks pass. Current-source full suite passed:713tests/133files, boundaries and catalogue pins. User-authorized main push edafc71 preserved all prior local work. Further changes remain local; API/database/hosting deferred.
+
+
+200local: record-sharing/correction queues now use shared toolbar controls; linked-result and source-response filters preserve full-population cards and original detail sources. [Evidence](../engineering/evidence/ui-rebuild/record-queues-200/README.md). Typecheck/browser checks pass; full lint interrupted by memory guard; narrowed two-file lint and21owner tests pass. Backend/hosting and further pushes remain deferred.
+
+
+201clinical capture: [independent observation evidence](../engineering/evidence/ui-rebuild/clinical-observations-201/README.md) supports quantity/text/boolean/coded/missing source values, supplied units/method/timing, retained corrections and exact Patient Clinical History drill-through. Existing signed notes remain independent.717tests/134files, types/lint/boundaries/catalogue and desktop/narrow browser checks pass before a final reason-field presentation refinement; final lint passed; optimized build interrupted by system memory guard(exit75), so production gate remains open. Wider allergies/medicine reconciliation, structured assessment and hospital clinical capture remain open; no API/database/hosting.
+
+
+202report follow-through: [regression/fix](../engineering/evidence/ui-rebuild/clinical-observations-201/flow-dependencies-202.md) narrows consultation flow-report fingerprints to actual row dependencies, retaining positive invalidation for signing/patient changes.12targeted tests, app typecheck and targeted lint pass. Production gate remains open after201system-memory interruption; no automatic retry, API/database/hosting or push.
+
+
+203clinical history: [source statements/review proof](../engineering/evidence/ui-rebuild/clinical-history-203/README.md) covers allergy uncertainty, medicine-use statements, immutable exact-version medicine reviews and retained corrections.722tests/135files and app checks pass before a presentation extraction, with final preview types/lint/browser checks afterward. Production build yielded to office priority. Next: same-patient reuse across consultations without copying source statements, then recorded-change projection coverage; preserve the explicit anchor capture discrepancy for focused review. No API/database/hosting/push.
+
+
+204patient history: [prior-source reuse proof](../engineering/evidence/ui-rebuild/clinical-history-203/reuse-204/README.md) connects statements across the same patient's clinic consultations without copying or reassigning source ownership. A separate walk-in→doctor start→prior-version review→later origin correction preserved both visits and all snapshots.18targeted tests, app types/lint/boundaries plus full724tests/135files and type contracts pass; optimized build interrupted by system memory pressure, production gate open. Next: recorded-change source projection coverage and broader remaining clinical/hospital UI; source-free intake/authority and anchor-paint reproduction remain open. No database/API/hosting/push.

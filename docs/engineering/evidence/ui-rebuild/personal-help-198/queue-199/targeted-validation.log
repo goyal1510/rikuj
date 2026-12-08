@@ -1,0 +1,15 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+apps/care/web/src/features/personal/help-requests.tsx 31ms
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:47:16
+   Duration  135ms (import 59%, transform 29%, tests 10%, worker 3%)

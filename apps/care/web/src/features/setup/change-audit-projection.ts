@@ -16,15 +16,11 @@ import {
   sessionPresentation,
   sessionChangeLabel,
 } from "./session-presentation";
-export type ChangeRow = {
-  id: string;
-  at: string;
-  actorId: string;
-  recordName: string;
-  action: string;
-  area: string;
-  href: string;
-};
+import { clinicalRecordedChanges } from "./clinical-change-rows";
+import type { ConsultationView } from "@rikuj/care-contracts/clinical-view";
+import { compareInstants } from "@rikuj/values/instant";
+import type { ChangeRow } from "./recorded-change-types";
+export type { ChangeRow } from "./recorded-change-types";
 /** Recorded local changes only: not access events, a complete platform audit or historical record-name snapshots. */
 export function recordedChanges(
   input: {
@@ -34,10 +30,16 @@ export function recordedChanges(
     offers: readonly LocalServiceOffer[];
     appointments: readonly AppointmentView[];
     patients: readonly PatientView[];
+    consultations?: readonly ConsultationView[];
   },
   context: LocalActionContext,
 ): ChangeRow[] {
   return [
+    ...clinicalRecordedChanges(
+      input.consultations ?? [],
+      input.patients,
+      context,
+    ),
     ...input.directory
       .filter(
         (entry) =>
@@ -151,5 +153,11 @@ export function recordedChanges(
           }),
         }));
       }),
-  ].sort((a, b) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id));
+  ].sort((a, b) => {
+    try {
+      return compareInstants(b.at, a.at) || a.id.localeCompare(b.id);
+    } catch {
+      return b.at.localeCompare(a.at) || a.id.localeCompare(b.id);
+    }
+  });
 }

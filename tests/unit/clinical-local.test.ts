@@ -183,3 +183,44 @@ it("signs only the exact latest saved version and preserves the original through
   expect(notes[1]?.attestation).toEqual(signed.attestation);
   expect(notes[2]?.previousVersionId).toBe(latest.publicId);
 });
+
+it("records actual note/signature capture actors separately and preserves legacy metadata on replay", () => {
+  const arrival = arrive();
+  schedulingRepository.route(arrival.publicId, reception);
+  const c = repo.start(arrival.publicId, doctor);
+  const note = repo.save(
+    c.publicId,
+    { bodyText: "Documentary note for local review", kind: "consultation" },
+    0,
+    doctor,
+    "recording-meta",
+  );
+  expect(note.recordedBy).toBe(doctor.actorId);
+  expect(note.recordedAt).toBe(note.authoredAt);
+  const signed = repo.sign(c.publicId, note.publicId, doctor, "sign-meta");
+  expect(signed.attestation).toMatchObject({
+    actorId: doctor.actorId,
+    recordedBy: doctor.actorId,
+  });
+  expect(signed.attestation!.recordedAt).toBe(signed.attestation!.at);
+  const before = structuredClone(clinicalStore.read());
+  expect(repo.sign(c.publicId, note.publicId, doctor, "sign-meta")).toEqual(
+    signed,
+  );
+  expect(clinicalStore.read()).toEqual(before);
+  const legacy = { ...signed };
+  delete legacy.recordedAt;
+  delete legacy.recordedBy;
+  legacy.attestation = { actorId: doctor.actorId, at: signed.attestation!.at };
+  clinicalStore.write({
+    ...before,
+    consultations: before.consultations.map((row) =>
+      row.publicId === c.publicId ? { ...row, notes: [legacy] } : row,
+    ),
+  });
+  const old = structuredClone(clinicalStore.read());
+  expect(
+    repo.sign(c.publicId, note.publicId, doctor, "legacy-no-backfill"),
+  ).toEqual(legacy);
+  expect(clinicalStore.read()).toEqual(old);
+});

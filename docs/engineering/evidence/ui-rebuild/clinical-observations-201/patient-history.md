@@ -1,0 +1,29 @@
+Toggle Sidebar
+Patient Directory > Ananya Shah > Clinical History
+Patient Directory
+Ananya Shah
+Clinical History
+Actions
+2
+Consultations
+Recorded Work
+Prescriptions
+Investigations
+Columns
+Group By
+Comfortable Rows
+Reset View
+	Started At
+	Doctor
+	Note State
+	Observations
+	Note Versions
+
+	2 Dec 2026, 9:30 am	Dr Nandini Rao
+Signed
+	2 Observations	1
+1 Records
+Rows: 10
+Page 1 Of 1
+Previous
+Next

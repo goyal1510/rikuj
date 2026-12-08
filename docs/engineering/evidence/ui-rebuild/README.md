@@ -2469,3 +2469,33 @@ Increment182 browser evidence remains in its linked owner. The new handover slic
 ## Financial Report Dependency Isolation And Serial Validation — Expansion197
 
 [Regression/fix and full validation](core-regression-195/report-refresh-197.md) prevent clinical notes/bed context from falsely invalidating financial snapshots, while real financial/patient-association changes still require refresh.708tests and a complete one-worker optimized Webpack build pass under the existing adaptive guard; built report/care-source smoke passes. Earlier195/196build interruptions remain historical. Broader staff UI goal remains active.
+
+
+## Personal Help Requests — Expansion198
+
+[Own scoped requests, retained history and validation](personal-help-198/README.md) add the existing catalogue request action to Help without external delivery.713tests preceded the final sheet-mount refinement; subsequent app checks, complete optimized build and bounded browser checks cover the refinement.
+
+
+## Record Queue Controls — Expansion200
+
+[Shared sharing/correction toolbar and linked-result filters](record-queues-200/README.md) retain scoped source histories and independent summary totals; browser/typecheck proof and interrupted-validation limits are recorded.
+
+
+## Consultation Observations — Expansion201
+
+[Independent observations, corrections and patient-history links](clinical-observations-201/README.md) fill the narrative-only clinical capture gap, retaining five value representations, explicit source context and unchanged signed notes. Full717test suite, final lint and bounded browser checks pass; optimized build interrupted by system memory guard, production gate open.
+
+
+## Patient Flow Source Isolation — Expansion202
+
+[Witnessed regression and dependency fix](clinical-observations-201/flow-dependencies-202.md) keep observation corrections/draft bodies from falsely invalidating unchanged patient-flow snapshots. Note-signing and patient-link changes still invalidate.12targeted tests, app types and projection lint pass; production gate remains open.
+
+
+## Clinical History And Exact Medicine Review — Expansion203
+
+[Source-attributed allergy/medicine statements and immutable review snapshots](clinical-history-203/README.md) preserve explicit uncertainty, corrections and signed notes.722tests/type contracts, app checks and desktop/narrow workflow proof recorded. Production build yielded to RCM priority; cross-consultation patient reuse and an anchor-paint discrepancy remain explicit next work.
+
+
+## Prior Patient History Across Consultations — Expansion204
+
+[Patient-scoped source reuse, origin ownership and returning-patient walkthrough](clinical-history-203/reuse-204/README.md) close203local reuse gap without copying statements.18targeted tests/types/lint/boundaries and new walk-in→doctor→prior-version review proof pass. Full724-test suite and type contracts pass; optimized build interrupted by system memory pressure, production gate open.

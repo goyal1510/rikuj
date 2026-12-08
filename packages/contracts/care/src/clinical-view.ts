@@ -1,3 +1,8 @@
+import type {
+  ClinicalHistoryStatement,
+  MedicineReviewView,
+} from "./clinical-history-view";
+import type { ClinicalObservation } from "./clinical-observation-view";
 /** Read-only UI projections for fictional local clinical work. Not production persistence schemas. */
 export type NoteVersionView = {
   publicId: string;
@@ -8,7 +13,14 @@ export type NoteVersionView = {
   previousVersionId?: string;
   authorId: string;
   authoredAt: string;
-  attestation?: { actorId: string; at: string };
+  recordedAt?: string;
+  recordedBy?: string;
+  attestation?: {
+    actorId: string;
+    at: string;
+    recordedAt?: string;
+    recordedBy?: string;
+  };
 };
 export type ConsultationView = {
   publicId: string;
@@ -19,4 +31,7 @@ export type ConsultationView = {
   clinicianId: string;
   startedAt: string;
   notes: NoteVersionView[];
+  observations?: ClinicalObservation[];
+  historyStatements?: ClinicalHistoryStatement[];
+  medicineReviews?: MedicineReviewView[];
 };

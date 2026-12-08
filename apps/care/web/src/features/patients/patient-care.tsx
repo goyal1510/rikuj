@@ -73,6 +73,36 @@ export function PatientCare({ publicId }: { publicId: string }) {
         ),
       },
     ),
+    helper.accessor((row) => row.observations?.length ?? 0, {
+      id: "observations",
+      header: "Observations",
+      cell: ({ row, getValue }) =>
+        getValue() ? (
+          <WorkspaceLink
+            className="text-primary hover:underline"
+            href={`${pageRegistry.build("clinical.detail", { consultation: row.original.publicId })}#observations`}
+          >
+            {getValue()} {getValue() === 1 ? "Observation" : "Observations"}
+          </WorkspaceLink>
+        ) : (
+          "None Recorded"
+        ),
+    }),
+    helper.accessor((row) => row.historyStatements?.length ?? 0, {
+      id: "historyStatements",
+      header: "Captured Statements",
+      cell: ({ row, getValue }) =>
+        getValue() ? (
+          <WorkspaceLink
+            className="text-primary hover:underline"
+            href={`${pageRegistry.build("clinical.detail", { consultation: row.original.publicId })}#history-statements`}
+          >
+            {getValue()} {getValue() === 1 ? "Statement" : "Statements"}
+          </WorkspaceLink>
+        ) : (
+          "Not Recorded"
+        ),
+    }),
     helper.accessor((row) => row.notes.length, {
       id: "versions",
       header: "Note Versions",
@@ -80,7 +110,14 @@ export function PatientCare({ publicId }: { publicId: string }) {
   ]);
   const { view, onViewChange } = useScopedTableView(
     "patient.care",
-    ["startedAt", "clinicianId", "state", "versions"],
+    [
+      "startedAt",
+      "clinicianId",
+      "state",
+      "observations",
+      "historyStatements",
+      "versions",
+    ],
     ["state"],
   );
   return (
@@ -105,6 +142,8 @@ export function PatientCare({ publicId }: { publicId: string }) {
               clinicianId: "Doctor",
               state: "Note State",
               versions: "Note Versions",
+              observations: "Observations",
+              historyStatements: "Captured Statements",
             }}
             view={view}
             onViewChange={onViewChange}

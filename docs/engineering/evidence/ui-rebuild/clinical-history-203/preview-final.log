@@ -1,0 +1,7 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+apps/care/web/src/features/clinical/history-statements.tsx 32ms (unchanged)
+apps/care/web/src/features/clinical/medicine-review-editor.tsx 10ms
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully

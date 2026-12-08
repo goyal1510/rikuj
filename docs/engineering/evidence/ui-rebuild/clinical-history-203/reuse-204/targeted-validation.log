@@ -1,0 +1,19 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+apps/care/web/src/features/clinical/history-statements.tsx 30ms (unchanged)
+tests/unit/clinical-history.test.ts 17ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  19:32:54
+   Duration  224ms (import 43%, tests 34%, transform 21%, worker 2%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1682 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.

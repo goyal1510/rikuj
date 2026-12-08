@@ -1,0 +1,38 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+packages/contracts/care/src/clinical-history-view.ts 33ms
+packages/contracts/care/src/clinical-view.ts 3ms
+apps/care/web/src/features/clinical/history-repository.ts 11ms
+apps/care/web/src/features/clinical/history-statement-editor.tsx 10ms
+apps/care/web/src/features/clinical/history-statements.tsx 8ms
+apps/care/web/src/features/clinical/medicine-review-editor.tsx 5ms
+apps/care/web/src/features/clinical/local-repository.ts 9ms
+apps/care/web/src/features/clinical/consultation-review.tsx 8ms
+apps/care/web/src/features/patients/patient-care.tsx 6ms
+apps/care/web/src/features/review-data/clinical.ts 6ms
+tests/unit/clinical-history.test.ts 9ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/review-data.test.ts (7 tests | 1 failed) 69ms
+   × populates 3630 records/history entries deterministically within the browser-storage budget 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/review-data.test.ts > populates 3630 records/history entries deterministically within the browser-storage budget
+AssertionError: expected 2259283 to be less than 2200000
+ ❯ tests/unit/review-data.test.ts:32:43
+     30|   expect(JSON.stringify(buildReviewData())).toBe(JSON.stringify(exampl…
+     31|   // localStorage can account for UTF-16 characters. Leave room for re…
+     32|   expect(JSON.stringify(examples).length).toBeLessThan(2_200_000);
+       |                                           ^
+     33|   const intentionallyEmpty = new Set([
+     34|     "registrationReviewStore",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 17 passed (18)
+   Start at  19:10:09
+   Duration  443ms (import 40%, transform 38%, tests 21%, worker 1%)

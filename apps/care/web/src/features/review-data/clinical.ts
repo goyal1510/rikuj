@@ -25,6 +25,77 @@ export function addClinical(states: ReviewStates, people: ReviewPerson[]) {
       attendanceId: attendance.publicId,
       clinicianId: "doctor",
       startedAt: reviewAt,
+      // Representative histories only; preserve the shared local-storage budget.
+      historyStatements:
+        n % 8 !== 1
+          ? []
+          : [
+              {
+                publicId: reviewId("CAS1", n),
+                category: "allergy",
+                versions: [
+                  {
+                    version: 1,
+                    category: "allergy",
+                    knowledgeState: "uncertain",
+                    substanceText: "",
+                    reactionText: "",
+                    statementText:
+                      "Allergy history is not established in the supplied paperwork.",
+                    sourceName: "Supplied consultation paperwork",
+                    sourceTimingText: "Original report time not supplied",
+                    evidence:
+                      "Uncertainty retained; no negative allergy history inferred.",
+                    recordedAt: reviewAt,
+                    recordedBy: "doctor",
+                  },
+                ],
+              },
+              {
+                publicId: reviewId("CMUS", n),
+                category: "medicine",
+                versions: [
+                  {
+                    version: 1,
+                    category: "medicine",
+                    knowledgeState: "uncertain",
+                    medicineText: "",
+                    useContext: "",
+                    statementText:
+                      "Current medicines have not been established from the supplied paperwork.",
+                    sourceName: "Supplied consultation paperwork",
+                    sourceTimingText: "Original report time not supplied",
+                    evidence:
+                      "No actual use, stoppage, prescription or administration inferred.",
+                    recordedAt: reviewAt,
+                    recordedBy: "doctor",
+                  },
+                ],
+              },
+            ],
+      observations:
+        n % 4 !== 2
+          ? []
+          : [
+              {
+                publicId: reviewId("OBS", n),
+                versions: [
+                  {
+                    version: 1,
+                    label: "Prior Observation Context",
+                    valueKind: "text",
+                    valueText:
+                      "Prior measurements are described in the supplied consultation paperwork; numeric values and units are not available in this account.",
+                    sourceName: "Supplied consultation paperwork",
+                    sourceTimingText: "Original measurement time not supplied",
+                    evidence:
+                      "Documentary source context only; no measurement performed by this entry.",
+                    recordedAt: reviewAt,
+                    recordedBy: "doctor",
+                  },
+                ],
+              },
+            ],
       notes:
         n % 8 === 0
           ? []
