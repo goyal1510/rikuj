@@ -14,6 +14,7 @@ import { directoryStore } from "../directories/local-repository";
 import { createBrowserStore } from "../local/browser-store";
 import {
   displayCapabilities,
+  displayPresets,
   enabledModules,
   facilities,
   initialWorkspace,
@@ -89,6 +90,7 @@ function useWorkspaceState() {
     displayContext: {
       development: process.env.NODE_ENV === "development",
       capabilities: displayCapabilities(profile.id),
+      presets: displayPresets(profile.id),
       modules: enabledModules(facility.id),
     },
     scopeKey: `${profile.id}/${organization.id}/${facility.id}`,

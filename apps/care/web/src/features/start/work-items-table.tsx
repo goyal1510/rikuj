@@ -17,21 +17,38 @@ export function WorkItemsTable({
   rows,
   viewKey,
   filters,
+  revisionLabel = "Captured Revision",
 }: {
   rows: WorkReportRow[];
   viewKey: "management.work" | "start.team";
   filters?: ReactNode;
+  revisionLabel?: string;
 }) {
+  const teamView = viewKey === "start.team";
+  const labels = {
+    kind: teamView ? "Work Type" : "Record Type",
+    patientName: "Patient",
+    title: teamView ? "Work" : "Recorded Work",
+    owner: teamView ? "Owner" : "Recorded Owner",
+    stateLabel: teamView ? "State" : "Recorded State",
+    intendedOn: teamView ? "Intended Date" : "Stated Intended Date",
+    revision: revisionLabel,
+    handover: "Handover",
+  };
   const columns = helper.columns([
     helper.accessor("kind", {
-      header: "Record Type",
+      header: labels.kind,
       enableGrouping: true,
       cell: ({ getValue }) =>
-        getValue() === "followup" ? "Follow-Up" : "Request Conversation",
+        getValue() === "followup"
+          ? "Follow-Up"
+          : teamView
+            ? "Request"
+            : "Request Conversation",
     }),
     helper.accessor("patientName", { header: "Patient" }),
     helper.accessor("title", {
-      header: "Recorded Work",
+      header: labels.title,
       enableHiding: false,
       cell: ({ row, getValue }) => (
         <WorkspaceLink
@@ -54,10 +71,10 @@ export function WorkItemsTable({
       (row) =>
         profiles.find((profile) => profile.id === row.ownerId)?.name ??
         "Recorded Owner Unavailable",
-      { id: "owner", header: "Recorded Owner", enableGrouping: true },
+      { id: "owner", header: labels.owner, enableGrouping: true },
     ),
     helper.accessor("stateLabel", {
-      header: "Recorded State",
+      header: labels.stateLabel,
       enableGrouping: true,
       cell: ({ row, getValue }) => (
         <StatusBadge
@@ -74,11 +91,36 @@ export function WorkItemsTable({
       ),
     }),
     helper.accessor("intendedOn", {
-      header: "Stated Intended Date",
+      header: labels.intendedOn,
       cell: ({ getValue }) =>
         getValue() ? formatCivilDate(getValue()!) : "Not Stated",
     }),
-    helper.accessor("revision", { header: "Captured Revision" }),
+    helper.accessor("revision", { header: revisionLabel }),
+    ...(teamView
+      ? [
+          helper.accessor("handover", {
+            header: "Handover",
+            enableSorting: false,
+            cell: ({ getValue }) => {
+              const proposal = getValue();
+              return proposal ? (
+                <div className="grid gap-1">
+                  <StatusBadge tone="warning">
+                    {proposal.unchanged ? "Pending" : "Review Needed"}
+                  </StatusBadge>
+                  <span>
+                    {profiles.find(
+                      (profile) => profile.id === proposal.receiverId,
+                    )?.name ?? "Receiver Unavailable"}
+                  </span>
+                </div>
+              ) : (
+                "—"
+              );
+            },
+          }),
+        ]
+      : []),
   ]);
   const { view, onViewChange } = useScopedTableView(
     viewKey,
@@ -90,6 +132,7 @@ export function WorkItemsTable({
       "stateLabel",
       "intendedOn",
       "revision",
+      ...(teamView ? ["handover"] : []),
     ],
     ["kind", "owner", "stateLabel"],
   );
@@ -102,15 +145,7 @@ export function WorkItemsTable({
       rowLabel={(row) => `${row.patientName} · ${row.title}`}
       view={view}
       onViewChange={onViewChange}
-      labels={{
-        kind: "Record Type",
-        patientName: "Patient",
-        title: "Recorded Work",
-        owner: "Recorded Owner",
-        stateLabel: "Recorded State",
-        intendedOn: "Stated Intended Date",
-        revision: "Captured Revision",
-      }}
+      labels={labels}
     />
   );
 }

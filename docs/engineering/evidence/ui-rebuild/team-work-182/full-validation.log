@@ -1,0 +1,61 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/workspace-context.test.ts (8 tests | 2 failed) 48ms
+   × backs each visible destination with a real route, known group/icon and canonical capability 11ms
+   × validates capabilities and real route files for record pages as well as sidebar destinations 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/workspace-context.test.ts > backs each visible destination with a real route, known group/icon and canonical capability
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/workspace-context.test.ts:84:44
+     82|     expect(navigationIcons[page.navigation.icon]).toBeDefined();
+     83|     for (const capability of page.access?.allOf ?? [])
+     84|       expect(capabilities.has(capability)).toBe(true);
+       |                                            ^
+     85|   }
+     86| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/workspace-context.test.ts > validates capabilities and real route files for record pages as well as sidebar destinations
+AssertionError: care.work.team.search: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/workspace-context.test.ts:111:56
+    109|       ...(page.access?.anyOf ?? []),
+    110|     ])
+    111|       expect(capabilities.has(capability), capability).toBe(true);
+       |                                                        ^
+    112|   }
+    113| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 124 passed (125)
+      Tests  2 failed | 665 passed (667)
+   Start at  14:27:16
+   Duration  7.85s (import 66%, tests 28%, transform 4%, worker 2%)
+
+     Import  379 modules were evaluated 742 times · 5.79s total, 66% of tracked time
+             ~707ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+[ELIFECYCLE] Command failed with exit code 1.

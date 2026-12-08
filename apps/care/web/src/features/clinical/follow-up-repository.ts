@@ -5,6 +5,8 @@ import {
   type FollowUpView,
   type FollowUpAction,
   type FollowUpState,
+  type FollowUpHandoverResult,
+  pendingFollowUpHandover,
 } from "@rikuj/care-contracts/follow-up-view";
 import { createBrowserStore } from "../local/browser-store";
 import {
@@ -20,7 +22,14 @@ const initial: {
   version: 1;
   items: FollowUpView[];
   next: number;
-  receipts: Record<string, { signature: string; publicId: string }>;
+  receipts: Record<
+    string,
+    {
+      signature: string;
+      publicId: string;
+      handoverResult?: FollowUpHandoverResult;
+    }
+  >;
 } = { version: 1, items: [], next: 1, receipts: {} };
 export const followUpStore = createBrowserStore(
   "rikuj.local.follow-up.v1",
@@ -42,6 +51,7 @@ export function canReadFollowUp(
     Boolean(patientRepository.get(context, row.patientId)) &&
     (row.createdBy === context.actorId ||
       row.ownerId === context.actorId ||
+      pendingFollowUpHandover(row)?.receiverId === context.actorId ||
       (profile.capabilities as readonly string[]).includes("operations"))
   );
 }

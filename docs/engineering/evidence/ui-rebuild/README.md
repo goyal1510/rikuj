@@ -2386,3 +2386,16 @@ Recovery correction: the first expansion-175 recovery capture overlapped these n
 ## Connected Review Data — 4 December 2026
 
 [Review dataset, preservation contract and checks](review-data/README.md) owns the populated fictional dataset for the temporary deployed staff UI. It replaces empty initial stores for new reviewers without adding database/API integration or resetting their existing edits. The broader paused audit remains separately tracked.
+
+
+## Team Work — Expansion182
+
+The resumed local goal adds the first connected Team Work workload view using canonical work-read/team-backlog display restrictions, existing source read rules, shared table/filter controls and live source state. Lead→same item→doctor My Work→acceptance/progress→lead revision update has browser proof, with clinic switching, denied direct entry, narrow layout and the report consumer checked. [Exact implementation, proof, corrected permission-contract finding and remaining allocation/cover work](team-work-182/README.md). No database/API integration, real grant, migrations, hosting, push or QA/work-round implementation occurred. That owner records the final668-test/build/typecheck result and post-build preset check.
+
+## Direct-Main Save — 8 December 2026
+
+Jayant explicitly requested committing and pushing all current local work directly to main. The save includes the completed Team Work increment182 and the in-progress follow-up handover slice (proposal, named receiver acceptance/decline, proposer withdrawal, stale-root/proposal protection, independent ownership and replay-safe local acknowledgements).
+
+Fresh checks for this save: 673 unit tests in126 files passed; type contracts, all workspace typechecks, lint, boundaries,30 catalogue pins, documentation links and secret-pattern scan passed. The first typecheck caught a FormField render-prop mismatch; it was corrected and the full standalone typecheck passed. An older navigation assertion was updated to include the added Handover section. Production compilation succeeded in11.1seconds, but the memory guard terminated the build during its later TypeScript phase (supervisor exit75; build child137). This is an incomplete production build, not a build pass. No retry or resource-limit override was performed.
+
+Increment182 browser evidence remains in its linked owner. The new handover slice has unit/static proof only; browser/narrow-layout review and broader allocation/temporary-cover behaviour remain pending. Database files, migrations and integrations were not changed. This save is a recovery checkpoint, not full workflow or production certification.

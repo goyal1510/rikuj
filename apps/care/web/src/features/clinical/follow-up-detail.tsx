@@ -12,6 +12,8 @@ import { StatusBadge } from "@rikuj/ui/chips";
 import { ErrorState, UnavailablePage } from "@rikuj/ui/page-state";
 import {
   followUpStateLabels,
+  followUpEventLabels,
+  pendingFollowUpHandover,
   type FollowUpView,
   type FollowUpAction,
 } from "@rikuj/care-contracts/follow-up-view";
@@ -31,7 +33,8 @@ import {
   canReadFollowUp,
   followUpRepository,
 } from "./follow-up-repository";
-type Section = "overview" | "history" | "action";
+import { FollowUpHandover } from "./follow-up-handover";
+type Section = "overview" | "history" | "action" | "handover";
 export function FollowUpDetail({
   publicId,
   section = "overview",
@@ -159,11 +162,24 @@ function FollowUpBody({
               ? "clinical.followUpHistory"
               : section === "action"
                 ? "clinical.followUpAction"
-                : "clinical.followUpDetail",
+                : section === "handover"
+                  ? "clinical.followUpHandover"
+                  : "clinical.followUpDetail",
           ).title
         }
         actions={
-          section !== "action" && chosen ? (
+          section !== "handover" &&
+          pendingFollowUpHandover(record)?.receiverId === context.actorId ? (
+            <Button asChild>
+              <WorkspaceLink
+                href={pageRegistry.build("clinical.followUpHandover", {
+                  followup: record.publicId,
+                })}
+              >
+                Review Handover
+              </WorkspaceLink>
+            </Button>
+          ) : section !== "action" && chosen ? (
             <Button variant="outline" asChild>
               <WorkspaceLink
                 href={pageRegistry.build("clinical.followUpAction", {
@@ -270,11 +286,7 @@ function FollowUpBody({
           <ol className="grid gap-3">
             {record.events.map((event, index) => (
               <li key={index} className="rounded-md border p-4 text-sm">
-                <p className="font-medium">
-                  {event.kind === "reopened"
-                    ? "Reopened For Acceptance"
-                    : followUpStateLabels[event.kind]}
-                </p>
+                <p className="font-medium">{followUpEventLabels[event.kind]}</p>
                 <p className="mt-2 whitespace-pre-wrap">{event.note}</p>
                 {event.resolutionEvidence && (
                   <p className="mt-2 whitespace-pre-wrap">
@@ -291,6 +303,7 @@ function FollowUpBody({
           </ol>
         </FormSection>
       )}
+      {section === "handover" && <FollowUpHandover record={record} />}
       {section === "action" && chosen && (
         <form
           noValidate

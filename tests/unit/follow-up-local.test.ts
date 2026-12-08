@@ -255,6 +255,7 @@ it("shares scoped follow-up navigation across overview, history and separate act
   expect(nav.sections.map((section) => section.key)).toEqual([
     "clinical.followUpDetail",
     "clinical.followUpHistory",
+    "clinical.followUpHandover",
   ]);
   expect(resolveWorkspaceRecord(nav, receiver)?.name).toBe(row.actionText);
   expect(nav.ownerHref).toBe(`/clinical/follow-up/${row.publicId}`);

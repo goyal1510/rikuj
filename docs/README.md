@@ -1,6 +1,12 @@
 # Rikuj documentation
 
-## Current Saved State — 7 December 2026
+## Current UI Work
+
+**Direct-Main Save — 8 December 2026:** Jayant requested saving all current local work directly to `main`. This includes Team Work and the in-progress follow-up handover slice: proposal, named receiver acceptance/decline, lead withdrawal, stale-revision protection and My Work links. Handover browser review and broader allocation/temporary-cover behaviour remain pending; this save does not certify those workflows as finished. Database/API integration and further hosting work remain deferred.
+
+The full fictional staff-web goal is active again after the direct-main save. [Team Work](engineering/evidence/ui-rebuild/team-work-182/README.md) now has a connected lead workload view, scoped filters and same-record My Work/source actions with final unit/build/browser proof. Allocation/cover behaviour remains open. The23-row audit is a bounded earlier milestone, not complete platform certification. Database/API integration, real authentication, migrations, hosting and pushing remain deferred.
+
+## Earlier Saved State — 7 December 2026
 
 The fake-data staff web UI is implemented through expansion 176 with the later connected review dataset. Audit 177 has resumed locally: 23/23 bounded executable checks have dated evidence; wider coverage review is paused at Jayant’s request. See the [implemented scope, remaining audit checks and finish line](engineering/evidence/ui-rebuild/audit-177/README.md). Real authentication, database/API integration and hosting remain deferred. Earlier phase descriptions below retain their historical scope.
 

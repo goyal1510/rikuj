@@ -1,0 +1,36 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+$ vitest run tests/unit/team-work.test.ts tests/unit/resource-work-report.test.ts tests/unit/follow-up-local.test.ts --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  14:16:57
+   Duration  311ms (tests 40%, import 33%, transform 25%, worker 1%)
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running lint in 7 packages
+   • Remote caching disabled
+
+@rikuj/values:lint: cache hit, replaying logs 6f950d3af27b6491
+@rikuj/values:lint: $ eslint src --max-warnings 0
+@rikuj/database:lint: cache hit, replaying logs 5cfeb9aadfaf886c
+@rikuj/database:lint: $ eslint src --max-warnings 0
+@rikuj/ui:lint: cache hit, replaying logs 274e912099c6f65e
+@rikuj/ui:lint: $ eslint src --max-warnings 0
+@rikuj/care-contracts:lint: cache hit, replaying logs 82b5fc94bcc6d7b7
+@rikuj/care-contracts:lint: $ eslint src --max-warnings 0
+@rikuj/care-web:lint: cache miss, executing 70e36c24e62112f5
+@rikuj/care-web:lint: $ eslint src --max-warnings 0
+
+ Tasks:    5 successful, 5 total
+Cached:    4 cached, 5 total
+  Time:    10.349s 
+
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1647 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.

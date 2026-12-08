@@ -153,6 +153,18 @@ export function enabledModules(facilityId: string) {
       : base,
   );
 }
+/** Local presentation of the canonical C08 query presets, not a server grant. */
+export function displayPresets(profileId: string) {
+  const profile = profiles.find((item) => item.id === profileId);
+  return new Set([
+    "my_work",
+    ...((profile?.capabilities as readonly string[] | undefined)?.includes(
+      "operations",
+    )
+      ? ["team_backlog"]
+      : []),
+  ]);
+}
 export function displayCapabilities(profileId: string) {
   const profile = profiles.find((item) => item.id === profileId) ?? profiles[0];
   const duties = profile.capabilities as readonly string[];
@@ -279,6 +291,7 @@ export function displayCapabilities(profileId: string) {
       : []),
     ...(duties.includes("operations")
       ? [
+          "care.task.assign",
           "care.work.items.search",
           "care.reports.runs.search",
           "care.access.authority.search",

@@ -491,6 +491,7 @@ export const clinicalPages = {
       sections: [
         { page: "clinical.followUpDetail", icon: "overview" },
         { page: "clinical.followUpHistory", icon: "history" },
+        { page: "clinical.followUpHandover", icon: "patients" },
       ],
     },
     access: { allOf: ["care.work.items.search"] },
@@ -510,6 +511,15 @@ export const clinicalPages = {
     layout: "workspace",
     pattern: "form",
     availability: "enabled",
+  },
+  "clinical.followUpHandover": {
+    title: "Handover",
+    path: "/clinical/follow-up/[followup]/handover",
+    parent: "clinical.followUpDetail",
+    layout: "workspace",
+    pattern: "form",
+    availability: "enabled",
+    access: { allOf: ["care.work.items.search"] },
   },
   "clinical.followUpLegacy": {
     title: "Clinical Follow-Up",

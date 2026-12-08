@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   createPageRegistry,
+  createLegacyPage,
   type PageDefinition,
 } from "../../packages/web/ui/src/lib/page-registry";
 
@@ -40,6 +41,57 @@ const registry = () =>
     },
     "Rikuj",
   );
+
+it("requires the permitted preset in addition to capability and module, including legacy destinations", () => {
+  const team = {
+    ...standalone,
+    title: "Team Work",
+    path: "/team",
+    module: "work",
+    access: { allOf: ["work.read"], preset: "team_backlog" },
+    navigation: { group: "start", order: 0, icon: "operations" },
+  } as const;
+  const pages = createPageRegistry(
+    {
+      team,
+      legacy: createLegacyPage(team, "team", "/old-team"),
+    },
+    "Test",
+  );
+  const basic = {
+    modules: new Set(["work"]),
+    capabilities: new Set(["work.read"]),
+  };
+  for (const key of ["team", "legacy"] as const) {
+    expect(pages.isVisible(key, basic)).toBe(false);
+    expect(
+      pages.isVisible(key, { ...basic, presets: new Set(["my_work"]) }),
+    ).toBe(false);
+    expect(
+      pages.isVisible(key, { ...basic, presets: new Set(["team_backlog"]) }),
+    ).toBe(true);
+    expect(
+      pages.isVisible(key, {
+        ...basic,
+        capabilities: new Set(),
+        presets: new Set(["team_backlog"]),
+      }),
+    ).toBe(false);
+    expect(
+      pages.isVisible(key, {
+        ...basic,
+        modules: new Set(),
+        presets: new Set(["team_backlog"]),
+      }),
+    ).toBe(false);
+  }
+  expect(pages.navigation(basic)).toEqual([]);
+  expect(
+    pages
+      .navigation({ ...basic, presets: new Set(["team_backlog"]) })
+      .map((page) => page.key),
+  ).toEqual(["team"]);
+});
 
 it("builds encoded record paths without letting values become path/query fragments", () => {
   const pages = registry();

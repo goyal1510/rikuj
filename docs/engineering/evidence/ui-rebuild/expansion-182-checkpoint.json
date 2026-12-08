@@ -1,0 +1,20 @@
+{
+  "ref": "refs/checkpoints/ui-expansion-182-2026-12-08",
+  "commit": "32757d9676c8f1b5857cafdcdfefac1974369fee",
+  "parent": "a5d3f0663248a174c9b0dd11dff82a7d4fb8265f",
+  "scope": "Local recovery only; actual branch/index unchanged; no push; goal remains active. Receipt saved after snapshot.",
+  "checks": {
+    "unit": "668tests/125files passed",
+    "type_contracts": "passed",
+    "lint": "passed serially",
+    "boundaries": "7workspaces/1647source modules passed",
+    "catalogue": "30exact pins passed",
+    "build": "production passed",
+    "typecheck": "whole workspace passed",
+    "docs": "422Markdown/15220local links/zero errors",
+    "browser": "Lead workload filters/scope/source actions, doctor direct-route denial,390px layout and other report consumer; post-build canonical preset gate checked",
+    "contract_finding": "Noncanonical capability rejected by original tests; reused existing work-read + team_backlog preset without changing execution registry",
+    "protected_database_files": "unchanged from saved main baseline a5d3f06",
+    "open_work": "Allocation/cover and wider Team Work policies remain; no QA/work-rounds or DB/API/auth/hosting integration"
+  }
+}

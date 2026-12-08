@@ -1,0 +1,8 @@
+{
+  "app": "apps/care/web",
+  "port": 3191,
+  "pid": 31813,
+  "physical_footprint": "2.6G",
+  "peak_physical_footprint": "3.1G",
+  "method": "macOS vmmap physical footprint, not RSS"
+}

@@ -18,6 +18,8 @@ export type PageDefinition = {
   readonly access?: {
     readonly allOf?: readonly string[];
     readonly anyOf?: readonly string[];
+    /** A permitted query preset is separate from the underlying read capability. */
+    readonly preset?: string;
   };
   readonly module?: string;
   readonly content?: {
@@ -66,6 +68,7 @@ export type DisplayContext = {
   readonly development?: boolean;
   readonly capabilities: ReadonlySet<string>;
   readonly modules: ReadonlySet<string>;
+  readonly presets?: ReadonlySet<string>;
 };
 
 const parameter = /^\[([A-Za-z][A-Za-z0-9_]*)\]$/;
@@ -215,6 +218,11 @@ export function createPageRegistry<
     )
       return false;
     if (page.module && !context.modules.has(page.module)) return false;
+    if (
+      page.access?.preset !== undefined &&
+      !context.presets?.has(page.access.preset)
+    )
+      return false;
     if (
       page.access?.allOf &&
       !page.access.allOf.every((capability) =>

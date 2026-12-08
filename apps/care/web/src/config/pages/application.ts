@@ -62,6 +62,18 @@ export const applicationPages = {
     navigation: { group: "start", order: 1, icon: "operations" },
     access: { allOf: ["care.work.items.search"] },
   },
+  "start.team": {
+    title: "Team Work",
+    path: "/team-work",
+    layout: "workspace",
+    pattern: "list",
+    availability: "enabled",
+    navigation: { group: "start", order: 2, icon: "operations" },
+    access: {
+      allOf: ["care.work.items.search"],
+      preset: "team_backlog",
+    },
+  },
   "foundation.shell": {
     title: "Shell Foundation",
     path: "/dev/shell",

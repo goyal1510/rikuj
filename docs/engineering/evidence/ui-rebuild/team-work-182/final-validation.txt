@@ -1,0 +1,756 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  125 passed (125)
+      Tests  668 passed (668)
+   Start at  14:29:35
+   Duration  7.90s (import 66%, tests 26%, transform 5%, worker 2%)
+
+    Isolate  125 workers spawned · ~52ms startup each (spawn + environment, per file)
+             at least ~3.19s faster with isolate: false — reuses workers across files instead of one per file
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running lint in 7 packages
+   • Remote caching disabled
+
+@rikuj/ui:lint: cache miss, executing 6bb61ea02f0698a6
+@rikuj/ui:lint: $ eslint src --max-warnings 0
+@rikuj/database:lint: cache hit, replaying logs 5cfeb9aadfaf886c
+@rikuj/database:lint: $ eslint src --max-warnings 0
+@rikuj/values:lint: cache hit, replaying logs 6f950d3af27b6491
+@rikuj/values:lint: $ eslint src --max-warnings 0
+@rikuj/care-contracts:lint: cache hit, replaying logs 82b5fc94bcc6d7b7
+@rikuj/care-contracts:lint: $ eslint src --max-warnings 0
+@rikuj/care-web:lint: cache miss, executing ae6d4234b06cdf80
+@rikuj/care-web:lint: $ eslint src --max-warnings 0
+
+ Tasks:    5 successful, 5 total
+Cached:    3 cached, 5 total
+  Time:    11.249s
+
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1647 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running build in 7 packages
+   • Remote caching disabled
+
+@rikuj/care-web:build: cache miss, executing 8b67d26e662633f6
+@rikuj/care-web:build: $ next build
+@rikuj/care-web:build: ▲ Next.js 16.4.6 (Turbopack)
+@rikuj/care-web:build: ✓ Running next.config.ts took 78ms
+@rikuj/care-web:build:
+@rikuj/care-web:build:   Creating an optimized production build ...
+@rikuj/care-web:build: ✓ Compiled successfully in 11.2s
+@rikuj/care-web:build:   Running TypeScript ...
+@rikuj/care-web:build:   Finished TypeScript in 10.0s ...
+@rikuj/care-web:build:   Collecting page data using 9 workers ...
+@rikuj/care-web:build:   Generating static pages using 9 workers (0/185) ...
+@rikuj/care-web:build:   Generating static pages using 9 workers (46/185)
+@rikuj/care-web:build:   Generating static pages using 9 workers (92/185)
+@rikuj/care-web:build:   Generating static pages using 9 workers (138/185)
+@rikuj/care-web:build: ✓ Generating static pages using 9 workers (185/185) in 268ms
+@rikuj/care-web:build:   Finalizing page optimization ...
+@rikuj/care-web:build:
+@rikuj/care-web:build: Route (app)
+@rikuj/care-web:build: ┌ ○ /
+@rikuj/care-web:build: ├ ○ /_not-found
+@rikuj/care-web:build: ├ ƒ /accounts/payables
+@rikuj/care-web:build: ├ ƒ /accounts/payables/[payable]
+@rikuj/care-web:build: ├ ƒ /accounts/payables/[payable]/activity/new
+@rikuj/care-web:build: ├ ƒ /accounts/payables/[payable]/detail
+@rikuj/care-web:build: ├ ƒ /accounts/payables/[payable]/history
+@rikuj/care-web:build: ├ ƒ /accounts/payables/[payable]/purchasing
+@rikuj/care-web:build: ├ ƒ /accounts/payables/[payable]/source
+@rikuj/care-web:build: ├ ƒ /accounts/payables/new
+@rikuj/care-web:build: ├ ƒ /accounts/periods
+@rikuj/care-web:build: ├ ƒ /accounts/periods/[period]
+@rikuj/care-web:build: ├ ƒ /accounts/periods/[period]/detail
+@rikuj/care-web:build: ├ ƒ /accounts/periods/[period]/edit
+@rikuj/care-web:build: ├ ƒ /accounts/periods/[period]/history
+@rikuj/care-web:build: ├ ƒ /accounts/periods/[period]/source-accounts
+@rikuj/care-web:build: ├ ƒ /accounts/periods/[period]/source-accounts/new
+@rikuj/care-web:build: ├ ƒ /accounts/periods/new
+@rikuj/care-web:build: ├ ƒ /accounts/receivables
+@rikuj/care-web:build: ├ ƒ /accounts/reconciliation
+@rikuj/care-web:build: ├ ƒ /accounts/settlements
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/[settlement]
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/[settlement]/activity/new
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/[settlement]/collections
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/[settlement]/detail
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/[settlement]/history
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/[settlement]/reviews/new
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/[settlement]/source
+@rikuj/care-web:build: ├ ƒ /accounts/settlements/new
+@rikuj/care-web:build: ├ ƒ /administration/access
+@rikuj/care-web:build: ├ ƒ /administration/access/[account]
+@rikuj/care-web:build: ├ ƒ /administration/access/[account]/clinics
+@rikuj/care-web:build: ├ ƒ /administration/access/[account]/pages
+@rikuj/care-web:build: ├ ƒ /administration/audit
+@rikuj/care-web:build: ├ ƒ /administration/connections
+@rikuj/care-web:build: ├ ƒ /administration/connections/[connection]
+@rikuj/care-web:build: ├ ƒ /administration/connections/[connection]/detail
+@rikuj/care-web:build: ├ ƒ /administration/connections/[connection]/edit
+@rikuj/care-web:build: ├ ƒ /administration/connections/[connection]/exceptions
+@rikuj/care-web:build: ├ ƒ /administration/connections/[connection]/exceptions/new
+@rikuj/care-web:build: ├ ƒ /administration/connections/[connection]/history
+@rikuj/care-web:build: ├ ƒ /administration/connections/[connection]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /administration/connections/exceptions
+@rikuj/care-web:build: ├ ƒ /administration/connections/exceptions/[exception]
+@rikuj/care-web:build: ├ ƒ /administration/connections/exceptions/[exception]/activity/new
+@rikuj/care-web:build: ├ ƒ /administration/connections/exceptions/[exception]/detail
+@rikuj/care-web:build: ├ ƒ /administration/connections/exceptions/[exception]/history
+@rikuj/care-web:build: ├ ƒ /administration/connections/exceptions/[exception]/metadata
+@rikuj/care-web:build: ├ ƒ /administration/connections/exceptions/[exception]/original
+@rikuj/care-web:build: ├ ƒ /administration/connections/new
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship/[request]
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship/[request]/activity/new
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship/[request]/detail
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship/[request]/documents
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship/[request]/history
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship/[request]/selection
+@rikuj/care-web:build: ├ ƒ /administration/data-stewardship/new
+@rikuj/care-web:build: ├ ƒ /administration/facility
+@rikuj/care-web:build: ├ ƒ /administration/facility/services/[offering]
+@rikuj/care-web:build: ├ ƒ /administration/facility/services/[offering]/sessions
+@rikuj/care-web:build: ├ ƒ /administration/facility/services/new
+@rikuj/care-web:build: ├ ƒ /administration/rates
+@rikuj/care-web:build: ├ ƒ /administration/rates/[tariff]
+@rikuj/care-web:build: ├ ƒ /administration/rates/[tariff]/detail
+@rikuj/care-web:build: ├ ƒ /administration/rates/[tariff]/edit
+@rikuj/care-web:build: ├ ƒ /administration/rates/[tariff]/history
+@rikuj/care-web:build: ├ ƒ /administration/rates/[tariff]/items
+@rikuj/care-web:build: ├ ƒ /administration/rates/[tariff]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /administration/rates/new
+@rikuj/care-web:build: ├ ƒ /administration/schedules
+@rikuj/care-web:build: ├ ƒ /administration/schedules/[session]
+@rikuj/care-web:build: ├ ƒ /administration/schedules/[session]/bookings
+@rikuj/care-web:build: ├ ƒ /administration/schedules/[session]/history
+@rikuj/care-web:build: ├ ƒ /administration/templates
+@rikuj/care-web:build: ├ ƒ /administration/templates/[configuration]
+@rikuj/care-web:build: ├ ƒ /administration/templates/[configuration]/approval
+@rikuj/care-web:build: ├ ƒ /administration/templates/[configuration]/detail
+@rikuj/care-web:build: ├ ƒ /administration/templates/[configuration]/edit
+@rikuj/care-web:build: ├ ƒ /administration/templates/[configuration]/history
+@rikuj/care-web:build: ├ ƒ /administration/templates/[configuration]/preview
+@rikuj/care-web:build: ├ ƒ /administration/templates/[configuration]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /administration/templates/messages/new
+@rikuj/care-web:build: ├ ƒ /administration/templates/options/new
+@rikuj/care-web:build: ├ ƒ /api/health
+@rikuj/care-web:build: ├ ƒ /appointments
+@rikuj/care-web:build: ├ ƒ /appointments/[appointment]
+@rikuj/care-web:build: ├ ƒ /appointments/[appointment]/arrival
+@rikuj/care-web:build: ├ ƒ /appointments/[appointment]/detail
+@rikuj/care-web:build: ├ ƒ /appointments/[appointment]/history
+@rikuj/care-web:build: ├ ƒ /appointments/new
+@rikuj/care-web:build: ├ ƒ /appointments/requests
+@rikuj/care-web:build: ├ ƒ /appointments/requests/[request]
+@rikuj/care-web:build: ├ ƒ /appointments/requests/[request]/activity
+@rikuj/care-web:build: ├ ƒ /appointments/requests/[request]/arrange
+@rikuj/care-web:build: ├ ƒ /appointments/requests/[request]/detail
+@rikuj/care-web:build: ├ ƒ /appointments/requests/[request]/history
+@rikuj/care-web:build: ├ ƒ /appointments/requests/new
+@rikuj/care-web:build: ├ ƒ /arrivals
+@rikuj/care-web:build: ├ ƒ /arrivals/[attendance]
+@rikuj/care-web:build: ├ ƒ /billing/allocations
+@rikuj/care-web:build: ├ ƒ /billing/bills
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/detail
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/edit
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/history
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/items
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/review
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /billing/bills/[bill]/versions/[version]/items
+@rikuj/care-web:build: ├ ƒ /billing/bills/new
+@rikuj/care-web:build: ├ ƒ /billing/charges
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/bills
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/bills/new
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/detail
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/edit
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/history
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/versions/[version]/bills
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/versions/[version]/work
+@rikuj/care-web:build: ├ ƒ /billing/charges/[charge]/work
+@rikuj/care-web:build: ├ ƒ /billing/charges/new
+@rikuj/care-web:build: ├ ƒ /billing/claims
+@rikuj/care-web:build: ├ ƒ /billing/claims/[claim]
+@rikuj/care-web:build: ├ ƒ /billing/claims/[claim]/activity/new
+@rikuj/care-web:build: ├ ƒ /billing/claims/[claim]/detail
+@rikuj/care-web:build: ├ ƒ /billing/claims/[claim]/funding
+@rikuj/care-web:build: ├ ƒ /billing/claims/[claim]/history
+@rikuj/care-web:build: ├ ƒ /billing/claims/[claim]/source
+@rikuj/care-web:build: ├ ƒ /billing/claims/new
+@rikuj/care-web:build: ├ ƒ /billing/collections
+@rikuj/care-web:build: ├ ƒ /billing/collections/[collection]
+@rikuj/care-web:build: ├ ƒ /billing/collections/[collection]/detail
+@rikuj/care-web:build: ├ ƒ /billing/collections/[collection]/evidence/new
+@rikuj/care-web:build: ├ ƒ /billing/collections/[collection]/history
+@rikuj/care-web:build: ├ ƒ /billing/collections/[collection]/refunds
+@rikuj/care-web:build: ├ ƒ /billing/collections/[collection]/source
+@rikuj/care-web:build: ├ ƒ /billing/collections/new
+@rikuj/care-web:build: ├ ƒ /billing/estimates
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]/detail
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]/edit
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]/history
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]/items
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /billing/estimates/[estimate]/versions/[version]/items
+@rikuj/care-web:build: ├ ƒ /billing/estimates/new
+@rikuj/care-web:build: ├ ƒ /billing/funding
+@rikuj/care-web:build: ├ ƒ /billing/funding/[case]
+@rikuj/care-web:build: ├ ƒ /billing/funding/[case]/activity/new
+@rikuj/care-web:build: ├ ƒ /billing/funding/[case]/arrangement
+@rikuj/care-web:build: ├ ƒ /billing/funding/[case]/claims
+@rikuj/care-web:build: ├ ƒ /billing/funding/[case]/detail
+@rikuj/care-web:build: ├ ƒ /billing/funding/[case]/history
+@rikuj/care-web:build: ├ ƒ /billing/funding/[case]/source
+@rikuj/care-web:build: ├ ƒ /billing/funding/new
+@rikuj/care-web:build: ├ ƒ /billing/refunds
+@rikuj/care-web:build: ├ ƒ /billing/refunds/[refund]
+@rikuj/care-web:build: ├ ƒ /billing/refunds/[refund]/activity/new
+@rikuj/care-web:build: ├ ƒ /billing/refunds/[refund]/collection
+@rikuj/care-web:build: ├ ƒ /billing/refunds/[refund]/detail
+@rikuj/care-web:build: ├ ƒ /billing/refunds/[refund]/history
+@rikuj/care-web:build: ├ ƒ /billing/refunds/[refund]/source
+@rikuj/care-web:build: ├ ƒ /billing/refunds/new
+@rikuj/care-web:build: ├ ƒ /care/blood-centre
+@rikuj/care-web:build: ├ ƒ /care/blood-centre/[record]
+@rikuj/care-web:build: ├ ƒ /care/blood-centre/[record]/activity
+@rikuj/care-web:build: ├ ƒ /care/blood-centre/[record]/history
+@rikuj/care-web:build: ├ ƒ /care/blood-centre/new
+@rikuj/care-web:build: ├ ƒ /care/critical-care
+@rikuj/care-web:build: ├ ƒ /care/critical-care/[work]
+@rikuj/care-web:build: ├ ƒ /care/critical-care/[work]/accounts
+@rikuj/care-web:build: ├ ƒ /care/critical-care/[work]/activity
+@rikuj/care-web:build: ├ ƒ /care/critical-care/[work]/detail
+@rikuj/care-web:build: ├ ƒ /care/critical-care/[work]/stay-records
+@rikuj/care-web:build: ├ ƒ /care/critical-care/new
+@rikuj/care-web:build: ├ ƒ /care/death-mortuary
+@rikuj/care-web:build: ├ ƒ /care/death-mortuary/[record]
+@rikuj/care-web:build: ├ ƒ /care/death-mortuary/[record]/activity
+@rikuj/care-web:build: ├ ƒ /care/death-mortuary/[record]/history
+@rikuj/care-web:build: ├ ƒ /care/death-mortuary/new
+@rikuj/care-web:build: ├ ƒ /care/dialysis
+@rikuj/care-web:build: ├ ƒ /care/dialysis/[session]
+@rikuj/care-web:build: ├ ƒ /care/dialysis/[session]/accounts
+@rikuj/care-web:build: ├ ƒ /care/dialysis/[session]/activity
+@rikuj/care-web:build: ├ ƒ /care/dialysis/[session]/detail
+@rikuj/care-web:build: ├ ƒ /care/dialysis/[session]/related
+@rikuj/care-web:build: ├ ƒ /care/dialysis/new
+@rikuj/care-web:build: ├ ƒ /care/emergency
+@rikuj/care-web:build: ├ ƒ /care/emergency/[work]
+@rikuj/care-web:build: ├ ƒ /care/emergency/[work]/accounts
+@rikuj/care-web:build: ├ ƒ /care/emergency/[work]/activity
+@rikuj/care-web:build: ├ ƒ /care/emergency/[work]/detail
+@rikuj/care-web:build: ├ ƒ /care/emergency/[work]/patient-records
+@rikuj/care-web:build: ├ ƒ /care/emergency/new
+@rikuj/care-web:build: ├ ƒ /care/maternity-newborn
+@rikuj/care-web:build: ├ ƒ /care/maternity-newborn/[work]
+@rikuj/care-web:build: ├ ƒ /care/maternity-newborn/[work]/accounts
+@rikuj/care-web:build: ├ ƒ /care/maternity-newborn/[work]/activity
+@rikuj/care-web:build: ├ ƒ /care/maternity-newborn/[work]/children
+@rikuj/care-web:build: ├ ƒ /care/maternity-newborn/[work]/detail
+@rikuj/care-web:build: ├ ƒ /care/maternity-newborn/new
+@rikuj/care-web:build: ├ ƒ /care/operation-theatre
+@rikuj/care-web:build: ├ ƒ /care/operation-theatre/[work]
+@rikuj/care-web:build: ├ ƒ /care/operation-theatre/[work]/accounts
+@rikuj/care-web:build: ├ ƒ /care/operation-theatre/[work]/activity
+@rikuj/care-web:build: ├ ƒ /care/operation-theatre/[work]/detail
+@rikuj/care-web:build: ├ ƒ /care/operation-theatre/[work]/related
+@rikuj/care-web:build: ├ ƒ /care/operation-theatre/new
+@rikuj/care-web:build: ├ ƒ /clinical/consultations
+@rikuj/care-web:build: ├ ƒ /clinical/consultations/[consultation]
+@rikuj/care-web:build: ├ ƒ /clinical/consultations/[consultation]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/consultations/[consultation]/documents
+@rikuj/care-web:build: ├ ƒ /clinical/consultations/[consultation]/edit
+@rikuj/care-web:build: ├ ƒ /clinical/consultations/[consultation]/notes
+@rikuj/care-web:build: ├ ƒ /clinical/consultations/[consultation]/notes/[note]
+@rikuj/care-web:build: ├ ƒ /clinical/consultations/[consultation]/review/[version]
+@rikuj/care-web:build: ├ ƒ /clinical/follow-up
+@rikuj/care-web:build: ├ ƒ /clinical/follow-up/[followup]
+@rikuj/care-web:build: ├ ƒ /clinical/follow-up/[followup]/action
+@rikuj/care-web:build: ├ ƒ /clinical/follow-up/[followup]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/follow-up/[followup]/history
+@rikuj/care-web:build: ├ ƒ /clinical/follow-up/new
+@rikuj/care-web:build: ├ ƒ /clinical/investigations
+@rikuj/care-web:build: ├ ƒ /clinical/investigations/[request]
+@rikuj/care-web:build: ├ ƒ /clinical/investigations/[request]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/investigations/[request]/items/[item]/reports/[version]
+@rikuj/care-web:build: ├ ƒ /clinical/investigations/[request]/reports
+@rikuj/care-web:build: ├ ƒ /clinical/investigations/new
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work/[work]
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work/[work]/charges/new
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work/[work]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work/[work]/edit
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work/[work]/versions
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work/[work]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/performed-work/new
+@rikuj/care-web:build: ├ ƒ /clinical/plans
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]/edit
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]/versions
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]/versions/[version]/estimates/new
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]/versions/[version]/items/[item]/record-work
+@rikuj/care-web:build: ├ ƒ /clinical/plans/[plan]/work
+@rikuj/care-web:build: ├ ƒ /clinical/plans/new
+@rikuj/care-web:build: ├ ƒ /clinical/prescriptions
+@rikuj/care-web:build: ├ ƒ /clinical/prescriptions/[prescription]
+@rikuj/care-web:build: ├ ƒ /clinical/prescriptions/[prescription]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/prescriptions/[prescription]/edit
+@rikuj/care-web:build: ├ ƒ /clinical/prescriptions/[prescription]/versions
+@rikuj/care-web:build: ├ ƒ /clinical/prescriptions/[prescription]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /clinical/prescriptions/new
+@rikuj/care-web:build: ├ ƒ /clinical/results-review
+@rikuj/care-web:build: ├ ƒ /coordination/referrals
+@rikuj/care-web:build: ├ ƒ /coordination/referrals/[referral]
+@rikuj/care-web:build: ├ ƒ /coordination/referrals/[referral]/activity
+@rikuj/care-web:build: ├ ƒ /coordination/referrals/[referral]/detail
+@rikuj/care-web:build: ├ ƒ /coordination/referrals/[referral]/history
+@rikuj/care-web:build: ├ ƒ /coordination/referrals/[referral]/transport/new
+@rikuj/care-web:build: ├ ƒ /coordination/referrals/new
+@rikuj/care-web:build: ├ ƒ /coordination/requests/[request]
+@rikuj/care-web:build: ├ ƒ /coordination/requests/[request]/detail
+@rikuj/care-web:build: ├ ƒ /coordination/requests/[request]/messages
+@rikuj/care-web:build: ├ ƒ /coordination/requests/[request]/reply
+@rikuj/care-web:build: ├ ƒ /coordination/transport
+@rikuj/care-web:build: ├ ƒ /coordination/transport/[trip]
+@rikuj/care-web:build: ├ ƒ /coordination/transport/[trip]/activity
+@rikuj/care-web:build: ├ ƒ /coordination/transport/[trip]/detail
+@rikuj/care-web:build: ├ ƒ /coordination/transport/[trip]/history
+@rikuj/care-web:build: ├ ƒ /coordination/transport/new
+@rikuj/care-web:build: ├ ○ /dev/shell
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/reporting
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/reports/[report]
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/reports/[report]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/reports/[report]/related
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests/[request]
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests/[request]/activity
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests/[request]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests/[request]/history
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests/[request]/studies
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests/[request]/studies/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/requests/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/studies/[study]
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/studies/[study]/corrections
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/studies/[study]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/studies/[study]/reports
+@rikuj/care-web:build: ├ ƒ /diagnostics/imaging/studies/[study]/reports/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/collections
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/referrals
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/referrals/[referral]
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/referrals/[referral]/activity
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/referrals/[referral]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/referrals/[referral]/history
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/referrals/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/report-release
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/reports/[report]
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/reports/[report]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/reports/[report]/edit
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/reports/[report]/versions
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/reports/[report]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/reports/[report]/versions/[version]/activity
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/reports/[report]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/items
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/items/[item]/referral/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/items/[item]/work/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/reports
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/reports/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/specimens
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/specimens/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/[request]/work
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/requests/new
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/specimens/[specimen]
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/specimens/[specimen]/activity
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/specimens/[specimen]/detail
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/specimens/[specimen]/history
+@rikuj/care-web:build: ├ ƒ /diagnostics/laboratory/work
+@rikuj/care-web:build: ├ ƒ /directories/[kind]/[entry]
+@rikuj/care-web:build: ├ ƒ /directories/[kind]/[entry]/detail
+@rikuj/care-web:build: ├ ƒ /directories/[kind]/[entry]/edit
+@rikuj/care-web:build: ├ ƒ /directories/[kind]/[entry]/history
+@rikuj/care-web:build: ├ ƒ /directories/[kind]/[entry]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /directories/[kind]/new
+@rikuj/care-web:build: ├ ƒ /directories/classifications
+@rikuj/care-web:build: ├ ƒ /directories/facilities
+@rikuj/care-web:build: ├ ƒ /directories/funding-parties
+@rikuj/care-web:build: ├ ƒ /directories/partners
+@rikuj/care-web:build: ├ ƒ /directories/products
+@rikuj/care-web:build: ├ ƒ /directories/professionals
+@rikuj/care-web:build: ├ ƒ /directories/services
+@rikuj/care-web:build: ├ ƒ /directories/tests
+@rikuj/care-web:build: ├ ƒ /help
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements/[arrangement]
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements/[arrangement]/basis
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements/[arrangement]/detail
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements/[arrangement]/edit
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements/[arrangement]/services/new
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements/[arrangement]/versions
+@rikuj/care-web:build: ├ ƒ /home-services/arrangements/new
+@rikuj/care-web:build: ├ ƒ /home-services/equipment
+@rikuj/care-web:build: ├ ƒ /home-services/equipment/[supply]
+@rikuj/care-web:build: ├ ƒ /home-services/equipment/[supply]/activity
+@rikuj/care-web:build: ├ ƒ /home-services/equipment/[supply]/detail
+@rikuj/care-web:build: ├ ƒ /home-services/equipment/[supply]/history
+@rikuj/care-web:build: ├ ƒ /home-services/equipment/new
+@rikuj/care-web:build: ├ ƒ /home-services/handovers
+@rikuj/care-web:build: ├ ƒ /home-services/handovers/[handover]
+@rikuj/care-web:build: ├ ƒ /home-services/handovers/[handover]/activity
+@rikuj/care-web:build: ├ ƒ /home-services/handovers/[handover]/detail
+@rikuj/care-web:build: ├ ƒ /home-services/handovers/[handover]/history
+@rikuj/care-web:build: ├ ƒ /home-services/my-work
+@rikuj/care-web:build: ├ ƒ /home-services/requests
+@rikuj/care-web:build: ├ ƒ /home-services/requests/[request]
+@rikuj/care-web:build: ├ ƒ /home-services/requests/[request]/activity
+@rikuj/care-web:build: ├ ƒ /home-services/requests/[request]/arrangements/new
+@rikuj/care-web:build: ├ ƒ /home-services/requests/[request]/detail
+@rikuj/care-web:build: ├ ƒ /home-services/requests/[request]/history
+@rikuj/care-web:build: ├ ƒ /home-services/requests/new
+@rikuj/care-web:build: ├ ƒ /home-services/schedule
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]/activity
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]/detail
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]/edit
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]/equipment/new
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]/handovers/new
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]/history
+@rikuj/care-web:build: ├ ƒ /home-services/services/[service]/versions
+@rikuj/care-web:build: ├ ƒ /home-services/services/new
+@rikuj/care-web:build: ├ ƒ /hospital/admissions
+@rikuj/care-web:build: ├ ƒ /hospital/admissions/new
+@rikuj/care-web:build: ├ ƒ /hospital/bed-readiness
+@rikuj/care-web:build: ├ ƒ /hospital/discharges
+@rikuj/care-web:build: ├ ƒ /hospital/nursing
+@rikuj/care-web:build: ├ ƒ /hospital/stays/[stay]
+@rikuj/care-web:build: ├ ƒ /hospital/stays/[stay]/account
+@rikuj/care-web:build: ├ ƒ /hospital/stays/[stay]/care
+@rikuj/care-web:build: ├ ƒ /hospital/stays/[stay]/detail
+@rikuj/care-web:build: ├ ƒ /hospital/stays/[stay]/discharge
+@rikuj/care-web:build: ├ ƒ /hospital/stays/[stay]/history
+@rikuj/care-web:build: ├ ƒ /hospital/stays/[stay]/medicines
+@rikuj/care-web:build: ├ ƒ /hospital/wards
+@rikuj/care-web:build: ├ ƒ /hospital/wards/[ward]/detail
+@rikuj/care-web:build: ├ ○ /login
+@rikuj/care-web:build: ├ ƒ /my-day
+@rikuj/care-web:build: ├ ƒ /my-work
+@rikuj/care-web:build: ├ ƒ /notifications
+@rikuj/care-web:build: ├ ƒ /operations/requests
+@rikuj/care-web:build: ├ ƒ /patients
+@rikuj/care-web:build: ├ ƒ /patients/[patient]
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/account
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/appointments
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/clinical-records
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/collections/new
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/corrections/new
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/detail
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/documents
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/edit
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/funding
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/identifiers
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/people
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/plans
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/plans/new
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/registration-history
+@rikuj/care-web:build: ├ ƒ /patients/[patient]/requests
+@rikuj/care-web:build: ├ ƒ /patients/new
+@rikuj/care-web:build: ├ ƒ /patients/registration-review
+@rikuj/care-web:build: ├ ƒ /people/assignments
+@rikuj/care-web:build: ├ ƒ /people/assignments/[assignment]
+@rikuj/care-web:build: ├ ƒ /people/assignments/[assignment]/detail
+@rikuj/care-web:build: ├ ƒ /people/assignments/[assignment]/edit
+@rikuj/care-web:build: ├ ƒ /people/assignments/[assignment]/engagement
+@rikuj/care-web:build: ├ ƒ /people/assignments/[assignment]/history
+@rikuj/care-web:build: ├ ƒ /people/assignments/[assignment]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /people/assignments/[assignment]/versions/[version]/engagement
+@rikuj/care-web:build: ├ ƒ /people/assignments/new
+@rikuj/care-web:build: ├ ƒ /people/attendance
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/detail
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/edit
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/evidence
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/history
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/responsibility
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/versions/[version]/evidence
+@rikuj/care-web:build: ├ ƒ /people/attendance/[attendance]/versions/[version]/responsibility
+@rikuj/care-web:build: ├ ƒ /people/attendance/new
+@rikuj/care-web:build: ├ ƒ /people/engagements
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]/assignments
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]/assignments/new
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]/detail
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]/edit
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]/history
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]/payroll/new
+@rikuj/care-web:build: ├ ƒ /people/engagements/[engagement]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /people/payroll
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/accounts
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/accounts/new
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/detail
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/edit
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/engagement
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/history
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/versions/[version]/accounts
+@rikuj/care-web:build: ├ ƒ /people/payroll/[payroll]/versions/[version]/engagement
+@rikuj/care-web:build: ├ ƒ /people/payroll/new
+@rikuj/care-web:build: ├ ƒ /people/staff
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/assignments
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/assignments/new
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/attendance
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/attendance/new
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/clinics
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/detail
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/engagements
+@rikuj/care-web:build: ├ ƒ /people/staff/[person]/engagements/new
+@rikuj/care-web:build: ├ ƒ /pharmacy/dispensing
+@rikuj/care-web:build: ├ ƒ /pharmacy/fulfilment
+@rikuj/care-web:build: ├ ƒ /pharmacy/fulfilment/[fulfilment]
+@rikuj/care-web:build: ├ ƒ /pharmacy/fulfilment/[fulfilment]/activity
+@rikuj/care-web:build: ├ ƒ /pharmacy/fulfilment/[fulfilment]/detail
+@rikuj/care-web:build: ├ ƒ /pharmacy/fulfilment/[fulfilment]/history
+@rikuj/care-web:build: ├ ƒ /pharmacy/fulfilment/new
+@rikuj/care-web:build: ├ ƒ /pharmacy/returns
+@rikuj/care-web:build: ├ ƒ /pharmacy/returns/[return]
+@rikuj/care-web:build: ├ ƒ /pharmacy/returns/[return]/detail
+@rikuj/care-web:build: ├ ƒ /pharmacy/returns/[return]/receipt
+@rikuj/care-web:build: ├ ƒ /pharmacy/returns/new
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]/detail
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]/fulfilment
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]/fulfilment/new
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]/handover
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]/returns
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]/returns/new
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/[supply]/stock
+@rikuj/care-web:build: ├ ƒ /pharmacy/supplies/new
+@rikuj/care-web:build: ├ ƒ /preferences
+@rikuj/care-web:build: ├ ƒ /purchasing/orders
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/deliveries
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/detail
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/edit
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/versions
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/versions/[version]/deliveries
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/versions/[version]/detail
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/versions/[version]/issue
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/versions/[version]/issue/new
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/[order]/versions/[version]/receipts/new
+@rikuj/care-web:build: ├ ƒ /purchasing/orders/new
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts/[receipt]
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts/[receipt]/acceptance
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts/[receipt]/acceptance/new
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts/[receipt]/detail
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts/[receipt]/returns
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts/[receipt]/returns/new
+@rikuj/care-web:build: ├ ƒ /purchasing/receipts/new
+@rikuj/care-web:build: ├ ƒ /purchasing/requests
+@rikuj/care-web:build: ├ ƒ /purchasing/requests/[request]
+@rikuj/care-web:build: ├ ƒ /purchasing/requests/[request]/detail
+@rikuj/care-web:build: ├ ƒ /purchasing/requests/[request]/items
+@rikuj/care-web:build: ├ ƒ /purchasing/requests/[request]/orders
+@rikuj/care-web:build: ├ ƒ /purchasing/requests/[request]/orders/new
+@rikuj/care-web:build: ├ ƒ /purchasing/requests/new
+@rikuj/care-web:build: ├ ƒ /purchasing/returns
+@rikuj/care-web:build: ├ ƒ /purchasing/returns/[supplierReturn]
+@rikuj/care-web:build: ├ ƒ /purchasing/returns/[supplierReturn]/detail
+@rikuj/care-web:build: ├ ƒ /purchasing/returns/[supplierReturn]/handover
+@rikuj/care-web:build: ├ ƒ /purchasing/returns/[supplierReturn]/handover/new
+@rikuj/care-web:build: ├ ƒ /purchasing/returns/[supplierReturn]/receipt
+@rikuj/care-web:build: ├ ƒ /purchasing/returns/[supplierReturn]/receipt/new
+@rikuj/care-web:build: ├ ƒ /purchasing/returns/new
+@rikuj/care-web:build: ├ ƒ /records/corrections
+@rikuj/care-web:build: ├ ƒ /records/corrections/[request]
+@rikuj/care-web:build: ├ ƒ /records/corrections/[request]/activity
+@rikuj/care-web:build: ├ ƒ /records/corrections/[request]/detail
+@rikuj/care-web:build: ├ ƒ /records/corrections/[request]/history
+@rikuj/care-web:build: ├ ƒ /records/corrections/new
+@rikuj/care-web:build: ├ ƒ /records/documents
+@rikuj/care-web:build: ├ ƒ /records/documents/[document]
+@rikuj/care-web:build: ├ ƒ /records/documents/[document]/corrections/new
+@rikuj/care-web:build: ├ ƒ /records/documents/[document]/detail
+@rikuj/care-web:build: ├ ƒ /records/documents/[document]/related
+@rikuj/care-web:build: ├ ƒ /records/documents/new
+@rikuj/care-web:build: ├ ƒ /records/sharing
+@rikuj/care-web:build: ├ ƒ /records/sharing/[request]
+@rikuj/care-web:build: ├ ƒ /records/sharing/[request]/activity
+@rikuj/care-web:build: ├ ƒ /records/sharing/[request]/detail
+@rikuj/care-web:build: ├ ƒ /records/sharing/[request]/history
+@rikuj/care-web:build: ├ ƒ /records/sharing/[request]/selection
+@rikuj/care-web:build: ├ ƒ /records/sharing/[request]/selection/new
+@rikuj/care-web:build: ├ ƒ /records/sharing/[request]/versions
+@rikuj/care-web:build: ├ ƒ /records/sharing/new
+@rikuj/care-web:build: ├ ƒ /reports
+@rikuj/care-web:build: ├ ƒ /reports/finance
+@rikuj/care-web:build: ├ ƒ /reports/overview
+@rikuj/care-web:build: ├ ƒ /reports/patient-flow
+@rikuj/care-web:build: ├ ƒ /reports/resources
+@rikuj/care-web:build: ├ ƒ /reports/saved
+@rikuj/care-web:build: ├ ƒ /reports/saved/[view]
+@rikuj/care-web:build: ├ ƒ /reports/saved/[view]/history
+@rikuj/care-web:build: ├ ƒ /reports/saved/[view]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /reports/work
+@rikuj/care-web:build: ├ ƒ /stock
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/availability
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/availability/new
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/corrections/new
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/counts
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/counts/new
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/detail
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/movements
+@rikuj/care-web:build: ├ ƒ /stock/batches/[batch]/movements/new
+@rikuj/care-web:build: ├ ƒ /stock/counts
+@rikuj/care-web:build: ├ ƒ /stock/counts/[count]
+@rikuj/care-web:build: ├ ƒ /stock/counts/[count]/correction/new
+@rikuj/care-web:build: ├ ƒ /stock/counts/[count]/detail
+@rikuj/care-web:build: ├ ƒ /stock/counts/[count]/history
+@rikuj/care-web:build: ├ ƒ /stock/counts/new
+@rikuj/care-web:build: ├ ƒ /stock/exceptions
+@rikuj/care-web:build: ├ ƒ /stock/movements
+@rikuj/care-web:build: ├ ƒ /stock/openings/new
+@rikuj/care-web:build: ├ ƒ /support/equipment
+@rikuj/care-web:build: ├ ƒ /support/equipment/[unit]
+@rikuj/care-web:build: ├ ƒ /support/equipment/[unit]/activity/new
+@rikuj/care-web:build: ├ ƒ /support/equipment/[unit]/catalogue
+@rikuj/care-web:build: ├ ƒ /support/equipment/[unit]/detail
+@rikuj/care-web:build: ├ ƒ /support/equipment/[unit]/history
+@rikuj/care-web:build: ├ ƒ /support/equipment/[unit]/original
+@rikuj/care-web:build: ├ ƒ /support/equipment/new
+@rikuj/care-web:build: ├ ƒ /support/facilities
+@rikuj/care-web:build: ├ ƒ /support/facilities/[work]
+@rikuj/care-web:build: ├ ƒ /support/facilities/[work]/activity/new
+@rikuj/care-web:build: ├ ƒ /support/facilities/[work]/detail
+@rikuj/care-web:build: ├ ƒ /support/facilities/[work]/history
+@rikuj/care-web:build: ├ ƒ /support/facilities/[work]/request
+@rikuj/care-web:build: ├ ƒ /support/facilities/new
+@rikuj/care-web:build: ├ ƒ /support/grievances
+@rikuj/care-web:build: ├ ƒ /support/grievances/[case]
+@rikuj/care-web:build: ├ ƒ /support/grievances/[case]/activity/new
+@rikuj/care-web:build: ├ ƒ /support/grievances/[case]/detail
+@rikuj/care-web:build: ├ ƒ /support/grievances/[case]/history
+@rikuj/care-web:build: ├ ƒ /support/grievances/[case]/report
+@rikuj/care-web:build: ├ ƒ /support/grievances/new
+@rikuj/care-web:build: ├ ƒ /support/incidents
+@rikuj/care-web:build: ├ ƒ /support/incidents/[case]
+@rikuj/care-web:build: ├ ƒ /support/incidents/[case]/activity/new
+@rikuj/care-web:build: ├ ƒ /support/incidents/[case]/detail
+@rikuj/care-web:build: ├ ƒ /support/incidents/[case]/history
+@rikuj/care-web:build: ├ ƒ /support/incidents/[case]/report
+@rikuj/care-web:build: ├ ƒ /support/incidents/new
+@rikuj/care-web:build: ├ ƒ /support/services
+@rikuj/care-web:build: ├ ƒ /support/services/dietary
+@rikuj/care-web:build: ├ ƒ /support/services/dietary/[request]
+@rikuj/care-web:build: ├ ƒ /support/services/dietary/[request]/activity/new
+@rikuj/care-web:build: ├ ƒ /support/services/dietary/[request]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/dietary/[request]/history
+@rikuj/care-web:build: ├ ƒ /support/services/dietary/[request]/instructions
+@rikuj/care-web:build: ├ ƒ /support/services/dietary/[request]/original
+@rikuj/care-web:build: ├ ƒ /support/services/dietary/new
+@rikuj/care-web:build: ├ ƒ /support/services/linen
+@rikuj/care-web:build: ├ ƒ /support/services/linen/[movement]
+@rikuj/care-web:build: ├ ƒ /support/services/linen/[movement]/activity/new
+@rikuj/care-web:build: ├ ƒ /support/services/linen/[movement]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/linen/[movement]/dispatch
+@rikuj/care-web:build: ├ ƒ /support/services/linen/[movement]/history
+@rikuj/care-web:build: ├ ƒ /support/services/linen/[movement]/receipts
+@rikuj/care-web:build: ├ ƒ /support/services/linen/new
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles/[cycle]
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles/[cycle]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles/[cycle]/edit
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles/[cycle]/history
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles/[cycle]/packs
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles/[cycle]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/cycles/new
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/dispositions/[disposition]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/handoffs/[handoff]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]/contents
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]/dispositions
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]/dispositions/new
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]/handoffs
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]/handoffs/new
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/[pack]/processing
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/packs/new
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets/[set]
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets/[set]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets/[set]/edit
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets/[set]/history
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets/[set]/packs
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets/[set]/versions/[version]
+@rikuj/care-web:build: ├ ƒ /support/services/sterile-supply/sets/new
+@rikuj/care-web:build: ├ ƒ /support/services/waste
+@rikuj/care-web:build: ├ ƒ /support/services/waste/[handover]
+@rikuj/care-web:build: ├ ƒ /support/services/waste/[handover]/activity/new
+@rikuj/care-web:build: ├ ƒ /support/services/waste/[handover]/comparison
+@rikuj/care-web:build: ├ ƒ /support/services/waste/[handover]/detail
+@rikuj/care-web:build: ├ ƒ /support/services/waste/[handover]/history
+@rikuj/care-web:build: ├ ƒ /support/services/waste/[handover]/original
+@rikuj/care-web:build: ├ ƒ /support/services/waste/new
+@rikuj/care-web:build: └ ƒ /team-work
+@rikuj/care-web:build:
+@rikuj/care-web:build:
+@rikuj/care-web:build: ○  (Static)   prerendered as static content
+@rikuj/care-web:build: ƒ  (Dynamic)  server-rendered on demand
+@rikuj/care-web:build:
+
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    24.297s
+
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running typecheck in 7 packages
+   • Remote caching disabled
+
+@rikuj/database:typecheck: cache hit, replaying logs cbbda7c03f9e126b
+@rikuj/database:typecheck: $ tsc --noEmit
+@rikuj/ui:typecheck: cache miss, executing 5be57b28cd6d02d2
+@rikuj/ui:typecheck: $ tsc --noEmit
+@rikuj/values:typecheck: cache hit, replaying logs 14a8bbae839585a0
+@rikuj/values:typecheck: $ tsc --noEmit
+@rikuj/care-contracts:typecheck: cache hit, replaying logs 8f1c088e03d468e0
+@rikuj/care-contracts:typecheck: $ tsc --noEmit
+@rikuj/care-web:typecheck: cache miss, executing 4f89b36afbb71983
+@rikuj/care-web:typecheck: $ next typegen && tsc --noEmit
+@rikuj/care-web:typecheck: Generating route types...
+@rikuj/care-web:typecheck: ✓ Types generated successfully
+
+ Tasks:    5 successful, 5 total
+Cached:    3 cached, 5 total
+  Time:    10.331s

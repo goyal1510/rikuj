@@ -44,6 +44,39 @@ export type FollowUpState =
   | "deferred"
   | "cancelled";
 export type FollowUpAction = Exclude<FollowUpState, "proposed"> | "reopened";
+export type FollowUpHandover = {
+  number: number;
+  proposedRevision: number;
+  fromOwnerId: string;
+  fromState: FollowUpState;
+  receiverId: string;
+  reason: string;
+  proposedBy: string;
+  proposedAt: string;
+  state: "pending" | "accepted" | "declined" | "withdrawn";
+  decidedBy?: string;
+  decidedAt?: string;
+  decisionReason?: string;
+};
+export type FollowUpHandoverResult = {
+  publicId: string;
+  revision: number;
+  number: number;
+  outcome: FollowUpHandover["state"];
+};
+export const followUpHandoverSchema = z
+  .object({
+    receiverId: z.string().min(1, "Select The Intended Receiver"),
+    reason: z.string().trim().min(1, "Record The Handover Reason").max(5000),
+  })
+  .strict();
+export type FollowUpEventKind =
+  | FollowUpState
+  | "reopened"
+  | "handover_proposed"
+  | "handover_accepted"
+  | "handover_declined"
+  | "handover_withdrawn";
 export type FollowUpView = FollowUpInput & {
   publicId: string;
   organizationId: string;
@@ -53,8 +86,9 @@ export type FollowUpView = FollowUpInput & {
   sourceLabel: string;
   revision: number;
   state: FollowUpState;
+  handovers?: FollowUpHandover[];
   events: {
-    kind: FollowUpState | "reopened";
+    kind: FollowUpEventKind;
     at: string;
     actorId: string;
     note: string;
@@ -69,3 +103,14 @@ export const followUpStateLabels = {
   deferred: "Deferred",
   cancelled: "Cancelled",
 } as const;
+export const followUpEventLabels: Record<FollowUpEventKind, string> = {
+  ...followUpStateLabels,
+  reopened: "Reopened For Acceptance",
+  handover_proposed: "Handover Proposed",
+  handover_accepted: "Handover Accepted",
+  handover_declined: "Handover Declined",
+  handover_withdrawn: "Handover Withdrawn",
+};
+export function pendingFollowUpHandover(row: FollowUpView) {
+  return row.handovers?.find((proposal) => proposal.state === "pending");
+}

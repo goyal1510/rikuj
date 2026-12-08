@@ -6,6 +6,7 @@ import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import type { ConversationView } from "@rikuj/care-contracts/conversation-view";
 import {
   followUpStateLabels,
+  pendingFollowUpHandover,
   type FollowUpView,
 } from "@rikuj/care-contracts/follow-up-view";
 import type { WorkReportCohort } from "@rikuj/care-contracts/reporting-view";
@@ -22,6 +23,7 @@ export type WorkReportRow = {
   stateLabel: string;
   intendedOn?: string;
   revision: number;
+  handover?: { receiverId: string; unchanged: boolean };
 };
 export type WorkReportSources = {
   patients: PatientView[];
@@ -75,6 +77,16 @@ export function buildWorkReportRows(
       stateLabel: followUpStateLabels[item.state],
       intendedOn: item.intendedOn,
       revision: item.revision,
+      ...(pendingFollowUpHandover(item)
+        ? {
+            handover: {
+              receiverId: pendingFollowUpHandover(item)!.receiverId,
+              unchanged:
+                item.revision ===
+                pendingFollowUpHandover(item)!.proposedRevision,
+            },
+          }
+        : {}),
     });
   }
   for (const item of data.conversations) {

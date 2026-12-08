@@ -18,6 +18,7 @@ import {
   canReadConversation,
 } from "../coordination/local-repository";
 import { diagnosticsStore } from "../diagnostics/local-repository";
+import { pendingFollowUpHandover } from "@rikuj/care-contracts/follow-up-view";
 import {
   followUpStore,
   canReadFollowUp,
@@ -144,6 +145,22 @@ export function usePersonalTasks({
         row.state === "proposed" ? "Accept Follow-Up Work" : "Open Follow-Up",
       area: "Follow-Up",
     });
+  for (const row of followUp.items.filter((row) =>
+    canReadFollowUp(row, context),
+  )) {
+    const proposal = pendingFollowUpHandover(row);
+    if (proposal?.receiverId === context.actorId)
+      rows.push({
+        id: `${row.publicId}/handover/${proposal.number}`,
+        patientName: name(row.patientId),
+        workLabel: row.actionText,
+        href: pageRegistry.build("clinical.followUpHandover", {
+          followup: row.publicId,
+        }),
+        action: "Review Handover",
+        area: "Handovers",
+      });
+  }
   if (includeRequests)
     for (const row of conversations.conversations.filter(
       (row) =>
