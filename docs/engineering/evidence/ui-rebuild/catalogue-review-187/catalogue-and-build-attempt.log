@@ -1,0 +1,34 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:37:59
+   Duration  135ms (import 64%, transform 31%, tests 4%, worker 2%)
+
+$ turbo run build --concurrency=1
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running build in 7 packages
+   • Remote caching disabled
+
+@rikuj/care-web:build: cache miss, executing 7d008f24567089bb
+@rikuj/care-web:build: $ next build --webpack
+@rikuj/care-web:build: ▲ Next.js 16.4.6 (webpack)
+@rikuj/care-web:build: ✓ Running next.config.ts took 18ms
+@rikuj/care-web:build: - Experiments (use with caution):
+@rikuj/care-web:build:   · cpus: 2
+@rikuj/care-web:build:   ✓ webpackMemoryOptimizations
+@rikuj/care-web:build: 
+@rikuj/care-web:build:   Creating an optimized production build ...
+[resource-guard] Stopping only this managed development job: sustained-system-memory-pressure (standard, limit 4096 MiB, observed 1025 MiB, pressure 2). Use smaller checks or remote validation; no automatic retry.
+Shutting down Turborepo tasks...
+
+ Tasks:    0 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    27.264s 
+

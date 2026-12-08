@@ -11,15 +11,31 @@ import {
   conversationStore,
   canReadConversation,
 } from "../coordination/local-repository";
+import {
+  followUpStore,
+  canReadFollowUp,
+} from "../clinical/follow-up-repository";
+import type { FollowUpView } from "@rikuj/care-contracts/follow-up-view";
+import { pageRegistry } from "../../config/navigation";
 type State = { version: 1; read: Record<string, true> };
 const initial: State = { version: 1, read: {} };
 export type InboxRow = {
   id: string;
-  requestId: string;
+  source: "request" | "followup";
+  sourceId: string;
+  requestId?: string;
   subject: string;
   patientName: string;
   messageId: string;
-  kind: "request" | "reply" | "closed" | "reopened";
+  kind:
+    | "request"
+    | "reply"
+    | "closed"
+    | "reopened"
+    | "handover_proposed"
+    | "handover_accepted"
+    | "handover_declined"
+    | "handover_withdrawn";
   fromId: string;
   at: string;
   read: boolean;
@@ -37,9 +53,10 @@ export function inboxRows(
   context: LocalActionContext,
   conversations: ConversationView[] = conversationStore.read().conversations,
   read: State = inboxReadStore.read(),
+  followUps: FollowUpView[] = followUpStore.read().items,
 ): InboxRow[] {
   assertLocalContext(context);
-  return conversations
+  const requests: InboxRow[] = conversations
     .filter(
       (row) =>
         (row.createdBy === context.actorId ||
@@ -56,6 +73,8 @@ export function inboxRows(
           const id = `${row.organizationId}/${row.facilityId}/${row.publicId}/${message.publicId}`;
           return {
             id,
+            source: "request" as const,
+            sourceId: row.publicId,
             requestId: row.publicId,
             subject: row.subject,
             patientName: patientDisplayName(patient),
@@ -66,8 +85,73 @@ export function inboxRows(
             read: read.read[readKey(context.actorId, id)] === true,
           };
         });
-    })
-    .sort((left, right) => right.at.localeCompare(left.at));
+    });
+  const handovers: InboxRow[] = followUps
+    .filter((row) => canReadFollowUp(row, context))
+    .flatMap((row) => {
+      const patient = patientRepository.get(context, row.patientId);
+      if (!patient) return [];
+      return (row.handovers ?? []).flatMap((handover) => {
+        const updates: InboxRow[] = [];
+        const append = (
+          phase: string,
+          kind: InboxRow["kind"],
+          fromId: string,
+          at: string,
+        ) => {
+          if (fromId === context.actorId) return;
+          const id = `${row.organizationId}/${row.facilityId}/${row.publicId}/handover/${handover.number}/${phase}`;
+          updates.push({
+            id,
+            source: "followup",
+            sourceId: row.publicId,
+            subject: row.actionText,
+            patientName: patientDisplayName(patient),
+            messageId: `handover/${handover.number}/${phase}`,
+            kind,
+            fromId,
+            at,
+            read: read.read[readKey(context.actorId, id)] === true,
+          });
+        };
+        if (handover.receiverId === context.actorId)
+          append(
+            "proposed",
+            "handover_proposed",
+            handover.proposedBy,
+            handover.proposedAt,
+          );
+        if (
+          handover.state !== "pending" &&
+          handover.decidedBy &&
+          handover.decidedAt &&
+          [
+            handover.proposedBy,
+            handover.fromOwnerId,
+            handover.receiverId,
+          ].includes(context.actorId)
+        )
+          append(
+            "decision",
+            `handover_${handover.state}`,
+            handover.decidedBy,
+            handover.decidedAt,
+          );
+        return updates;
+      });
+    });
+  return [...requests, ...handovers].sort(
+    (left, right) =>
+      right.at.localeCompare(left.at) || left.id.localeCompare(right.id),
+  );
+}
+/** Notification source navigation is shared by the bell and the full inbox. */
+export function inboxSourceHref(row: InboxRow) {
+  return row.source === "followup"
+    ? pageRegistry.build("clinical.followUpHandover", {
+        followup: row.sourceId,
+      })
+    : pageRegistry.build("records.request", { request: row.sourceId });
 }
 export const inboxRepository = {
   setRead(id: string, value: boolean, context: LocalActionContext) {
@@ -96,6 +180,10 @@ export const inboxRepository = {
   },
 };
 export const inboxKindLabels = {
+  handover_proposed: "Handover Proposed",
+  handover_accepted: "Handover Accepted",
+  handover_declined: "Handover Declined",
+  handover_withdrawn: "Handover Withdrawn",
   request: "New Request",
   reply: "New Reply",
   closed: "Request Closed",

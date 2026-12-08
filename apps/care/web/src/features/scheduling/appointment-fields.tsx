@@ -23,12 +23,14 @@ import { doctors } from "./local-repository";
 export function AppointmentFields({
   initial,
   initialPatientId,
+  lockedPatientId,
   onSave,
   submitLabel,
   onCancel,
 }: {
   initial?: AppointmentInput;
   initialPatientId?: string;
+  lockedPatientId?: string;
   onSave: (input: AppointmentInput) => void;
   submitLabel: string;
   onCancel?: () => void;
@@ -43,7 +45,7 @@ export function AppointmentFields({
   const [values, setValuesState] = useState<AppointmentInput>(
     () =>
       initial ?? {
-        patientId: initialPatientId ?? "",
+        patientId: lockedPatientId ?? initialPatientId ?? "",
         service: initialOffering?.serviceName ?? "",
         serviceOfferId: initialOffering?.publicId,
         serviceSessionId: initialOffering
@@ -97,6 +99,10 @@ export function AppointmentFields({
           setError(parsed.error.issues[0]?.message ?? "Check The Appointment");
           return;
         }
+        if (lockedPatientId && parsed.data.patientId !== lockedPatientId) {
+          setError("Keep This Appointment Linked To The Open Patient");
+          return;
+        }
         if (!parsed.data.serviceOfferId || !parsed.data.serviceSessionId) {
           setError("Select A Configured Service Offering And Session");
           return;
@@ -120,7 +126,7 @@ export function AppointmentFields({
           value={values.patientId}
           options={patientOptions}
           onValueChange={(patientId) => setValues({ ...values, patientId })}
-          disabled={Boolean(initial)}
+          disabled={Boolean(initial || lockedPatientId)}
         />
       </div>
       <div className="grid gap-2">

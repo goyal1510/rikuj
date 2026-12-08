@@ -2399,3 +2399,23 @@ Jayant explicitly requested committing and pushing all current local work direct
 Fresh checks for this save: 673 unit tests in126 files passed; type contracts, all workspace typechecks, lint, boundaries,30 catalogue pins, documentation links and secret-pattern scan passed. The first typecheck caught a FormField render-prop mismatch; it was corrected and the full standalone typecheck passed. An older navigation assertion was updated to include the added Handover section. Production compilation succeeded in11.1seconds, but the memory guard terminated the build during its later TypeScript phase (supervisor exit75; build child137). This is an incomplete production build, not a build pass. No retry or resource-limit override was performed.
 
 Increment182 browser evidence remains in its linked owner. The new handover slice has unit/static proof only; browser/narrow-layout review and broader allocation/temporary-cover behaviour remain pending. Database files, migrations and integrations were not changed. This save is a recovery checkpoint, not full workflow or production certification.
+
+## Handover Browser Review — Increment183
+
+[Connected acceptance/decline proof and responsive finding](handover-183/README.md) completes the first browser review of the saved follow-up handover slice. The shared narrow header now retains the record title above its action row. Other source types and cover/capacity policies remain open.
+
+## Handover Notifications — Increment184
+
+[Scoped handover inbox/bell and exact source navigation](handover-notifications-184/README.md) extends the personal notification owner. Read state is independent from acceptance/ownership, personal and revalidated against current source visibility.
+
+## Assigned Home-Service Work — Increment185
+
+[Shared lead/personal home-work projection and original source links](home-work-185/README.md) connects existing allocations/handovers without merging their independent responsibilities or changing report populations.
+
+## Home Allocation Source Review — Increment186
+
+[Corrected fresh fixture chains and deliberate retained-record repair](home-allocation-review-186/README.md) closes a connected source-prerequisite gap found in the bulk data. Source versions and reviewer edits are preserved; current review indicators link to the original owners.
+
+## Catalogue And Remaining UI Gates — Increment187
+
+[Current190-destination accounting, explicit host/rename bindings and remaining gates](catalogue-review-187/README.md) replaces route-count guesses with a structural trace and source-aware scope. Full local production validation remains open; no completion is claimed from mounted pages.

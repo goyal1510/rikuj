@@ -69,7 +69,7 @@ export function MyWork() {
   return (
     <PageLayout width="full">
       <PageHeader title={pageRegistry.get("start.work").title} />
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <MetricCard label="Pending Tasks" value={tasks.length} labelRows={2} />
         <MetricCard
           label="Follow-Up Work"
@@ -79,6 +79,15 @@ export function MyWork() {
         <MetricCard
           label="Open Requests"
           value={requests.length}
+          labelRows={2}
+        />
+        <MetricCard
+          label="Home-Service Work"
+          value={
+            tasks.filter((row) =>
+              ["Home Services", "Home-Service Handovers"].includes(row.area),
+            ).length
+          }
           labelRows={2}
         />
       </div>

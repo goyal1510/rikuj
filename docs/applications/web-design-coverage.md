@@ -1,5 +1,14 @@
 # Staff web page and state design coverage
 
+## Current Local Runtime Review — 8 December 2026
+
+The earlier design checkpoint below is historical. The user has since authorised local staff-web implementation with fictional data and fake entry; database/API integration, migrations, real authentication, further hosting and live actions remain deferred. The [active delivery checklist](../product/implementation-checklist.md) and dated engineering evidence govern current work.
+
+[Catalogue/runtime review187](../engineering/evidence/ui-rebuild/catalogue-review-187/README.md) accounts for all190original destinations:161staff/conditional destinations (149direct,7explicit runtime renames,5embedded flows) and29deferred other-audience destinations. All161have an enabled mounted route/host; the current registry and mounted App Router inventory each contain658patterns including parameter/history/legacy pages. This is a structural trace, not161completed workflows or a percentage of product completion. Existing Partial Local cells keep their narrower action/policy limits.
+
+The new regression gate checks every catalogue binding and the full registry/mount correspondence. Remaining UI verification and deferred source/authority questions are separated in the review so that an outdated key or source-only financial fact does not turn into another screen or invented policy. The latest production build is still unproven: the earlier default build and later bounded Webpack comparison were stopped by the laptop memory guard for different resource conditions.
+
+
 Status: design-planning checkpoint, 30 November 2026. Owner: Codex for page/state traceability and refinement; Jayant for product direction and material operating decisions. Jayant likes and is aligned with the warm visual direction and authorised this checklist. This does not approve every field, permission, status or generated pixel. **No implementation or migrations. Mobile is deferred.**
 
 Purpose: connect the liked designs to the existing catalogue, records and access owners, then finish the screens in workflow order. This is the visual coverage owner, not another page/route registry, dictionary or access matrix. Existing [page keys and paths](navigation-and-page-catalogue.md), [record/action/authority mappings](page-record-mapping.md), [action/function legend](page-action-contracts.md), [access enforcement](../platform/access/initial-enforcement-contract.md) and [execution contracts](../architecture/execution/README.md) retain their stated authority and proposal limits.
@@ -116,14 +125,14 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/access-and-personal-work.md) · Wave W1 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `access.login` — Sign in<br>`/login` | Public gateway; own IAM session result | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/entry-and-setup-refined.png); full-size/state review open | Connected Local: `access.login` |
 | [ ] | `access.context` — Choose working context<br>`/context` | IAM permitted scopes and own active context | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/entry-and-setup-refined.png); full-size/state review open | Partial Embedded: Sidebar Context; Primary On Entry |
 | [ ] | `start.day` — My day<br>`/my-day` | BOOK/NEXT/STAY/HOMECARE work summaries appropriate to duty | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/patient-access.png); states open | Connected Local: `start.day` |
-| [ ] | `start.work` — My work<br>`/my-work` | NEXT and domain-assignment projection | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-02.png); full-size/state review open | Partial Local: Pending Clinical/Follow-Up Work And Assigned Request Tabs; Wider Module Allocation Pending |
-| [ ] | `start.team` — Team work<br>`/team-work` | NEXT/team allocation and narrow workload facts | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-02.png); full-size/state review open | Partial Local: lead workload view using canonical work-read/team-backlog preset, readable follow-up/request sources, owner/type/state sheet, exact source links and live owner updates. Allocation/cover remains open. [Proof](../engineering/evidence/ui-rebuild/team-work-182/README.md) |
-| [ ] | `personal.inbox` — Notifications<br>`/notifications` | PERSONAL own notifications and safe source pointers | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-03.png); full-size/state review open | Partial Local — scoped conversation updates, own read/unread state, bell and source links; no external delivery |
+| [ ] | `start.work` — My work<br>`/my-work` | NEXT and domain-assignment projection | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-02.png); full-size/state review open | Partial Local: clinical/follow-up work, personal home-service allocations/handovers and assigned request tabs; wider module allocation pending |
+| [ ] | `start.team` — Team work<br>`/team-work` | NEXT/team allocation and narrow workload facts | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-02.png); full-size/state review open | Partial Local: lead workload view using canonical work-read/team-backlog preset, readable follow-up/request sources, owner/type/state sheet, exact source links and live owner updates. Follow-up handover proposals, acceptance/decline and stale-root protection now have local unit/browser proof; separate Home Services tab adds readable allocations/handovers without changing coordination reports; other work types and temporary cover remain open. [Queue proof](../engineering/evidence/ui-rebuild/team-work-182/README.md), [handover proof](../engineering/evidence/ui-rebuild/handover-183/README.md) |
+| [ ] | `personal.inbox` — Notifications<br>`/notifications` | PERSONAL own notifications and safe source pointers | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-03.png); full-size/state review open | Partial Local — scoped conversation and involved-participant handover updates, own read/unread state, bell and exact source links; no external delivery |
 | [ ] | `personal.preferences` — My preferences<br>`/preferences` | PERSONAL own settings | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-03.png); full-size/state review open | Partial Local — per-user table defaults, independent saved page views and reset; broader preferences deferred |
 | [ ] | `personal.help` — Help and support<br>`/help` | Public guidance and own support request | [Exact V/C/A/X](page-record-mapping.md#access-and-personal-work-action-mapping) | [Representative concept](assets/web-design/remaining-03.png); full-size/state review open | Partial Local — searchable role-filtered guidance and real page links; support request service deferred |
 
@@ -131,7 +140,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/patients-and-contextual-patient-pages.md) · Wave W2 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `patient.list` — Patients<br>`/patients` | IDENT minimum local search/result fields | [Exact V/C/A/X](page-record-mapping.md#patients-and-contextual-patient-pages-action-mapping) | [Representative concept](assets/web-design/patient-access.png); states open | Connected Local: `patient.list` |
 | [ ] | `patient.new` — Register patient<br>`/patients/new` | IDENT permitted possible-match subset | [Exact V/C/A/X](page-record-mapping.md#patients-and-contextual-patient-pages-action-mapping) | [Representative concept](assets/web-design/patient-access.png); states open | Connected Local: `patient.new` |
@@ -152,7 +161,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/appointments-and-arrival.md) · Wave W3 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `schedule.calendar` — Appointments<br>`/appointments` | BOOK minimal patient/service and site | [Exact V/C/A/X](page-record-mapping.md#appointments-and-arrival-action-mapping) | [Representative concept](assets/web-design/patient-access.png); states open | Connected Local: `schedule.calendar` |
 | [ ] | `schedule.requests` — Appointment requests<br>`/appointments/requests` | BOOK preference/recipient context | [Exact V/C/A/X](page-record-mapping.md#appointments-and-arrival-action-mapping) | [Representative concept](assets/web-design/remaining-06.png); full-size/state review open | Partial Local — request intake/detail, clarification/withdrawal history and same-source arranged appointment; no outbound messaging |
@@ -166,7 +175,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/clinical-care-and-specialist-context.md) · Wave W4 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `clinical.work` — Consultation work<br>`/clinical/consultations` | CARE/BOOK assigned or accepted relevant work; minimum IDENT | [Exact V/C/A/X](page-record-mapping.md#clinical-care-and-specialist-context-action-mapping) | [Representative concept](assets/web-design/remaining-08.png); full-size/state review open | Connected Local: `clinical.work` |
 | [ ] | `clinical.detail` — Consultation record<br>`/clinical/consultations/{consultation}/detail` | CARE/PLAN/WORK/DECIDE/EVID relevant clinical context | [Exact V/C/A/X](page-record-mapping.md#clinical-care-and-specialist-context-action-mapping) | [Representative concept](assets/web-design/remaining-08.png); full-size/state review open | Connected Local: `clinical.detail` |
@@ -186,7 +195,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/records-coordination-and-document-work.md) · Wave W4 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `records.documents` — Document work<br>`/records/documents` | EVID metadata/source versions and linked purpose; RELEASE | [Exact V/C/A/X](page-record-mapping.md#records-coordination-and-document-work-action-mapping) | [Representative concept](assets/web-design/remaining-11.png); full-size/state review open | Partial Local: Received Document Queue; Wider Indexing/Version/Release Work Deferred |
 | [ ] | `records.document` — Document detail<br>`/records/documents/{document}` (legacy `/detail` redirects) | Exact EVID content/version and provenance; RELEASE decisions | [Exact V/C/A/X](page-record-mapping.md#records-coordination-and-document-work-action-mapping) | [Representative concept](assets/web-design/document-manual-and-extraction.png); states open | Partial Local: Exact Received File Metadata And Integrity-Checked Download; Release Policy Deferred |
@@ -202,7 +211,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/hospital-care.md) · Wave W5 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `hospital.admissions` — Admission work<br>`/hospital/admissions` | STAY recommendation/administrative context; minimum IDENT/FUND subset | [Exact V/C/A/X](page-record-mapping.md#hospital-care-action-mapping) | [Representative concept](assets/web-design/clinical-and-hospital.png); states open | Connected Local: `hospital.admissions` |
 | [ ] | `hospital.new` — Record admission<br>`/hospital/admissions/new` | IDENT/STAY recommendation/source; relevant service/location | [Exact V/C/A/X](page-record-mapping.md#hospital-care-action-mapping) | [Representative concept](assets/web-design/remaining-13.png); full-size/state review open | Partial Local — source recommendation intake for scoped hospital patient; actual admission remains separate |
@@ -221,7 +230,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/laboratory-and-imaging.md) · Wave W6 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `lab.requests` — Laboratory requests<br>`/diagnostics/laboratory/requests` | LABREC source/accepted request/item and minimum IDENT | [Exact V/C/A/X](page-record-mapping.md#laboratory-and-imaging-action-mapping) | [Representative concept](assets/web-design/remaining-15.png); full-size/state review open | Connected Local: scoped intake queue with source-only or local patient context and independent item decisions |
 | [ ] | `lab.new` — Laboratory intake<br>`/diagnostics/laboratory/requests/new` | IDENT local minimum and source request evidence | [Exact V/C/A/X](page-record-mapping.md#laboratory-and-imaging-action-mapping) | [Representative concept](assets/web-design/remaining-15.png); full-size/state review open | Connected Local: manual source request with multiple items and separate testing/reporting organisations |
@@ -242,7 +251,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/pharmacy-and-stock-purchasing.md) · Wave W6 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `pharmacy.work` — Dispensing work<br>`/pharmacy/dispensing` | SUPPLY current prescription/source and remaining actual supply | [Exact V/C/A/X](page-record-mapping.md#pharmacy-and-stock-purchasing-action-mapping) | [Representative concept](assets/web-design/remaining-18.png); full-size/state review open | Partial Local: exact issued-instruction and recorded-supply queues, same-version/unit handover quantities; no automatic remaining entitlement |
 | [ ] | `pharmacy.new` — New supply or sale<br>`/pharmacy/supplies/new` | SUPPLY prescription context as applicable; STOCK eligible item/batch; price | [Exact V/C/A/X](page-record-mapping.md#pharmacy-and-stock-purchasing-action-mapping) | [Representative concept](assets/web-design/remaining-19.png); full-size/state review open | Partial Local: preparation linked to an exact issued prescription line and optional stock holding; external sale/prescription and operational pharmacist approval remain |
@@ -265,7 +274,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/billing-funding-and-accounts.md) · Wave W7 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `finance.estimates` — Estimates<br>`/billing/estimates` | MONEY estimate/rate version and allowed PLAN item description | [Exact V/C/A/X](page-record-mapping.md#billing-funding-and-accounts-action-mapping) | [Representative concept](assets/web-design/remaining-22.png); full-size/state review open | Partial Local: scoped patient-linked estimate queue with version and unpriced-item context; own quotation issue/acceptance and wider estimates remain |
 | [ ] | `finance.estimate` — Estimate detail<br>`/billing/estimates/{estimate}/detail` | estimate_version/item links, SETUP rate and source scope | [Exact V/C/A/X](page-record-mapping.md#billing-funding-and-accounts-action-mapping) | [Representative concept](assets/web-design/remaining-22.png); full-size/state review open | Partial Local: exact planned-item/version links, explicit pricing assumptions and stated amounts, unknowns retained, independent stated total versus known line sum and immutable revisions; no completion, bill or posting inferred |
@@ -291,7 +300,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/people-support-and-management.md) · Wave W8 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `people.staff` — Staff<br>`/people/staff` | PEOPLE operational directory; contact/assignment subset | [Exact V/C/A/X](page-record-mapping.md#people-support-and-management-action-mapping) | [Representative concept](assets/web-design/remaining-26.png); full-size/state review open | Partial Local UI: administrative staff/person views reuse scoped professional-directory records and canonical fields; formal engagement, responsibility, credentials, attendance and restricted pay remain separate pending work. |
 | [ ] | `people.person` — Staff detail<br>`/people/staff/{person}/detail` | PEOPLE engagement/assignment/credential verification; pay fields separately restricted | [Exact V/C/A/X](page-record-mapping.md#people-support-and-management-action-mapping) | [Representative concept](assets/web-design/remaining-27.png); full-size/state review open | Partial Local UI: administrative staff/person views reuse scoped professional-directory records and canonical fields; formal engagement, responsibility, credentials, attendance and restricted pay remain separate pending work. |
@@ -314,7 +323,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/directories-configuration-and-administration.md) · Wave W8 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `directory.organisations` — Organisations and facilities<br>`/directories/facilities` | SETUP approved party/facility/site directory projection | [Exact V/C/A/X](page-record-mapping.md#directories-configuration-and-administration-action-mapping) | [Representative concept](assets/web-design/remaining-30.png); full-size/state review open | Connected Local: `directory.facilities` |
 | [ ] | `directory.doctors` — Doctors and professionals<br>`/directories/professionals` | PEOPLE approved professional directory/credential outcome | [Exact V/C/A/X](page-record-mapping.md#directories-configuration-and-administration-action-mapping) | [Representative concept](assets/web-design/management-and-administration.png); states open | Connected Local: `directory.professionals` |
@@ -338,7 +347,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/home-services.md) · Wave C1 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `home.intake` — Home-service enquiries and requests<br>`/home-services/requests` | HOMECARE minimal request/source and IDENT purpose | [Exact V/C/A/X](page-record-mapping.md#home-services-action-mapping) | [Representative concept](assets/web-design/remaining-34.png); full-size/state review open | Partial — Local scoped queue/capture, optional patient and source context; query/reply and bounded acceptance browser-proven. Real routing/assessment/files remain |
 | [ ] | `home.request` — Home-service request detail<br>`/home-services/requests/{request}` (legacy `/detail` redirects) | HOMECARE request/assessment/accepted scope; source EVID | [Exact V/C/A/X](page-record-mapping.md#home-services-action-mapping) | [Representative concept](assets/web-design/remaining-34.png); full-size/state review open | Partial — Local detail/history/activity, independent decision accounts and exact earlier-account links; no automatic booking, assignment, clinical or financial action |
@@ -354,7 +363,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/conditional-specialist-destinations.md) · Wave C2 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `specialty.emergency` — Emergency/casualty work<br>`/care/emergency` | Restricted IDENT/CARE/STAY/WORK relevant emergency context | [Exact V/C/A/X](page-record-mapping.md#conditional-specialist-destinations-action-mapping) | [Representative concept](assets/web-design/remaining-36.png); full-size/state review open | Partial: hospital source-context queue/capture/detail; independent entrance/team/packet/work handoffs and patient-record navigation tested. No triage, clinical decision or automatic admission. |
 | [ ] | `specialty.ot` — Operation theatre work<br>`/care/operation-theatre` | PLAN/WORK/DECIDE/STAY/support relevant procedure context | [Exact V/C/A/X](page-record-mapping.md#conditional-specialist-destinations-action-mapping) | [Representative concept](assets/web-design/remaining-36.png); full-size/state review open | Partial: local procedure-coordination queue/capture/detail, exact plan/work-version snapshots, schedule changes and linked recovery-source accounts. No operative/anaesthesia or readiness/consent decisions. |
@@ -368,7 +377,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/patient-and-authorised-helper-surface.md) · Wave D1 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `portal.login` — Patient sign in<br>`/login` | Public patient gateway; own IAM session outcome | [Exact V/C/A/X](page-record-mapping.md#patient-and-authorised-helper-surface-action-mapping) | Deferred audience | Deferred Audience |
 | [ ] | `portal.context` — Choose patient context<br>`/people` | IAM own accepted patient/representative contexts, minimum IDENT | [Exact V/C/A/X](page-record-mapping.md#patient-and-authorised-helper-surface-action-mapping) | Deferred audience | Deferred Audience |
@@ -389,7 +398,7 @@ Paths below remain the original proposals; the Local UI column and runtime overl
 
 [Canonical pages](pages/conditional-partner-company-and-public-surfaces.md) · Wave D2 · U plus actual action-dependent profiles.
 
-| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Local UI — 2 December |
+| Reviewed | Page key and proposed path | Record/source projection | Authority owner | Visual coverage | Current Local UI — Scope In Cell |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | `partner.login` — Partner sign in<br>`/login` | Public partner gateway; own IAM session | [Exact V/C/A/X](page-record-mapping.md#conditional-partner-company-and-public-surfaces-action-mapping) | Deferred audience | Deferred Audience |
 | [ ] | `partner.work` — Shared requests<br>`/requests` | EXCHANGE/NEXT permitted bilateral request projection | [Exact V/C/A/X](page-record-mapping.md#conditional-partner-company-and-public-surfaces-action-mapping) | Deferred audience | Deferred Audience |

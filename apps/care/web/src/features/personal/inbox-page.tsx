@@ -18,6 +18,7 @@ import { pageRegistry } from "../../config/navigation";
 import { profiles } from "../../config/workspace";
 import {
   inboxRepository,
+  inboxSourceHref,
   inboxKindLabels,
   type InboxRow,
 } from "./inbox-repository";
@@ -36,9 +37,7 @@ export function InboxPage() {
       cell: ({ row, getValue }) => (
         <WorkspaceLink
           className="font-medium text-primary hover:underline"
-          href={pageRegistry.build("records.request", {
-            request: row.original.requestId,
-          })}
+          href={inboxSourceHref(row.original)}
           onNavigate={() =>
             inboxRepository.setRead(row.original.id, true, context)
           }

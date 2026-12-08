@@ -380,3 +380,29 @@ it("does not duplicate nominations or acceptance and rejects out-of-scope, unaut
     ),
   ).toThrow(/Closed Work/);
 });
+
+it("rejects missing or oversized handover input with concise feedback and no work/history/receipt mutation", async () => {
+  const { validationMessage } =
+    await import("../../packages/contracts/care/src/validation-message");
+  const row = open(),
+    before = structuredClone(followUpStore.read());
+  for (const [input, message] of [
+    [{ receiverId: "", reason: "" }, "Select The Intended Receiver"],
+    [{ receiverId: "reception", reason: "  " }, "Record The Handover Reason"],
+    [
+      { receiverId: "reception", reason: "x".repeat(5001) },
+      "Keep The Handover Reason Within 5000 Characters",
+    ],
+  ] as const) {
+    let caught: unknown;
+    try {
+      handovers.propose(row.publicId, 1, input, lead, "invalid-handover");
+    } catch (error) {
+      caught = error;
+    }
+    expect(validationMessage(caught, "Unable To Record Handover")).toBe(
+      message,
+    );
+    expect(followUpStore.read()).toEqual(before);
+  }
+});

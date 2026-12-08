@@ -428,3 +428,291 @@ it("keeps an authorised handover readable independently of current service visib
   expect(resolveWorkspaceRecord(nav, doctor)?.name).toBe(row.title);
   expect(homeHandoverStore.read().rows[0]!.events).toEqual([]);
 });
+
+it("projects the same home-service and handover into personal and lead work without source mutation", async () => {
+  const { homeWorkRows, personalHomeWork } =
+    await import("../../apps/care/web/src/features/home-services/work-projection");
+  const service = setup();
+  const saved = handovers.record(
+    input(service.publicId),
+    doctor,
+    "queue-handover",
+  );
+  const before = structuredClone([
+    homeServiceStore.read(),
+    homeHandoverStore.read(),
+  ]);
+  const leadRows = homeWorkRows(coordinator);
+  expect(leadRows).toHaveLength(2);
+  expect(leadRows.find((row) => row.kind === "handover")).toMatchObject({
+    sourceId: saved.publicId,
+    sourceVersion: 1,
+    recordedActions: 0,
+    ownerId: "administrator",
+    pending: true,
+  });
+  expect(
+    personalHomeWork(leadRows, "administrator").map((row) => row.sourceId),
+  ).toEqual([saved.publicId]);
+  const own = personalHomeWork(homeWorkRows(doctor), "doctor");
+  expect(own).toHaveLength(1);
+  expect(own[0]!.href).toBe(
+    pageRegistry.build("home.service", { service: service.publicId }),
+  );
+  expect(homeWorkRows({ ...doctor, facilityId: "hospital" })).toEqual([]);
+  expect(homeWorkRows({ ...doctor, actorId: "reception" })).toEqual([]);
+  expect([homeServiceStore.read(), homeHandoverStore.read()]).toEqual(before);
+});
+
+it("keeps declined accounts for lead review but removes them from receiver work; withdrawal does not close accepted responsibility", async () => {
+  const { homeWorkRows, personalHomeWork } =
+    await import("../../apps/care/web/src/features/home-services/work-projection");
+  const service = setup();
+  const saved = handovers.record(
+    input(service.publicId),
+    doctor,
+    "queue-handover",
+  );
+  handovers.activity(
+    saved.publicId,
+    activity("declined"),
+    0,
+    coordinator,
+    "decline-queue",
+  );
+  expect(
+    homeWorkRows(coordinator).find((row) => row.sourceId === saved.publicId),
+  ).toMatchObject({ state: "declined", pending: true });
+  expect(personalHomeWork(homeWorkRows(coordinator), "administrator")).toEqual(
+    [],
+  );
+  handovers.activity(
+    saved.publicId,
+    activity("accepted"),
+    1,
+    coordinator,
+    "accept-queue",
+  );
+  handovers.activity(
+    saved.publicId,
+    activity("withdrawal"),
+    2,
+    doctor,
+    "withdraw-queue",
+  );
+  expect(
+    personalHomeWork(homeWorkRows(coordinator), "administrator"),
+  ).toHaveLength(1);
+  handovers.activity(
+    saved.publicId,
+    activity("completed"),
+    3,
+    coordinator,
+    "complete-queue",
+  );
+  expect(personalHomeWork(homeWorkRows(coordinator), "administrator")).toEqual(
+    [],
+  );
+  expect(
+    homeWorkRows(coordinator).find((row) => row.sourceId === saved.publicId),
+  ).toMatchObject({ state: "completed", pending: false, recordedActions: 4 });
+});
+
+it("does not carry an old assignment acceptance into a revised service or infer completion from departure", async () => {
+  const { homeWorkRows, personalHomeWork } =
+    await import("../../apps/care/web/src/features/home-services/work-projection");
+  const service = setup();
+  services.activity(
+    service.publicId,
+    {
+      ...source,
+      kind: "assignment_accepted",
+      scopeText: "Accepted Current Scope",
+      remainingContext: "Separate Care Account",
+      documentIds: [],
+    },
+    1,
+    0,
+    doctor,
+    "service-accept-for-queue",
+  );
+  services.activity(
+    service.publicId,
+    {
+      ...source,
+      kind: "departure",
+      scopeText: "Departure Account Only",
+      remainingContext: "Unfinished Follow-Up Remains",
+      documentIds: [],
+    },
+    1,
+    1,
+    doctor,
+    "service-departure-for-queue",
+  );
+  const accepted = structuredClone(homeServiceStore.read());
+  expect(
+    homeWorkRows(doctor, accepted).find(
+      (row) => row.sourceId === service.publicId,
+    ),
+  ).toMatchObject({ state: "assignment_accepted", pending: true });
+  const row = accepted.rows.find((row) => row.publicId === service.publicId)!;
+  row.versions.push({
+    ...row.versions[0]!,
+    version: 2,
+    changeReason: "Revised Supplied Scope",
+  });
+  const revised = personalHomeWork(homeWorkRows(doctor, accepted), "doctor");
+  expect(revised[0]).toMatchObject({
+    state: "awaiting",
+    sourceVersion: 2,
+    action: "Review Assignment",
+  });
+  expect(
+    homeServiceStore
+      .read()
+      .rows.find((row) => row.publicId === service.publicId)!.versions,
+  ).toHaveLength(1);
+});
+
+it("filters home-service and handover account states independently when both are awaiting acceptance", async () => {
+  const { homeWorkRows, filterHomeWork, initialHomeWorkFilters } =
+    await import("../../apps/care/web/src/features/home-services/work-projection");
+  const service = setup();
+  handovers.record(input(service.publicId), doctor, "queue-handover");
+  const rows = homeWorkRows(coordinator),
+    before = structuredClone(rows);
+  expect(
+    filterHomeWork(rows, {
+      ...initialHomeWorkFilters,
+      state: "service:awaiting",
+    }).map((row) => row.kind),
+  ).toEqual(["service"]);
+  expect(
+    filterHomeWork(rows, {
+      ...initialHomeWorkFilters,
+      state: "handover:awaiting",
+    }).map((row) => row.kind),
+  ).toEqual(["handover"]);
+  expect(
+    filterHomeWork(rows, {
+      ...initialHomeWorkFilters,
+      owner: "doctor",
+      kind: "handover",
+    }),
+  ).toEqual([]);
+  expect(rows).toEqual(before);
+});
+
+it("flags retained allocation prerequisites without rewriting history, then clears the warnings only after explicit source corrections", async () => {
+  const { homeAllocationReview } =
+    await import("../../apps/care/web/src/features/home-services/allocation-review");
+  const { homeWorkRows, filterHomeWork, initialHomeWorkFilters } =
+    await import("../../apps/care/web/src/features/home-services/work-projection");
+  const service = setup();
+  expect(homeAllocationReview(service, coordinator)).toEqual([]);
+  const broken = structuredClone(homeServiceStore.read());
+  const retained = broken.rows.find(
+    (row) => row.publicId === service.publicId,
+  )!;
+  retained.versions[0]!.assignedActorId = "administrator";
+  retained.versions[0]!.assignedName = "Anjali Sharma";
+  homeServiceStore.write(broken);
+  const arrangementState = structuredClone(homeArrangementStore.read());
+  const arrangement = arrangementState.rows.find(
+    (row) => row.publicId === service.arrangementId,
+  )!;
+  arrangement.versions[0]!.accountKind = "proposed";
+  homeArrangementStore.write(arrangementState);
+  const requestState = structuredClone(homeRequestStore.read());
+  requestState.rows.find(
+    (row) => row.publicId === arrangement.requestId,
+  )!.events = [];
+  homeRequestStore.write(requestState);
+  const original = structuredClone([
+    homeServiceStore.read(),
+    homeArrangementStore.read(),
+    homeRequestStore.read(),
+  ]);
+  expect(homeAllocationReview(retained, coordinator)).toHaveLength(3);
+  expect(
+    filterHomeWork(homeWorkRows(coordinator), {
+      ...initialHomeWorkFilters,
+      state: "review_needed",
+    }),
+  ).toHaveLength(1);
+  expect([
+    homeServiceStore.read(),
+    homeArrangementStore.read(),
+    homeRequestStore.read(),
+  ]).toEqual(original);
+  requests.activity(
+    arrangement.requestId,
+    {
+      ...source,
+      kind: "acceptance_account",
+      scopeText: "Scheduling Scope Accepted",
+      responsibleContext: "Home Coordinator",
+      instructionContext: "Clinical Instructions Remain Separate",
+      documentIds: [],
+    },
+    0,
+    coordinator,
+    "repair-request",
+  );
+  const correctedArrangement = arrangements.save(
+    {
+      ...source,
+      requestId: arrangement.requestId,
+      requestEventCount: 1,
+      title: "Revised Arrangement",
+      accountKind: "agreed",
+      partiesContext: "Source Patient And Home Team",
+      serviceScope: "Assessment Only",
+      careResponsibility: "Named Clinical Team",
+      locationContext: "Jaipur",
+      timingContext: "Exact Time Pending",
+      instructionContext: "Instructions Separately Reviewed",
+      staffingContext: "Named Assignee",
+      payerContext: "Unconfirmed",
+      commercialContext: "No Payment Recorded",
+      equipmentContext: "No Supply Included",
+      documentIds: [],
+    },
+    coordinator,
+    "repair-arrangement",
+    {
+      id: arrangement.publicId,
+      expectedVersion: 1,
+      reason: "Record The Supplied Agreement Account",
+    },
+  );
+  expect(homeAllocationReview(retained, coordinator)).toContain(
+    "Assigned Person Is Not Available For Field Allocation In This Clinic",
+  );
+  const repaired = services.save(
+    {
+      ...source,
+      arrangementId: arrangement.publicId,
+      arrangementVersion: correctedArrangement.versions.at(-1)!.version,
+      title: "Revised Assessment Allocation",
+      assignedActorId: "doctor",
+      scopeText: "Assessment Coordination Only",
+      locationContext: "Jaipur",
+      timingContext: "Exact Time Pending",
+      instructionContext: "Instruction Review Remains Separate",
+      assignmentContext: "Named Doctor Must Accept",
+    },
+    coordinator,
+    "repair-service",
+    {
+      id: service.publicId,
+      expectedVersion: 1,
+      reason: "Use The Corrected Agreement And Field Assignment",
+    },
+  );
+  expect(homeAllocationReview(repaired, coordinator)).toEqual([]);
+  expect(repaired.versions).toHaveLength(2);
+  expect(repaired.versions[0]!.assignedActorId).toBe("administrator");
+  expect(repaired.events).toEqual(retained.events);
+});

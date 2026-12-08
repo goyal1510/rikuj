@@ -19,7 +19,10 @@ import { appointmentQueueRows, type AppointmentQueueRow } from "./presentation";
 import { useScopedTableView } from "../workspace/use-table-view";
 import { PatientPage } from "../patients/patient-page";
 const helper = createColumnHelper<DataTableFeatures, AppointmentQueueRow>();
-export function AppointmentList({ patientId }: { patientId?: string } = {}) {
+export function AppointmentList({
+  patientId,
+  embedded = false,
+}: { patientId?: string; embedded?: boolean } = {}) {
   const w = useWorkspace();
   const state = schedulingStore.useValue();
   const patients = patientStore.useValue();
@@ -113,6 +116,7 @@ export function AppointmentList({ patientId }: { patientId?: string } = {}) {
       />
     </>
   );
+  if (embedded) return <div className="grid gap-5">{table}</div>;
   if (patientId)
     return (
       <PatientPage publicId={patientId} pageKey="patient.appointments">

@@ -1,5 +1,7 @@
 import { referralInputSchema } from "@rikuj/care-contracts/referral-view";
 import { transportSchema } from "@rikuj/care-contracts/transport-view";
+import { homeFieldProfiles } from "../home-services/service-repository";
+import { homeRequestActivitySchema } from "@rikuj/care-contracts/home-request-view";
 import { homeRequestSchema } from "@rikuj/care-contracts/home-request-view";
 import { homeArrangementSchema } from "@rikuj/care-contracts/home-arrangement-view";
 import { homeServiceSchema } from "@rikuj/care-contracts/home-service-view";
@@ -124,6 +126,14 @@ export function addCoordination(states: ReviewStates, people: ReviewPerson[]) {
         referralId: id("RFL"),
       }),
     });
+    const fieldWorker = homeFieldProfiles({
+      ...scope,
+      actorId: "administrator",
+    }).find((profile) =>
+      person.facilityId === "hospital"
+        ? profile.id === "nurse"
+        : profile.id === "doctor",
+    );
     const requestId = id("HCR"),
       arrangementId = id("HSA"),
       serviceId = id("HSV");
@@ -147,14 +157,41 @@ export function addCoordination(states: ReviewStates, people: ReviewPerson[]) {
         payerContext: "Self-Pay Enquiry",
       }),
     });
+    const acceptedRequest = fieldWorker
+      ? {
+          ...homeRequestActivitySchema.parse({
+            ...sourceEvidence,
+            kind: "acceptance_account",
+            scopeText:
+              "Assessment scheduling scope accepted; no attendance or treatment recorded",
+            responsibleContext: "Home Services Coordinator",
+            instructionContext:
+              "Instruction review remains with the assigned clinician",
+            documentIds: [],
+          }),
+          publicId: requestId + "-A1",
+          ...sourceRecord,
+        }
+      : undefined;
+    if (acceptedRequest)
+      states.homeRequestStore.rows.at(-1)!.events.push(acceptedRequest);
     const arrangement = {
       ...versionMeta,
+      requestDecisionSnapshot: acceptedRequest
+        ? {
+            publicId: acceptedRequest.publicId,
+            kind: acceptedRequest.kind,
+            scopeText: acceptedRequest.scopeText,
+            responsibleContext: acceptedRequest.responsibleContext,
+            instructionContext: acceptedRequest.instructionContext,
+          }
+        : undefined,
       ...homeArrangementSchema.parse({
         ...sourceEvidence,
         requestId,
-        requestEventCount: 0,
+        requestEventCount: acceptedRequest ? 1 : 0,
         title: "Home Assessment Arrangement",
-        accountKind: "proposed",
+        accountKind: fieldWorker ? "agreed" : "proposed",
         partiesContext: `${person.recordedName} And Home Services Team`,
         serviceScope: "Assessment visit only",
         careResponsibility: "Receiving clinician to confirm accepted scope",
@@ -177,63 +214,64 @@ export function addCoordination(states: ReviewStates, people: ReviewPerson[]) {
       requestId,
       versions: [arrangement],
     });
-    const service = {
-      ...versionMeta,
-      ...homeServiceSchema.parse({
-        ...sourceEvidence,
+    if (fieldWorker) {
+      const service = {
+        ...versionMeta,
+        ...homeServiceSchema.parse({
+          ...sourceEvidence,
+          arrangementId,
+          arrangementVersion: 1,
+          title: "Home Assessment Allocation",
+          assignedActorId: fieldWorker.id,
+          scopeText:
+            "Planned assessment scope; attendance and actual care remain separate",
+          locationContext: "Patient residence",
+          timingContext: "Afternoon allocation awaiting acceptance",
+          plannedFromDate: reviewDate,
+          plannedFromTime: "15:00",
+          instructionContext: "Confirm receiving clinician and instructions",
+          assignmentContext:
+            "Named field allocation awaiting the assigned person’s acceptance",
+        }),
+        timeZone: "Asia/Kolkata",
+        patientId,
+        patientName: person.recordedName,
+        arrangementTitle: arrangement.title,
+        assignedName: fieldWorker.name,
+      };
+      states.homeServiceStore.rows.push({
+        ...scope,
+        publicId: serviceId,
         arrangementId,
-        arrangementVersion: 1,
-        title: "Home Assessment Allocation",
-        assignedActorId: "administrator",
-        scopeText: "Coordinate the proposed assessment",
-        locationContext: "Patient residence",
-        timingContext: "Afternoon allocation awaiting acceptance",
-        plannedFromDate: reviewDate,
-        plannedFromTime: "15:00",
-        instructionContext: "Confirm receiving clinician and instructions",
-        assignmentContext:
-          "Coordination assignment only; not clinical performance",
-      }),
-      timeZone: "Asia/Kolkata",
-      patientId,
-      patientName: person.recordedName,
-      arrangementTitle: arrangement.title,
-      assignedName: "Anjali Sharma",
-    };
-    states.homeServiceStore.rows.push({
-      ...scope,
-      publicId: serviceId,
-      arrangementId,
-      versions: [service],
-      events: [],
-    });
-    states.homeHandoverStore.rows.push({
-      ...base,
-      publicId: id("HHV"),
-      senderName: "Anjali Sharma",
-      receiverName:
-        person.facilityId === "riverbend" ? "Anjali Sharma" : "Dr Nandini Rao",
-      serviceTitle: service.title,
-      patientName: person.recordedName,
-      serviceScopeSnapshot: service.scopeText,
-      instructionSnapshot: service.instructionContext,
-      ...homeHandoverSchema.parse({
-        ...sourceEvidence,
-        serviceId,
-        serviceVersion: 1,
-        serviceEventCount: 0,
-        receiverActorId:
-          person.facilityId === "riverbend" ? "administrator" : "doctor",
-        title: "Assessment Packet Follow-Up",
-        scopeText: "Confirm instructions and accepting team",
-        remainingContext: "Receiving confirmation remains open",
-      }),
-      events: [],
-    });
+        versions: [service],
+        events: [],
+      });
+      states.homeHandoverStore.rows.push({
+        ...base,
+        publicId: id("HHV"),
+        senderName: "Anjali Sharma",
+        receiverName: fieldWorker.name,
+        serviceTitle: service.title,
+        patientName: person.recordedName,
+        serviceScopeSnapshot: service.scopeText,
+        instructionSnapshot: service.instructionContext,
+        ...homeHandoverSchema.parse({
+          ...sourceEvidence,
+          serviceId,
+          serviceVersion: 1,
+          serviceEventCount: 0,
+          receiverActorId: fieldWorker.id,
+          title: "Assessment Packet Follow-Up",
+          scopeText: "Confirm instructions and accepting team",
+          remainingContext: "Receiving confirmation remains open",
+        }),
+        events: [],
+      });
+    }
     states.homeEquipmentStore.rows.push({
       ...row,
       publicId: id("HES"),
-      serviceTitle: service.title,
+      serviceTitle: fieldWorker ? "Home Assessment Allocation" : undefined,
       patientName: person.recordedName,
       ...homeEquipmentSchema.parse({
         ...sourceEvidence,
@@ -244,9 +282,9 @@ export function addCoordination(states: ReviewStates, people: ReviewPerson[]) {
         locationContext: "Patient residence",
         scopeText: "Confirm supply availability and instruction responsibility",
         commercialContext: "Hire terms awaiting confirmation",
-        serviceId,
-        serviceVersion: 1,
-        serviceEventCount: 0,
+        ...(fieldWorker
+          ? { serviceId, serviceVersion: 1, serviceEventCount: 0 }
+          : {}),
       }),
     });
     const source = { kind: "patient" as const, id: patientId, version: 1 },

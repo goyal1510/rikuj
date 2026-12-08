@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { followUpStateLabels } from "@rikuj/care-contracts/follow-up-view";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@rikuj/ui/tabs";
+import { HomeWorkQueue } from "../home-services/work-queue";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { UnavailablePage } from "@rikuj/ui/page-state";
@@ -27,6 +29,31 @@ export function TeamWork() {
 }
 
 function TeamWorkBody() {
+  const w = useWorkspace();
+  const homeVisible = pageRegistry.isVisible("home.pending", w.displayContext);
+  return (
+    <PageLayout width="full">
+      <PageHeader title={pageRegistry.get("start.team").title} />
+      {homeVisible ? (
+        <Tabs defaultValue="coordination">
+          <TabsList>
+            <TabsTrigger value="coordination">Coordination</TabsTrigger>
+            <TabsTrigger value="home">Home Services</TabsTrigger>
+          </TabsList>
+          <TabsContent value="coordination">
+            <CoordinationTeamWork />
+          </TabsContent>
+          <TabsContent value="home">
+            <HomeWorkQueue />
+          </TabsContent>
+        </Tabs>
+      ) : (
+        <CoordinationTeamWork />
+      )}
+    </PageLayout>
+  );
+}
+function CoordinationTeamWork() {
   const { context, sources } = useWorkReportSources();
   const [filters, setFilters] = useState(initialTeamWorkFilters);
   const [draft, setDraft] = useState(initialTeamWorkFilters);
@@ -41,8 +68,7 @@ function TeamWorkBody() {
       "Recorded Owner Unavailable",
   }));
   return (
-    <PageLayout width="full">
-      <PageHeader title={pageRegistry.get("start.team").title} />
+    <div className="grid gap-5">
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <MetricCard label="Work Records" value={counts.records} labelRows={2} />
         <MetricCard
@@ -115,6 +141,6 @@ function TeamWorkBody() {
           </FilterSheet>
         }
       />
-    </PageLayout>
+    </div>
   );
 }

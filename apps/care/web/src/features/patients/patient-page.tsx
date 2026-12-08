@@ -21,11 +21,13 @@ export function useScopedPatient(publicId: string) {
 export function PatientPage({
   publicId,
   actions,
+  secondaryActions,
   children,
 }: {
   publicId: string;
   pageKey: PatientSection;
   actions?: ReactNode;
+  secondaryActions?: ReactNode;
   children: ReactNode;
 }) {
   const patient = useScopedPatient(publicId);
@@ -37,6 +39,7 @@ export function PatientPage({
         reference={patient.publicId}
         title={patientDisplayName(patient)}
         actions={actions}
+        secondaryActions={secondaryActions}
       />
 
       {children}

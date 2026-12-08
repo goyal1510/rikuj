@@ -49,3 +49,7 @@ The payload-generation test reports 3,627 top-level records/history entries and 
 ## Shared URL Recheck — 7 December 2026
 
 The existing stable review URL was opened in a new background tab, using the regular Anjali Sharma account entry. Automatic installation produced North Clinic My Day with 118 patients, 68 configured-day appointments, 10 waiting and 15 unsigned notes. Sidebar navigation showed 36 claims, 90 documents and 18 laboratory requests, with named patient links and pagination. No console errors were captured on these inspected paths. This is a bounded verification of the already-deployed dataset, not a new deployment or proof that every destination was inspected. The six dataset tests were rerun locally and passed, covering deterministic volume/storage budget, connected references, varied states, attachment bytes and non-destructive installation.
+
+## Later Home Allocation Refinement — Increment186
+
+[Source-chain review](../home-allocation-review-186/README.md) corrects newly generated home allocations to use available field accounts, accepted scheduling requests and agreed arrangements. Sites without a field account retain intake/enquiries without fabricated allocations. Existing installed browser examples and edits remain untouched; affected allocations now expose review indicators and the existing source correction path. Earlier dataset counts/deployment receipts remain historical, not a new deployment.

@@ -1,0 +1,188 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/staff-catalogue-coverage.test.ts (1 test | 1 failed) 5ms
+   × keeps all original catalogue destinations accounted for without silently enabling deferred audiences 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/staff-catalogue-coverage.test.ts > keeps all original catalogue destinations accounted for without silently enabling deferred audiences
+AssertionError: [
+  {
+    "key": "access.context"
+  },
+  {
+    "key": "schedule.change"
+  },
+  {
+    "key": "schedule.attendance"
+  },
+  {
+    "key": "clinical.amend"
+  },
+  {
+    "key": "clinical.review"
+  },
+  {
+    "key": "records.requests"
+  },
+  {
+    "key": "hospital.stay"
+  },
+  {
+    "key": "hospital.movement"
+  },
+  {
+    "key": "hospital.dischargework"
+  },
+  {
+    "key": "directory.organisations"
+  },
+  {
+    "key": "directory.doctors"
+  },
+  {
+    "key": "admin.users"
+  }
+]: expected [ …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "access.context",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Partial Embedded: Sidebar Context; Primary On Entry",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "schedule.change",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Partial Embedded: Appointment Detail — Reschedule Sheet",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "schedule.attendance",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Partial Embedded: Arrivals — Separate Routing",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "clinical.amend",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Partial Embedded: Consultation Editor — Addendum",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "clinical.review",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Partial Local: Exact Report-Version Review At Explicit Request/Item/Version Route; No Fabricated Review ID",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "records.requests",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Connected Local: Participant Queue At Existing `/operations/requests` URL",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "hospital.stay",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Connected Local: `hospital.detail`",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "hospital.movement",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Partial Embedded: Stay Detail — Allocation/Actual Movement",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "hospital.dischargework",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Connected Local: `hospital.discharges`",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "directory.organisations",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Connected Local: `directory.facilities`",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "directory.doctors",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Connected Local: `directory.professionals`",
++   },
++   {
++     "availability": undefined,
++     "host": undefined,
++     "key": "admin.users",
++     "kind": "route",
++     "path": undefined,
++     "runtimeKey": undefined,
++     "source": undefined,
++     "state": "Partial Local: Scoped Fictional Account/Page Visibility; No Real Grant Changes",
++   },
++ ]
+
+ ❯ tests/unit/staff-catalogue-coverage.test.ts:40:120
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:34:42
+   Duration  168ms (import 57%, transform 36%, tests 5%, worker 2%)
+

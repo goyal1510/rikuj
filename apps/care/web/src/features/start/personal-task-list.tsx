@@ -23,6 +23,14 @@ import {
   followUpStore,
   canReadFollowUp,
 } from "../clinical/follow-up-repository";
+import {
+  homeWorkRows,
+  personalHomeWork,
+} from "../home-services/work-projection";
+import { homeArrangementStore } from "../home-services/arrangement-repository";
+import { homeRequestStore } from "../home-services/request-repository";
+import { homeServiceStore } from "../home-services/service-repository";
+import { homeHandoverStore } from "../home-services/handover-repository";
 import { pageRegistry } from "../../config/navigation";
 export function usePersonalTasks({
   includeRequests = true,
@@ -33,6 +41,10 @@ export function usePersonalTasks({
   const clinical = clinicalStore.useValue();
   const diagnostics = diagnosticsStore.useValue();
   const followUp = followUpStore.useValue();
+  const homeServices = homeServiceStore.useValue();
+  const homeHandovers = homeHandoverStore.useValue();
+  homeArrangementStore.useValue();
+  homeRequestStore.useValue();
   const conversations = conversationStore.useValue();
   const context = {
     organizationId: w.organization.id,
@@ -161,6 +173,20 @@ export function usePersonalTasks({
         area: "Handovers",
       });
   }
+  for (const row of pageRegistry.isVisible("home.pending", w.displayContext)
+    ? personalHomeWork(
+        homeWorkRows(context, homeServices, homeHandovers),
+        context.actorId,
+      )
+    : [])
+    rows.push({
+      id: row.id,
+      patientName: row.patientName,
+      workLabel: row.workLabel,
+      href: row.href,
+      action: row.action,
+      area: row.kind === "service" ? "Home Services" : "Home-Service Handovers",
+    });
   if (includeRequests)
     for (const row of conversations.conversations.filter(
       (row) =>

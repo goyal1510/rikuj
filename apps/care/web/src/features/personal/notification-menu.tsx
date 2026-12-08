@@ -14,7 +14,11 @@ import { WorkspaceLink } from "../workspace/workspace-link";
 import { useLocalActionContext } from "../local/use-action-context";
 import { pageRegistry } from "../../config/navigation";
 import { useInbox } from "./use-inbox";
-import { inboxRepository, inboxKindLabels } from "./inbox-repository";
+import {
+  inboxRepository,
+  inboxKindLabels,
+  inboxSourceHref,
+} from "./inbox-repository";
 export function NotificationMenu() {
   const context = useLocalActionContext();
   const rows = useInbox().filter((row) => !row.read);
@@ -52,9 +56,7 @@ export function NotificationMenu() {
             <DropdownMenuItem key={row.id} asChild>
               <WorkspaceLink
                 className="grid gap-1"
-                href={pageRegistry.build("records.request", {
-                  request: row.requestId,
-                })}
+                href={inboxSourceHref(row)}
                 onNavigate={() =>
                   inboxRepository.setRead(row.id, true, context)
                 }

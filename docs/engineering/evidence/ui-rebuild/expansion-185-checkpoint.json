@@ -1,0 +1,18 @@
+{
+  "ref": "refs/checkpoints/ui-expansion-185-2026-12-08",
+  "commit": "67c6b87ff8f55cc704780fad04a3923a9afa4d4f",
+  "parent": "d1c313e0d22584595cb617b4772b23a75224650f",
+  "scope": "Local assigned home-service work projection, Team Work tab, My Work entries and proof; includes earlier local183/184changes. Actual HEAD/index unchanged; no push. Receipt follows snapshot.",
+  "checks": {
+    "unit": "681tests/127files passed",
+    "type_contracts": "passed",
+    "whole_workspace_types": "passed",
+    "lint": "passed",
+    "boundaries": "7workspaces/1652modules passed",
+    "catalogue": "30pins passed",
+    "docs": "no errors",
+    "browser": "Lead18home records;9handovers;8awaiting handovers by exact state; doctor Asha allocation and handover open same original source; Jaipur0;390px no overflow; final own8home-work card; Anjali/North restored",
+    "database_paths": "unchanged from main",
+    "limits": "Full production build still incomplete; source assignment/capacity/clinical competence not certified; backend/auth/hosting deferred"
+  }
+}

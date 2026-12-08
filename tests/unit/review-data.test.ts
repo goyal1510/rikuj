@@ -199,3 +199,58 @@ it("keeps a failed-persistence write usable in memory even when an older stored 
   expect(store.write({ value: 2 })).toBe(false);
   expect(store.read().value).toBe(2);
 });
+
+it("keeps fresh home allocations on accepted requests, agreed arrangements and an available field account", async () => {
+  const { homeFieldProfiles } =
+    await import("../../apps/care/web/src/features/home-services/service-repository");
+  const { homeRequestLatestDecision } =
+    await import("../../packages/contracts/care/src/home-request-view");
+  for (const service of examples.homeServiceStore.rows) {
+    const version = service.versions.at(-1)!;
+    const context = {
+      organizationId: service.organizationId,
+      facilityId: service.facilityId,
+      actorId: "administrator",
+    };
+    expect(
+      homeFieldProfiles(context).some(
+        (profile) => profile.id === version.assignedActorId,
+      ),
+      service.publicId,
+    ).toBe(true);
+    const arrangement = examples.homeArrangementStore.rows.find(
+      (row) => row.publicId === service.arrangementId,
+    )!;
+    expect(arrangement.versions.at(-1)).toMatchObject({
+      version: version.arrangementVersion,
+      accountKind: "agreed",
+    });
+    const request = examples.homeRequestStore.rows.find(
+      (row) => row.publicId === arrangement.requestId,
+    )!;
+    expect(homeRequestLatestDecision(request)?.kind).toBe("acceptance_account");
+  }
+  for (const handover of examples.homeHandoverStore.rows) {
+    expect(handover.receiverActorId).not.toBe(handover.recordedBy);
+    expect(
+      examples.homeServiceStore.rows.some(
+        (service) => service.publicId === handover.serviceId,
+      ),
+    ).toBe(true);
+  }
+  expect(
+    examples.homeRequestStore.rows.some(
+      (row) => row.facilityId === "riverbend",
+    ),
+  ).toBe(true);
+  expect(
+    examples.homeServiceStore.rows.some(
+      (row) => row.facilityId === "riverbend",
+    ),
+  ).toBe(false);
+  expect(
+    examples.homeEquipmentStore.rows.some(
+      (row) => row.facilityId === "riverbend" && !row.serviceId,
+    ),
+  ).toBe(true);
+});

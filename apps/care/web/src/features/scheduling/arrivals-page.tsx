@@ -1,4 +1,5 @@
 "use client";
+import { WalkInFields } from "./walk-in-fields";
 import { arrivalRows, arrivalState } from "./arrival-presentation";
 import {
   DataTable,
@@ -10,9 +11,7 @@ import { formatInstant } from "@rikuj/values/instant";
 import { profiles } from "../../config/workspace";
 import { useScopedTableView } from "../workspace/use-table-view";
 import { useState } from "react";
-import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
-import { FormActions } from "@rikuj/ui/form-layout";
 import { Button } from "@rikuj/ui/button";
 import { SelectionChip, StatusBadge } from "@rikuj/ui/chips";
 import { ErrorState } from "@rikuj/ui/page-state";
@@ -25,11 +24,13 @@ import {
 } from "@rikuj/ui/sheet";
 import { useWorkspace } from "../workspace/workspace-provider";
 import { WorkspaceLink } from "../workspace/workspace-link";
-import { directoryStore } from "../directories/local-repository";
 import { patientStore } from "../patients/local-repository";
 import { schedulingStore, schedulingRepository } from "./local-repository";
 import { pageRegistry } from "../../config/navigation";
-export function ArrivalsPage() {
+export function ArrivalsPage({
+  patientId,
+  embedded = false,
+}: { patientId?: string; embedded?: boolean } = {}) {
   const w = useWorkspace();
   const context = {
     organizationId: w.organization.id,
@@ -42,24 +43,10 @@ export function ArrivalsPage() {
     .patients.filter(
       (item) =>
         item.organizationId === context.organizationId &&
-        item.facilityIds.includes(context.facilityId),
+        item.facilityIds.includes(context.facilityId) &&
+        (!patientId || item.publicId === patientId),
     );
   const [open, setOpen] = useState(false);
-  const [patientId, setPatientId] = useState("");
-  const directory = directoryStore.useValue();
-  const destinationOptions = directory.entries
-    .filter(
-      (entry) =>
-        entry.kind === "services" &&
-        entry.organizationId === context.organizationId &&
-        entry.facilityIds.includes(context.facilityId) &&
-        entry.status === "active",
-    )
-    .map((entry) => ({ value: entry.name, label: entry.name }));
-  const [destination, setDestination] = useState(
-    () => destinationOptions[0]?.value ?? "",
-  );
-  const [key, setKey] = useState(() => crypto.randomUUID());
   const [error, setError] = useState("");
   const allRows = arrivalRows(state.attendances, patients, context).map(
     (row) => ({
@@ -74,7 +61,7 @@ export function ArrivalsPage() {
     (row) => stateFilter === "all" || row.stateLabel === stateFilter,
   );
   const { view, onViewChange } = useScopedTableView(
-    "schedule.arrivals",
+    patientId ? "patient.arrivals" : "schedule.arrivals",
     [
       "patientName",
       "entryRoute",
@@ -150,74 +137,46 @@ export function ArrivalsPage() {
         ) : null,
     }),
   ]);
-  return (
-    <PageLayout width="full">
-      <PageHeader
-        title={pageRegistry.get("schedule.arrivals").title}
-        actions={
-          canAct ? (
-            <Sheet
-              open={open}
-              onOpenChange={(value) => {
+  const header = (
+    <PageHeader
+      title={pageRegistry.get("schedule.arrivals").title}
+      actions={
+        canAct ? (
+          <Sheet
+            open={open}
+            onOpenChange={(value) => {
+              if (value || w.canNavigate()) {
                 setOpen(value);
-                if (value) {
-                  setKey(crypto.randomUUID());
-                  setPatientId("");
-                }
-              }}
-            >
-              <SheetTrigger asChild>
-                <Button>Record Walk-In</Button>
-              </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle>Record Walk-In</SheetTitle>
-                </SheetHeader>
-                <form
-                  className="grid gap-5 p-5"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    run(() => {
-                      schedulingRepository.arrive(
-                        { patientId, clinicianId: "doctor", destination },
-                        context,
-                        key,
-                      );
-                      setOpen(false);
-                    });
+                if (value) setError("");
+              }
+            }}
+          >
+            <SheetTrigger asChild>
+              <Button>Record Walk-In</Button>
+            </SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle>Record Walk-In</SheetTitle>
+              </SheetHeader>
+              <div className="p-5">
+                <WalkInFields
+                  onCancel={() => setOpen(false)}
+                  onSave={(input, key) => {
+                    schedulingRepository.arrive(input, context, key);
+                    setError("");
+                    setOpen(false);
                   }}
-                >
-                  <SelectionChip
-                    label="Patient"
-                    value={patientId}
-                    options={patients.map((patient) => ({
-                      value: patient.publicId,
-                      label: (patientDisplayName(patient) + " · ").replace(
-                        /^[ ·:—–]+|[ ·:—–]+$/g,
-                        "",
-                      ),
-                    }))}
-                    onValueChange={setPatientId}
-                  />
-                  <SelectionChip
-                    label="Destination"
-                    value={destination}
-                    options={destinationOptions}
-                    onValueChange={setDestination}
-                  />
-                  <p className="text-sm text-muted-foreground">
-                    Check-In Time Is Recorded Now · {w.facility.timezone}
-                  </p>
-                  {error && <ErrorState title={error} />}
-                  <FormActions>
-                    <Button type="submit">Record Check-In Now</Button>
-                  </FormActions>
-                </form>
-              </SheetContent>
-            </Sheet>
-          ) : undefined
-        }
-      />
+                />
+              </div>
+            </SheetContent>
+          </Sheet>
+        ) : undefined
+      }
+    />
+  );
+  const body = (
+    <>
+      {" "}
       {error && !open && <ErrorState title={error} />}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
@@ -265,6 +224,14 @@ export function ArrivalsPage() {
           action: "Action",
         }}
       />
+    </>
+  );
+  return embedded ? (
+    <div className="grid gap-5">{body}</div>
+  ) : (
+    <PageLayout width="full">
+      {header}
+      {body}
     </PageLayout>
   );
 }

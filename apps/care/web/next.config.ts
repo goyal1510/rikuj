@@ -10,7 +10,7 @@ export default function config(phase: string): NextConfig {
     poweredByHeader: false,
     // Long local UI sessions visit hundreds of routes on a 16 GB workstation.
     // Eviction needs the persistent dev cache; GC removes unreachable work.
-    // Keep these experimental controls out of production builds.
+    // Keep these Turbopack development controls out of production builds.
     ...(phase === PHASE_DEVELOPMENT_SERVER
       ? {
           experimental: {
@@ -19,6 +19,6 @@ export default function config(phase: string): NextConfig {
             turbopackGc: { rootTtlMs: 60_000 },
           },
         }
-      : {}),
+      : { experimental: { cpus: 2, webpackMemoryOptimizations: true } }),
   };
 }

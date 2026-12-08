@@ -1,0 +1,20 @@
+{
+  "ref": "refs/checkpoints/ui-expansion-187-2026-12-08",
+  "commit": "81c24e98ab0e4cc67a6caffd55c7d1845a7dd61e",
+  "parent": "d1c313e0d22584595cb617b4772b23a75224650f",
+  "scope": "Local190-destination trace, registry/mount regression gate, concise handover validation, optional bounded build comparison and evidence. Includes preceding local183-186changes; actual HEAD/index unchanged; no push. Receipt follows snapshot.",
+  "checks": {
+    "catalogue": "190original=149direct+7renamed+5embedded+29deferred;658runtime and mounted patterns, zero missing",
+    "unit": "686tests/128files passed",
+    "type_contracts": "passed",
+    "whole_workspace_types": "passed",
+    "lint": "passed",
+    "boundaries": "7workspaces/1653modules passed",
+    "catalogue_pins": "30passed",
+    "docs": "no errors",
+    "browser": "Missing receiver/reason concise; Rohan/Accepted plus previoushistory unchanged;390x844image inspected; no console errors",
+    "build": "Incomplete: Webpack comparison stopped for system pressure at1025MiB, supervisor75; original build compiler remains default; no retry loop",
+    "database_paths": "unchanged",
+    "remaining": "Shared/core regression gates and optimized build smoke; real authority/API/database/hosting deferred"
+  }
+}

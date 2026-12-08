@@ -67,7 +67,11 @@ export type FollowUpHandoverResult = {
 export const followUpHandoverSchema = z
   .object({
     receiverId: z.string().min(1, "Select The Intended Receiver"),
-    reason: z.string().trim().min(1, "Record The Handover Reason").max(5000),
+    reason: z
+      .string()
+      .trim()
+      .min(1, "Record The Handover Reason")
+      .max(5000, "Keep The Handover Reason Within 5000 Characters"),
   })
   .strict();
 export type FollowUpEventKind =

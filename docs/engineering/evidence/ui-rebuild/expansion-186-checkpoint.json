@@ -1,0 +1,19 @@
+{
+  "ref": "refs/checkpoints/ui-expansion-186-final-2026-12-08",
+  "commit": "462e7ff82265808dca71c78c11c9bbaea75db6e2",
+  "parent": "d1c313e0d22584595cb617b4772b23a75224650f",
+  "earlier_snapshot": "refs/checkpoints/ui-expansion-186-2026-12-08",
+  "scope": "Local home allocation prerequisites, corrected fresh fixtures, preserved existing records, review UI and proof; includes preceding local183-185work. HEAD/index unchanged, no push. Receipt follows snapshot.",
+  "checks": {
+    "unit": "683tests/127files passed",
+    "type_contracts": "passed",
+    "whole_workspace_types": "passed",
+    "lint": "passed",
+    "boundaries": "7workspaces/1653modules passed",
+    "catalogue": "30pins passed",
+    "docs": "no errors",
+    "browser": "Retained8source gaps; explicit request acceptance, arrangement2 and allocation2 correction on same Aarav case; original allocation1 preserved. Updated127origin examples valid, review filter0. Unavailable assignee uses name,390x844recapture verified.",
+    "protected_database_paths": "unchanged",
+    "limits": "Earlier production build incomplete from resource guard; source clinical competence/actual care not certified; no backend/auth/hosting/live actions"
+  }
+}

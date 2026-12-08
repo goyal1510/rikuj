@@ -20,7 +20,7 @@ Use the latest user instruction and [active checklist](product/implementation-ch
 
 - Features/limits: [UI expansion queue](product/implementation-checklist.md#remaining-staff-ui--continuous-execution), [coverage catalogue](applications/web-design-coverage.md), [actual UI evidence](engineering/evidence/ui-rebuild/README.md), central config/pages/navigation and each feature owner.
 - Build a fresh diff inventory including relevant untracked code. Current source often lives in uncommitted changes; record the actual recovery snapshot and never imply branch HEAD contains it.
-- `pnpm test:unit --maxWorkers=2` (or four workers if capacity is available), `pnpm test:types`, `pnpm lint`, `pnpm boundaries:check`, `pnpm catalog:check`, `pnpm build`, `pnpm typecheck`; for changed docs, `python3 scripts/docs/check_docs.py`. Do not use `pnpm check` for UI-only QA because it includes database work.
+- `pnpm test:unit --maxWorkers=2`, `pnpm test:types`, `pnpm lint`, `pnpm boundaries:check`, `pnpm catalog:check`, `pnpm build`, `pnpm typecheck`; for changed docs, `python3 scripts/docs/check_docs.py`. Do not use `pnpm check` for UI-only QA because it includes database work.
 - Run only checks justified by the changed scope. Keep builds serial, cap async jobs, capture pass/fail output, and do not raise timeouts to conceal a failure. A role-visible sidebar is not production authorisation proof.
 - Every tested behaviour needs a fresh UI/log/response witness. A route file or historical passing receipt alone is not current workflow proof. Report untouched states as UNTESTED. No base instance is configured; do not manufacture before images with checkout changes or another server.
 

@@ -168,6 +168,32 @@ function checkSession(
     throw new Error("This Session Has Reached Its Configured Booking Capacity");
 }
 export const schedulingRepository = {
+  confirmForPatient(
+    patientId: string,
+    input: AppointmentInput,
+    context: PatientActionContext,
+    key: string,
+  ): AppointmentView {
+    if (input.patientId !== patientId)
+      throw new Error("Keep This Appointment Linked To The Open Patient");
+    return schedulingRepository.confirm(input, context, key);
+  },
+  arriveForPatient(
+    patientId: string,
+    input: { clinicianId: string; destination: string },
+    context: PatientActionContext,
+    key: string,
+  ): AttendanceView {
+    return schedulingRepository.arrive(
+      {
+        patientId,
+        clinicianId: input.clinicianId,
+        destination: input.destination,
+      },
+      context,
+      key,
+    );
+  },
   confirm(input: AppointmentInput, context: PatientActionContext, key: string) {
     const data = appointmentInputSchema.parse(input);
     contextCheck(context, data.patientId);

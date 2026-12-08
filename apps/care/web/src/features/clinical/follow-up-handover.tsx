@@ -14,6 +14,7 @@ import { Button } from "@rikuj/ui/button";
 import { Textarea } from "@rikuj/ui/textarea";
 import { ErrorState, EmptyState } from "@rikuj/ui/page-state";
 import { StatusBadge } from "@rikuj/ui/chips";
+import { validationMessage } from "@rikuj/care-contracts/validation-message";
 import { formatInstant } from "@rikuj/values/instant";
 import { profiles, displayCapabilities } from "../../config/workspace";
 import { pageRegistry } from "../../config/navigation";
@@ -57,7 +58,7 @@ export function FollowUpHandover({ record }: { record: FollowUpView }) {
             }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable To Record Handover");
+      setError(validationMessage(e, "Unable To Record Handover"));
     }
   };
   return (
@@ -176,15 +177,17 @@ export function FollowUpHandover({ record }: { record: FollowUpView }) {
             label={canPropose ? "Handover Reason" : "Response Reason"}
             name="handoverReason"
           >
-            {(control) => <Textarea
-              {...control}
-              value={reason}
-              onChange={(event) => {
-                setReason(event.target.value);
-                setKey(crypto.randomUUID());
-                setError("");
-              }}
-            />}
+            {(control) => (
+              <Textarea
+                {...control}
+                value={reason}
+                onChange={(event) => {
+                  setReason(event.target.value);
+                  setKey(crypto.randomUUID());
+                  setError("");
+                }}
+              />
+            )}
           </FormField>
           <FormActions>
             {canPropose && <Button type="submit">Propose Handover</Button>}

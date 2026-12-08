@@ -1,4 +1,6 @@
 "use client";
+import { homeAllocationReview } from "./allocation-review";
+import { homeRequestStore } from "./request-repository";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -312,10 +314,24 @@ function HomeServiceForm({
             name="assignedActorId"
             label="Assigned Person"
             value={values.assignedActorId}
-            options={homeFieldProfiles(context).map((profile) => ({
-              value: profile.id,
-              label: profile.name,
-            }))}
+            options={[
+              ...homeFieldProfiles(context).map((profile) => ({
+                value: profile.id,
+                label: profile.name,
+              })),
+              ...(values.assignedActorId &&
+              !homeFieldProfiles(context).some(
+                (profile) => profile.id === values.assignedActorId,
+              )
+                ? [
+                    {
+                      value: values.assignedActorId,
+                      label: `${latest?.assignedName ?? "Recorded Person"} · Review Needed`,
+                      disabled: true,
+                    },
+                  ]
+                : []),
+            ]}
             onValueChange={(value) => changed("assignedActorId", value)}
           />
           <ConfiguredFields
@@ -385,8 +401,10 @@ export function HomeServiceDetail({
       (row) => row.publicId === publicId,
     ),
     version = row?.versions.at(-1);
+  homeRequestStore.useValue();
   if (!row || !version)
     return <UnavailablePage title="Home Service Not Found In This Workspace" />;
+  const allocationReview = homeAllocationReview(row, context);
   const patient = version.patientId
     ? patientRepository.get(context, version.patientId)
     : undefined;
@@ -507,6 +525,27 @@ export function HomeServiceDetail({
           </>
         }
       />
+      {section === "overview" && allocationReview.length > 0 && (
+        <FormSection title="Allocation Review">
+          <StatusBadge tone="warning">Review Needed</StatusBadge>
+          <ul className="grid gap-2 text-sm">
+            {allocationReview.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
+          </ul>
+          {coordinator && arrangement && (
+            <Button variant="outline" asChild>
+              <WorkspaceLink
+                href={pageRegistry.build("home.arrangement", {
+                  arrangement: arrangement.publicId,
+                })}
+              >
+                Review Arrangement
+              </WorkspaceLink>
+            </Button>
+          )}
+        </FormSection>
+      )}
       {section === "overview" && (
         <FormSection title="Service Information">
           <RecordFieldList
