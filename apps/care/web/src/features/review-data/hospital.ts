@@ -44,6 +44,18 @@ export function addHospital(states: ReviewStates, people: ReviewPerson[]) {
         },
       ],
       nursingReceipts: [{ bedId, at: reviewAt, actorId: "nurse" }],
+      careNotes: [
+        {
+          id: "care-note-" + n,
+          bodyText:
+            "Care paperwork checked against the current stay. Outstanding report questions remain with the responsible team; no medicine administration is recorded in this note.",
+          sourceAuthor: "Ward Nursing Team",
+          sourceTimingText: "02 Dec 2026 morning account",
+          sourceContext: "Ward care record",
+          recordedAt: reviewAt,
+          recordedBy: "nurse",
+        },
+      ],
       decision: discharged ? { at: reviewLater, actorId: "doctor" } : undefined,
       summaries: discharged
         ? [

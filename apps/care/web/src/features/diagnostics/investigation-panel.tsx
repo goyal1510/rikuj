@@ -1,6 +1,7 @@
 "use client";
 import { useUnsavedChanges } from "../local/use-unsaved-changes";
 import { useState } from "react";
+import { investigationReceiptLabels } from "@rikuj/care-contracts/investigation-view";
 import { FormSection, FormField } from "@rikuj/ui/form-layout";
 import { Input } from "@rikuj/ui/input";
 import { Button } from "@rikuj/ui/button";
@@ -174,7 +175,8 @@ export function InvestigationPanel({
                     key={report.version}
                     className="text-xs text-muted-foreground"
                   >
-                    Version {report.version} · {report.sourceReference} ·{" "}
+                    {investigationReceiptLabels.version} {report.version} ·{" "}
+                    {report.sourceReference} ·{" "}
                     {report.review
                       ? `Reviewed: ${report.review.note}`
                       : "Not Yet Reviewed"}

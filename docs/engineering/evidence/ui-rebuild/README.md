@@ -2449,3 +2449,23 @@ Increment182 browser evidence remains in its linked owner. The new handover slic
 ## Laboratory To Clinical Receipt — Expansion 193
 
 [Explicit received source version, independent clinical review and retained amendments](laboratory-clinical-193/README.md); final visual refinement validation in progress.
+
+
+## Imaging Clinical Receipt — Expansion 194
+
+[Exact supplied imaging artifact handoff](imaging-clinical-194/README.md) is implemented locally, with separate source version text, immutable captured evidence, explicit same-patient association, replay protection and independent doctor review. Final validation is in progress; no database/API/hosting or push.
+
+
+## Pharmacy/Hospital And Clinical Source Review — Expansion195
+
+[Scoped autoqa report](core-regression-195/autoqa-report.md) records11passing UI/structural rows and1optimized-build infrastructure interruption. Exact pharmacy/return and hospital care/discharge contexts remain separate; retained laboratory/imaging evidence and390px pickers pass. Fixed an empty optional author label. No new clinical/financial records; current bounded dev proof does not substitute for the interrupted final production build.
+
+
+## Stay Care Notes — Expansion196
+
+[Attributed care-note capture and preserved corrections](stay-care-notes-196/README.md) fills the general-note gap in Stay Care Record using the existing hospital source/role context. Full validation/browser walkthrough in progress. No new route/store, clinical privilege or integration.
+
+
+## Financial Report Dependency Isolation And Serial Validation — Expansion197
+
+[Regression/fix and full validation](core-regression-195/report-refresh-197.md) prevent clinical notes/bed context from falsely invalidating financial snapshots, while real financial/patient-association changes still require refresh.708tests and a complete one-worker optimized Webpack build pass under the existing adaptive guard; built report/care-source smoke passes. Earlier195/196build interruptions remain historical. Broader staff UI goal remains active.

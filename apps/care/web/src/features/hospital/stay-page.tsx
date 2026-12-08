@@ -18,6 +18,7 @@ import { HospitalFinancePanel } from "../finance/hospital-finance-panel";
 import { hospitalStore } from "./local-repository";
 import { HospitalDischargePanel } from "./discharge-panel";
 import { hospitalLabel } from "./presentation";
+import { StayCareNotes } from "./care-notes";
 import { StayHistory } from "./stay-history";
 import type { StaySection } from "./hospital-navigation";
 export function HospitalStayPage({
@@ -85,7 +86,10 @@ export function HospitalStayPage({
       ) : !record.admission ? (
         <EmptyState title="Admission Has Not Been Recorded" />
       ) : section === "hospital.care" ? (
-        <InvestigationPanel caseId={publicId} />
+        <>
+          <StayCareNotes record={record} />
+          <InvestigationPanel caseId={publicId} />
+        </>
       ) : section === "hospital.medicines" ? (
         <MedicationPanel caseId={publicId} />
       ) : (

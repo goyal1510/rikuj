@@ -1,0 +1,55 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+packages/contracts/care/src/help-request-view.ts 29ms
+apps/care/web/src/features/personal/help-request-repository.ts 11ms
+apps/care/web/src/features/personal/help-request-detail.tsx 12ms
+tests/unit/help-requests.test.ts 11ms
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  133 passed (133)
+      Tests  713 passed (713)
+   Start at  18:26:38
+   Duration  9.27s (import 64%, tests 30%, transform 4%, worker 2%)
+
+    Isolate  133 workers spawned · ~54ms startup each (spawn + environment, per file)
+             at least ~3.55s faster with isolate: false — reuses workers across files instead of one per file
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ turbo run lint
+
+   • turbo 2.11.13
+   • Packages in scope: @rikuj/care-contracts, @rikuj/care-web, @rikuj/database, @rikuj/eslint-config, @rikuj/typescript-config, @rikuj/ui, @rikuj/values
+   • Running lint in 7 packages
+   • Remote caching disabled
+
+@rikuj/database:lint: cache hit, replaying logs 5cfeb9aadfaf886c
+@rikuj/database:lint: $ eslint src --max-warnings 0
+@rikuj/values:lint: cache hit, replaying logs 6f950d3af27b6491
+@rikuj/values:lint: $ eslint src --max-warnings 0
+@rikuj/ui:lint: cache miss, executing ccdb387b32b8e754
+@rikuj/ui:lint: $ eslint src --max-warnings 0
+@rikuj/care-contracts:lint: cache miss, executing 4c5f8485d1197c02
+@rikuj/care-contracts:lint: $ eslint src --max-warnings 0
+@rikuj/care-web:lint: cache miss, executing ea1e5f975f5fe8bf
+@rikuj/care-web:lint: $ eslint src --max-warnings 0
+
+ Tasks:    5 successful, 5 total
+Cached:    2 cached, 5 total
+  Time:    12.178s 
+
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1672 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.
+$ next build --webpack
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 96ms
+- Experiments (use with caution):
+  · cpus: 1
+  ✓ webpackMemoryOptimizations
+
+  Creating an optimized production build ...
+[resource-guard] Stopping only this managed development job: sustained-system-memory-pressure (standard, limit 4096 MiB, observed 3067 MiB, pressure 2). Use smaller checks or remote validation; no automatic retry.

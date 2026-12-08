@@ -69,6 +69,7 @@ function get(id: string, context: LocalActionContext) {
     throw new Error("Hospital Record Not Found In This Workspace");
   return { state, record };
 }
+export { get as getLocalHospitalCase };
 function save(state: State, record: HospitalCaseView) {
   hospitalStore.write({
     ...state,

@@ -107,7 +107,16 @@ export function financialReportFingerprint(
   scope: PatientScope,
   sources: FinancialReportSources,
 ) {
-  return JSON.stringify(scoped(scope, sources));
+  const data = scoped(scope, sources);
+  // Financial positions use a stay only to associate its patient. Nursing notes,
+  // beds and discharge paperwork neither change these figures nor belong in this signature.
+  return JSON.stringify({
+    ...data,
+    stays: data.stays.map(({ publicId, patientId }) => ({
+      publicId,
+      patientId,
+    })),
+  });
 }
 export function buildFinancialReport(
   scope: PatientScope,

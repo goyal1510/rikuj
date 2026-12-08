@@ -23,6 +23,8 @@ import { patientStore, patientRepository } from "../patients/local-repository";
 import { laboratoryStore } from "../laboratory/local-repository";
 import { labReportStore } from "../laboratory/report-repository";
 import { laboratoryReceiptSources } from "./laboratory-receipt-source";
+import { imagingStore } from "../imaging/local-repository";
+import { imagingReceiptSources } from "./imaging-receipt-source";
 import { diagnosticsRepository } from "./local-repository";
 
 export function ReportReceipt({
@@ -41,6 +43,14 @@ export function ReportReceipt({
   patientStore.useValue();
   const laboratory = laboratoryStore.useValue(),
     reports = labReportStore.useValue();
+  const imaging = imagingStore.useValue();
+  const imageChoices = imagingReceiptSources(
+    patientId,
+    imaging.requests,
+    imaging.studies,
+    imaging.reports,
+    context,
+  );
   const patient = patientRepository.get(context, patientId);
   const choices = laboratoryReceiptSources(
     patientId,
@@ -57,6 +67,7 @@ export function ReportReceipt({
   const dirty = Boolean(selected || basis.trim() || reference.trim());
   const clear = useUnsavedChanges(open && dirty);
   const choice = choices.find((row) => row.value === selected);
+  const imageChoice = imageChoices.find((row) => row.value === selected);
   function close() {
     clear();
     setSelected("");
@@ -93,6 +104,19 @@ export function ReportReceipt({
                   requestId,
                   itemId,
                   reference,
+                  context,
+                );
+                close();
+                return;
+              }
+              if (sourceKind === "imaging") {
+                if (!imageChoice)
+                  throw new Error("Select The Imaging Report Artifact");
+                diagnosticsRepository.receiveImaging(
+                  requestId,
+                  itemId,
+                  imageChoice.report.publicId,
+                  basis,
                   context,
                 );
                 close();
@@ -138,53 +162,85 @@ export function ReportReceipt({
             options={[
               { value: "reference", label: "Manual Source Reference" },
               { value: "laboratory", label: "Local Laboratory Report" },
+              { value: "imaging", label: "Local Imaging Report" },
             ]}
             onValueChange={(value) => {
               setSourceKind(value);
+              setSelected("");
               setError("");
             }}
           />
-          {sourceKind === "laboratory" ? (
+          {sourceKind !== "reference" ? (
             <>
-              {!choices.length && (
-                <EmptyState title="No Issued Laboratory Report Versions Available" />
+              {(sourceKind === "laboratory"
+                ? !choices.length
+                : !imageChoices.length) && (
+                <EmptyState
+                  title={
+                    sourceKind === "laboratory"
+                      ? "No Issued Laboratory Report Versions Available"
+                      : "No Imaging Report Artifacts Available"
+                  }
+                />
               )}
               <FormSelection
                 name="laboratoryReport"
-                label="Laboratory Report Version"
+                label={
+                  sourceKind === "laboratory"
+                    ? "Laboratory Report Version"
+                    : "Imaging Report Artifact"
+                }
                 value={selected}
-                options={choices.map((row) => ({
-                  value: row.value,
-                  label:
-                    row.version.title +
-                    " · Version " +
-                    row.version.version +
-                    " · " +
-                    (row.version.sourceReportReference ||
-                      formatInstant(
-                        row.version.recordedAt,
-                        w.facility.timezone,
-                      )),
-                }))}
+                options={
+                  sourceKind === "imaging"
+                    ? imageChoices.map((row) => ({
+                        value: row.value,
+                        label:
+                          row.report.title +
+                          " · " +
+                          row.report.sourceVersionText +
+                          " · " +
+                          row.report.sourceIssuer,
+                      }))
+                    : choices.map((row) => ({
+                        value: row.value,
+                        label:
+                          row.version.title +
+                          " · Version " +
+                          row.version.version +
+                          " · " +
+                          (row.version.sourceReportReference ||
+                            formatInstant(
+                              row.version.recordedAt,
+                              w.facility.timezone,
+                            )),
+                      }))
+                }
                 onValueChange={(value) => {
                   setSelected(value);
                   setError("");
                 }}
               />
-              {choice && (
+              {(sourceKind === "imaging" ? imageChoice : choice) && (
                 <RecordFieldList
                   fields={[
                     {
                       key: "author",
                       label: "Report Author As Supplied",
-                      value: choice.version.sourceAuthor,
+                      value:
+                        sourceKind === "imaging"
+                          ? imageChoice?.report.sourceAuthor
+                          : choice?.version.sourceAuthor,
                     },
                     {
                       key: "context",
                       label: "Report Source Context",
-                      value: choice.version.sourceContext,
+                      value:
+                        sourceKind === "imaging"
+                          ? imageChoice?.report.sourceIssueContext
+                          : choice?.version.sourceContext,
                     },
-                  ]}
+                  ].filter((field) => field.value !== undefined)}
                 />
               )}
               <FormField
@@ -233,7 +289,10 @@ export function ReportReceipt({
             </Button>
             <Button
               type="submit"
-              disabled={sourceKind === "laboratory" && !choices.length}
+              disabled={
+                (sourceKind === "laboratory" && !choices.length) ||
+                (sourceKind === "imaging" && !imageChoices.length)
+              }
             >
               Record Report Receipt
             </Button>

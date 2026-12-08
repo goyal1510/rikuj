@@ -947,3 +947,21 @@ Current requirement audit (8 December,192): fresh190/161/29catalogue and660mount
 
 
 Laboratory/clinical handoff in progress (8 December,193): explicit exact-version receipt, source snapshot and association basis now connect local issued laboratory reports to clinical investigation items. Manual references remain supported. Browser proves duplicate protection, doctor My Work/review and amended source version requiring new receipt/review; final label/picker validation remains. [Current proof](../engineering/evidence/ui-rebuild/laboratory-clinical-193/README.md). No migrations/API/live lab actions.
+
+
+Imaging/clinical handoff in progress (8 December,194): same-patient supplied report artifacts can be explicitly received for an investigation item, preserving text version and replacement context separately from numeric clinical receipt sequence. [Implementation and pending proof](../engineering/evidence/ui-rebuild/imaging-clinical-194/README.md). Do not claim final browser/build completion yet.
+
+
+194 validation complete at the bounded fictional-flow scope: 701 tests/131files; app typecheck/lint/boundaries; two complete optimized Webpack builds; source-artifact→receipt→independent doctor review plus replacement and retry browser proof;390px sheet/review widths and clean console. Prior193 final gates now pass with [updated evidence](../engineering/evidence/ui-rebuild/laboratory-clinical-193/README.md#resumed-built-validation--8-december-2026). Continue existing module exception review and actual requirement reconciliation; no claim that660patterns mean660tested workflows. Local changes since `e0e3c60` are not pushed.
+
+
+195scoped follow-through: [12-row plan/results](../engineering/evidence/ui-rebuild/core-regression-195/autoqa-report.md),11PASS+1BLOCKED_INFRA(full optimized rebuild under system memory pressure). New code is a presentation-only omission of undefined receipt metadata; known author values still display. Catalogue2tests/lint and final dev-browser proof pass, original660mount/161staff/29deferred accounting preserved. Keep final optimized check open, carry forward earlier194production passes as dated evidence only. Broader staff UI goal active; no API/DB/hosting/push.
+
+
+196in progress: [Stay Care Notes](../engineering/evidence/ui-rebuild/stay-care-notes-196/README.md) now capture supplied author/time/context/body, append attributed corrections, guard stale/replayed edits and link history back to exact notes. Same existing stay/patient/clinic and doctor/nurse fixture guards. Ward assignments, actual assessments, medicine events and shift acceptance remain independent. No schema/API/hosting.
+
+
+196local proof:705tests/full type-contract/lint/architecture pass before a later anchor refinement;8final targeted tests plus app typecheck/lint/boundaries pass after it. Nurse note→reasoned correction→exact Stay History source link, doctor visibility/own-only corrections, administrator read-only controls, dirty cancellation and390px layouts witnessed. [Evidence](../engineering/evidence/ui-rebuild/stay-care-notes-196/README.md#witnessed-results--8-december2026). New full optimized build interrupted by memory guard; no passing-build claim or further push. Broader ward/structured clinical/assignment policy remains open.
+
+
+197validated: [financial source isolation](../engineering/evidence/ui-rebuild/core-regression-195/report-refresh-197.md),708tests/132files, type contracts, workspace lint, boundaries/catalogue and complete one-worker optimized build pass. Built financial report and exact stay-note source links retain their data;390px smoke clean. Closes current195/196optimized-build gates without claiming every staff workflow done. Existing guard/adaptive allowances unchanged, no production operations or push.

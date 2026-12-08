@@ -79,7 +79,8 @@
     "./blood-service-view": "./src/blood-service-view.ts",
     "./mortuary-view": "./src/mortuary-view.ts",
     "./source-work-view": "./src/source-work-view.ts",
-    "./investigation-view": "./src/investigation-view.ts"
+    "./investigation-view": "./src/investigation-view.ts",
+    "./help-request-view": "./src/help-request-view.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

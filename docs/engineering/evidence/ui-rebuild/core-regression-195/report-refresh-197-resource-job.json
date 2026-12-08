@@ -1,0 +1,32 @@
+[
+  {
+    "time": 1796733475.222667,
+    "job": "bd6a4f5006784715a6c7e5f1757a23ce",
+    "event": "queued",
+    "threadId": "01a1c04e-5c88-7570-9cac-1f7782dc0e35",
+    "entry": "zsh",
+    "project": "other"
+  },
+  {
+    "time": 1796733478.487403,
+    "job": "bd6a4f5006784715a6c7e5f1757a23ce",
+    "event": "started",
+    "pid": 20956,
+    "project": "other",
+    "memoryProfile": "healthy-memory",
+    "jobLimitMiB": 5120,
+    "nodeHeapMiB": 4096
+  },
+  {
+    "time": 1796733545.582551,
+    "job": "bd6a4f5006784715a6c7e5f1757a23ce",
+    "event": "finished",
+    "exitCode": 0,
+    "reason": null,
+    "peakBytes": 4285896488,
+    "memoryProfile": "healthy-memory",
+    "jobLimitMiB": 5120,
+    "nodeHeapMiB": 4096,
+    "project": "other"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "observed": {
+    "nurse": {
+      "recordNote": 1,
+      "correctLatestOwnNote": 1,
+      "noteArticles": 2
+    },
+    "doctor": {
+      "recordNote": 1,
+      "correctNurseNote": 0,
+      "noteArticles": 2
+    },
+    "administrator": {
+      "recordNote": 0,
+      "correctNote": 0,
+      "noteArticles": 2
+    }
+  },
+  "scope": "Existing fake fixture duties and current same-stay source account; not production access certification"
+}

@@ -95,7 +95,9 @@ export function ResultsQueue() {
         columns={columns}
         data={rows}
         getRowId={(row) => row.id}
-        rowLabel={(row) => `${row.patient} ${row.item} Version ${row.version}`}
+        rowLabel={(row) =>
+          `${row.patient} ${row.item} ${investigationReceiptLabels.version} ${row.version}`
+        }
         labels={{
           patient: "Patient",
           item: "Investigation",

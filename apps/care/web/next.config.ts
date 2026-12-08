@@ -19,6 +19,6 @@ export default function config(phase: string): NextConfig {
             turbopackGc: { rootTtlMs: 60_000 },
           },
         }
-      : { experimental: { cpus: 2, webpackMemoryOptimizations: true } }),
+      : { experimental: { cpus: 1, webpackMemoryOptimizations: true } }),
   };
 }

@@ -191,3 +191,68 @@ it("drills source-report counts into non-summary records without inventing anoth
   expect(financialReportCohortRows(rows, "all")).toEqual(rows);
   expect(rows).toEqual(before);
 });
+
+function hospitalFinancialSources() {
+  const data = structuredClone(sources());
+  data.summaries = [
+    {
+      organizationId: "savera",
+      facilityId: "hospital",
+      caseId: "SVR-STY-00000001",
+      billId: "BIL-A",
+      billMinor: 1200000,
+      patientMinor: 400000,
+      employerMinor: 800000,
+      collectionMinor: 500000,
+      appliedMinor: 400000,
+      refundMinor: 100000,
+      recordedBy: "administrator",
+    },
+  ];
+  return data;
+}
+it("does not mark an unchanged financial snapshot stale after a ward note or bed-context change", () => {
+  const context = { ...scope, facilityId: "hospital" };
+  const data = hospitalFinancialSources(),
+    before = buildFinancialReport(context, data),
+    fingerprint = financialReportFingerprint(context, data);
+  expect(before.summaryCount).toBe(1);
+  const stay = data.stays.find((row) => row.publicId === "SVR-STY-00000001")!;
+  stay.careNotes = [
+    {
+      id: "internal-note-reference",
+      bodyText: "Independent ward care narrative; not a financial source",
+      sourceAuthor: "Source Nurse",
+      sourceTimingText: "Source Shift",
+      sourceContext: "Ward Paperwork",
+      recordedAt: "2026-12-08T12:00:00Z",
+      recordedBy: "nurse",
+    },
+  ];
+  stay.bedAllocations.push({
+    bedId: "another-source-bed",
+    at: "2026-12-08T12:01:00Z",
+    actorId: "administrator",
+  });
+  expect(buildFinancialReport(context, data)).toEqual(before);
+  expect(financialReportFingerprint(context, data) === fingerprint).toBe(true);
+  expect(financialReportFingerprint(context, data)).not.toContain(
+    "Independent ward care narrative",
+  );
+});
+it("still marks changed financial totals and changed stay-to-patient association stale while preserving the captured snapshot", () => {
+  const context = { ...scope, facilityId: "hospital" },
+    data = hospitalFinancialSources();
+  const before = buildFinancialReport(context, data),
+    original = financialReportFingerprint(context, data);
+  data.summaries[0]!.billMinor += 100000;
+  data.summaries[0]!.employerMinor += 100000;
+  expect(financialReportFingerprint(context, data)).not.toBe(original);
+  expect(before.employerBalance).toBe("8000");
+  expect(buildFinancialReport(context, data).employerBalance).toBe("9000");
+  const newFingerprint = financialReportFingerprint(context, data);
+  data.stays.find((row) => row.publicId === "SVR-STY-00000001")!.patientId =
+    "unavailable-patient";
+  expect(financialReportFingerprint(context, data)).not.toBe(newFingerprint);
+  expect(buildFinancialReport(context, data).summaryCount).toBe(0);
+});

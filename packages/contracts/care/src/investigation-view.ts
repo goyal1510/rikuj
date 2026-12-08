@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ImagingReportView } from "./imaging-view";
 import type { LabReportVersion, LabSourceAttestation } from "./laboratory-view";
 /** Exact received local source, not a laboratory order or clinical interpretation. */
 export type ReceivedLaboratoryReport = {
@@ -22,9 +23,24 @@ export type ReceivedLaboratoryReport = {
     issue: LabSourceAttestation;
   };
 };
+/** A supplied imaging artifact retains its own text version and replacement history. */
+export type ReceivedImagingReport = {
+  kind: "imaging";
+  reportId: string;
+  studyId: string;
+  requestId: string;
+  associationBasis: string;
+  snapshot: Omit<
+    ImagingReportView,
+    "publicId" | "organizationId" | "facilityId" | "studyId"
+  >;
+};
+export type ReceivedInvestigationSource =
+  ReceivedLaboratoryReport | ReceivedImagingReport;
 export const investigationReceiptLabels = {
   version: "Receipt Version",
   laboratoryVersion: "Laboratory Source Version",
+  imagingVersion: "Imaging Source Version",
   sourceReference: "Source Reference",
 } as const;
 /** Browser-local request capture, not a production ordering API or persistence schema. */
@@ -80,7 +96,7 @@ export type InvestigationItemView = {
     sourceReference: string;
     receivedAt: string;
     recordedBy: string;
-    source?: ReceivedLaboratoryReport;
+    source?: ReceivedInvestigationSource;
     review?: { at: string; actorId: string; note: string };
   }[];
 };

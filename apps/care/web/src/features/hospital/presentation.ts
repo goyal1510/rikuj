@@ -32,3 +32,12 @@ export function hospitalRequestLabel(
 ) {
   return `${hospitalLabel(record)} · Request Recorded ${formatInstant(record.recommendation.recordedAt, timeZone)}`;
 }
+
+/** Append-only source entries keep their readable ordinal anchor; internal note UUIDs stay out of navigation URLs. */
+export function stayCareNoteAnchor(
+  record: Pick<HospitalCaseView, "careNotes">,
+  noteId: string,
+) {
+  const index = record.careNotes?.findIndex((note) => note.id === noteId) ?? -1;
+  return index < 0 ? undefined : "stay-care-note-" + (index + 1);
+}

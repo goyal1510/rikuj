@@ -12,6 +12,9 @@ import { formatInstant } from "@rikuj/values/instant";
 import { useWorkspace } from "../workspace/workspace-provider";
 import { useScopedTableView } from "../workspace/use-table-view";
 import { profiles } from "../../config/workspace";
+import { WorkspaceLink } from "../workspace/workspace-link";
+import { pageRegistry } from "../../config/navigation";
+import { stayCareNoteAnchor } from "./presentation";
 import { stayHistory, type StayHistoryItem } from "./hospital-history";
 const helper = createColumnHelper<DataTableFeatures, StayHistoryItem>();
 export function StayHistory({
@@ -23,7 +26,25 @@ export function StayHistory({
 }) {
   const w = useWorkspace();
   const columns = helper.columns([
-    helper.accessor("label", { header: "Activity", enableHiding: false }),
+    helper.accessor("label", {
+      header: "Activity",
+      enableHiding: false,
+      cell: ({ row, getValue }) =>
+        row.original.careNoteId ? (
+          <WorkspaceLink
+            className="text-primary hover:underline"
+            href={
+              pageRegistry.build("hospital.care", { stay: record.publicId }) +
+              "#" +
+              stayCareNoteAnchor(record, row.original.careNoteId)
+            }
+          >
+            {getValue()}
+          </WorkspaceLink>
+        ) : (
+          getValue()
+        ),
+    }),
     helper.accessor("at", {
       header: "Time",
       cell: ({ getValue }) => formatInstant(getValue(), w.facility.timezone),

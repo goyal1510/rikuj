@@ -1,0 +1,21 @@
+{
+  "origin": "http://localhost:3191",
+  "patient": "Aarav Shah",
+  "clinic": "North Clinic",
+  "request": "/clinical/investigations/SVR-INV-00900152",
+  "original_artifact": "/diagnostics/imaging/reports/SVR-IMR-00900001",
+  "replacement_artifact": "/diagnostics/imaging/reports/SVR-IRP-00900177",
+  "receipts": [
+    {
+      "receipt": 1,
+      "source_version_text": "Original Report",
+      "review": "Reviewed"
+    },
+    {
+      "receipt": 2,
+      "source_version_text": "Corrected Source Account B",
+      "review": "Reviewed"
+    }
+  ],
+  "scope": "Fictional local documentary review only"
+}

@@ -1,4 +1,5 @@
 "use client";
+import { helpRequestStore } from "../personal/help-request-repository";
 import { bloodRequestStore } from "../blood-service/local-repository";
 import { followUpStore } from "../clinical/follow-up-repository";
 import { clinicalStore } from "../clinical/local-repository";
@@ -130,6 +131,7 @@ export const reviewStores = {
   homeRequestStore,
   homeServiceStore,
   hospitalStore,
+  helpRequestStore,
   imagingStore,
   laboratoryStore,
   labReferralStore,

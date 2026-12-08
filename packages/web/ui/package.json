@@ -52,7 +52,8 @@
     "./page-heading-context": "./src/components/page-heading-context.tsx",
     "./record-navigation-frame": "./src/components/record-navigation-frame.tsx",
     "./status-indicator": "./src/components/status-indicator.tsx",
-    "./record-version-list": "./src/components/record-version-list.tsx"
+    "./record-version-list": "./src/components/record-version-list.tsx",
+    "./record-reference": "./src/components/record-reference.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -1,0 +1,21 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+apps/care/web/src/features/hospital/presentation.ts 31ms
+apps/care/web/src/features/hospital/care-notes.tsx 9ms (unchanged)
+apps/care/web/src/features/hospital/stay-history.tsx 5ms (unchanged)
+tests/unit/stay-care-notes.test.ts 10ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  17:57:40
+   Duration  454ms (transform 44%, import 40%, tests 15%, worker 1%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1666 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.

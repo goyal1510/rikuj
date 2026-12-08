@@ -87,3 +87,15 @@ Current connected-flow evidence: [consultation source](engineering/evidence/ui-r
 
 
 [Laboratory clinical receipt](engineering/evidence/ui-rebuild/laboratory-clinical-193/README.md) now has exact source snapshots, separate doctor review, preserved amendments,696passing tests and browser flow proof. Final breadcrumb/picker visual validation remains open because the production build yielded to office-priority work. No guard bypass or further push.
+
+
+[Imaging/clinical receipt validation](engineering/evidence/ui-rebuild/imaging-clinical-194/README.md): 701 tests, typed source adapters, final lint/boundary checks and complete optimized Webpack builds pass. Browser witnesses exact original/replacement receipts and separate doctor reviews; the resumed laboratory amendment and390px shared-picker checks also pass. Broader goal remains active; no database/API integration, hosting or further push.
+
+
+[Latest scoped pharmacy/hospital review](engineering/evidence/ui-rebuild/core-regression-195/autoqa-report.md):11PASS/12selected checks; final optimized rebuild interrupted by machine memory pressure. Fixed optional empty source-author label and verified both absent/known author states on the bounded local dev app. No new clinical/financial records or DB/API work; goal remains active.
+
+
+[Stay Care Notes](engineering/evidence/ui-rebuild/stay-care-notes-196/README.md) fills a concrete ward-page gap: source-attributed notes, preserved corrections and readable exact history links. Local nurse/doctor/administrator and390px proof recorded. Full705tests and final targeted/type/lint checks pass; latest optimized build interrupted by system memory pressure, so production gate remains open. No database/API/hosting work or push.
+
+
+[Current completed validation —197](engineering/evidence/ui-rebuild/core-regression-195/report-refresh-197.md):708tests and complete serial optimized Webpack build pass; built financial/care-source smoke also passes. Ward notes no longer falsely invalidate financial snapshots. This supersedes the current-source build-pending statements in dated195/196entries while preserving their actual interrupted results. Full staff UI goal remains active; backend/API/hosting and further pushes deferred.

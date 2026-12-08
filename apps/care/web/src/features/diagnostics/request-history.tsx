@@ -103,7 +103,9 @@ export function InvestigationHistory({
       columns={columns}
       data={rows}
       getRowId={(r) => `${r.itemId}/${r.version}`}
-      rowLabel={(r) => `${r.item} Version ${r.version}`}
+      rowLabel={(r) =>
+        `${r.item} ${investigationReceiptLabels.version} ${r.version}`
+      }
       view={view}
       onViewChange={onViewChange}
       empty="No Report Receipts Recorded"

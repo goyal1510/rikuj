@@ -1,6 +1,10 @@
 "use client";
 import { createBrowserStore } from "./browser-store";
-import { assertLocalDuty, type LocalActionContext } from "./action-context";
+import {
+  assertLocalContext,
+  assertLocalDuty,
+  type LocalActionContext,
+} from "./action-context";
 export type LocalRecordRevision = {
   id: string;
   expectedVersion: number;
@@ -21,7 +25,8 @@ export function createLocalRecordStore<Row extends { publicId: string }>({
   initialRecords,
 }: {
   storageKey: string;
-  duty: string;
+  /** null explicitly permits any valid fixture context; owner read rules still apply. */
+  duty: string | null;
   canRead: (row: Row, context: LocalActionContext) => boolean;
   unavailable: string;
   initialRecords?: { rows: Row[]; next: number };
@@ -48,7 +53,8 @@ export function createLocalRecordStore<Row extends { publicId: string }>({
     current: LocalRecordRevision | undefined,
     prepare: (state: State) => Row,
   ) {
-    assertLocalDuty(context, duty);
+    if (duty === null) assertLocalContext(context);
+    else assertLocalDuty(context, duty);
     if (!key) throw new Error("A Save Reference Is Required");
     const state = store.read(),
       signature = JSON.stringify({ context, data, current }),

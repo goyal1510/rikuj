@@ -1,0 +1,25 @@
+{
+  "type": "Recorded witnessed browser observations, not a fresh automated browser run",
+  "narrow_stay": {
+    "width": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "contextual_sections": [
+      "Overview",
+      "Stay Care Record",
+      "Stay Medicine Record",
+      "Stay Discharge",
+      "Stay History",
+      "Account"
+    ]
+  },
+  "warning_error_logs": {
+    "optimized_case_tab": [],
+    "postfix_dev_tab": []
+  },
+  "new_records_created": 0,
+  "ending_account": "Anjali Sharma",
+  "ending_site": "North Clinic",
+  "viewport_reset": true,
+  "owned_tabs_closed": true
+}

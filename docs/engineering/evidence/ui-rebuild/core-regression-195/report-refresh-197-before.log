@@ -1,0 +1,35 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/financial-report.test.ts (9 tests | 1 failed) 12ms
+   × does not mark an unchanged financial snapshot stale after a ward note or bed-context change 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/financial-report.test.ts > does not mark an unchanged financial snapshot stale after a ward note or bed-context change
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/financial-report.test.ts:208:68
+    206|   stay.bedAllocations.push({bedId:"another-source-bed",at:"2026-12-08T…
+    207|   expect(buildFinancialReport(context,data)).toEqual(before);
+    208|   expect(financialReportFingerprint(context,data) === fingerprint).toB…
+       |                                                                    ^
+    209|   expect(financialReportFingerprint(context,data)).not.toContain("Inde…
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  18:04:44
+   Duration  146ms (import 44%, transform 40%, tests 14%, worker 2%)
+

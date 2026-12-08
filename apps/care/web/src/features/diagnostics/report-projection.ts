@@ -19,9 +19,13 @@ export function investigationSourceLabel(
   return report.source
     ? report.sourceReference +
         " · " +
-        investigationReceiptLabels.laboratoryVersion +
-        " " +
-        report.source.sourceVersion
+        (report.source.kind === "laboratory"
+          ? investigationReceiptLabels.laboratoryVersion +
+            " " +
+            report.source.sourceVersion
+          : investigationReceiptLabels.imagingVersion +
+            " " +
+            report.source.snapshot.sourceVersionText)
     : report.sourceReference;
 }
 /** Every retained report version remains addressable after review; pending work is a separate filter. */

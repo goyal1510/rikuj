@@ -1,0 +1,33 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+apps/care/web/src/features/diagnostics/imaging-receipt-source.ts 25ms (unchanged)
+apps/care/web/src/features/diagnostics/investigation-detail.tsx 12ms (unchanged)
+apps/care/web/src/features/diagnostics/investigation-list.tsx 7ms (unchanged)
+apps/care/web/src/features/diagnostics/investigation-new.tsx 15ms (unchanged)
+apps/care/web/src/features/diagnostics/investigation-panel.tsx 9ms (unchanged)
+apps/care/web/src/features/diagnostics/laboratory-receipt-source.ts 2ms (unchanged)
+apps/care/web/src/features/diagnostics/local-repository.ts 12ms
+apps/care/web/src/features/diagnostics/native-receipt-source.ts 3ms
+apps/care/web/src/features/diagnostics/received-report-source.tsx 2ms (unchanged)
+apps/care/web/src/features/diagnostics/report-projection.ts 2ms (unchanged)
+apps/care/web/src/features/diagnostics/report-receipt.tsx 7ms (unchanged)
+apps/care/web/src/features/diagnostics/report-review.tsx 6ms (unchanged)
+apps/care/web/src/features/diagnostics/request-history.tsx 4ms (unchanged)
+apps/care/web/src/features/diagnostics/results-queue.tsx 3ms (unchanged)
+packages/contracts/care/src/investigation-view.ts 3ms (unchanged)
+tests/unit/imaging-clinical-receipt.test.ts 9ms (unchanged)
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  17:25:22
+   Duration  518ms (import 42%, transform 37%, tests 20%, worker 1%)
+
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1663 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.

@@ -62,3 +62,11 @@ A later explicit imaging receipt should preserve exact artifact/study/request re
 
 
 A later retry occurred only after the priority job had ended and the queue reported no active/queued jobs. A new office-priority request then preempted that [second attempt](priority-interrupted-build-second.log) during tracing as well: exit 75, 882 MiB observed, no compiler/type error. No third build was immediately launched. A later quiet-period check found another office job queued, so the final visual gate is still open. Preserve this as an in-progress checkpoint rather than claiming final production or narrow-layout success.
+
+## Resumed Built Validation — 8 December 2026
+
+The later imaging handoff full run passed **701 tests and a complete optimized Webpack build**, covering the shared receipt/picker changes. [Build evidence](../imaging-clinical-194/tests-and-first-build.log). Earlier preempted builds above remain recorded as interrupted attempts, not retroactively passing runs.
+
+The saved same-request laboratory flow was reopened from actual browser state. At390×844 the corrected sheet is390px wide with client/scroll width389; [after screenshot](receipt-sheet-narrow-after.jpg) retains a bounded selected label and full accessible value. Selected source2 was discarded through the normal dirty-state confirmation without adding another receipt. A separate table Columns control was searched for Source Reference, toggled off/on and restored successfully.
+
+Dr Nandini opened exact receipt2/source2 with the central Receipt Version2 / Report Review title, and [recorded its independent review](reviewed-amendment-final.md) at5:28pm. [Final history](final-history.md) preserves receipt1's original4:59pm review and both original receipt times. [Only the manual-reference item remains pending](manual-reference-still-pending.md). Native source module visibility was not expanded. Console warnings/errors empty. Final source-label cleanup is recorded with the later imaging proof.

@@ -1,0 +1,7 @@
+{
+  "ref": "refs/checkpoints/ui-expansion-194-2026-12-08",
+  "commit": "6b9a0068255624ed2dd491c5f48ec70348265a60",
+  "main_unchanged": "e0e3c600c1d6bf75b3683e3eca227b8e4c15195f",
+  "scope": "Verified local imaging receipt/replacement/review and resumed laboratory presentation; 701 tests; optimized builds and desktop/narrow browser proof",
+  "limits": "Recovery reference only; no main commit or push. Browser-entered data is per-origin and is not backed up by Git. Database/API integration, real grants and hosting deferred."
+}

@@ -8,6 +8,7 @@ export type StayHistoryItem = {
   at: string;
   actorId?: string;
   context: string;
+  careNoteId?: string;
 };
 export function stayBedLabel(
   id: string,
@@ -81,6 +82,17 @@ export function stayHistory(
       stayBedLabel(r.bedId, beds, record.facilityId),
     ),
   );
+  for (const note of record.careNotes ?? [])
+    rows.push({
+      id: "care-note/" + note.id,
+      careNoteId: note.id,
+      label: note.correctionOf
+        ? "Care Note Correction Recorded"
+        : "Care Note Recorded",
+      at: note.recordedAt,
+      actorId: note.recordedBy,
+      context: note.sourceAuthor + " · " + note.sourceTimingText,
+    });
   if (record.decision)
     add(
       "discharge-decision",

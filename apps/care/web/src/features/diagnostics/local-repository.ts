@@ -19,9 +19,11 @@ import {
   type LocalActionContext,
 } from "../local/action-context";
 import { hospitalStore } from "../hospital/local-repository";
-import { laboratoryStore } from "../laboratory/local-repository";
-import { labReportStore } from "../laboratory/report-repository";
-import { laboratoryReceiptSources } from "./laboratory-receipt-source";
+import type { ReceivedInvestigationSource } from "@rikuj/care-contracts/investigation-view";
+import {
+  laboratoryReceiptSource,
+  imagingReceiptSource,
+} from "./native-receipt-source";
 export type InvestigationItem = InvestigationItemView;
 export type InvestigationRequest = InvestigationRequestView;
 const initial: {
@@ -94,6 +96,49 @@ function update(
     ),
   });
 }
+function receiveSource(
+  requestId: string,
+  itemId: string,
+  sourceReference: string,
+  source: ReceivedInvestigationSource,
+  context: LocalActionContext,
+) {
+  let received: InvestigationItem["reports"][number] | undefined;
+  update(requestId, itemId, context, (item) => {
+    if (item.cancelledAt) throw new Error("Investigation Was Cancelled");
+    const prior = item.reports.find(
+      (report) =>
+        report.source?.kind === source.kind &&
+        report.source.reportId === source.reportId &&
+        (source.kind !== "laboratory" ||
+          (report.source.kind === "laboratory" &&
+            report.source.sourceVersion === source.sourceVersion)),
+    );
+    if (prior) {
+      if (prior.source?.associationBasis !== source.associationBasis)
+        throw new Error(
+          "This Report Version Is Already Received With Its Original Association Basis",
+        );
+      received = prior;
+      return item;
+    }
+    received = {
+      version: item.reports.length + 1,
+      sourceReference,
+      receivedAt: new Date().toISOString(),
+      recordedBy: context.actorId,
+      source: structuredClone(source),
+    };
+    return { ...item, reports: [...item.reports, received] };
+  });
+  return received!;
+}
+function receiptBasis(value: string) {
+  const basis = value.trim();
+  if (!basis || basis.length > 5000)
+    throw new Error("Record The Report And Investigation Association Basis");
+  return basis;
+}
 export const diagnosticsRepository = {
   receiveLaboratory(
     requestId: string,
@@ -104,70 +149,44 @@ export const diagnosticsRepository = {
     context: LocalActionContext,
   ) {
     assertLocalDuty(context, "hospital");
-    const basis = associationBasis.trim();
-    if (!basis || basis.length > 5000)
-      throw new Error("Record The Report And Investigation Association Basis");
     const request = requestFor(requestId, context);
-    const source = laboratoryReceiptSources(
+    const { sourceReference, source } = laboratoryReceiptSource(
       request.patientId,
-      laboratoryStore.read().requests,
-      labReportStore.read().reports,
+      reportId,
+      sourceVersion,
+      receiptBasis(associationBasis),
       context,
-    ).find(
-      (row) =>
-        row.reportId === reportId && row.version.version === sourceVersion,
     );
-    if (!source || !source.version.issue)
-      throw new Error(
-        "Choose An Issued Laboratory Report For This Patient In This Clinic",
-      );
-    const version = source.version;
-    let received: InvestigationItem["reports"][number] | undefined;
-    update(request.publicId, itemId, context, (item) => {
-      if (item.cancelledAt) throw new Error("Investigation Was Cancelled");
-      const prior = item.reports.find(
-        (report) =>
-          report.source?.reportId === source.reportId &&
-          report.source.sourceVersion === sourceVersion,
-      );
-      if (prior) {
-        if (prior.source?.associationBasis !== basis)
-          throw new Error(
-            "This Report Version Is Already Received With Its Original Association Basis",
-          );
-        received = prior;
-        return item;
-      }
-      received = {
-        version: item.reports.length + 1,
-        sourceReference: version.sourceReportReference?.trim() || version.title,
-        receivedAt: new Date().toISOString(),
-        recordedBy: context.actorId,
-        source: {
-          kind: "laboratory",
-          reportId: source.reportId,
-          requestId: source.requestId,
-          sourceVersion,
-          associationBasis: basis,
-          snapshot: {
-            title: version.title,
-            content: version.content,
-            sourceAuthor: version.sourceAuthor,
-            sourceContext: version.sourceContext,
-            sourceReportReference: version.sourceReportReference,
-            workIds: [...version.workIds],
-            recordedAt: version.recordedAt,
-            recordedBy: version.recordedBy,
-            verification: version.verification
-              ? structuredClone(version.verification)
-              : undefined,
-            issue: structuredClone(version.issue!),
-          },
-        },
-      };
-      return { ...item, reports: [...item.reports, received] };
-    });
-    return received!;
+    return receiveSource(
+      request.publicId,
+      itemId,
+      sourceReference,
+      source,
+      context,
+    );
+  },
+  receiveImaging(
+    requestId: string,
+    itemId: string,
+    reportId: string,
+    associationBasis: string,
+    context: LocalActionContext,
+  ) {
+    assertLocalDuty(context, "hospital");
+    const request = requestFor(requestId, context);
+    const { sourceReference, source } = imagingReceiptSource(
+      request.patientId,
+      reportId,
+      receiptBasis(associationBasis),
+      context,
+    );
+    return receiveSource(
+      request.publicId,
+      itemId,
+      sourceReference,
+      source,
+      context,
+    );
   },
   capture(
     input: InvestigationCaptureInput,
