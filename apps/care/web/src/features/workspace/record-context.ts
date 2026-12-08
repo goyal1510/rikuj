@@ -12,6 +12,7 @@ import {
   canReadFollowUp,
 } from "../clinical/follow-up-repository";
 import { investigationReportRows } from "../diagnostics/report-projection";
+import { investigationReceiptLabels } from "@rikuj/care-contracts/investigation-view";
 import { arrivalRows } from "../scheduling/arrival-presentation";
 import { directoryVersion } from "../directories/directory-version";
 import { recordVersionFromParameter } from "@rikuj/values/version-history";
@@ -472,7 +473,7 @@ export function resolveWorkspaceRecord(
     );
     patientId = row?.patientId;
     recordName = row
-      ? `${row.patient} · ${row.item} · Version ${row.version}`
+      ? `${row.patient} · ${row.item} · ${investigationReceiptLabels.version} ${row.version}`
       : undefined;
   }
 

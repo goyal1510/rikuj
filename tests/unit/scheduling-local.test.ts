@@ -26,6 +26,72 @@ beforeEach(() => {
   schedulingStore.write(structuredClone(initial));
 });
 afterEach(() => vi.unstubAllGlobals());
+it("keeps contextual booking on the open patient and retries without a second booking", () => {
+  const before = structuredClone(schedulingStore.read());
+  expect(() =>
+    repo.confirmForPatient("another-patient", input, context, "wrong-context"),
+  ).toThrow(/Open Patient/);
+  expect(schedulingStore.read()).toEqual(before);
+  const saved = repo.confirmForPatient(
+    input.patientId,
+    input,
+    context,
+    "context-book",
+  );
+  expect(
+    repo.confirmForPatient(input.patientId, input, context, "context-book"),
+  ).toEqual(saved);
+  expect(schedulingStore.read().appointments).toHaveLength(
+    before.appointments.length + 1,
+  );
+});
+it("records a contextual walk-in independently of an injected booking or patient and replays once", () => {
+  const before = structuredClone(schedulingStore.read());
+  const supplied = {
+    clinicianId: "doctor",
+    destination: input.service,
+    patientId: "another-patient",
+    appointmentId: "SVR-APT-00000001",
+  };
+  const saved = repo.arriveForPatient(
+    input.patientId,
+    supplied,
+    context,
+    "context-arrival",
+  );
+  expect(saved.patientId).toBe(input.patientId);
+  expect(saved.entryRoute).toBe("walk_in");
+  expect(saved.appointmentId).toBeUndefined();
+  expect(
+    repo.arriveForPatient(
+      input.patientId,
+      supplied,
+      context,
+      "context-arrival",
+    ),
+  ).toEqual(saved);
+  expect(schedulingStore.read().appointments).toEqual(before.appointments);
+  expect(schedulingStore.read().attendances).toHaveLength(
+    before.attendances.length + 1,
+  );
+});
+it("preserves contextual arrival state when the actor or clinic is unavailable", () => {
+  const before = structuredClone(schedulingStore.read());
+  for (const scope of [
+    { ...context, actorId: "doctor" },
+    { ...context, facilityId: "hospital", actorId: "administrator" },
+  ]) {
+    expect(() =>
+      repo.arriveForPatient(
+        input.patientId,
+        { clinicianId: "doctor", destination: input.service },
+        scope,
+        "denied-arrival",
+      ),
+    ).toThrow();
+    expect(schedulingStore.read()).toEqual(before);
+  }
+});
 it("retains original booking times through reschedule/cancel and rejects stale changes", () => {
   const first = repo.confirm(input, context, "confirm");
   expect(repo.confirm(input, context, "confirm").publicId).toBe(first.publicId);

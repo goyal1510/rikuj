@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
+import { investigationReceiptLabels } from "@rikuj/care-contracts/investigation-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
 import { DropdownMenuItem } from "@rikuj/ui/dropdown-menu";
@@ -58,7 +59,7 @@ export function ReportReview({
   return (
     <PageLayout width="wide">
       <PageHeader
-        title={`${item.label} · Version ${report.version}`}
+        title={`${item.label} · ${investigationReceiptLabels.version} ${report.version}`}
         reference={requestId}
         secondaryActions={
           <DropdownMenuItem asChild>
@@ -81,7 +82,11 @@ export function ReportReview({
               value: patientDisplayName(patient),
             },
             { key: "item", label: "Investigation", value: item.label },
-            { key: "version", label: "Version", value: String(report.version) },
+            {
+              key: "version",
+              label: investigationReceiptLabels.version,
+              value: String(report.version),
+            },
             {
               key: "review",
               label: "Review",
@@ -115,6 +120,58 @@ export function ReportReview({
           ))}
         </dl>
       </FormSection>
+      {report.source?.kind === "laboratory" && (
+        <FormSection title="Received Laboratory Report">
+          <RecordFieldList
+            fields={[
+              {
+                key: "title",
+                label: "Report Title",
+                value: report.source.snapshot.title,
+              },
+              {
+                key: "version",
+                label: investigationReceiptLabels.laboratoryVersion,
+                value: String(report.source.sourceVersion),
+              },
+              {
+                key: "author",
+                label: "Report Author As Supplied",
+                value: report.source.snapshot.sourceAuthor,
+              },
+              {
+                key: "context",
+                label: "Report Source Context",
+                value: report.source.snapshot.sourceContext,
+              },
+              {
+                key: "basis",
+                label: "Report And Investigation Association Basis",
+                value: report.source.associationBasis,
+              },
+              {
+                key: "issued",
+                label: "Source Issue Timing As Supplied",
+                value: report.source.snapshot.issue.sourceTimingText,
+              },
+            ]}
+          />
+          <p className="whitespace-pre-wrap break-words text-sm">
+            {report.source.snapshot.content}
+          </p>
+          {pageRegistry.isVisible("lab.reportVersion", w.displayContext) && (
+            <WorkspaceLink
+              className="text-sm text-primary hover:underline"
+              href={pageRegistry.build("lab.reportVersion", {
+                report: report.source.reportId,
+                version: String(report.source.sourceVersion),
+              })}
+            >
+              Open Laboratory Source Version
+            </WorkspaceLink>
+          )}
+        </FormSection>
+      )}
       {report.review ? (
         <FormSection title="Recorded Review">
           <p className="whitespace-pre-wrap text-sm">{report.review.note}</p>
@@ -159,7 +216,7 @@ export function ReportReview({
           </FormField>
           <FormActions>
             <Button type="submit">
-              Record Version {report.version} Review
+              Record Receipt {report.version} Review
             </Button>
           </FormActions>
         </form>

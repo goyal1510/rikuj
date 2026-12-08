@@ -1,4 +1,32 @@
 import { z } from "zod";
+import type { LabReportVersion, LabSourceAttestation } from "./laboratory-view";
+/** Exact received local source, not a laboratory order or clinical interpretation. */
+export type ReceivedLaboratoryReport = {
+  kind: "laboratory";
+  reportId: string;
+  requestId: string;
+  sourceVersion: number;
+  associationBasis: string;
+  snapshot: Pick<
+    LabReportVersion,
+    | "title"
+    | "content"
+    | "sourceAuthor"
+    | "sourceContext"
+    | "sourceReportReference"
+    | "workIds"
+    | "recordedAt"
+    | "recordedBy"
+    | "verification"
+  > & {
+    issue: LabSourceAttestation;
+  };
+};
+export const investigationReceiptLabels = {
+  version: "Receipt Version",
+  laboratoryVersion: "Laboratory Source Version",
+  sourceReference: "Source Reference",
+} as const;
 /** Browser-local request capture, not a production ordering API or persistence schema. */
 const optionalText = z.preprocess(
   (value) => (value === "" ? undefined : value),
@@ -52,6 +80,7 @@ export type InvestigationItemView = {
     sourceReference: string;
     receivedAt: string;
     recordedBy: string;
+    source?: ReceivedLaboratoryReport;
     review?: { at: string; actorId: string; note: string };
   }[];
 };

@@ -7,6 +7,8 @@ import {
   schedulingRepository,
   schedulingStore,
 } from "../../apps/care/web/src/features/scheduling/local-repository";
+import { consultationArrival } from "../../apps/care/web/src/features/clinical/consultation-arrival";
+import { patientStore } from "../../apps/care/web/src/features/patients/local-repository";
 const reception = {
   organizationId: "savera",
   facilityId: "north",
@@ -37,6 +39,48 @@ function arrive() {
     "arrival",
   );
 }
+it("links a consultation only to its recorded scoped arrival, never another attendance for the same patient", () => {
+  const arrival = arrive();
+  schedulingRepository.route(arrival.publicId, reception);
+  const contact = repo.start(arrival.publicId, doctor);
+  const patients = patientStore.read().patients;
+  const other = { ...arrival, publicId: "other-arrival" };
+  const before = structuredClone({
+    clinical: clinicalStore.read(),
+    scheduling: schedulingStore.read(),
+  });
+  expect(
+    consultationArrival(contact, [other, arrival], patients, doctor),
+  ).toEqual(arrival);
+  for (const invalid of [
+    [other],
+    [{ ...arrival, patientId: "other-patient" }],
+    [{ ...arrival, facilityId: "hospital" }],
+    [{ ...arrival, organizationId: "another-business" }],
+  ])
+    expect(
+      consultationArrival(contact, invalid, patients, doctor),
+    ).toBeUndefined();
+  expect(consultationArrival(contact, [arrival], [], doctor)).toBeUndefined();
+  expect(
+    consultationArrival(contact, [arrival], patients, {
+      ...doctor,
+      facilityId: "hospital",
+    }),
+  ).toBeUndefined();
+  expect(
+    consultationArrival(
+      { ...contact, organizationId: "another-business" },
+      [arrival],
+      patients,
+      doctor,
+    ),
+  ).toBeUndefined();
+  expect({
+    clinical: clinicalStore.read(),
+    scheduling: schedulingStore.read(),
+  }).toEqual(before);
+});
 it("starts only routed work for the actual doctor, returning the same intended contact on retry", () => {
   const arrival = arrive();
   expect(() => repo.start(arrival.publicId, doctor)).toThrow(/Routing/);

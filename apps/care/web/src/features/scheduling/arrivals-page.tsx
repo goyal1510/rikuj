@@ -178,7 +178,7 @@ export function ArrivalsPage({
     <>
       {" "}
       {error && !open && <ErrorState title={error} />}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <MetricCard
           label="Recorded Arrivals"
           value={allRows.length}

@@ -11,6 +11,7 @@ import { pageRegistry } from "../../config/navigation";
 import { useWorkspace } from "../workspace/workspace-provider";
 import { inLocalScope } from "../local/action-context";
 import { diagnosticsStore, diagnosticsRepository } from "./local-repository";
+import { ReportReceipt } from "./report-receipt";
 export function InvestigationPanel({
   caseId,
   requestId,
@@ -35,16 +36,14 @@ export function InvestigationPanel({
       inLocalScope(item, context),
   );
   const [error, setError] = useState("");
-  const [source, setSource] = useState("");
   const [note, setNote] = useState("");
-  const clearDirty = useUnsavedChanges(Boolean(source) || Boolean(note));
+  const clearDirty = useUnsavedChanges(Boolean(note));
   const clinical = w.profile.id === "doctor";
   const operations = w.profile.id === "administrator";
   const run = (fn: () => void) => {
     try {
       fn();
       clearDirty();
-      setSource("");
       setNote("");
       setError("");
     } catch (e) {
@@ -72,7 +71,12 @@ export function InvestigationPanel({
       <div className="grid gap-3">
         {request ? (
           request.items.map((item) => (
-            <div key={item.id} className="grid gap-3 rounded-md border p-4">
+            <div
+              key={item.id}
+              role="group"
+              aria-label={item.label}
+              className="grid gap-3 rounded-md border p-4"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-medium">{item.label}</span>
                 <StatusBadge
@@ -102,22 +106,21 @@ export function InvestigationPanel({
                 <div className="grid gap-3">
                   {operations && (
                     <div className="flex flex-wrap gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() =>
-                          run(() =>
-                            diagnosticsRepository.receive(
-                              request.publicId,
-                              item.id,
-                              source,
-                              context,
-                            ),
-                          )
+                      <ReportReceipt
+                        key={
+                          context.organizationId +
+                          "/" +
+                          context.facilityId +
+                          "/" +
+                          request.publicId +
+                          "/" +
+                          item.id
                         }
-                      >
-                        Record {item.label} Report Receipt
-                      </Button>
+                        requestId={request.publicId}
+                        patientId={request.patientId}
+                        itemId={item.id}
+                        itemLabel={item.label}
+                      />
                     </div>
                   )}
                   {clinical &&
@@ -183,17 +186,6 @@ export function InvestigationPanel({
           <EmptyState title="No Investigations Requested" />
         )}
       </div>
-      {operations && request && (
-        <FormField name="reportSource" label="Report Source Reference">
-          {(props) => (
-            <Input
-              {...props}
-              value={source}
-              onChange={(e) => setSource(e.target.value)}
-            />
-          )}
-        </FormField>
-      )}
       {clinical && request && (
         <FormField name="reviewNote" label="Review Or Cancellation Note">
           {(props) => (

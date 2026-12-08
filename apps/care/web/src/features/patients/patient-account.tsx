@@ -18,7 +18,10 @@ import { inLocalScope } from "../local/action-context";
 import { WorkspaceLink } from "../workspace/workspace-link";
 import { pageRegistry } from "../../config/navigation";
 import { PatientPage } from "./patient-page";
+import { hospitalRequestLabel } from "../hospital/presentation";
+import { useWorkspace } from "../workspace/workspace-provider";
 export function PatientAccount({ publicId }: { publicId: string }) {
+  const w = useWorkspace();
   const context = useLocalActionContext();
   const hospital = hospitalStore.useValue();
   const finance = financeStore.useValue();
@@ -55,15 +58,20 @@ export function PatientAccount({ publicId }: { publicId: string }) {
       publicId={publicId}
       pageKey="patient.account"
       actions={
-        <Button variant="outline" asChild>
-          <WorkspaceLink
-            href={pageRegistry.build("finance.collectionForPatient", {
-              patient: publicId,
-            })}
-          >
-            Record Collection
-          </WorkspaceLink>
-        </Button>
+        pageRegistry.isVisible(
+          "finance.collectionForPatient",
+          w.displayContext,
+        ) && (
+          <Button variant="outline" asChild>
+            <WorkspaceLink
+              href={pageRegistry.build("finance.collectionForPatient", {
+                patient: publicId,
+              })}
+            >
+              Record Collection
+            </WorkspaceLink>
+          </Button>
+        )
       }
     >
       <RefundSourceLinks patientId={publicId} />
@@ -141,20 +149,19 @@ export function PatientAccount({ publicId }: { publicId: string }) {
       )}
       {records.length ? (
         records.map((record) => (
-          <FormSection
-            key={record.billId}
-            title={`Financial Summary · ${record.caseId}`}
-          >
+          <FormSection key={record.billId} title="Financial Summary">
+            <WorkspaceLink
+              className="text-sm text-primary hover:underline"
+              href={pageRegistry.build("hospital.detail", {
+                stay: record.caseId,
+              })}
+            >
+              {hospitalRequestLabel(
+                cases.find((stay) => stay.publicId === record.caseId)!,
+                w.facility.timezone,
+              )}
+            </WorkspaceLink>
             <FinancialSummary record={record} />
-            <Button asChild variant="outline" className="w-fit">
-              <WorkspaceLink
-                href={pageRegistry.build("hospital.detail", {
-                  stay: record.caseId,
-                })}
-              >
-                Open Hospital Record
-              </WorkspaceLink>
-            </Button>
           </FormSection>
         ))
       ) : (

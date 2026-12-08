@@ -6,6 +6,24 @@ import {
   type PatientScope,
 } from "@rikuj/care-contracts/patient-view";
 import type { InvestigationRequest } from "./local-repository";
+import {
+  investigationReceiptLabels,
+  type InvestigationItemView,
+} from "@rikuj/care-contracts/investigation-view";
+export function investigationSourceLabel(
+  report: Pick<
+    InvestigationItemView["reports"][number],
+    "sourceReference" | "source"
+  >,
+) {
+  return report.source
+    ? report.sourceReference +
+        " · " +
+        investigationReceiptLabels.laboratoryVersion +
+        " " +
+        report.source.sourceVersion
+    : report.sourceReference;
+}
 /** Every retained report version remains addressable after review; pending work is a separate filter. */
 export function investigationReportRows(
   requests: readonly InvestigationRequest[],

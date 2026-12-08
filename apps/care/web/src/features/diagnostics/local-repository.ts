@@ -19,6 +19,9 @@ import {
   type LocalActionContext,
 } from "../local/action-context";
 import { hospitalStore } from "../hospital/local-repository";
+import { laboratoryStore } from "../laboratory/local-repository";
+import { labReportStore } from "../laboratory/report-repository";
+import { laboratoryReceiptSources } from "./laboratory-receipt-source";
 export type InvestigationItem = InvestigationItemView;
 export type InvestigationRequest = InvestigationRequestView;
 const initial: {
@@ -47,13 +50,11 @@ function findCase(caseId: string, context: LocalActionContext) {
   return record;
 }
 /** Request IDs are canonical for new work; legacy stay-based callers retain their existing one-request lookup. */
-function update(
+function requestFor(
   requestOrStayId: string,
-  itemId: string,
   context: LocalActionContext,
-  change: (item: InvestigationItem) => InvestigationItem,
+  state = diagnosticsStore.read(),
 ) {
-  const state = diagnosticsStore.read();
   const request =
     state.requests.find(
       (row) => row.publicId === requestOrStayId && inLocalScope(row, context),
@@ -68,6 +69,16 @@ function update(
     findCase(request.caseId, context).patientId !== request.patientId
   )
     throw new Error("Request Patient Does Not Match The Stay");
+  return request;
+}
+function update(
+  requestOrStayId: string,
+  itemId: string,
+  context: LocalActionContext,
+  change: (item: InvestigationItem) => InvestigationItem,
+) {
+  const state = diagnosticsStore.read();
+  const request = requestFor(requestOrStayId, context, state);
   if (!request.items.some((item) => item.id === itemId))
     throw new Error("Investigation Item Not Found");
   const next = {
@@ -84,6 +95,80 @@ function update(
   });
 }
 export const diagnosticsRepository = {
+  receiveLaboratory(
+    requestId: string,
+    itemId: string,
+    reportId: string,
+    sourceVersion: number,
+    associationBasis: string,
+    context: LocalActionContext,
+  ) {
+    assertLocalDuty(context, "hospital");
+    const basis = associationBasis.trim();
+    if (!basis || basis.length > 5000)
+      throw new Error("Record The Report And Investigation Association Basis");
+    const request = requestFor(requestId, context);
+    const source = laboratoryReceiptSources(
+      request.patientId,
+      laboratoryStore.read().requests,
+      labReportStore.read().reports,
+      context,
+    ).find(
+      (row) =>
+        row.reportId === reportId && row.version.version === sourceVersion,
+    );
+    if (!source || !source.version.issue)
+      throw new Error(
+        "Choose An Issued Laboratory Report For This Patient In This Clinic",
+      );
+    const version = source.version;
+    let received: InvestigationItem["reports"][number] | undefined;
+    update(request.publicId, itemId, context, (item) => {
+      if (item.cancelledAt) throw new Error("Investigation Was Cancelled");
+      const prior = item.reports.find(
+        (report) =>
+          report.source?.reportId === source.reportId &&
+          report.source.sourceVersion === sourceVersion,
+      );
+      if (prior) {
+        if (prior.source?.associationBasis !== basis)
+          throw new Error(
+            "This Report Version Is Already Received With Its Original Association Basis",
+          );
+        received = prior;
+        return item;
+      }
+      received = {
+        version: item.reports.length + 1,
+        sourceReference: version.sourceReportReference?.trim() || version.title,
+        receivedAt: new Date().toISOString(),
+        recordedBy: context.actorId,
+        source: {
+          kind: "laboratory",
+          reportId: source.reportId,
+          requestId: source.requestId,
+          sourceVersion,
+          associationBasis: basis,
+          snapshot: {
+            title: version.title,
+            content: version.content,
+            sourceAuthor: version.sourceAuthor,
+            sourceContext: version.sourceContext,
+            sourceReportReference: version.sourceReportReference,
+            workIds: [...version.workIds],
+            recordedAt: version.recordedAt,
+            recordedBy: version.recordedBy,
+            verification: version.verification
+              ? structuredClone(version.verification)
+              : undefined,
+            issue: structuredClone(version.issue!),
+          },
+        },
+      };
+      return { ...item, reports: [...item.reports, received] };
+    });
+    return received!;
+  },
   capture(
     input: InvestigationCaptureInput,
     context: LocalActionContext,

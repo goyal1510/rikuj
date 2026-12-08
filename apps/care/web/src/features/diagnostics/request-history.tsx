@@ -1,6 +1,7 @@
 "use client";
 import {
   DataTable,
+  DataTableText,
   createColumnHelper,
   type DataTableFeatures,
 } from "@rikuj/ui/data-table";
@@ -11,6 +12,8 @@ import { WorkspaceLink } from "../workspace/workspace-link";
 import { useScopedTableView } from "../workspace/use-table-view";
 import { pageRegistry } from "../../config/navigation";
 import { profiles } from "../../config/workspace";
+import { investigationReceiptLabels } from "@rikuj/care-contracts/investigation-view";
+import { investigationSourceLabel } from "./report-projection";
 import type { InvestigationRequest } from "./local-repository";
 type ReportRow = InvestigationRequest["items"][number]["reports"][number] & {
   itemId: string;
@@ -50,8 +53,12 @@ export function InvestigationHistory({
         </WorkspaceLink>
       ),
     }),
-    helper.accessor("version", { header: "Version" }),
-    helper.accessor("sourceReference", { header: "Source Reference" }),
+    helper.accessor("version", { header: investigationReceiptLabels.version }),
+    helper.accessor(investigationSourceLabel, {
+      id: "sourceReference",
+      header: investigationReceiptLabels.sourceReference,
+      cell: ({ getValue }) => <DataTableText value={getValue()} />,
+    }),
     helper.accessor("receivedAt", {
       header: "Received At",
       cell: ({ getValue }) => formatInstant(getValue(), w.facility.timezone),
@@ -99,10 +106,10 @@ export function InvestigationHistory({
       rowLabel={(r) => `${r.item} Version ${r.version}`}
       view={view}
       onViewChange={onViewChange}
-      empty="No Report Versions Received"
+      empty="No Report Receipts Recorded"
       labels={{
         item: "Investigation",
-        version: "Version",
+        version: investigationReceiptLabels.version,
         sourceReference: "Source Reference",
         receivedAt: "Received At",
         receivedBy: "Receipt Recorded By",

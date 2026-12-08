@@ -52,6 +52,31 @@ const request = () =>
     context,
     "request",
   );
+it("keeps patient booking and walk-in actions inside the patient context with reception-only capture", () => {
+  for (const key of ["patient.appointmentNew", "patient.walkIn"] as const) {
+    const nav = pageRegistry.recordNavigation(
+      key,
+      { patient: "SVR-PAT-00000001" },
+      display,
+    )!;
+    expect(nav).toBeDefined();
+    expect(resolveWorkspaceRecord(nav, context)?.headerTitle).toContain(
+      "Asha Sharma",
+    );
+    expect(nav.sections.find((row) => row.active)?.key).toBe(
+      "patient.appointments",
+    );
+    expect(
+      pageRegistry.isVisible(key, {
+        capabilities: displayCapabilities("doctor"),
+        modules: enabledModules("north"),
+      }),
+    ).toBe(false);
+    expect(
+      pageRegistry.isVisible(key, { ...display, modules: new Set() }),
+    ).toBe(false);
+  }
+});
 it("keeps canonical appointment and request URLs distinct from their former detail links", () => {
   expect(
     pageRegistry.build("schedule.detail", { appointment: "SVR-APT-00000001" }),

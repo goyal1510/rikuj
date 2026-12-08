@@ -102,7 +102,7 @@ it("keeps exact report context available after review and rejects the wrong item
     },
   )!;
   expect(resolveWorkspaceRecord(nav, context)?.name).toBe(
-    "Asha Sharma · Source Investigation · Version 1",
+    "Asha Sharma · Source Investigation · Receipt Version 1",
   );
   expect(
     resolveWorkspaceRecord(

@@ -18,6 +18,8 @@ import { useRouter } from "next/navigation";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { FormSection, FormActions } from "@rikuj/ui/form-layout";
 import { useContact } from "./use-contact";
+import { schedulingStore } from "../scheduling/local-repository";
+import { consultationArrival } from "./consultation-arrival";
 export function ConsultationReview({
   publicId,
   versionId,
@@ -31,16 +33,22 @@ export function ConsultationReview({
   const w = useWorkspace();
   const router = useRouter();
   const contact = useContact(publicId);
+  const scheduling = schedulingStore.useValue();
   const [error, setError] = useState("");
-  const patient = patientStore
-    .useValue()
-    .patients.find(
-      (patient) =>
-        patient.publicId === contact?.patientId &&
-        patient.organizationId === context.organizationId,
-    );
+  const patients = patientStore.useValue().patients;
+  const patient = patients.find(
+    (patient) =>
+      patient.publicId === contact?.patientId &&
+      patient.organizationId === context.organizationId,
+  );
   if (!contact)
     return <UnavailablePage title="Consultation Not Found In This Workspace" />;
+  const arrival = consultationArrival(
+    contact,
+    scheduling.attendances,
+    patients,
+    context,
+  );
   const notes = versionId
     ? contact.notes.filter((note) => note.publicId === versionId)
     : contact.notes.filter((note) => note.attestation);
@@ -202,6 +210,28 @@ export function ConsultationReview({
           <div>
             <dt className="text-sm text-muted-foreground">Started At</dt>
             <dd>{formatInstant(contact.startedAt, w.facility.timezone)}</dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Recorded Arrival</dt>
+            <dd>
+              {arrival &&
+              pageRegistry.isVisible(
+                "schedule.arrivalDetail",
+                w.displayContext,
+              ) ? (
+                <WorkspaceLink
+                  className="text-primary hover:underline"
+                  href={pageRegistry.build("schedule.arrivalDetail", {
+                    attendance: arrival.publicId,
+                  })}
+                >
+                  {arrival.entryRoute === "walk_in" ? "Walk-In" : "Booked"} ·{" "}
+                  {formatInstant(arrival.recordedAt, w.facility.timezone)}
+                </WorkspaceLink>
+              ) : (
+                "Unavailable In This Context"
+              )}
+            </dd>
           </div>
         </dl>
       </FormSection>

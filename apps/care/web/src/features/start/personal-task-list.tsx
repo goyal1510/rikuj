@@ -1,5 +1,6 @@
 "use client";
 import { investigationReportRows } from "../diagnostics/report-projection";
+import { investigationReceiptLabels } from "@rikuj/care-contracts/investigation-view";
 import { clinicalQueueRows } from "../clinical/clinical-queue-projection";
 import { WorkItemCard } from "@rikuj/ui/dashboard";
 import { Button } from "@rikuj/ui/button";
@@ -130,7 +131,7 @@ export function usePersonalTasks({
       rows.push({
         id: report.id,
         patientName: report.patient,
-        workLabel: `${report.item} · Report Version ${report.version}`,
+        workLabel: `${report.item} · ${investigationReceiptLabels.version} ${report.version}`,
         href: pageRegistry.build("clinical.reportReview", {
           request: report.requestId,
           item: report.itemId,

@@ -852,7 +852,7 @@ export const clinicalPages = {
     access: { allOf: ["care.clinical.consultations.search"] },
   },
   "clinical.reportReview": {
-    title: "Report Version Review",
+    title: "Report Review",
     path: "/clinical/investigations/[request]/items/[item]/reports/[version]",
     parent: "clinical.requestHistory",
     layout: "workspace",

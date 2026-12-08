@@ -43,6 +43,13 @@ export function SearchablePicker({
   const selectedLabel = options.find(
     (option) => option.value === values[0],
   )?.label;
+  const displayLabel =
+    triggerLabel ??
+    (multiple
+      ? values.length
+        ? `${label}: ${values.length}`
+        : label
+      : (selectedLabel ?? (values[0] ? "Selection Unavailable" : label)));
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -55,16 +62,13 @@ export function SearchablePicker({
           aria-label={label}
           aria-expanded={open}
           disabled={disabled}
-          className="selection-chip justify-between gap-3"
+          className="selection-chip min-w-0 justify-between gap-3"
         >
-          <span className="truncate">
-            {triggerLabel ??
-              (multiple
-                ? values.length
-                  ? `${label}: ${values.length}`
-                  : label
-                : (selectedLabel ??
-                  (values[0] ? `Unmapped: ${values[0]}` : label)))}
+          <span
+            className="min-w-0 flex-1 truncate text-left"
+            title={displayLabel}
+          >
+            {displayLabel}
           </span>
           <UiIcon icon={ChevronDown} size={14} />
         </Button>

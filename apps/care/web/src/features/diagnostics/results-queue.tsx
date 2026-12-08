@@ -2,10 +2,15 @@
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
+  DataTableText,
   createColumnHelper,
   type DataTableFeatures,
 } from "@rikuj/ui/data-table";
-import { investigationReportRows } from "./report-projection";
+import {
+  investigationReportRows,
+  investigationSourceLabel,
+} from "./report-projection";
+import { investigationReceiptLabels } from "@rikuj/care-contracts/investigation-view";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { formatInstant } from "@rikuj/values/instant";
 import { useWorkspace } from "../workspace/workspace-provider";
@@ -43,8 +48,12 @@ export function ResultsQueue() {
         </WorkspaceLink>
       ),
     }),
-    helper.accessor("version", { header: "Report Version" }),
-    helper.accessor("sourceReference", { header: "Source Reference" }),
+    helper.accessor("version", { header: investigationReceiptLabels.version }),
+    helper.accessor(investigationSourceLabel, {
+      id: "sourceReference",
+      header: investigationReceiptLabels.sourceReference,
+      cell: ({ getValue }) => <DataTableText value={getValue()} />,
+    }),
     helper.accessor("receivedAt", {
       header: "Received At",
       cell: ({ getValue }) => formatInstant(getValue(), w.facility.timezone),
@@ -60,7 +69,7 @@ export function ResultsQueue() {
       <PageHeader title={pageRegistry.get("clinical.results").title} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Report Versions Awaiting Review"
+          label="Report Receipts Awaiting Review"
           value={rows.length}
           labelRows={2}
         />
@@ -77,7 +86,7 @@ export function ResultsQueue() {
           labelRows={2}
         />
         <MetricCard
-          label="Later Report Versions"
+          label="Later Receipts For Item"
           value={rows.filter((row) => row.version > 1).length}
           labelRows={2}
         />
@@ -90,8 +99,8 @@ export function ResultsQueue() {
         labels={{
           patient: "Patient",
           item: "Investigation",
-          version: "Report Version",
-          sourceReference: "Source Reference",
+          version: investigationReceiptLabels.version,
+          sourceReference: investigationReceiptLabels.sourceReference,
           receivedAt: "Received At",
         }}
         view={view}

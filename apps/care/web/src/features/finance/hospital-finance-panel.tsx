@@ -66,27 +66,23 @@ export function HospitalFinancePanel({ caseId }: { caseId: string }) {
 export function FinancialSummary({ record }: { record: FinancialExample }) {
   const position = financePosition(record);
   return (
-    <>
-      {" "}
-      <p className="text-sm font-medium">Bill Summary</p>
-      <dl className="grid gap-4 text-sm sm:grid-cols-2">
-        {[
-          ["Bill Total", record.billMinor],
-          ["Patient Responsibility", record.patientMinor],
-          ["Employer Responsibility", record.employerMinor],
-          ["Collection Received", record.collectionMinor],
-          ["Applied To Patient Portion", record.appliedMinor],
-          ["Confirmed Refund", record.refundMinor],
-          ["Patient Balance", position.patientRemaining],
-          ["Employer Receivable", position.employerRemaining],
-          ["Unapplied Balance", position.unapplied],
-        ].map(([label, amount]) => (
-          <div key={String(label)}>
-            <dt className="text-muted-foreground">{label}</dt>
-            <dd className="mt-1 font-medium">{formatINR(Number(amount))}</dd>
-          </div>
-        ))}
-      </dl>
-    </>
+    <dl className="grid gap-4 text-sm sm:grid-cols-2">
+      {[
+        ["Bill Total", record.billMinor],
+        ["Patient Responsibility", record.patientMinor],
+        ["Employer Responsibility", record.employerMinor],
+        ["Collection Received", record.collectionMinor],
+        ["Applied To Patient Portion", record.appliedMinor],
+        ["Confirmed Refund", record.refundMinor],
+        ["Patient Balance", position.patientRemaining],
+        ["Employer Receivable", position.employerRemaining],
+        ["Unapplied Balance", position.unapplied],
+      ].map(([label, amount]) => (
+        <div key={String(label)}>
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd className="mt-1 font-medium">{formatINR(Number(amount))}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
