@@ -1,3 +1,4 @@
+"use client";
 import type { ReactNode } from "react";
 import { Card, CardContent, CardHeader } from "./card";
 export function MetricCard({
@@ -5,14 +6,29 @@ export function MetricCard({
   value,
   detail,
   labelRows = 1,
+  onSelect,
+  selected,
 }: {
   label: string;
   value: ReactNode;
   detail?: ReactNode;
   labelRows?: 1 | 2;
+  onSelect?: () => void;
+  selected?: boolean;
 }) {
   return (
-    <Card className="gap-2 rounded-lg shadow-none">
+    <Card
+      className={`relative gap-2 rounded-lg shadow-none ${selected ? "border-primary" : ""}`}
+    >
+      {onSelect && (
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-pressed={selected}
+          aria-label={`${label}: ${typeof value === "number" ? value : "Filter"}`}
+          className="absolute inset-0 z-10 cursor-pointer rounded-lg transition-colors hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        />
+      )}
       <CardHeader className="pb-0 text-sm font-medium text-muted-foreground">
         <div className={labelRows === 2 ? "min-h-10" : undefined}>{label}</div>
       </CardHeader>

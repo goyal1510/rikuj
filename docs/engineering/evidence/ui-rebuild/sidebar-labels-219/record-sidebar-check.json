@@ -1,0 +1,85 @@
+{
+  "labels": [
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Main Navigation",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Back",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Overview",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Registration History",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "People And Contacts",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Identifiers",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Appointments",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Clinical History",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Plans",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Documents",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Funding",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Account",
+      "whiteSpace": "nowrap"
+    },
+    {
+      "height": 20,
+      "lineHeight": "20px",
+      "text": "Requests",
+      "whiteSpace": "nowrap"
+    }
+  ],
+  "sidebarWidth": "200",
+  "viewport": 867,
+  "width": 867
+}

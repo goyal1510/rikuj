@@ -1,0 +1,93 @@
+{
+  "scope": "Selected opaque shared token pairs; not every rendered element, disabled state, overlay, graphical control border or accessibility certification.",
+  "pairs": [
+    {
+      "foreground_token": "foreground",
+      "background_token": "background",
+      "foreground": "#252720",
+      "background": "#f8f6f0",
+      "ratio": 13.98,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "muted-foreground",
+      "background_token": "background",
+      "foreground": "#5b6055",
+      "background": "#f8f6f0",
+      "ratio": 5.98,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "primary-foreground",
+      "background_token": "primary",
+      "foreground": "#ffffff",
+      "background": "#666a27",
+      "ratio": 5.74,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "sidebar-foreground",
+      "background_token": "sidebar",
+      "foreground": "#34382f",
+      "background": "#faf9f6",
+      "ratio": 11.38,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "sidebar-accent-foreground",
+      "background_token": "sidebar-accent",
+      "foreground": "#354422",
+      "background": "#e5edce",
+      "ratio": 8.66,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "chip-neutral-fg",
+      "background_token": "chip-neutral-bg",
+      "foreground": "#454a40",
+      "background": "#f0eee7",
+      "ratio": 7.84,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "chip-success-fg",
+      "background_token": "chip-success-bg",
+      "foreground": "#354422",
+      "background": "#e5edce",
+      "ratio": 8.66,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "chip-warning-fg",
+      "background_token": "chip-warning-bg",
+      "foreground": "#65471f",
+      "background": "#fff0d5",
+      "ratio": 7.55,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "chip-danger-fg",
+      "background_token": "chip-danger-bg",
+      "foreground": "#842d28",
+      "background": "#f6e5df",
+      "ratio": 7.2,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "destructive",
+      "background_token": "card",
+      "foreground": "#a52c2c",
+      "background": "#ffffff",
+      "ratio": 7.01,
+      "text_at_least_4_5": true
+    },
+    {
+      "foreground_token": "ring",
+      "background_token": "background",
+      "foreground": "#666a27",
+      "background": "#f8f6f0",
+      "ratio": 5.32,
+      "text_at_least_4_5": true
+    }
+  ]
+}

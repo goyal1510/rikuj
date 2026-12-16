@@ -51,9 +51,20 @@ export function PageActionsTarget() {
   const context = useContext(HeadingPlacement);
   return context.placement === "shell" ? (
     <div
-      data-slot="record-header-actions"
+      data-slot="page-header-actions"
       ref={context.setActionsTarget}
-      className="flex min-w-0 items-center gap-2 empty:hidden"
+      className="flex min-w-0 flex-wrap items-center justify-end gap-2 empty:hidden"
     />
   ) : null;
 }
+
+const ActionMenuContext = createContext(false);
+export function PageActionMenuProvider({ children }: { children: ReactNode }) {
+  return (
+    <ActionMenuContext.Provider value={true}>
+      {children}
+    </ActionMenuContext.Provider>
+  );
+}
+/** Custom sheet/dialog launchers retain their own state and provide a menu trigger when nested here. */
+export const usePageActionMenu = () => useContext(ActionMenuContext);

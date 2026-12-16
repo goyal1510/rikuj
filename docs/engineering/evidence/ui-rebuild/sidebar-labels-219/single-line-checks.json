@@ -1,0 +1,1348 @@
+{
+  "normal": {
+    "labels": [
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "My Day",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "My Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Team Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patients",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patient Directory",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Registration Review",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Scheduling",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Appointment Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Appointments",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Arrivals",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Clinical",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Consultations",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Treatment Plans",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Recorded Clinical Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Investigation Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Prescriptions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Results Awaiting Review",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Follow-Up Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Maternity And Newborn",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Dialysis Sessions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Blood Centre",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Death And Mortuary",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Home Services",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Home-Service Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Service Arrangements",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Service Schedule",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "My Field Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Handovers & Cover",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Equipment Custody",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Diagnostics",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Laboratory Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Collection Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Laboratory Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Review & Release",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Referral Labs",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Imaging Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Imaging Reporting",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Pharmacy & Stock",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Dispensing",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Pharmacy Returns",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Fulfilment Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock Movements",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock Exceptions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock Counts",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Purchasing",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Purchase Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Purchase Orders",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Goods Receipts",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Supplier Returns",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Records",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Referrals & Transfers",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patient Transport",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Documents",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Sharing Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Corrections",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Finance",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Estimates",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Charges For Review",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Bills",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Funding Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Claims & Queries",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Collections",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Allocation Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Credits And Refunds",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Accounts",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Receivables",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Payables",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Collection Settlement",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Reconciliation",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Period Reviews",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "People",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Staff",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Engagements",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Site Responsibilities",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Attendance Sources",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Payroll Inputs",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Facility Ops",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Facilities Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Equipment",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Support Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Incidents",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Grievances",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Operations",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Management Overview",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patient Flow Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Financial Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Resource Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Work & Exceptions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Saved Report Views",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Directories",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Clinics And Hospitals",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Doctors And Staff",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Services & Procedures",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Tests And Panels",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Products & Devices",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Funding Sources",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Partner Businesses",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Codes & Terms",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Administration",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Facility Setup",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Schedules And Calendars",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Rates And Funding",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Templates And Options",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Connections",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Users And Access",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Recorded Changes",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Data Stewardship",
+        "whiteSpace": "nowrap"
+      }
+    ],
+    "sidebarWidth": "256",
+    "viewport": 867,
+    "width": 867
+  },
+  "minimum": {
+    "labels": [
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "My Day",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "My Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Team Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patients",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patient Directory",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Registration Review",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Scheduling",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Appointment Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Appointments",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Arrivals",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Clinical",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Consultations",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Treatment Plans",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Recorded Clinical Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Investigation Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Prescriptions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Results Awaiting Review",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Follow-Up Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Maternity And Newborn",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Dialysis Sessions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Blood Centre",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Death And Mortuary",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Home Services",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Home-Service Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Service Arrangements",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Service Schedule",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "My Field Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Handovers & Cover",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Equipment Custody",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Diagnostics",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Laboratory Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Collection Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Laboratory Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Review & Release",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Referral Labs",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Imaging Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Imaging Reporting",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Pharmacy & Stock",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Dispensing",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Pharmacy Returns",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Fulfilment Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock Movements",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock Exceptions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Stock Counts",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Purchasing",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Purchase Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Purchase Orders",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Goods Receipts",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Supplier Returns",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Records",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Referrals & Transfers",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patient Transport",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Documents",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Sharing Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Corrections",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Finance",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Estimates",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Charges For Review",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Bills",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Funding Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Claims & Queries",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Collections",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Allocation Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Credits And Refunds",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Accounts",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Receivables",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Payables",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Collection Settlement",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Reconciliation",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Period Reviews",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "People",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Staff",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Engagements",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Site Responsibilities",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Attendance Sources",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Payroll Inputs",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Facility Ops",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Facilities Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Equipment",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Support Work",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Incidents",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Grievances",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Operations",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Requests",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Management Overview",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Patient Flow Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Financial Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Resource Reports",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Work & Exceptions",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Saved Report Views",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Directories",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Clinics And Hospitals",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Doctors And Staff",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Services & Procedures",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Tests And Panels",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Products & Devices",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Funding Sources",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Partner Businesses",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Codes & Terms",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Administration",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Facility Setup",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Schedules And Calendars",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Rates And Funding",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Templates And Options",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Connections",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Users And Access",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Recorded Changes",
+        "whiteSpace": "nowrap"
+      },
+      {
+        "height": 20,
+        "lineHeight": "20px",
+        "text": "Data Stewardship",
+        "whiteSpace": "nowrap"
+      }
+    ],
+    "sidebarWidth": "200",
+    "viewport": 867,
+    "width": 867
+  }
+}

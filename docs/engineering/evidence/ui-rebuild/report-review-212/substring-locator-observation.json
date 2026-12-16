@@ -1,0 +1,18 @@
+{
+  "all": [
+    {
+      "text": "\tMira Shah\tAppointment\t2026-12-02 11:45 · Asia/Kolkata\t\nConfirmed",
+      "href": "/appointments/SVR-APT-00900012"
+    },
+    {
+      "text": "\tIra Shah\tAppointment\t2026-12-02 12:15 · Asia/Kolkata\t\nCancelled",
+      "href": "/appointments/SVR-APT-00900014"
+    }
+  ],
+  "confirmed": [
+    {
+      "text": "\tMira Shah\tAppointment\t2026-12-02 11:45 · Asia/Kolkata\t\nConfirmed",
+      "href": "/appointments/SVR-APT-00900012"
+    }
+  ]
+}

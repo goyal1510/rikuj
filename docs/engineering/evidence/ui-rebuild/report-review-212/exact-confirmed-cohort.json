@@ -1,0 +1,295 @@
+{
+  "rows": [
+    {
+      "href": "/appointments/SVR-APT-00000001",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00000002",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00000005",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00000006",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00000007",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900002",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900003",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900004",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900005",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900007",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900008",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900009",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900010",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900012",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900013",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900015",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900017",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900018",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900019",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900020",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900022",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900023",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900024",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900025",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900028",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900029",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900030",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900032",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900033",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900034",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900035",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900037",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900038",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900039",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900042",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900043",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900044",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900045",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900047",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900048",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900049",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900050",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900052",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900054",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900055",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900057",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900058",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900059",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900060",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900062",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900063",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900064",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900065",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900067",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900068",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900069",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900070",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900072",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900073",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900074",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900075",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900077",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900078",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900080",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900082",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900083",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900084",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900085",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900087",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900088",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900089",
+      "state": "Confirmed"
+    },
+    {
+      "href": "/appointments/SVR-APT-00900090",
+      "state": "Confirmed"
+    }
+  ],
+  "cancelledSource": "/appointments/SVR-APT-00900014",
+  "excludesCancelled": true,
+  "allConfirmed": true
+}

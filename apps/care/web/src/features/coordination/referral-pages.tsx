@@ -1,6 +1,7 @@
 "use client";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
+import { sourceDocumentChoices } from "../documents/source-selection";
 import { SourceDocumentLinks } from "../documents/source-document-links";
 import { sourceEvidenceFieldDefinitions as sourceFields } from "@rikuj/care-contracts/source-evidence-view";
 import { validationMessage } from "@rikuj/care-contracts/validation-message";
@@ -322,16 +323,11 @@ export function ReferralNew() {
             name="documents"
             label="Selected Local Documents"
             values={values.documentIds}
-            options={docs.documents
-              .filter(
-                (doc) =>
-                  inLocalScope(doc, context) &&
-                  doc.patientId === values.patientId,
-              )
-              .map((doc) => ({
-                value: doc.publicId,
-                label: doc.name,
-              }))}
+            options={sourceDocumentChoices(
+              docs.documents,
+              values.patientId,
+              context,
+            )}
             onValuesChange={(value) => change("documentIds", value)}
           />
         </FormSection>
@@ -453,15 +449,7 @@ function ReferralEvidenceForm({ row }: { row: ReferralView }) {
         name="documents"
         label="Additional Local Documents"
         values={values.documentIds}
-        options={docs.documents
-          .filter(
-            (doc) =>
-              inLocalScope(doc, context) && doc.patientId === row.patientId,
-          )
-          .map((doc) => ({
-            value: doc.publicId,
-            label: doc.name,
-          }))}
+        options={sourceDocumentChoices(docs.documents, row.patientId, context)}
         onValuesChange={(value) => change("documentIds", value)}
       />
       {saved && (

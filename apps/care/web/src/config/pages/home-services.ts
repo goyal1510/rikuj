@@ -274,6 +274,7 @@ export const homeServicePages = {
   },
   "home.pending": {
     title: "Pending Handovers And Cover",
+    sidebarLabel: "Handovers & Cover",
     path: "/home-services/handovers",
     layout: "workspace",
     pattern: "list",
@@ -344,6 +345,7 @@ export const homeServicePages = {
   },
   "home.equipment": {
     title: "Equipment Supply And Custody",
+    sidebarLabel: "Equipment Custody",
     path: "/home-services/equipment",
     layout: "workspace",
     pattern: "list",

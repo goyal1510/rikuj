@@ -1,0 +1,31 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/hospital-queue.test.ts (4 tests | 1 failed) 37ms
+   × distinguishes a documented vacated occupancy from an unrecorded occupancy after departure 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/hospital-queue.test.ts > distinguishes a documented vacated occupancy from an unrecorded occupancy after departure
+AssertionError: expected 'Occupancy Not Recorded' to be 'Vacated' // Object.is equality
+
+Expected: "Vacated"
+Received: "Occupancy Not Recorded"
+
+ ❯ tests/unit/hospital-queue.test.ts:156:20
+    154|   const row = hospitalQueueRows([departed], [], [patient], scope)[0]!;
+    155|   expect(row.state).toBe("Departed");
+    156|   expect(row.ward).toBe("Vacated");
+       |                    ^
+    157|   expect(row.bed).toBe("Vacated");
+    158|   expect(row.occupied).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  20:06:10
+   Duration  207ms (transform 37%, import 35%, tests 26%, worker 1%)

@@ -11,7 +11,10 @@ import {
   type EmergencyView,
   type EmergencyAccountInput,
 } from "@rikuj/care-contracts/emergency-view";
-import { sourceEvidenceFieldDefinitions } from "@rikuj/care-contracts/source-evidence-view";
+import {
+  sourceReviewLabels,
+  sourceEvidenceFieldDefinitions,
+} from "@rikuj/care-contracts/source-evidence-view";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -105,7 +108,7 @@ export function EmergencyList() {
     ),
     helper.accessor((r) => emergencyReview(r).length, {
       id: "review",
-      header: "Follow-Up Items",
+      header: sourceReviewLabels.title,
     }),
   ]);
   const { view, onViewChange } = useScopedTableView(
@@ -132,7 +135,7 @@ export function EmergencyList() {
           value={allRows.filter((row) => !row.patientId).length}
         />
         <MetricCard
-          label="With Follow-Up Items"
+          label={sourceReviewLabels.withFlags}
           value={
             allRows.filter((row) => emergencyReview(row).length > 0).length
           }
@@ -146,7 +149,7 @@ export function EmergencyList() {
               value={contextFilter}
               options={[
                 { value: "all", label: "All Contexts" },
-                { value: "follow-up", label: "With Follow-Up Items" },
+                { value: "follow-up", label: sourceReviewLabels.withFlags },
                 { value: "source-only", label: "Without Local Patient" },
               ]}
               onValueChange={setContextFilter}
@@ -164,7 +167,7 @@ export function EmergencyList() {
           subject: "Patient Context",
           responsibilityContext: "Source Team Context",
           account: "Latest Source Account",
-          review: "Follow-Up Items",
+          review: sourceReviewLabels.title,
         }}
       />
     </PageLayout>
@@ -263,7 +266,7 @@ export function EmergencyDetail({
     <PageLayout width="standard">
       <PageHeader title={row.title} reference={row.publicId} />
       {flags.length > 0 && (
-        <FormSection title="Documentary Follow-Up">
+        <FormSection title={sourceReviewLabels.title}>
           <ul className="grid gap-2 text-sm">
             {flags.map((flag) => (
               <li key={flag}>{flag}</li>

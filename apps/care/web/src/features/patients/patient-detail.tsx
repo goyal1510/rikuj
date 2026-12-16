@@ -70,24 +70,13 @@ export function PatientDetail({
             labels={{ "patient.detail": patientDisplayName(patient) }}
           />
         }
-        actions={
-          pageRegistry.isVisible("patient.edit", workspace.displayContext) && (
-            <Button asChild variant="outline" className="hidden md:inline-flex">
-              <WorkspaceLink
-                href={pageRegistry.build("patient.edit", { patient: publicId })}
-              >
-                Edit Details
-              </WorkspaceLink>
-            </Button>
-          )
-        }
         secondaryActions={
           <>
             {pageRegistry.isVisible(
               "patient.edit",
               workspace.displayContext,
             ) && (
-              <DropdownMenuItem asChild className="md:hidden">
+              <DropdownMenuItem asChild>
                 <WorkspaceLink
                   href={pageRegistry.build("patient.edit", {
                     patient: publicId,

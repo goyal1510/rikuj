@@ -2,6 +2,7 @@ import type { PageDefinition } from "@rikuj/ui/page-registry";
 export const recordsPages = {
   "records.referrals": {
     title: "Referrals And Transfers",
+    sidebarLabel: "Referrals & Transfers",
     path: "/coordination/referrals",
     layout: "workspace",
     pattern: "list",
@@ -275,6 +276,7 @@ export const recordsPages = {
   },
   "records.corrections": {
     title: "Record Correction Requests",
+    sidebarLabel: "Corrections",
     path: "/records/corrections",
     layout: "workspace",
     pattern: "list",
@@ -365,6 +367,7 @@ export const recordsPages = {
   },
   "records.release": {
     title: "Record-Sharing Requests",
+    sidebarLabel: "Sharing Requests",
     path: "/records/sharing",
     layout: "workspace",
     pattern: "list",

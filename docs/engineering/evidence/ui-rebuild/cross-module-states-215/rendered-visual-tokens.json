@@ -1,0 +1,25 @@
+{
+  "badges": [
+    {
+      "background": "rgb(255, 240, 213)",
+      "foreground": "rgb(101, 71, 31)",
+      "text": "Needs Review"
+    },
+    {
+      "background": "rgb(229, 237, 206)",
+      "foreground": "rgb(53, 68, 34)",
+      "text": "Registered"
+    }
+  ],
+  "bodyFont": "interfaceFont, \"interfaceFont Fallback\", sans-serif",
+  "heading": "Patient Directory",
+  "tokens": {
+    "--background": "#f8f6f0",
+    "--chip-success-bg": "#e5edce",
+    "--chip-success-fg": "#354422",
+    "--foreground": "#252720",
+    "--primary": "#666a27",
+    "--primary-foreground": "#fff",
+    "--ring": "#666a27"
+  }
+}

@@ -1,0 +1,76 @@
+- alert: Sharing Selection | Rikuj
+- link "Skip To Content":
+  - /url: "#page-content"
+- img "Rikuj"
+- combobox "Organisation":
+  - generic "Savera Health"
+- combobox "Clinic Or Hospital":
+  - generic "North Clinic Jaipur"
+- navigation "Main Navigation":
+  - list:
+    - button "Main Navigation":
+      - generic: Main Navigation
+    - link "Back":
+      - /url: /records/sharing
+      - generic: Back
+  - generic "Mira Personal Copy Request"
+  - list:
+    - link "Overview":
+      - /url: /records/sharing/SVR-DSR-00000001
+      - generic: Overview
+    - link "Current Selection":
+      - /url: /records/sharing/SVR-DSR-00000001/selection
+      - generic: Current Selection
+    - link "Review History":
+      - /url: /records/sharing/SVR-DSR-00000001/history
+      - generic: Review History
+    - link "Selection History":
+      - /url: /records/sharing/SVR-DSR-00000001/versions
+      - generic: Selection History
+- button "Anjali Sharma account menu":
+  - generic: AS
+  - generic: Anjali Sharma
+- separator "Resize Sidebar"
+- main:
+  - button "Toggle Sidebar":
+    - generic: Toggle Sidebar
+  - heading "Record-Sharing Requests > Mira Personal Copy Request > Sharing Selection" [level=1]
+  - navigation "Record Breadcrumb":
+    - list:
+      - link "Record-Sharing Requests":
+        - /url: /records/sharing
+      - link "Mira Personal Copy Request":
+        - /url: /records/sharing/SVR-DSR-00000001
+      - link "Sharing Selection" [disabled]
+  - button "Search Pages":
+  - button "Notifications":
+  - heading "Exact Selection" [level=2]
+  - generic: Selected Documents
+  - combobox "Selected Documents" [expanded]:
+    - 'generic "Selected Documents: 1"'
+  - generic: Selection Purpose
+  - textbox "Selection Purpose": Personal copy of the selected supplied document for her own records
+  - generic: Exact Recipient And Collector Context
+  - textbox "Exact Recipient And Collector Context": Ravi Sethi — Proposed Collector; Authority Not Established
+  - generic: Selected Scope And Exclusions
+  - textbox "Selected Scope And Exclusions": Only the supplied patient evidence document currently held in the local patient record; no other notes, accounts or family records
+  - generic: Source Restrictions And Known Gaps
+  - textbox "Source Restrictions And Known Gaps": Alternate collection proposal only. The earlier patient self-collection checks do not establish Ravi authority; source identity, authority and restrictions must be reviewed for this new selection
+  - generic: Selection Change Reason
+  - textbox "Selection Change Reason"
+  - heading "Source Context" [level=2]
+  - generic: Source Person Or Organisation
+  - textbox "Source Person Or Organisation"
+  - generic: Source Event Timing
+  - textbox "Source Event Timing"
+  - generic: Supporting Evidence
+  - textbox "Supporting Evidence"
+  - link "Cancel":
+    - /url: /records/sharing/SVR-DSR-00000001
+  - button "Save Selection Version"
+- dialog:
+  - generic: Selected Documents
+  - combobox "Selected Documents" [expanded] [active]
+  - listbox "Suggestions":
+    - option "rikuj-patient-evidence.txt · Prior Appointment Note — Recorded 2 Dec 2026, 3:06 am, Selected" [selected]:
+      - generic: rikuj-patient-evidence.txt · Prior Appointment Note — Recorded 2 Dec 2026, 3:06 am

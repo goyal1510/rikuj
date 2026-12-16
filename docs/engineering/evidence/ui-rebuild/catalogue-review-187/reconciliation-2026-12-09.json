@@ -1,0 +1,2948 @@
+{
+  "date": "2026-12-09",
+  "head": "a10c0cc223d1394d2547b4ad66d46e0b03a1ed87",
+  "scope": "Fictional local staff-web UI accepted16December2026; real integration, other audiences/native, QA/work rounds and hosting remain deferred.",
+  "percentage_basis": "30 equal acceptance packages; Completed/30, Partial/30, Pending/30; partial receives no completion credit; not effort-weighted, page-count or production readiness",
+  "counts": {
+    "Completed": 30,
+    "Partial": 0,
+    "Pending": 0
+  },
+  "percentages": {
+    "Completed": 100,
+    "Partial": 0,
+    "Pending": 0
+  },
+  "remaining_focused_hours": {
+    "low": 0,
+    "high": 0,
+    "planning_allowance": "Current fictional staff-UI acceptance phase complete; deferred product phases require separate scope."
+  },
+  "packages": [
+    {
+      "id": "C01",
+      "status": "Completed",
+      "title": "Shared monorepo and UI ownership",
+      "delivered": "Explicit shared exports, dependency boundaries, shadcn primitives and reusable page/form/table owners.",
+      "source": "packages/web/ui/src/components/data-table.tsx",
+      "evidence": "Registry And Shared Shell Foundation",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C02",
+      "status": "Completed",
+      "title": "Application shell and sidebar",
+      "delivered": "Resizable/collapsible sidebar, bottom-left account menu, customer/clinic context, desktop/narrow shell.",
+      "source": "apps/care/web/src/features/workspace/workspace-shell.tsx",
+      "evidence": "Registry And Shared Shell Foundation",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C03",
+      "status": "Completed",
+      "title": "Central navigation and record context",
+      "delivered": "Typed page routes/titles, contextual record navigation, readable links, legacy routing and page search.",
+      "source": "tests/unit/staff-catalogue-coverage.test.ts",
+      "evidence": "Exact Central Route Coverage \u2014 Expansion 170, 4 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C04",
+      "status": "Completed",
+      "title": "Fake entry and connected review dataset",
+      "delivered": "Fake profiles, primary context entry, non-destructive local dataset and scoped read presentation.",
+      "source": "apps/care/web/src/features/review-data",
+      "evidence": "Autonomous Local UI Goal \u2014 2 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C05",
+      "status": "Completed",
+      "title": "Shared list/form interactions",
+      "delivered": "Search/filter sheet, sort/group/columns, personal views, paging/density and dirty/error/conflict patterns; exceptions audited under R01/G03.",
+      "source": "packages/web/ui/src/components/data-table.tsx",
+      "evidence": "Continuous UI Expansion \u2014 Directories And Offerings",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C06",
+      "status": "Completed",
+      "title": "Reference directories",
+      "delivered": "Facility/professional/service/test/product/payer/partner/classification list, contextual detail, capture/edit and history.",
+      "source": "apps/care/web/src/features/directories",
+      "evidence": "Continuous UI Expansion \u2014 Directories And Offerings",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C07",
+      "status": "Completed",
+      "title": "Facility, sessions and tariff drafts",
+      "delivered": "Offerings, effective sessions/capacity, close/reopen and immutable supplied-price draft versions. No operational price publication.",
+      "source": "apps/care/web/src/features/setup",
+      "evidence": "Continuous UI Expansion \u2014 Directories And Offerings",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C08",
+      "status": "Completed",
+      "title": "Patient registration and contextual record",
+      "delivered": "Search/register/edit, people/contact purpose, issuer-scoped references, funding source and same-patient context pages.",
+      "source": "apps/care/web/src/features/patients",
+      "evidence": "Patient Contextual Records \u2014 Expansion 108, 4 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C09",
+      "status": "Completed",
+      "title": "Appointments, walk-ins and arrival",
+      "delivered": "Request versus confirmed arrangement; book/reschedule/cancel; independent arrival and routing; same-patient clinical handoff.",
+      "source": "apps/care/web/src/features/scheduling",
+      "evidence": "Appointment Requests And Confirmed Arrangements \u2014 2 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C10",
+      "status": "Completed",
+      "title": "Clinical notes and signing",
+      "delivered": "Assigned-doctor draft, local save/reload, explicit review/sign and separate reasoned addendum with retained history.",
+      "source": "apps/care/web/src/features/clinical/consultation-editor.tsx",
+      "evidence": "Autonomous Local UI Goal \u2014 2 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C11",
+      "status": "Completed",
+      "title": "Structured clinical history",
+      "delivered": "Manual observation/assessment versions, allergy/medicine statements, fixed source-review snapshots, exact historical links and patient/stay history.",
+      "source": "apps/care/web/src/features/clinical/assessment-editor.tsx",
+      "evidence": "clinical-assessments-206/README.md",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C12",
+      "status": "Completed",
+      "title": "Plans, actual work and prescriptions",
+      "delivered": "Immutable plan revisions and named replacement, separately captured performed/partial/nonperformed work and manually issued instruction versions.",
+      "source": "apps/care/web/src/features/clinical",
+      "evidence": "Connected Prescription Capture \u2014 Expansion 147, 4 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C13",
+      "status": "Completed",
+      "title": "Documents and participant conversations",
+      "delivered": "Local upload/integrity-checked download, patient-context document views, attached requests, replies, closure/reopening and source links.",
+      "source": "apps/care/web/src/features/documents",
+      "evidence": "Records Contextual Navigation \u2014 4 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C14",
+      "status": "Completed",
+      "title": "Laboratory/imaging source chain and clinical handoff",
+      "delivered": "Intake/items/specimens, source work/report versions and separate source verification/issue; exact native report receipt and later clinical review. No analytical or PACS engine.",
+      "source": "apps/care/web/src/features/laboratory",
+      "evidence": "laboratory-clinical-193/README.md",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C15",
+      "status": "Completed",
+      "title": "Pharmacy, stock and purchasing source chain",
+      "delivered": "Issued-prescription preparation/handover, independent returns, stock source movements/counts/holds and exact order/delivery/acceptance versions. No dispensing entitlement or stock posting policy.",
+      "source": "apps/care/web/src/features/pharmacy",
+      "evidence": "Source workflow audit B10",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C16",
+      "status": "Completed",
+      "title": "Hospital stay source chain",
+      "delivered": "Recommendation/admission, allocation versus occupancy/movement, nursing receipt/care, medicines, versioned summary versus departure and bed-turnover source accounts. No shift-assignment engine.",
+      "source": "apps/care/web/src/features/hospital",
+      "evidence": "stay-clinical-207/README.md",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C17",
+      "status": "Completed",
+      "title": "Finance draft and source-record foundation",
+      "delivered": "Estimate/charge/bill-review snapshots, funding/claim reports, receipt/refund/payable/settlement/period evidence and separate supplied balances. No invoice issue or ledger execution.",
+      "source": "apps/care/web/src/features/finance",
+      "evidence": "financial-drafts-191/README.md",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C18",
+      "status": "Completed",
+      "title": "People and support source records",
+      "delivered": "Person/engagement/responsibility/attendance/pay-input distinctions; facilities, equipment, linen/waste/sterile/dietary records and restricted incidents/grievances. No payroll or safety certification.",
+      "source": "apps/care/web/src/features/support",
+      "evidence": "Staff Engagement Capture And History",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C19",
+      "status": "Completed",
+      "title": "Home-service source chain",
+      "delivered": "Intake/accepted scope/arrangement/allocation, own field work, named handover acceptance and equipment custody/source history. No offline/location/commercial engine.",
+      "source": "apps/care/web/src/features/home-services",
+      "evidence": "home-work-185/README.md",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "C20",
+      "status": "Completed",
+      "title": "Administrative configuration presentation",
+      "delivered": "Template/option definitions, connection metadata/exceptions, scoped fictional access view, recorded changes and stewardship source requests. No actual grant/credential/provider action.",
+      "source": "apps/care/web/src/features/configuration",
+      "evidence": "Template And Option Configuration \u2014 3 December 2026",
+      "hours_low": 0,
+      "hours_high": 0
+    },
+    {
+      "id": "R01",
+      "status": "Completed",
+      "title": "Finance/table correctness",
+      "current": "Accepted at the bounded local UI scope; see current proof.",
+      "acceptance": "Finish exact receipt-currency/decimal sorting, preserve latest uncertain/reversed evidence and unknowns, verify ascending/descending plus existing controls; do not convert currencies or infer receipt from reported money.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "apps/care/web/src/features/finance/collection-list-columns.ts",
+      "remaining_hours_low": 0,
+      "remaining_hours_high": 0,
+      "completed_date": "2026-12-14",
+      "proof": "docs/engineering/evidence/ui-rebuild/finance-table-209/README.md",
+      "original_hours_low": 2,
+      "original_hours_high": 4
+    },
+    {
+      "id": "R02",
+      "status": "Completed",
+      "title": "Record sharing and corrections acceptance",
+      "current": "Accepted at the bounded local UI scope; see current proof.",
+      "acceptance": "Trace selected source versions, changed selection/recipient, missing evidence and later compatible correction result; verify no inherited approval or automatic source rewrite, and keep actual outbound disclosure deferred.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "apps/care/web/src/features/documents",
+      "remaining_hours_low": 0,
+      "remaining_hours_high": 0,
+      "completed_date": "2026-12-14",
+      "proof": "docs/engineering/evidence/ui-rebuild/document-choices-210/README.md",
+      "original_hours_low": 3,
+      "original_hours_high": 5
+    },
+    {
+      "id": "R03",
+      "status": "Completed",
+      "title": "My Work and Team Work coverage",
+      "current": "Follow-up/conversation work and personal home-service allocations/handovers are connected. General reassignment, absence/cover and unowned-work policy are not defined.",
+      "acceptance": "Finish the existing source-family matrix: lead versus owner, pending/declined/accepted/revised/withdrawn/completed, exact same-record links and refresh after actions. Record other module assignment as a later policy dependency; never infer owner from author.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "apps/care/web/src/features/start/team-work.tsx",
+      "original_hours_low": 3,
+      "original_hours_high": 6,
+      "completed_date": "2026-12-14",
+      "proof": "docs/engineering/evidence/ui-rebuild/team-work-review-211/README.md"
+    },
+    {
+      "id": "R04",
+      "status": "Completed",
+      "title": "Dashboard/report acceptance",
+      "current": "Flow/work/stock/financial source snapshots, metric definitions, saved selections and cohort links exist. Broader trends/aging/revenue/exports are not operational.",
+      "acceptance": "Reconcile supported metric definitions, source population, currencies, unknowns, freshness and scope A\u2192B\u2192A; verify saved selections and exact drill-through. List unsupported metrics explicitly; no invented financial model or export grant.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "apps/care/web/src/features/reports",
+      "original_hours_low": 3,
+      "original_hours_high": 6,
+      "completed_date": "2026-12-14",
+      "proof": "docs/engineering/evidence/ui-rebuild/report-review-212/README.md"
+    },
+    {
+      "id": "R05",
+      "status": "Completed",
+      "title": "Conditional specialist source pages",
+      "current": "Seven conditional families have real local source records; the broad hospital audit covered only representative source paths, not every family/state.",
+      "acceptance": "Review emergency, theatre, critical care, maternity/newborn, blood centre, dialysis and death/mortuary individually for scope, separate subject/source/version, corrections and unavailable/narrow states. Do not add triage/treatment/compatibility/legal certification rules.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "apps/care/web/src/features/emergency",
+      "original_hours_low": 5,
+      "original_hours_high": 8,
+      "completed_date": "2026-12-14",
+      "proof": "docs/engineering/evidence/ui-rebuild/specialist-review-213/README.md"
+    },
+    {
+      "id": "R06",
+      "status": "Completed",
+      "title": "Cross-module record context and states",
+      "current": "Representative patient/stay/clinical/financial contexts are proven; the patient hospital-history feature passes its bounded build/browser checks. There is no current complete page-family state audit.",
+      "acceptance": "Check list\u2192record\u2192source\u2192patient/back paths, misleading or repeated IDs/headings, new/edit/detail actions and empty/unavailable/dirty/stale/error/retry for each shared page family. Repair witnessed differences rather than adding discretionary modules.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "apps/care/web/src/features/workspace",
+      "evidence": "connected-regression-216/README.md#r06-shared-family-state-reconciliation"
+    },
+    {
+      "id": "G01",
+      "status": "Completed",
+      "title": "Current-source validation and built footer proof",
+      "current": "Current209/210full checks/build and bounded browser proof pass; final gate follows R03\u2013R06.",
+      "acceptance": "After R01\u2013R06 fixes, pass affected/full tests, type contracts, app/shared lint, boundaries, pins and complete guarded optimized build; render singular/plural counts on that exact build. Interruption is not a pass.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "docs/engineering/evidence/ui-rebuild/patient-hospital-care-208/README.md",
+      "evidence": "connected-regression-216/final-validation-2026-12-16.log"
+    },
+    {
+      "id": "G02",
+      "status": "Completed",
+      "title": "Final connected workflow regression",
+      "current": "Earlier 23-case audit passed at its bounded dated scope; later source changes need a consolidated final pass.",
+      "acceptance": "Run a clinic and hospital journey through same-record documents/results/financial evidence plus support/home samples; verify allowed/denied fake roles, clinic switching, reload/retry/history preservation and console failures. Preserve original fixtures.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "docs/engineering/evidence/ui-rebuild/audit-177/resume-2026-12-07/README.md",
+      "evidence": "connected-regression-216/README.md"
+    },
+    {
+      "id": "G03",
+      "status": "Completed",
+      "title": "Cross-family keyboard and narrow-layout review",
+      "current": "Many 390px examples exist; no systematic current keyboard/focus/contrast review covers the changed component families.",
+      "acceptance": "Exercise sidebar resizing/navigation, tables/filter and column pickers, dialogs/dirty prompts, contextual tabs, long labels, focus return, errors and source detail layouts on desktop and narrow screens. This is a practical UI review, not formal accessibility certification.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "packages/web/ui/src/components",
+      "evidence": "cross-module-states-215/README.md#shared-keyboard-focus-and-narrow-review--g03"
+    },
+    {
+      "id": "G04",
+      "status": "Completed",
+      "title": "Final acceptance and recovery handoff",
+      "current": "This reconciliation closes the stale-current-status documentation problem; final post-fix acceptance evidence does not exist yet.",
+      "acceptance": "Close every R/G row with dated source/check proof, retain remaining explicit deferrals, update one current status summary and preserve a local recovery checkpoint. No automatic push or hosting.",
+      "hours_low": 0,
+      "hours_high": 0,
+      "source": "docs/product/implementation-checklist.md",
+      "evidence": "connected-regression-216/acceptance-final.json"
+    }
+  ],
+  "catalogue_rows": [
+    {
+      "key": "access.login",
+      "group": "Access and personal work",
+      "path": "/login",
+      "source": "apps/care/web/src/app/login/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `access.login`",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "access.context",
+      "group": "Access and personal work",
+      "path": "/my-day",
+      "source": "apps/care/web/src/app/(workspace)/my-day/page.tsx",
+      "kind": "embedded",
+      "historical_delivery_label": "Partial Embedded: Sidebar Context; Primary On Entry",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "start.day",
+      "group": "Access and personal work",
+      "path": "/my-day",
+      "source": "apps/care/web/src/app/(workspace)/my-day/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `start.day`",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "start.work",
+      "group": "Access and personal work",
+      "path": "/my-work",
+      "source": "apps/care/web/src/app/(workspace)/my-work/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: clinical/follow-up work, personal home-service allocations/handovers and assigned request tabs; wider module allocation pending",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "start.team",
+      "group": "Access and personal work",
+      "path": "/team-work",
+      "source": "apps/care/web/src/app/(workspace)/team-work/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: lead workload view using canonical work-read/team-backlog preset, readable follow-up/request sources, owner/type/state sheet, exact source links and live owner updates. Follow-up handover proposals, acceptance/decline and stale-root protection now have local unit/browser proof; separate Home Services tab adds readable allocations/handovers without changing coordination reports; other work types and temporary cover remain open. [Queue proof](../engineering/evidence/ui-rebuild/team-work-182/README.md), [handover proof](../engineering/evidence/ui-rebuild/handover-183/README.md)",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "personal.inbox",
+      "group": "Access and personal work",
+      "path": "/notifications",
+      "source": "apps/care/web/src/app/(workspace)/notifications/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 scoped conversation and involved-participant handover updates, own read/unread state, bell and exact source links; no external delivery",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "personal.preferences",
+      "group": "Access and personal work",
+      "path": "/preferences",
+      "source": "apps/care/web/src/app/(workspace)/preferences/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 per-user table defaults, independent saved page views and reset; broader preferences deferred",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "personal.help",
+      "group": "Access and personal work",
+      "path": "/help",
+      "source": "apps/care/web/src/app/(workspace)/help/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 searchable role-filtered guidance, own request capture/history/notes, reasoned withdrawal/reopening and scoped related-page links. Shared queue controls include state/type filters; external support service and real access remain deferred",
+      "acceptance_packages": [
+        "C02",
+        "C03",
+        "C04",
+        "R03"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.list",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients",
+      "source": "apps/care/web/src/app/(workspace)/patients/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `patient.list`",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.new",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/new",
+      "source": "apps/care/web/src/app/(workspace)/patients/new/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `patient.new`",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.detail",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `patient.detail`",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.edit",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/edit",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/edit/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `patient.edit`",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.people",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/people",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/people/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Existing Purpose-Specific Contacts; Canonical Registration Correction",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.references",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/identifiers",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/identifiers/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Issuer-Scoped Supplied References And Review Flags; No Automatic Identity Match",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.appointments",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/appointments",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/appointments/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Same Appointment Records And Shared Table Preferences",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.care",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/clinical-records",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/clinical-records/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Scoped Consultation History, Signed Note/Addendum Links; Wider Clinical History Deferred",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.plans",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/plans",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/plans/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Author-Owned Drafts, Immutable Revisions, Stable/Replacement Intent And Actual-Work Links; Decision/Consent Policy Deferred",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.documents",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/documents",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/documents/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Dedicated Context Page And Existing Local Attachment Flow",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.funding",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/funding",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/funding/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Multiple Supplied Arrangements, Exact Source Links And Immutable Revisions; Verification/Approval Deferred",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.account",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/account",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/account/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Estimate/Charge/Bill Review Drafts, Reported Collections And Supplied Hospital Financial Summaries; No Inferred Ledger Posting",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.requests",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/[patient]/requests",
+      "source": "apps/care/web/src/app/(workspace)/patients/[patient]/requests/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Scoped Conversation, Recipient And Exact Patient/Stay/Consultation/Document Context",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "patient.uncertainty",
+      "group": "Patients and contextual patient pages",
+      "path": "/patients/registration-review",
+      "source": "apps/care/web/src/app/(workspace)/patients/registration-review/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Source-Bound Review Notes And Canonical Correction Links; No Merge/Resolution Policy",
+      "acceptance_packages": [
+        "C08",
+        "C11",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "schedule.calendar",
+      "group": "Appointments and arrival",
+      "path": "/appointments",
+      "source": "apps/care/web/src/app/(workspace)/appointments/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `schedule.calendar`",
+      "acceptance_packages": [
+        "C09",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "schedule.requests",
+      "group": "Appointments and arrival",
+      "path": "/appointments/requests",
+      "source": "apps/care/web/src/app/(workspace)/appointments/requests/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 request intake/detail, clarification/withdrawal history and same-source arranged appointment; no outbound messaging",
+      "acceptance_packages": [
+        "C09",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "schedule.new",
+      "group": "Appointments and arrival",
+      "path": "/appointments/new",
+      "source": "apps/care/web/src/app/(workspace)/appointments/new/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `schedule.new`",
+      "acceptance_packages": [
+        "C09",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "schedule.detail",
+      "group": "Appointments and arrival",
+      "path": "/appointments/[appointment]",
+      "source": "apps/care/web/src/app/(workspace)/appointments/[appointment]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `schedule.detail`",
+      "acceptance_packages": [
+        "C09",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "schedule.change",
+      "group": "Appointments and arrival",
+      "path": "/appointments/[appointment]",
+      "source": "apps/care/web/src/app/(workspace)/appointments/[appointment]/page.tsx",
+      "kind": "embedded",
+      "historical_delivery_label": "Partial Embedded: Appointment Detail \u2014 Reschedule Sheet",
+      "acceptance_packages": [
+        "C09",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "schedule.arrivals",
+      "group": "Appointments and arrival",
+      "path": "/arrivals",
+      "source": "apps/care/web/src/app/(workspace)/arrivals/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `schedule.arrivals`",
+      "acceptance_packages": [
+        "C09",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "schedule.attendance",
+      "group": "Appointments and arrival",
+      "path": "/arrivals/[attendance]",
+      "source": "apps/care/web/src/app/(workspace)/arrivals/[attendance]/page.tsx",
+      "kind": "embedded",
+      "historical_delivery_label": "Partial Embedded: Arrivals \u2014 Separate Routing",
+      "acceptance_packages": [
+        "C09",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.work",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/consultations",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `clinical.work`",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.detail",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/consultations/[consultation]",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/[consultation]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `clinical.detail`",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.edit",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/consultations/[consultation]/edit",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/[consultation]/edit/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `clinical.edit`",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.amend",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/consultations/[consultation]/edit",
+      "source": "apps/care/web/src/app/(workspace)/clinical/consultations/[consultation]/edit/page.tsx",
+      "kind": "embedded",
+      "historical_delivery_label": "Partial Embedded: Consultation Editor \u2014 Addendum; independent observation correction preserves prior source versions without rewriting signed notes",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.plan",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/plans/[plan]",
+      "source": "apps/care/web/src/app/(workspace)/clinical/plans/[plan]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Exact Plan Versions And Separately Recorded Actual Work; Drafts Only",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.planedit",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/plans/[plan]/edit",
+      "source": "apps/care/web/src/app/(workspace)/clinical/plans/[plan]/edit/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Immutable Draft Revisions, Explicit Future-Intent Replacement And Revision Reason",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.workrecord",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/performed-work/[work]",
+      "source": "apps/care/web/src/app/(workspace)/clinical/performed-work/[work]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Actual/Partial/Nonperformed Source Accounts, Corrections And Exact Plan Associations; Wider Specialty Detail Pending",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.prescription",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/prescriptions/[prescription]",
+      "source": "apps/care/web/src/app/(workspace)/clinical/prescriptions/[prescription]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Manual Draft/Review/Issue And Preserved Instruction Versions; No Dispensing Or Clinical Safety Certification",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.investigations",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/investigations",
+      "source": "apps/care/web/src/app/(workspace)/clinical/investigations/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Patient/Consultation And Hospital Investigation Capture, Item Cancellation And Source Report Receipt; Explicit Native Laboratory/Imaging Receipt And Independent Review",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.request",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/investigations/[request]",
+      "source": "apps/care/web/src/app/(workspace)/clinical/investigations/[request]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Patient/Consultation Or Hospital Request Context, Item Cancellation, Source Report Receipt And History; Explicit Native Laboratory/Imaging Receipt And Independent Review",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.results",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/results-review",
+      "source": "apps/care/web/src/app/(workspace)/clinical/results-review/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Exact Received Report Versions Without Review; Broader Diagnostic Sources Pending",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.review",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/investigations/[request]/items/[item]/reports/[version]",
+      "source": "apps/care/web/src/app/(workspace)/clinical/investigations/[request]/items/[item]/reports/[version]/page.tsx",
+      "kind": "renamed",
+      "historical_delivery_label": "Partial Local: Exact Report-Version Review At Explicit Request/Item/Version Route; No Fabricated Review ID",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "clinical.followup",
+      "group": "Clinical care and specialist context",
+      "path": "/clinical/follow-up",
+      "source": "apps/care/web/src/app/(workspace)/clinical/follow-up/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Exact-Source Proposal, Named Receiver Acceptance, Progress/Resolution Evidence And Preserved History; Real Delegation Deferred",
+      "acceptance_packages": [
+        "C10",
+        "C11",
+        "C12",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.documents",
+      "group": "Records coordination and document work",
+      "path": "/records/documents",
+      "source": "apps/care/web/src/app/(workspace)/records/documents/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Received Document Queue; Wider Indexing/Version/Release Work Deferred",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.document",
+      "group": "Records coordination and document work",
+      "path": "/records/documents/[document]",
+      "source": "apps/care/web/src/app/(workspace)/records/documents/[document]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Exact Received File Metadata And Integrity-Checked Download; Release Policy Deferred",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.referrals",
+      "group": "Records coordination and document work",
+      "path": "/coordination/referrals",
+      "source": "apps/care/web/src/app/(workspace)/coordination/referrals/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 source request, exact document selection, independent receiving response/departure/arrival/responsibility evidence and history; no outbound sharing or admission",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.referral",
+      "group": "Records coordination and document work",
+      "path": "/coordination/referrals/[referral]",
+      "source": "apps/care/web/src/app/(workspace)/coordination/referrals/[referral]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 source request, exact document selection, independent receiving response/departure/arrival/responsibility evidence and history; no outbound sharing or admission",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.requests",
+      "group": "Records coordination and document work",
+      "path": "/operations/requests",
+      "source": "apps/care/web/src/app/(workspace)/operations/requests/page.tsx",
+      "kind": "renamed",
+      "historical_delivery_label": "Connected Local: Participant Queue At Existing `/operations/requests` URL",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.request",
+      "group": "Records coordination and document work",
+      "path": "/coordination/requests/[request]",
+      "source": "apps/care/web/src/app/(workspace)/coordination/requests/[request]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Replies, Scoped Attachments, Explicit Closure/Reopening And Preserved History",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.release",
+      "group": "Records coordination and document work",
+      "path": "/records/sharing",
+      "source": "apps/care/web/src/app/(workspace)/records/sharing/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 scoped local request queue/capture with shared selection-account toolbar; participant review only; no actual release or server enforcement",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.releasedetail",
+      "group": "Records coordination and document work",
+      "path": "/records/sharing/[request]",
+      "source": "apps/care/web/src/app/(workspace)/records/sharing/[request]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 versioned exact metadata selection, reviewer checks/approval and separately linked release/receipt accounts; real files and authority policy deferred",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "records.corrections",
+      "group": "Records coordination and document work",
+      "path": "/records/corrections",
+      "source": "apps/care/web/src/app/(workspace)/records/corrections/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Local scoped correction queue with linked-result/response toolbar, patient/document-context capture, exact source revision/hash basis, source-owner responses and later compatible result links; no universal source overwrite. Broader sources, delegated policy and files remain",
+      "acceptance_packages": [
+        "C13",
+        "R02",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.admissions",
+      "group": "Hospital care",
+      "path": "/hospital/admissions",
+      "source": "apps/care/web/src/app/(workspace)/hospital/admissions/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `hospital.admissions`",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.new",
+      "group": "Hospital care",
+      "path": "/hospital/admissions/new",
+      "source": "apps/care/web/src/app/(workspace)/hospital/admissions/new/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 source recommendation intake for scoped hospital patient; actual admission remains separate",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.stay",
+      "group": "Hospital care",
+      "path": "/hospital/stays/[stay]",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/page.tsx",
+      "kind": "renamed",
+      "historical_delivery_label": "Connected Local: `hospital.detail`",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.wards",
+      "group": "Hospital care",
+      "path": "/hospital/wards",
+      "source": "apps/care/web/src/app/(workspace)/hospital/wards/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 same-source bed board, allocation versus occupancy and ward links",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.ward",
+      "group": "Hospital care",
+      "path": "/hospital/wards/[ward]/detail",
+      "source": "apps/care/web/src/app/(workspace)/hospital/wards/[ward]/detail/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 scoped ward-label bed view; staff allocation and full ward work remain",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.nursing",
+      "group": "Hospital care",
+      "path": "/hospital/nursing",
+      "source": "apps/care/web/src/app/(workspace)/hospital/nursing/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 active stays, current occupancy and current-bed nursing receipt; individual duty assignment remains",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.care",
+      "group": "Hospital care",
+      "path": "/hospital/stays/[stay]/care",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/care/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 dedicated same-stay investigation page; wider nursing/clinical capture remains",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.medicines",
+      "group": "Hospital care",
+      "path": "/hospital/stays/[stay]/medicines",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/medicines/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 dedicated original medicine order/supply/administration panel; broader medicine records remain",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.movement",
+      "group": "Hospital care",
+      "path": "/hospital/stays/[stay]",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/page.tsx",
+      "kind": "embedded",
+      "historical_delivery_label": "Partial Embedded: Stay Detail \u2014 Allocation/Actual Movement",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.dischargework",
+      "group": "Hospital care",
+      "path": "/hospital/discharges",
+      "source": "apps/care/web/src/app/(workspace)/hospital/discharges/page.tsx",
+      "kind": "renamed",
+      "historical_delivery_label": "Connected Local: `hospital.discharges`",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.discharge",
+      "group": "Hospital care",
+      "path": "/hospital/stays/[stay]/discharge",
+      "source": "apps/care/web/src/app/(workspace)/hospital/stays/[stay]/discharge/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 dedicated decision, versioned summary and departure controls using original owner",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "hospital.readiness",
+      "group": "Hospital care",
+      "path": "/hospital/bed-readiness",
+      "source": "apps/care/web/src/app/(workspace)/hospital/bed-readiness/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 dedicated vacancy/cleaning/ready-check history and scoped capacity view; wider support readiness remains",
+      "acceptance_packages": [
+        "C16",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.requests",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/requests",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/requests/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: scoped intake queue with source-only or local patient context and independent item decisions",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.new",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/requests/new",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/requests/new/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: manual source request with multiple items and separate testing/reporting organisations",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.request",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/requests/[request]",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/requests/[request]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: request/item decisions, specimens, source work and report history",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.collection",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/collections",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/collections/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: accepted-item queue; recorded/rejected specimens remain independent",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.specimen",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/specimens/[specimen]",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/specimens/[specimen]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: collection, separate receipt/rejection and explicit recollection; transport/custody lineage remain",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.processing",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/work",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/work/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: accepted-item work queue and source outcome capture; source suitability basis required for performed work; own analytical/QC systems remain",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.reportedit",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/reports/[report]/edit",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/reports/[report]/edit/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: immutable source report versions bound to exact source work; amendment reason/stale/retry guards",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.releasework",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/report-release",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/report-release/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: source verification/issue queue; clinical signatory privileges and actual delivery remain deferred",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.report",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/reports/[report]",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/reports/[report]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: exact historical content and source verification/issue events; version selection uses exact URLs",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "lab.referral",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/laboratory/referrals",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/laboratory/referrals/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 accepted-item outside-work queue/capture, separate dispatch/receipt, source report/amendment and query/reply history; no local testing or clinical review inference",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "imaging.requests",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/imaging/requests",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/requests/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: scoped source intake queue and request event history; requested imaging remains separate from studies",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "imaging.study",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/imaging/studies/[study]",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/studies/[study]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: source acquisition/outcome, actual target/side/performer uncertainty, issuer/reference and correction history; PACS/protocol integration remains",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "imaging.reports",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/imaging/reporting",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/reporting/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: recorded-study queue and supplied report artifact links; own reporting/signatory/delivery workflow remains",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "imaging.report",
+      "group": "Laboratory and imaging",
+      "path": "/diagnostics/imaging/reports/[report]",
+      "source": "apps/care/web/src/app/(workspace)/diagnostics/imaging/reports/[report]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: immutable supplied report, explicit amendment predecessor/successor and same-patient source document link; no clinical review inferred",
+      "acceptance_packages": [
+        "C14",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "pharmacy.work",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/pharmacy/dispensing",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/dispensing/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: exact issued-instruction and recorded-supply queues, same-version/unit handover quantities; no automatic remaining entitlement",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "pharmacy.new",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/pharmacy/supplies/new",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/supplies/new/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: preparation linked to an exact issued prescription line and optional stock holding; external sale/prescription and operational pharmacist approval remain",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "pharmacy.detail",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/pharmacy/supplies/[supply]",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/supplies/[supply]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: preparation, exact instruction, separate evidenced source handover and existing stock movement links; pricing/billing/clinical supply authority remain",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "pharmacy.returns",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/pharmacy/returns",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/returns/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: scoped return requests and distinct source receipts, linked original handover; no automatic restock, refund or return entitlement",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "pharmacy.fulfilment",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/pharmacy/fulfilment",
+      "source": "apps/care/web/src/app/(workspace)/pharmacy/fulfilment/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 supply-linked collection/delivery requests, source handoff/receipt/return accounts, exact-unit evidence review and preserved corrections; no stock, refund or clinical action",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "stock.balance",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/stock",
+      "source": "apps/care/web/src/app/(workspace)/stock/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: scoped source holding/balance queue, exact same-unit quantities and latest recorded availability; certified warehouse balance remains",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "stock.batch",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/stock/batches/[batch]",
+      "source": "apps/care/web/src/app/(workspace)/stock/batches/[batch]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: opening context, source movements/reversals and availability history in guarded tabs; no inferred supplier or patient transaction",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "stock.expiry",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/stock/exceptions",
+      "source": "apps/care/web/src/app/(workspace)/stock/exceptions/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: source hold/unknown-availability and negative-balance exceptions; configured expiry/recall/quality policies remain",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "purchase.requests",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/purchasing/requests",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/requests/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: scoped purchase requests with independently identified items, catalogue optional, requested purpose/quantity/unit and bidirectional order context; approvals and wider fulfilment remain",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "purchase.orders",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/purchasing/orders",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/orders/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: scoped order queue with latest version/source-issue context and shared table controls; own approval/issuance/vendor commitment remains",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "purchase.new",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/purchasing/orders/new",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/orders/new/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: versioned order draft with exact requested-item associations, separate unit price/currency/basis and reasoned revision; no send, stock or payable side effects",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "purchase.order",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/purchasing/orders/[order]",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/orders/[order]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: immutable exact-version routes, documentary source issue, prior-version history and linked deliveries; actual approval/contract and remaining-obligation calculations remain",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "purchase.receipts",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/purchasing/receipts",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/receipts/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: delivered item/quantity/unit/custody/source, exact issued order version and separately evidenced accepted/rejected/held portions; unmatched delivery, corrections/inspection authority, stock receipt and supplier finance remain",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "stock.movements",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/stock/movements",
+      "source": "apps/care/web/src/app/(workspace)/stock/movements/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: scoped source movement/reversal queue with exact numeric sorting/grouping; paired transfers/receipts/reservations remain",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "stock.counts",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/stock/counts",
+      "source": "apps/care/web/src/app/(workspace)/stock/counts/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: scoped source physical counts with captured opening/movement comparison basis, exact same-unit difference and linked source corrections; no automatic stock adjustment or quality change",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "purchase.returns",
+      "group": "Pharmacy and stock purchasing",
+      "path": "/purchasing/returns",
+      "source": "apps/care/web/src/app/(workspace)/purchasing/returns/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: exact goods-receipt link, return request, independent source handover and supplier receipt evidence; no automatic restock, outflow, supplier acceptance/credit, entitlement or refund",
+      "acceptance_packages": [
+        "C15",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.estimates",
+      "group": "Billing funding and accounts",
+      "path": "/billing/estimates",
+      "source": "apps/care/web/src/app/(workspace)/billing/estimates/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: scoped patient-linked estimate queue with version and unpriced-item context; own quotation issue/acceptance and wider estimates remain",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.estimate",
+      "group": "Billing funding and accounts",
+      "path": "/billing/estimates/[estimate]",
+      "source": "apps/care/web/src/app/(workspace)/billing/estimates/[estimate]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: exact planned-item/version links, explicit pricing assumptions and stated amounts, unknowns retained, independent stated total versus known line sum and immutable revisions; no completion, bill or posting inferred",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.charges",
+      "group": "Billing funding and accounts",
+      "path": "/billing/charges",
+      "source": "apps/care/web/src/app/(workspace)/billing/charges/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: service-charge drafts from current complete/partial clinical work; explicit scope/pricing, exact work version, revisions and missing-price/newer-source/overlap review context; other charge types and approval/filing remain",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.bills",
+      "group": "Billing funding and accounts",
+      "path": "/billing/bills",
+      "source": "apps/care/web/src/app/(workspace)/billing/bills/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: patient-scoped bill review drafts with selected-charge totals and draft/frozen context; actual issued bills, interim/consolidated/tax/numbering/authority and balance projections remain",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.bill",
+      "group": "Billing funding and accounts",
+      "path": "/billing/bills/[bill]",
+      "source": "apps/care/web/src/app/(workspace)/billing/bills/[bill]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: exact charge/work snapshots, immutable versions and local freeze-for-review with price/currency/source/duplicate holds; freeze creates no invoice issue, payer liability, collection, allocation or posting",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.funding",
+      "group": "Billing funding and accounts",
+      "path": "/billing/funding",
+      "source": "apps/care/web/src/app/(workspace)/billing/funding/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 scoped source funding work, exact optional arrangement version, independent queries/responses/decisions and review context; no live payer work",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.fundingcase",
+      "group": "Billing funding and accounts",
+      "path": "/billing/funding/[case]",
+      "source": "apps/care/web/src/app/(workspace)/billing/funding/[case]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 original source scope, immutable arrangement snapshot, attributed activity/window/amount context and patient links; no entitlement, submission, posting or liability inference",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.claims",
+      "group": "Billing funding and accounts",
+      "path": "/billing/claims",
+      "source": "apps/care/web/src/app/(workspace)/billing/claims/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 supplied claim queue/intake with issuer-scoped reference, payer/claimant/recipient, optional funding context and source activity; no own outgoing submission",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.claim",
+      "group": "Billing funding and accounts",
+      "path": "/billing/claims/[claim]",
+      "source": "apps/care/web/src/app/(workspace)/billing/claims/[claim]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 immutable reported claim, captured funding context and independent source receipt/query/decision/payout evidence with patient links; no invoice, posting, live filing or final status policy",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.collections",
+      "group": "Billing funding and accounts",
+      "path": "/billing/collections",
+      "source": "apps/care/web/src/app/(workspace)/billing/collections/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: patient-linked/unmatched reported payment/advance queue, separately evidenced receipt and exception context, issuer-scoped reference warnings and patient-account links; no automatic collection posting or bill allocation",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.collection",
+      "group": "Billing funding and accounts",
+      "path": "/billing/collections/[collection]",
+      "source": "apps/care/web/src/app/(workspace)/billing/collections/[collection]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: original payment report, actual receipt/exception evidence, amount/currency differences and append-only clarification/reversal history; one collection is not summed again for each evidence record; receipt production, allocation, refund and settlement authority remain",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.applications",
+      "group": "Billing funding and accounts",
+      "path": "/billing/allocations",
+      "source": "apps/care/web/src/app/(workspace)/billing/allocations/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: scoped supplied-summary review, source controls and actual patient-account links; unknown dates/balances remain unknown. No posting or collection authority.",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.receivables",
+      "group": "Billing funding and accounts",
+      "path": "/accounts/receivables",
+      "source": "apps/care/web/src/app/(workspace)/accounts/receivables/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: scoped supplied-summary review, source controls and actual patient-account links; unknown dates/balances remain unknown. No posting or collection authority.",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.payables",
+      "group": "Billing funding and accounts",
+      "path": "/accounts/payables",
+      "source": "apps/care/web/src/app/(workspace)/accounts/payables/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: supplied obligation intake/detail, exact order and receipt snapshots, separate acceptance/dispute/credit/payment evidence and history; no inferred balance, posting or actual payment.",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.refunds",
+      "group": "Billing funding and accounts",
+      "path": "/billing/refunds",
+      "source": "apps/care/web/src/app/(workspace)/billing/refunds/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 scoped credit/refund source request queue/intake, optional patient/collection association and independent source progress; no live approval or payout",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.refund",
+      "group": "Billing funding and accounts",
+      "path": "/billing/refunds/[refund]",
+      "source": "apps/care/web/src/app/(workspace)/billing/refunds/[refund]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local \u2014 original request and exact collection evidence at capture, supplied decision/internal credit/reported payout/recipient evidence history and patient/collection links; no money posting",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.settlement",
+      "group": "Billing funding and accounts",
+      "path": "/accounts/settlements",
+      "source": "apps/care/web/src/app/(workspace)/accounts/settlements/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: scoped settlement-source intake, original collection snapshots, independent bank/custody evidence, exact numeric comparisons and attributable review/history; no posting, inferred match or period close.",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.reconciliation",
+      "group": "Billing funding and accounts",
+      "path": "/accounts/reconciliation",
+      "source": "apps/care/web/src/app/(workspace)/accounts/reconciliation/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: scoped settlement-source intake, original collection snapshots, independent bank/custody evidence, exact numeric comparisons and attributable review/history; no posting, inferred match or period close.",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "finance.period",
+      "group": "Billing funding and accounts",
+      "path": "/accounts/periods/[period]",
+      "source": "apps/care/web/src/app/(workspace)/accounts/periods/[period]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 scoped signed-position snapshots, exact source comparison, settlement evidence and version-bound review/close/reopen accounts; no ledger posting, lock or accounting approval",
+      "acceptance_packages": [
+        "C17",
+        "R01",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "people.staff",
+      "group": "People support and management",
+      "path": "/people/staff",
+      "source": "apps/care/web/src/app/(workspace)/people/staff/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: administrative staff/person views reuse scoped professional-directory records and canonical fields; formal engagement, responsibility, credentials, attendance and restricted pay remain separate pending work.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "people.person",
+      "group": "People support and management",
+      "path": "/people/staff/[person]",
+      "source": "apps/care/web/src/app/(workspace)/people/staff/[person]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: administrative staff/person views reuse scoped professional-directory records and canonical fields; formal engagement, responsibility, credentials, attendance and restricted pay remain separate pending work.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "people.assignments",
+      "group": "People support and management",
+      "path": "/people/assignments",
+      "source": "apps/care/web/src/app/(workspace)/people/assignments/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: independent clinic responsibilities and cover source context; exact engagement basis, immutable revisions; no roster or grants",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "people.attendance",
+      "group": "People support and management",
+      "path": "/people/attendance",
+      "source": "apps/care/web/src/app/(workspace)/people/attendance/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: source-attributed attendance, declaration and duty-plan records with corrections; exact responsibility links; no roster, hours or payroll certification",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "people.payroll",
+      "group": "People support and management",
+      "path": "/people/payroll",
+      "source": "apps/care/web/src/app/(workspace)/people/payroll/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 restricted exact-engagement pay-input versions and separate external result/instruction/debit/credit/return source accounts; late evidence stays on its original input; no calculation or payment",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "support.equipment",
+      "group": "People support and management",
+      "path": "/support/equipment",
+      "source": "apps/care/web/src/app/(workspace)/support/equipment/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: physical-unit identity, optional catalogue snapshot, service/check/custody/availability source history; later activity review; no technical or clinical certification",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "support.facilities",
+      "group": "People support and management",
+      "path": "/support/facilities",
+      "source": "apps/care/web/src/app/(workspace)/support/facilities/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: fault/request, responsibility acceptance, repair/check/closure and recurring-problem evidence; no safety or resource-readiness certification",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "support.services",
+      "group": "People support and management",
+      "path": "/support/services",
+      "source": "apps/care/web/src/app/(workspace)/support/services/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: linen and waste custody, source comparisons, plus versioned sterile-set definitions, physical packs, processing evidence, source dispositions and separate handoff/use/return accounts; dietary requests/instruction changes/meal-source handoffs included; patient-transport request/journey-source pages linked; verified technical decisions, dietary clinical/contractor and real transport controls unfinished",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "support.incidents",
+      "group": "People support and management",
+      "path": "/support/incidents",
+      "source": "apps/care/web/src/app/(workspace)/support/incidents/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 reporter/receiver-scoped report queue/capture/detail, restricted investigation/action/effectiveness accounts and exact source links; no clinical or statutory decision",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "support.grievances",
+      "group": "People support and management",
+      "path": "/support/grievances",
+      "source": "apps/care/web/src/app/(workspace)/support/grievances/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 separate grievance queue/capture/detail, owner-only versus shared accounts, linked questions/replies and response/receipt history; real field/access enforcement deferred",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "management.overview",
+      "group": "People support and management",
+      "path": "/reports/overview",
+      "source": "apps/care/web/src/app/(workspace)/reports/overview/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: `management.overview` now mounts at `/reports/overview` with existing scoped flow/work/stock/financial definitions and related report links; broader trends, metrics and exports remain open.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "management.flow",
+      "group": "People support and management",
+      "path": "/reports/patient-flow",
+      "source": "apps/care/web/src/app/(workspace)/reports/patient-flow/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: bounded date-range snapshots with explicit cohort definitions, site-timezone date bases, current latest-note distinctions and same-record drill-downs; not a historical funnel or complete hospital flow report.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "management.finance",
+      "group": "People support and management",
+      "path": "/reports/finance",
+      "source": "apps/care/web/src/app/(workspace)/reports/finance/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: scoped financial-source snapshot, separate supported patient/employer summary balances and unsummed source-report index with original-record links; revenue, aging, cashflow and period close remain open.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "management.resources",
+      "group": "People support and management",
+      "path": "/reports/resources",
+      "source": "apps/care/web/src/app/(workspace)/reports/resources/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: scoped immutable report snapshots, explicit stock or follow-up/conversation cohort definitions, source refresh signalling and same-record drill-downs; wider resource/exception reporting remains.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "management.work",
+      "group": "People support and management",
+      "path": "/reports/work",
+      "source": "apps/care/web/src/app/(workspace)/reports/work/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: scoped immutable report snapshots, explicit stock or follow-up/conversation cohort definitions, source refresh signalling and same-record drill-downs; wider resource/exception reporting remains.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "management.saved",
+      "group": "People support and management",
+      "path": "/reports/saved",
+      "source": "apps/care/web/src/app/(workspace)/reports/saved/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local UI: actor/clinic-owned saved date/cohort selections, validated normal-report URLs, rename/archive/restore and version history; results, sharing and exports remain separate and open.",
+      "acceptance_packages": [
+        "C18",
+        "R03",
+        "R04"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.organisations",
+      "group": "Directories configuration and administration",
+      "path": "/directories/facilities",
+      "source": "apps/care/web/src/app/(workspace)/directories/facilities/page.tsx",
+      "kind": "renamed",
+      "historical_delivery_label": "Connected Local: `directory.facilities`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.doctors",
+      "group": "Directories configuration and administration",
+      "path": "/directories/professionals",
+      "source": "apps/care/web/src/app/(workspace)/directories/professionals/page.tsx",
+      "kind": "renamed",
+      "historical_delivery_label": "Connected Local: `directory.professionals`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.services",
+      "group": "Directories configuration and administration",
+      "path": "/directories/services",
+      "source": "apps/care/web/src/app/(workspace)/directories/services/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `directory.services`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.tests",
+      "group": "Directories configuration and administration",
+      "path": "/directories/tests",
+      "source": "apps/care/web/src/app/(workspace)/directories/tests/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `directory.tests`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.products",
+      "group": "Directories configuration and administration",
+      "path": "/directories/products",
+      "source": "apps/care/web/src/app/(workspace)/directories/products/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `directory.products`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.payers",
+      "group": "Directories configuration and administration",
+      "path": "/directories/funding-parties",
+      "source": "apps/care/web/src/app/(workspace)/directories/funding-parties/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `directory.payers`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.partners",
+      "group": "Directories configuration and administration",
+      "path": "/directories/partners",
+      "source": "apps/care/web/src/app/(workspace)/directories/partners/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `directory.partners`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.codes",
+      "group": "Directories configuration and administration",
+      "path": "/directories/classifications",
+      "source": "apps/care/web/src/app/(workspace)/directories/classifications/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `directory.codes`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "directory.detail",
+      "group": "Directories configuration and administration",
+      "path": "/directories/[kind]/[entry]",
+      "source": "apps/care/web/src/app/(workspace)/directories/[kind]/[entry]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: `directory.detail`",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.facility",
+      "group": "Directories configuration and administration",
+      "path": "/administration/facility",
+      "source": "apps/care/web/src/app/(workspace)/administration/facility/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Facility Context And Service Offerings",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.schedules",
+      "group": "Directories configuration and administration",
+      "path": "/administration/schedules",
+      "source": "apps/care/web/src/app/(workspace)/administration/schedules/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Connected Local: Dated Sessions, Linked Booking Capacity, Close/Reopen; Earlier Unlinked Bookings Explicit",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.rates",
+      "group": "Directories configuration and administration",
+      "path": "/administration/rates",
+      "source": "apps/care/web/src/app/(workspace)/administration/rates/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Supplied Version And Immutable Decimal-Preserving Draft Revisions; Publication/Funding Policies Deferred",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.users",
+      "group": "Directories configuration and administration",
+      "path": "/administration/access",
+      "source": "apps/care/web/src/app/(workspace)/administration/access/page.tsx",
+      "kind": "renamed",
+      "historical_delivery_label": "Partial Local: Scoped Fictional Account/Page Visibility; No Real Grant Changes",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.templates",
+      "group": "Directories configuration and administration",
+      "path": "/administration/templates",
+      "source": "apps/care/web/src/app/(workspace)/administration/templates/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 versioned plain-text message and option-set definitions, allowlisted previews, semantic chip tones and exact-version approval accounts; no active workflow binding or dispatch",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.integrations",
+      "group": "Directories configuration and administration",
+      "path": "/administration/connections",
+      "source": "apps/care/web/src/app/(workspace)/administration/connections/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 versioned connection metadata and source delivery-exception queue/history, exact captured version, uncertainty/retry-review accounts; no credentials, probes or provider sends",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.audit",
+      "group": "Directories configuration and administration",
+      "path": "/administration/audit",
+      "source": "apps/care/web/src/app/(workspace)/administration/audit/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial Local: Scoped Directory/Calendar/Tariff/Appointment Changes; Access/Export Audit Deferred",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "admin.stewardship",
+      "group": "Directories configuration and administration",
+      "path": "/administration/data-stewardship",
+      "source": "apps/care/web/src/app/(workspace)/administration/data-stewardship/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: local preservation/retention/export/recovery review queue, capture and source history; exact document metadata and linked evidence gaps tested. No actual holds, exports, destruction or restores.",
+      "acceptance_packages": [
+        "C06",
+        "C07",
+        "C20",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.intake",
+      "group": "Home services",
+      "path": "/home-services/requests",
+      "source": "apps/care/web/src/app/(workspace)/home-services/requests/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Local scoped queue/capture, optional patient and source context; query/reply and bounded acceptance browser-proven. Real routing/assessment/files remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.request",
+      "group": "Home services",
+      "path": "/home-services/requests/[request]",
+      "source": "apps/care/web/src/app/(workspace)/home-services/requests/[request]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Local detail/history/activity, independent decision accounts and exact earlier-account links; no automatic booking, assignment, clinical or financial action",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.agreements",
+      "group": "Home services",
+      "path": "/home-services/arrangements",
+      "source": "apps/care/web/src/app/(workspace)/home-services/arrangements/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Local scoped arrangement queue/capture, readable links and source account/version context; real commercial execution and scheduling remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.arrangement",
+      "group": "Home services",
+      "path": "/home-services/arrangements/[arrangement]",
+      "source": "apps/care/web/src/app/(workspace)/home-services/arrangements/[arrangement]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Versioned source scope, exact request acceptance snapshot, explained revisions and newer-request notices; actual authority, files and billing remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.schedule",
+      "group": "Home services",
+      "path": "/home-services/schedule",
+      "source": "apps/care/web/src/app/(workspace)/home-services/schedule/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Local scoped allocation list/capture/revise, exact arrangement version and explicit local date range; real capacity/competence and operational booking controls remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.field",
+      "group": "Home services",
+      "path": "/home-services/my-work",
+      "source": "apps/care/web/src/app/(workspace)/home-services/my-work/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Current assignee-only field queue, separate own acceptance/contribution accounts and readable links; real field access, offline and location functions remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.service",
+      "group": "Home services",
+      "path": "/home-services/services/[service]",
+      "source": "apps/care/web/src/app/(workspace)/home-services/services/[service]/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Allocation/source-version history, independent acceptance/arrival/work/interruption/departure and cancellation accounts, stale guards; full clinical documentation/files and handover acceptance remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.pending",
+      "group": "Home services",
+      "path": "/home-services/handovers",
+      "source": "apps/care/web/src/app/(workspace)/home-services/handovers/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Local pending/all-handovers queue, service-version context, sender request, named-receiver acceptance/decline/progress/completion and retained source history. Actual cover assignment, general files and real access remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "home.equipment",
+      "group": "Home services",
+      "path": "/home-services/equipment",
+      "source": "apps/care/web/src/app/(workspace)/home-services/equipment/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial \u2014 Local supply/custody queue, optional exact service/unit snapshots and independent delivery/receipt/use/return/check accounts. Linked receipt-gap checks retain source history; actual device-use/technical decisions, rental finance and files remain",
+      "acceptance_packages": [
+        "C19",
+        "R03",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "specialty.emergency",
+      "group": "Conditional specialist destinations",
+      "path": "/care/emergency",
+      "source": "apps/care/web/src/app/(workspace)/care/emergency/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: hospital source-context queue/capture/detail; independent entrance/team/packet/work handoffs and patient-record navigation tested. No triage, clinical decision or automatic admission.",
+      "acceptance_packages": [
+        "R05",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "specialty.ot",
+      "group": "Conditional specialist destinations",
+      "path": "/care/operation-theatre",
+      "source": "apps/care/web/src/app/(workspace)/care/operation-theatre/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: local procedure-coordination queue/capture/detail, exact plan/work-version snapshots, schedule changes and linked recovery-source accounts. No operative/anaesthesia or readiness/consent decisions.",
+      "acceptance_packages": [
+        "R05",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "specialty.critical",
+      "group": "Conditional specialist destinations",
+      "path": "/care/critical-care",
+      "source": "apps/care/web/src/app/(workspace)/care/critical-care/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: exact stay-basis source-context queue/capture/detail, independent team/task/transfer accounts and existing care/medicine links. No ICU admission, clinical monitoring/escalation or automatic movement.",
+      "acceptance_packages": [
+        "R05",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "specialty.maternity",
+      "group": "Conditional specialist destinations",
+      "path": "/care/maternity-newborn",
+      "source": "apps/care/web/src/app/(workspace)/care/maternity-newborn/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: maternal/child source-context queue/capture/detail; separate provisional registration, explicit child associations, retained clarification history and independent patient availability. Full clinical/civil workflows remain open.",
+      "acceptance_packages": [
+        "R05",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "specialty.blood",
+      "group": "Conditional specialist destinations",
+      "path": "/care/blood-centre",
+      "source": "apps/care/web/src/app/(workspace)/care/blood-centre/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: local request capture, supplier-scoped component references, exact linked issue/ward receipt, unused-return and notification accounts with preserved history. Shared contextual shell; no compatibility, clinical issue approval, donor access or stock/transfusion engine.",
+      "acceptance_packages": [
+        "R05",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "specialty.dialysis",
+      "group": "Conditional specialist destinations",
+      "path": "/care/dialysis",
+      "source": "apps/care/web/src/app/(workspace)/care/dialysis/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: outpatient-capable source session queue/capture/detail, exact plan/work snapshots, interruptions/end and independent duration evidence. No treatment, completed-course count, machine readiness or automatic charges.",
+      "acceptance_packages": [
+        "R05",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "specialty.death",
+      "group": "Conditional specialist destinations",
+      "path": "/care/death-mortuary",
+      "source": "apps/care/web/src/app/(workspace)/care/death-mortuary/page.tsx",
+      "kind": "route",
+      "historical_delivery_label": "Partial: local request/declaration-reference capture, separately linked forwarding/decision/custody/hold/handover/civil accounts and preserved history. Shared contextual shell; no declaration, release permission or civil/legal certification.",
+      "acceptance_packages": [
+        "R05",
+        "R06"
+      ],
+      "audience": "staff"
+    },
+    {
+      "key": "portal.login",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.context",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.home",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.appointments",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.book",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.appointment",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.records",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.document",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.money",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.bill",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.requests",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.request",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.services",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "portal.profile",
+      "group": "Patient and authorised helper surface",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "partner.login",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "partner.work",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "partner.detail",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "partner.documents",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "partner.finance",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "company.login",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "company.customers",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "company.customer",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "company.support",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "company.health",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "company.access",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "public.home",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "public.services",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "public.locations",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    },
+    {
+      "key": "public.enquiry",
+      "group": "Conditional partner company and public surfaces",
+      "path": null,
+      "source": null,
+      "kind": "deferred",
+      "historical_delivery_label": "Deferred Audience",
+      "acceptance_packages": [],
+      "audience": "deferred"
+    }
+  ],
+  "limits": [
+    "Completed means bounded local delivery with saved evidence, not complete operational modules. Final current-tree regression is recorded in connected-regression-216.",
+    "Original 40 Connected Local / 121 Partial /29 Deferred labels are preserved historical scope, not percent acceptance.",
+    "Source-only specialist flows are not complete clinical systems. Unknown policy/integration is deferred explicitly."
+  ],
+  "audit_checks": {
+    "documentation_links": "Passed after preserving the historical checklist anchor",
+    "package_counts": "20 completed + 6 partial + 4 pending = 30",
+    "staff_destination_coverage": "All 161 mapped to acceptance packages; all saved source hosts exist; 29 deferred",
+    "mounted_page_files_observed": 666,
+    "fresh_targeted_tests": "Not executed: audit-owned runner was cancelled while queued behind office-priority work. No pass/fail result is claimed.",
+    "full_suite_and_browser": "Not rerun; prior evidence remains dated and current validation stays pending",
+    "source_preservation": "The three pre-existing finance-review files have identical before/after SHA256; database paths unchanged",
+    "current_validation": "751 tests/141 files, type contracts, app lint, boundaries/pins and optimized build passed; see document-choices-210 proof. Broader final acceptance remains open.",
+    "historical_date": "2026-12-09"
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "previous_counts": {
+        "Completed": 20,
+        "Partial": 6,
+        "Pending": 4
+      },
+      "change": "R01/R02 closed with 751-test/current optimized proof and bounded browser/source acceptance"
+    },
+    {
+      "date": "2026-12-14",
+      "previous_counts": {
+        "Completed": 22,
+        "Partial": 4,
+        "Pending": 4
+      },
+      "change": "R03 existing-source-family acceptance closed by current optimized cross-profile/browser review211 and current regression proof"
+    },
+    {
+      "date": "2026-12-14",
+      "previous_counts": {
+        "Completed": 23,
+        "Partial": 3,
+        "Pending": 4
+      },
+      "change": "R04 defined local report acceptance closed by optimized review212 and current report regression evidence"
+    },
+    {
+      "date": "2026-12-14",
+      "previous_counts": {
+        "Completed": 24,
+        "Partial": 2,
+        "Pending": 4
+      },
+      "change": "R05 seven conditional source families accepted against current optimized source/scoped/narrow review213 and regression evidence"
+    },
+    {
+      "date": "2026-12-15",
+      "change": "G03 bounded practical component-family keyboard/focus/narrow review closed by review215 with retained214/210/213 source-family proof; current optimized source214 passes. R06/G01/G02/G04 remain open."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "R06/G01/G02 accepted by current shared-family reconciliation, 752-test/final optimized build and connected clinic/hospital/home/support checks. G04 recovery handoff remains."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "G04accepted: final documentation/source/database preservation and local recovery handoff; original30packages all complete at fictional staff-UI scope. No remote push/hosting/integration."
+    }
+  ],
+  "updated_date": "2026-12-16",
+  "current_acceptance": "connected-regression-216/acceptance-final.json"
+}

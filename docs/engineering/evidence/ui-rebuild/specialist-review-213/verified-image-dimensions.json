@@ -1,0 +1,37 @@
+[
+  {
+    "key": "emergency",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "key": "theatre",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "key": "critical",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "key": "maternity",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "key": "dialysis",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "key": "blood",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "key": "mortuary",
+    "width": 390,
+    "height": 844
+  }
+]

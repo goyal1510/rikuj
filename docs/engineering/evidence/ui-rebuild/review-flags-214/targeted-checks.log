@@ -1,0 +1,32 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+packages/contracts/care/src/source-evidence-view.ts 54ms (unchanged)
+apps/care/web/src/features/emergency/pages.tsx 44ms
+apps/care/web/src/features/critical-care/pages.tsx 28ms
+apps/care/web/src/features/theatre/pages.tsx 24ms
+apps/care/web/src/features/maternity/pages.tsx 20ms
+apps/care/web/src/features/dialysis/pages.tsx 23ms
+apps/care/web/src/features/local/patient-source-pages.tsx 19ms
+apps/care/web/src/features/support/case-pages.tsx 20ms
+apps/care/web/src/features/configuration/stewardship-pages.tsx 19ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  8 passed (8)
+      Tests  64 passed (64)
+   Start at  23:41:43
+   Duration  1.32s (import 61%, tests 20%, transform 17%, worker 1%)
+
+    Isolate  8 workers spawned · ~95ms startup each (spawn + environment, per file)
+             at least ~286ms faster with isolate: false — reuses workers across files instead of one per file
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1708 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.

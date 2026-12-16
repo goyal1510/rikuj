@@ -278,6 +278,7 @@ export const hospitalPages = {
   },
   "hospital.readiness": {
     title: "Bed Turnover And Readiness",
+    sidebarLabel: "Bed Readiness",
     path: "/hospital/bed-readiness",
     layout: "workspace",
     pattern: "list",

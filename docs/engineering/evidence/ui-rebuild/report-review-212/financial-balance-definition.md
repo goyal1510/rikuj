@@ -1,0 +1,24 @@
+re · Hospital Collection Account · Original Supplied Claim · Claimed amount; not confirmed payment":
+          - checkbox "Select Anika Rathore · Hospital Collection Account · Original Supplied Claim · Claimed amount; not confirmed payment"
+        - cell "Supplied Claims":
+          - link "Supplied Claims":
+            - /url: /billing/claims/SVR-CLM-00900030
+        - cell "Anika Rathore"
+        - cell "Hospital Collection Account"
+        - cell "1750 INR"
+        - cell "Original Supplied Claim · Claimed amount; not confirmed payment"
+        - cell "Supplied Claim Recorded":
+          - generic "Supplied Claim Recorded":
+            - generic: Supplied Claim Recorded
+        - cell "02 Dec 2026, Morning"
+  - generic: 120 Records
+  - combobox "Rows Per Page":
+    - 'generic "Rows: 50"'
+  - generic: Page 1 Of 3
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next"
+  - button "Last Page":
+- dialog [active]:
+  - paragraph: Source Patient Balance
+  - paragraph: Sum of supported patient remaining amounts from scoped supplied financial summaries. Missing/conflicting summary balances remain unknown. Claims, payment reports and requests are not added.

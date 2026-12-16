@@ -6,6 +6,8 @@ import type {
 } from "@rikuj/care-contracts/saved-report-view";
 import { validationMessage } from "@rikuj/care-contracts/validation-message";
 import { Button } from "@rikuj/ui/button";
+import { DropdownMenuItem } from "@rikuj/ui/dropdown-menu";
+import { usePageActionMenu } from "@rikuj/ui/page-heading-context";
 import { Input } from "@rikuj/ui/input";
 import { FormField, FormActions } from "@rikuj/ui/form-layout";
 import {
@@ -28,6 +30,7 @@ export function SaveReportViewButton({
   selection: ReportSelection;
   existing?: SavedReportView;
 }) {
+  const inActionMenu = usePageActionMenu();
   const context = useLocalActionContext(),
     [open, setOpen] = useState(false),
     [name, setName] = useState(""),
@@ -56,9 +59,15 @@ export function SaveReportViewButton({
     <>
       <Sheet open={open} onOpenChange={changeOpen}>
         <SheetTrigger asChild>
-          <Button variant="outline" size={existing ? "sm" : "default"}>
-            {existing ? "Rename" : "Save View"}
-          </Button>
+          {inActionMenu ? (
+            <DropdownMenuItem onSelect={(event) => event.preventDefault()}>
+              {existing ? "Rename" : "Save View"}
+            </DropdownMenuItem>
+          ) : (
+            <Button variant="outline" size={existing ? "sm" : "default"}>
+              {existing ? "Rename" : "Save View"}
+            </Button>
+          )}
         </SheetTrigger>
         <SheetContent className="overflow-y-auto">
           <SheetHeader>

@@ -53,10 +53,7 @@ export function RecordWorkspaceBoundary({ children }: { children: ReactNode }) {
   });
   return (
     <RecordContext.Provider value={record}>
-      <PageHeadingProvider
-        placement={record ? "shell" : "content"}
-        breadcrumbPlacement="shell"
-      >
+      <PageHeadingProvider placement="shell" breadcrumbPlacement="shell">
         {children}
       </PageHeadingProvider>
     </RecordContext.Provider>

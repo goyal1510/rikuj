@@ -1,0 +1,19 @@
+- generic: Action And Accepted Scope
+  - textbox "Action And Accepted Scope"
+  - generic: Remaining Work And Next Responsibility
+  - textbox "Remaining Work And Next Responsibility"
+  - generic: Source Person Or Organisation
+  - textbox "Source Person Or Organisation"
+  - generic: Source Event Timing
+  - textbox "Source Event Timing"
+  - generic: Supporting Evidence
+  - textbox "Supporting Evidence"
+  - button "Save Source Activity"
+- dialog:
+  - generic: Source Activity
+  - combobox "Source Activity" [expanded] [active]
+  - listbox "Suggestions":
+    - option "Clarification Account, Selected" [selected]:
+      - generic: Clarification Account
+    - option "Sender Withdrawal Account, Not Selected":
+      - generic: Sender Withdrawal Account

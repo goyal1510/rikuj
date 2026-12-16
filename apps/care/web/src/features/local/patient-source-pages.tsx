@@ -6,7 +6,10 @@ import type {
   SourceEvidenceInput,
   RecordedSourceEvidence,
 } from "@rikuj/care-contracts/source-evidence-view";
-import { sourceEvidenceFieldDefinitions } from "@rikuj/care-contracts/source-evidence-view";
+import {
+  sourceReviewLabels,
+  sourceEvidenceFieldDefinitions,
+} from "@rikuj/care-contracts/source-evidence-view";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -133,7 +136,7 @@ export function createPatientSourcePages<
       ),
       helper.accessor((r) => config.followUp(r).length, {
         id: "pending",
-        header: "Follow-Up Items",
+        header: sourceReviewLabels.title,
       }),
     ]);
     const { view, onViewChange } = useScopedTableView(
@@ -160,7 +163,7 @@ export function createPatientSourcePages<
             value={allRows.filter((row) => row.events.length === 0).length}
           />
           <MetricCard
-            label="With Follow-Up Items"
+            label={sourceReviewLabels.withFlags}
             value={
               allRows.filter((row) => config.followUp(row).length > 0).length
             }
@@ -175,7 +178,7 @@ export function createPatientSourcePages<
                 options={[
                   { value: "all", label: "All Record Contexts" },
                   { value: "no-account", label: "Without Source Accounts" },
-                  { value: "follow-up", label: "With Follow-Up Items" },
+                  { value: "follow-up", label: sourceReviewLabels.withFlags },
                 ]}
                 onValueChange={setContextFilter}
               />
@@ -191,7 +194,7 @@ export function createPatientSourcePages<
             title: "Record",
             patientName: "Patient",
             activity: "Latest Account",
-            pending: "Follow-Up Items",
+            pending: sourceReviewLabels.title,
           }}
         />
       </PageLayout>
@@ -334,7 +337,7 @@ export function createPatientSourcePages<
               />
             </FormSection>
             {followUp.length > 0 && (
-              <FormSection title="Follow-Up">
+              <FormSection title={sourceReviewLabels.title}>
                 <ul className="grid gap-2 text-sm">
                   {followUp.map((f) => (
                     <li key={f}>{f}</li>

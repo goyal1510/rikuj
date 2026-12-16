@@ -1,6 +1,12 @@
+/** Sidebar display convention only. Never apply this to stored names or page metadata. */
+export const formatSidebarLabel = (label: string) =>
+  label.replace(/\band\b/gi, "&");
+
 /** Declarative display contracts. These never grant server-side record access. */
 export type PageDefinition = {
   readonly title: string;
+  /** Concise navigation text; full titles, metadata and routes remain independent. */
+  readonly sidebarLabel?: string;
   /** Short domain label for related-record links; distinct from a page or version heading. */
   readonly recordLabel?: string;
   readonly path: string;
@@ -267,6 +273,10 @@ export function createPageRegistry<
     recordLabel(key: Key) {
       const page: PageDefinition = get(key);
       return page.recordLabel ?? page.title;
+    },
+    sidebarLabel(key: Key, fallback?: string) {
+      const page: PageDefinition = get(key);
+      return formatSidebarLabel(page.sidebarLabel ?? fallback ?? page.title);
     },
     browserTitle(key: Key) {
       const title = get(key).title;

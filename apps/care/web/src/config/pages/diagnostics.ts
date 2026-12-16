@@ -107,6 +107,7 @@ export const diagnosticsPages = {
   },
   "lab.releasework": {
     title: "Report Review And Release",
+    sidebarLabel: "Review & Release",
     path: "/diagnostics/laboratory/report-release",
     layout: "workspace",
     pattern: "list",
@@ -293,6 +294,7 @@ export const diagnosticsPages = {
   },
   "lab.referral": {
     title: "Referral Laboratory Work",
+    sidebarLabel: "Referral Labs",
     path: "/diagnostics/laboratory/referrals",
     layout: "workspace",
     pattern: "list",

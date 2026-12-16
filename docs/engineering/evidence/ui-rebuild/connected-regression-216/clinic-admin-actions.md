@@ -1,0 +1,23 @@
+ocal review scenario only; no real report or clinical finding.
+  - term: Recorded
+  - definition: 15 Dec 2026, 7:43 pm · Dr Nandini Rao
+  - term: Correction Reason
+  - definition: Clarify that a reported document is not confirmed receipt.
+  - button: Previous Versions
+  - heading [level=2]: Allergy Statements
+  - paragraph: No Allergy Statement Recorded
+  - heading [level=2]: Medicine Use Statements
+  - paragraph: No Medicine Use Statement Recorded
+  - heading [level=2]: Assessments
+  - paragraph: No Assessment Recorded
+  - heading [level=2]: Consultation Note · Version 1
+  - generic: Signed
+  - generic: Dr Nandini Rao
+  - generic: "Consultation record for Ananya Shah. Reason: Review of previous records. History and supporting documents recorded. Further work remains in the linked plan."
+  - paragraph: Signed · 2 Dec 2026, 12:30 pm
+- menu "Actions" [active]:
+  - menuitem "Open Patient"
+  - separator
+  - generic: SVR-CON-00900002
+  - menuitem "Copy Reference":
+    - text: Copy Reference

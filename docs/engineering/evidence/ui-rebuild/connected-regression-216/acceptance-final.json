@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "scope": "Fictional local staff-web UI acceptance only",
+  "packages": {
+    "completed": 30,
+    "partial": 0,
+    "pending": 0,
+    "total": 30
+  },
+  "catalogue": {
+    "original": 190,
+    "staff": 161,
+    "deferred_audiences": 29,
+    "runtime_patterns": 666,
+    "mounted_patterns": 666,
+    "missing": 0
+  },
+  "validation": {
+    "tests": 752,
+    "test_files": 141,
+    "exit_code": 0,
+    "optimized_static_pages": 185,
+    "build_id": "OF7UyJVucPuLXYJBAvSHC",
+    "log": "final-validation-2026-12-16.log",
+    "source_fingerprint": "source-fingerprint-final.json",
+    "isolated_reload_owners": 83
+  },
+  "recovery": {
+    "acceptance_ref": "refs/checkpoints/staff-ui-acceptance-2026-12-16",
+    "acceptance_commit": "bdfc44dbd158bc618553566ec5ef6001484e50ca",
+    "final_ref": "refs/checkpoints/staff-ui-complete-2026-12-16",
+    "main_head": "a10c0cc223d1394d2547b4ad66d46e0b03a1ed87",
+    "protected_database_files_unchanged": 510,
+    "main_and_real_index_preserved": true,
+    "remote_mutations": false
+  },
+  "deferred": [
+    "database/API integration",
+    "real authentication/SSO/server access",
+    "operational clinical/financial policy and engines",
+    "external systems/automation/AI",
+    "29 other audiences and native apps",
+    "QA/work-round design",
+    "hosting and production operations"
+  ],
+  "local_review_url": "http://127.0.0.1:3191/my-day"
+}

@@ -1,3 +1,4 @@
+import { sourceDocumentChoices } from "../../apps/care/web/src/features/documents/source-selection";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
 import {
   disclosureRepository as repository,
@@ -409,4 +410,66 @@ it("uses the same readable verification labels for choice, current review and hi
     "concern",
     "unestablished",
   ]);
+});
+
+it("shows filename, purpose and recording context for same-named document choices without exposing internal identifiers", () => {
+  const copies = [
+    {
+      ...document,
+      publicId: "first-copy",
+      at: "2026-12-01T10:00:00Z",
+      purpose: "Prior report",
+    },
+    {
+      ...document,
+      publicId: "second-copy",
+      at: "2026-12-02T10:00:00Z",
+      purpose: "Corrected report",
+    },
+  ];
+  const before = structuredClone(copies);
+  const choices = sourceDocumentChoices(copies, document.patientId, reviewer);
+  expect(choices.map((choice) => choice.value)).toEqual([
+    "first-copy",
+    "second-copy",
+  ]);
+  expect(new Set(choices.map((choice) => choice.label)).size).toBe(2);
+  expect(choices[0]!.label).toContain(document.name);
+  expect(choices[0]!.label).toContain("Prior report");
+  expect(choices[1]!.label).toContain("Corrected report");
+  expect(choices.every((choice) => choice.label.includes("Recorded"))).toBe(
+    true,
+  );
+  expect(
+    choices.every(
+      (choice) =>
+        !choice.label.includes(document.hash) &&
+        !choice.label.includes(choice.value),
+    ),
+  ).toBe(true);
+  expect(copies).toEqual(before);
+});
+it("does not offer another patient, clinic, business or unavailable patient's document as a source choice", () => {
+  const docs = [
+    document,
+    { ...document, publicId: "other-patient", patientId: "missing-patient" },
+    { ...document, publicId: "other-site", facilityId: "hospital" },
+    { ...document, publicId: "other-business", organizationId: "riverbend" },
+  ];
+  expect(sourceDocumentChoices(docs, undefined, reviewer)).toEqual([]);
+  expect(sourceDocumentChoices(docs, "missing-patient", reviewer)).toEqual([]);
+  expect(
+    sourceDocumentChoices(docs, document.patientId, reviewer).map(
+      (choice) => choice.value,
+    ),
+  ).toEqual([document.publicId]);
+  patientStore.update((state) => ({
+    ...state,
+    patients: state.patients.map((patient) =>
+      patient.publicId === document.patientId
+        ? { ...patient, facilityIds: ["hospital"] }
+        : patient,
+    ),
+  }));
+  expect(sourceDocumentChoices(docs, document.patientId, reviewer)).toEqual([]);
 });

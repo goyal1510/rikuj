@@ -1,0 +1,38 @@
+{
+  "events": {
+    "cursor": 61,
+    "events": [
+      {
+        "sequence": 60,
+        "source": {
+          "tabId": 7
+        },
+        "method": "Page.javascriptDialogOpening",
+        "params": {
+          "defaultPrompt": "",
+          "frameId": "8D1E20CB12459FEE9F80649D311223E0",
+          "hasBrowserHandler": true,
+          "message": "Discard Unsaved Changes?",
+          "type": "confirm",
+          "url": "http://127.0.0.1:3191/clinical/consultations/SVR-CON-00900004"
+        }
+      },
+      {
+        "sequence": 61,
+        "source": {
+          "tabId": 7
+        },
+        "method": "Page.javascriptDialogClosed",
+        "params": {
+          "frameId": "8D1E20CB12459FEE9F80649D311223E0",
+          "result": false,
+          "userInput": ""
+        }
+      }
+    ],
+    "hasMore": false,
+    "truncated": false
+  },
+  "draft": "Unsaved review draft — discard only",
+  "dialogs": 1
+}

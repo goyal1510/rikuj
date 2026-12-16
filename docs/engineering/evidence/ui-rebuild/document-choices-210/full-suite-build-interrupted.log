@@ -1,0 +1,33 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting healthy-memory profile: 5120 MiB job / 4096 MiB Node heap.
+apps/care/web/src/features/documents/source-selection.ts 44ms
+apps/care/web/src/features/documents/disclosure-pages.tsx 72ms
+apps/care/web/src/features/coordination/referral-pages.tsx 39ms
+tests/unit/disclosure-local.test.ts 27ms
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  141 passed (141)
+      Tests  751 passed (751)
+   Start at  22:58:11
+   Duration  17.40s (import 66%, tests 29%, transform 3%, worker 2%)
+
+    Isolate  141 workers spawned · ~98ms startup each (spawn + environment, per file)
+             at least ~6.78s faster with isolate: false — reuses workers across files instead of one per file
+
+$ tsc --noEmit -p tests/typecheck/tsconfig.json
+$ eslint src --max-warnings 0
+$ node scripts/quality/check-boundaries.mjs
+Boundary checks passed: 7 workspaces / 1708 source modules; declared imports, exports, layers, cycles, client graph and exact source clones checked.
+$ python3 scripts/quality/check-catalog.py
+Catalogue passed: 30 consumed exact direct pins; internal workspace links and peer compatibility ranges stay separate.
+$ next build --webpack
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 34ms
+- Experiments (use with caution):
+  · cpus: 1
+  ✓ webpackMemoryOptimizations
+
+  Creating an optimized production build ...
+[resource-guard] Stopping only this managed development job: sustained-system-memory-pressure (healthy-memory, limit 5120 MiB, observed 503 MiB, pressure 2). Use smaller checks or remote validation; no automatic retry.

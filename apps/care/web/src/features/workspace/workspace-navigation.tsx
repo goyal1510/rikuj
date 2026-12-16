@@ -18,7 +18,11 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@rikuj/ui/sidebar";
-import { navigationGroups, pageRegistry } from "../../config/navigation";
+import {
+  navigationGroups,
+  navigationGroupLabel,
+  pageRegistry,
+} from "../../config/navigation";
 import { navigationIcons } from "../../config/icons";
 import { createBrowserStore } from "../local/browser-store";
 import { useWorkspace } from "./workspace-provider";
@@ -69,12 +73,15 @@ export function WorkspaceNavigation() {
               >
                 <WorkspaceLink
                   href={pageRegistry.build(item.key)}
+                  title={item.title}
                   aria-current={item.key === active ? "page" : undefined}
                 >
                   <UiIcon
                     icon={navigationIcons[item.navigation!.icon] ?? Folder}
                   />
-                  <span>{item.title}</span>
+                  <span className="min-w-0 truncate">
+                    {pageRegistry.sidebarLabel(item.key)}
+                  </span>
                 </WorkspaceLink>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -106,10 +113,13 @@ export function WorkspaceNavigation() {
                 <CollapsibleTrigger asChild>
                   <SidebarMenuButton
                     tooltip={group.title}
-                    aria-label={group.title}
+                    aria-label={navigationGroupLabel(group)}
+                    title={group.title}
                   >
                     <UiIcon icon={navigationIcons[group.icon] ?? Folder} />
-                    <span>{group.title}</span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {navigationGroupLabel(group)}
+                    </span>
                     <UiIcon
                       icon={ChevronRight}
                       size={14}
@@ -127,11 +137,14 @@ export function WorkspaceNavigation() {
                         >
                           <WorkspaceLink
                             href={pageRegistry.build(item.key)}
+                            title={item.title}
                             aria-current={
                               item.key === active ? "page" : undefined
                             }
                           >
-                            <span>{item.title}</span>
+                            <span className="min-w-0 truncate">
+                              {pageRegistry.sidebarLabel(item.key)}
+                            </span>
                           </WorkspaceLink>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>

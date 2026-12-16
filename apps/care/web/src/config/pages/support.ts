@@ -315,6 +315,7 @@ const supportPageDefinitions = {
   },
   "support.services": {
     title: "Support Service Work",
+    sidebarLabel: "Support Work",
     path: "/support/services",
     layout: "workspace",
     pattern: "list",

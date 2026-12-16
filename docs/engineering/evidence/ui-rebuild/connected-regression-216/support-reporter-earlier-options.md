@@ -1,0 +1,17 @@
+, not independent receipt or effectiveness evidence.
+  - generic: Source Person Or Organisation
+  - textbox "Source Person Or Organisation": Dr Nandini Rao, original reporter
+  - generic: Source Event Timing
+  - textbox "Source Event Timing": 16 December 2026 clarification of the earlier reported handoff
+  - generic: Supporting Evidence
+  - textbox "Supporting Evidence": Reply in the local case conversation; no external message or safety conclusion.
+  - button "Save Source Activity"
+  - button "Load Current Record"
+- dialog:
+  - generic: Exact Earlier Account
+  - combobox "Exact Earlier Account" [expanded] [active]
+  - listbox "Suggestions":
+    - option "Earlier Account Not Linked, Not Selected" [selected]:
+      - generic: Earlier Account Not Linked
+    - option "Information Request · Recorded Entry 1 — Recorded 16 Dec 2026, 8:39 pm, Not Selected":
+      - generic: Information Request · Recorded Entry 1 — Recorded 16 Dec 2026, 8:39 pm

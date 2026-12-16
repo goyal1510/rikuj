@@ -1,0 +1,51 @@
+[
+  {
+    "key": "emergency",
+    "href": "/care/emergency/SVR-EMW-00000001",
+    "document": 390,
+    "main": 390,
+    "viewport": 390
+  },
+  {
+    "key": "theatre",
+    "href": "/care/operation-theatre/SVR-OTW-00000001",
+    "document": 390,
+    "main": 390,
+    "viewport": 390
+  },
+  {
+    "key": "critical",
+    "href": "/care/critical-care/SVR-CCW-00000001",
+    "document": 390,
+    "main": 390,
+    "viewport": 390
+  },
+  {
+    "key": "maternity",
+    "href": "/care/maternity-newborn/SVR-MCW-00000001",
+    "document": 390,
+    "main": 390,
+    "viewport": 390
+  },
+  {
+    "key": "dialysis",
+    "href": "/care/dialysis/SVR-DSW-00900091",
+    "document": 390,
+    "main": 390,
+    "viewport": 390
+  },
+  {
+    "key": "blood",
+    "href": "/care/blood-centre/SVR-BCR-00000001",
+    "document": 390,
+    "main": 390,
+    "viewport": 390
+  },
+  {
+    "key": "mortuary",
+    "href": "/care/death-mortuary/SVR-MOR-00000001",
+    "document": 390,
+    "main": 390,
+    "viewport": 390
+  }
+]

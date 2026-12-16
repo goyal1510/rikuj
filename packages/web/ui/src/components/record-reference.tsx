@@ -2,6 +2,7 @@
 import { useState, type ReactNode } from "react";
 import { Copy, ChevronDown } from "lucide-react";
 import { Button } from "./button";
+import { PageActionMenuProvider } from "./page-heading-context";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -15,7 +16,7 @@ export function RecordReference({
   reference,
   children,
 }: {
-  reference: string;
+  reference?: string;
   children?: ReactNode;
 }) {
   const [message, setMessage] = useState("");
@@ -29,27 +30,31 @@ export function RecordReference({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          {children}
-          {children && <DropdownMenuSeparator />}
-          <DropdownMenuLabel className="max-w-72 select-text break-all font-normal">
-            {reference}
-          </DropdownMenuLabel>
-          <DropdownMenuItem
-            onSelect={async (event) => {
-              event.preventDefault();
-              try {
-                await navigator.clipboard.writeText(reference);
-                setMessage("Reference Copied");
-              } catch {
-                setMessage(
-                  "Copy Unavailable. Open Record Reference To Select The Text.",
-                );
-              }
-            }}
-          >
-            <Copy aria-hidden="true" />
-            Copy Reference
-          </DropdownMenuItem>
+          <PageActionMenuProvider>{children}</PageActionMenuProvider>
+          {children && reference && <DropdownMenuSeparator />}
+          {reference && (
+            <>
+              <DropdownMenuLabel className="max-w-72 select-text break-all font-normal">
+                {reference}
+              </DropdownMenuLabel>
+              <DropdownMenuItem
+                onSelect={async (event) => {
+                  event.preventDefault();
+                  try {
+                    await navigator.clipboard.writeText(reference);
+                    setMessage("Reference Copied");
+                  } catch {
+                    setMessage(
+                      "Copy Unavailable. Open Record Reference To Select The Text.",
+                    );
+                  }
+                }}
+              >
+                <Copy aria-hidden="true" />
+                Copy Reference
+              </DropdownMenuItem>
+            </>
+          )}
           {message && (
             <p
               role="status"

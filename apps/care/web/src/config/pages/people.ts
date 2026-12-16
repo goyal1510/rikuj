@@ -2,6 +2,7 @@ import type { PageDefinition } from "@rikuj/ui/page-registry";
 export const peoplePages = {
   "people.payroll": {
     title: "Payroll Interface Work",
+    sidebarLabel: "Payroll Inputs",
     path: "/people/payroll",
     layout: "workspace",
     pattern: "list",

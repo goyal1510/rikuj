@@ -8,6 +8,14 @@ export function hospitalLabel(record: HospitalCaseView) {
       : "Recommendation Recorded";
 }
 
+/** A departure with recorded occupancy is different from never having occupancy evidence. */
+export function noCurrentOccupancyLabel(
+  record: Pick<HospitalCaseView, "departure" | "movements">,
+  unknownLabel = "Occupancy Not Recorded",
+) {
+  return record.departure && record.movements.length ? "Vacated" : unknownLabel;
+}
+
 /** Shared current local presentation; persisted option/colour configuration remains an integration concern. */
 export function hospitalStateTone(label: string) {
   return label === "Admitted"

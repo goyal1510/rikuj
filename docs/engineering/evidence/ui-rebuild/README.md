@@ -1,4 +1,6 @@
-# UI Rebuild — U0/U1 Evidence
+# Staff UI Evidence Index
+
+Current acceptance is owned by [Staff UI Completion And Remaining Work](../../../product/staff-ui-status.md). The dated milestones below retain their original proof and limits; their old next-step/status wording does not override that current owner.
 
 Date: 1 December 2026. U0 is complete; U1 is in progress. This is scoped engineering proof, not acceptance of the complete app or a final shell visual pass. The [execution plan](../../../product/ui-rebuild-execution-plan.md) owns scope and [checklist](../../../product/implementation-checklist.md#foundation-repair-before-more-pages) owns task status.
 
@@ -2519,3 +2521,54 @@ Increment182 browser evidence remains in its linked owner. The new handover slic
 ## Patient Hospital Care — Expansion208
 
 [Patient/stay summary and source drill-through](patient-hospital-care-208/README.md) connects the actual hospital care records into Patient Clinical History without creating consultations.745tests and complete feature build/browser proof pass. A later one-line shared singular-count copy fix awaits final rendered verification after its build yielded; no post-copy build pass is claimed.
+
+
+## Staff UI Reconciliation — 9 December 2026
+
+[Current completed/partial/pending packages and estimates](../../../product/staff-ui-status.md) replace stale current-status summaries without reclassifying every source-only module as an operational system. [Exact190-row trace and30-package manifest](catalogue-review-187/reconciliation-2026-12-09.json) preserves the existing destination bindings. This is an audit while implementation is paused; the three finance-review source files are unchanged. New targeted check evidence is recorded beside the manifest when available; no fresh full build/browser or hosted verification is claimed.
+
+
+## Finance Receipt Sorting And Document Choices — 14 December 2026
+
+The active local UI goal resumed with [exact collection receipt sorting](finance-table-209/README.md) and [shared readable document choices](document-choices-210/README.md). Development witnesses preserve original source accounts and prove singular count copy, both decimal sort directions, latest uncertainty without fallback, scoped document choices and blocked unfrozen approval. The current consolidated build/proof gate remains separately recorded; no real integration, hosted action or push.
+
+
+## Existing Work-Family Acceptance — 14 December 2026
+
+[Review211](team-work-review-211/README.md) closesR03using current optimized lead/receiver/My Work/source/scope/narrow browser proof and still-applicable751-test evidence. General assignment/cover and QA/work-round policy remain deferred; no real permissions or backend changes.
+
+
+## Defined Report Acceptance — 14 December 2026
+
+[Review212](report-review-212/README.md) closesR04against the current optimized build, current report regressions and explicit source/date/cohort/scope/freshness/saved-selection browser witnesses. Unknown balances stay unknown, summaries stay separate from unsummed payment/claim reports and unsupported metrics/exports remain deferred. No app source, backend, real grants or hosting changed.
+
+
+## Seven Conditional Source Families — 14 December 2026
+
+[Review213](specialist-review-213/README.md) closesR05with current optimized source/history/unknown/role/site checks, seven verified390×844record layouts and unchanged current751-test evidence. Broader specialist engines remain deferred. R06retains cross-module state/label clarity; no app source, live care, legal action, backend or hosting changed in213.
+
+
+## Current Source States And Practical Keyboard Review — 15 December 2026
+
+[214](review-flags-214/README.md) retains separate derived review flags, passed current optimized build, form discard/validation, clinic scope and board/calendar checks. [215](cross-module-states-215/README.md) records concurrent-edit recovery, exact source-version/parent validation with preserved signed note and the bounded G03keyboard/focus/narrow matrix. G03closed; R06/G01/G02/G04remain open. No app integration, hosting or push.
+
+
+## Final Staff UI Acceptance — 16 December 2026
+
+[Final216evidence](connected-regression-216/README.md) and [receipt](connected-regression-216/acceptance-final.json) closeR06/G01/G02/G04after the final source fixes,752-test validation, complete optimized build, current built checks and local recovery. Together withG03and prior bounded packages, all30original local staff-UI acceptance packages are complete.161staffdestinations accounted for/29other audiences deferred. [Current status](../../../product/staff-ui-status.md) owns deferrals; real product integration/hosting remain later. Main unchanged, no push.
+
+## Shared Top Bar Refinement — 217
+
+[Current header/breadcrumb/summary refinement and actual built proof](top-bar-217/README.md), following the original216acceptance. Earlier screenshot/source receipts remain dated history.
+
+## Sidebar Search And Full-Card Actions — 218
+
+[Whole-card, shortcut, search navigation and detail-menu proof](sidebar-search-218/README.md), superseding217search placement.
+
+## Concise Sidebar Labels — 219
+
+[Short-label and resized/mobile proof](sidebar-labels-219/README.md), preserving full page metadata and permissions.
+
+## Sidebar Conjunction Convention — 220
+
+[111-label built audit and consistent & convention](sidebar-convention-220/README.md).

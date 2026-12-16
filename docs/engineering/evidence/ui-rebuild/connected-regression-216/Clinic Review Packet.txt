@@ -1,0 +1,3 @@
+Fictional local UI review packet.
+This file tests exact consultation association and byte retrieval.
+It contains no real clinical finding, patient information or treatment instruction.

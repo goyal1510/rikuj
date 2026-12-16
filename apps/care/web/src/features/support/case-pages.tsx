@@ -12,6 +12,7 @@ import {
   type SupportCaseView,
 } from "@rikuj/care-contracts/support-case-view";
 import {
+  sourceReviewLabels,
   sourceEvidenceEntryLabel,
   sourceEvidenceFieldDefinitions,
 } from "@rikuj/care-contracts/source-evidence-view";
@@ -113,7 +114,7 @@ export function SupportCaseList({ kind }: { kind: Kind }) {
     ),
     helper.accessor((row) => supportCaseReview(row, context.actorId).length, {
       id: "review",
-      header: "Visible Follow-Up Items",
+      header: sourceReviewLabels.visibleTitle,
     }),
   ]);
   const { view, onViewChange } = useScopedTableView(
@@ -150,7 +151,7 @@ export function SupportCaseList({ kind }: { kind: Kind }) {
           labelRows={2}
         />
         <MetricCard
-          label="Reports With Visible Follow-Up"
+          label={sourceReviewLabels.withVisibleFlags}
           value={
             supportCasesFor(state, context).filter(
               (r) =>
@@ -174,7 +175,7 @@ export function SupportCaseList({ kind }: { kind: Kind }) {
           locationContext: "Reported Place Or Service",
           ownerName: "Receiving Function",
           activity: "Latest Visible Account",
-          review: "Visible Follow-Up Items",
+          review: sourceReviewLabels.visibleTitle,
         }}
       />
     </PageLayout>
@@ -384,7 +385,7 @@ export function SupportCaseDetail({
       )}
       {section === "overview" &&
         supportCaseReview(row, context.actorId).length > 0 && (
-          <FormSection title="Visible Follow-Up">
+          <FormSection title={sourceReviewLabels.visibleTitle}>
             <ul className="grid gap-2 text-sm">
               {supportCaseReview(row, context.actorId).map((flag) => (
                 <li key={flag}>{flag}</li>

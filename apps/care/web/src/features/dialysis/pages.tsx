@@ -12,7 +12,10 @@ import {
   type DialysisView,
   type DialysisAccountInput,
 } from "@rikuj/care-contracts/dialysis-view";
-import { sourceEvidenceFieldDefinitions } from "@rikuj/care-contracts/source-evidence-view";
+import {
+  sourceReviewLabels,
+  sourceEvidenceFieldDefinitions,
+} from "@rikuj/care-contracts/source-evidence-view";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { workCompletionLabels } from "@rikuj/care-contracts/performed-work-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -101,7 +104,7 @@ export function DialysisList() {
     ),
     helper.accessor((r) => dialysisReview(r).length, {
       id: "review",
-      header: "Follow-Up Items",
+      header: sourceReviewLabels.title,
     }),
   ]);
   const { view, onViewChange } = useScopedTableView(
@@ -128,7 +131,7 @@ export function DialysisList() {
           value={allRows.filter((row) => row.events.length === 0).length}
         />
         <MetricCard
-          label="With Follow-Up Items"
+          label={sourceReviewLabels.withFlags}
           value={allRows.filter((row) => dialysisReview(row).length > 0).length}
         />
       </div>
@@ -140,7 +143,7 @@ export function DialysisList() {
               value={contextFilter}
               options={[
                 { value: "all", label: "All Session Contexts" },
-                { value: "follow-up", label: "With Follow-Up Items" },
+                { value: "follow-up", label: sourceReviewLabels.withFlags },
                 { value: "no-account", label: "Without Source Accounts" },
               ]}
               onValueChange={setContextFilter}
@@ -158,7 +161,7 @@ export function DialysisList() {
           patientName: "Patient",
           slotContext: "Source Slot Context",
           account: "Latest Source Account",
-          review: "Follow-Up Items",
+          review: sourceReviewLabels.title,
         }}
       />
     </PageLayout>
@@ -285,7 +288,7 @@ export function DialysisDetail({
           </p>
         )}
       {flags.length > 0 && (
-        <FormSection title="Documentary Follow-Up">
+        <FormSection title={sourceReviewLabels.title}>
           <ul className="grid gap-2 text-sm">
             {flags.map((f) => (
               <li key={f}>{f}</li>

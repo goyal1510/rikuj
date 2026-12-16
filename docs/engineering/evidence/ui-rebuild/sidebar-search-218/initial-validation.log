@@ -1,0 +1,30 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+$ tsc --noEmit
+$ eslint src --max-warnings 0
+$ eslint src --max-warnings 0
+
+/Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web/src/features/workspace/page-search.tsx
+  46:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web/src/features/workspace/page-search.tsx:46:5
+  44 |   };
+  45 |   useEffect(() => {
+> 46 |     setShortcut(/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K");
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  47 |     const onKeyDown = (event: KeyboardEvent) => {
+  48 |       if (
+  49 |         (event.metaKey || event.ctrlKey) &&  react-hooks/set-state-in-effect
+
+✖ 1 problem (1 error, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/apps/care/web

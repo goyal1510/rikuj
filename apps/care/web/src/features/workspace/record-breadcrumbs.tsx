@@ -32,16 +32,11 @@ export function RecordBreadcrumbs() {
           </>
         )}
         <BreadcrumbItem className="min-w-0 max-w-full">
-          <BreadcrumbLink asChild className="truncate font-medium">
-            <WorkspaceLink title={record.name} href={record.ownerHref}>
-              {record.name}
-            </WorkspaceLink>
-          </BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem className="min-w-0 max-w-full">
-          <BreadcrumbPage className="truncate font-semibold">
-            {record.sectionTitle}
+          <BreadcrumbPage
+            className="truncate font-semibold"
+            title={record.name}
+          >
+            {record.name}
           </BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>

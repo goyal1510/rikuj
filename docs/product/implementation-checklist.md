@@ -1,23 +1,12 @@
 # Implementation checklist
 
-## Current Execution — Staff UI Coverage
+## Current Status — Accepted16December2026
 
-The active goal is the connected fictional staff-web UI, using fake entry and browser-local records. Latest requested direct-main save: `4ae805b`; current assessment work remains local and is not automatically pushed. Keep real authentication, database/API integration, migrations, hosting, live actions, native/other-audience apps and QA/work rounds deferred.
+**30completed/0partial/0pending:100%of the current fake-data staff-UI acceptance phase.** The original30-package scope is unchanged. The single current owner is [Staff UI Completion And Remaining Work](staff-ui-status.md); [216final evidence/limits](../engineering/evidence/ui-rebuild/connected-regression-216/README.md) and [acceptance receipt](../engineering/evidence/ui-rebuild/connected-regression-216/acceptance-final.json) record the exact result. Older dated notes below are historical, not active instructions.
 
-Current: [manual clinical assessments](../engineering/evidence/ui-rebuild/clinical-assessments-206/README.md) have retained versions, source observation snapshots, exact source pages, patient/history links and completed desktop/narrow browser proof.737tests/138files, app/shared-UI lint, boundaries and dependency/catalogue checks now pass after the corrected lint finding; the standalone current-source app typecheck also passes; the later207optimized build and built clinic regression now pass at their bounded scope. Do not treat an interrupted command or a mounted route as completed workflow acceptance.
+All161staff/conditional catalogue destinations have owners;29other audiences remain deferred. Final752tests/141files, types/lint/architecture/pins, complete guarded optimized build, exact source/state/role/site/connected workflow checks and practical keyboard/narrow review pass. Pending example records remain deliberately available for review; software acceptance does not complete their clinical/operating work.
 
-The [catalogue review](../engineering/evidence/ui-rebuild/catalogue-review-187/README.md) accounts for161staff/conditional destinations and29deferred audiences. The fresh206structural check records664mounted patterns and no missing baseline concepts; this is not664accepted workflows. The current207one-worker Webpack build and built hospital/clinic smoke now pass; earlier interruptions remain dated evidence.
-
-### Next Local Gates In Order
-
-| Order | Required work | Evidence that closes it |
-| --- | --- | --- |
-| 1 |206validation completed; preserve its regression proof as207extends hospital capture |737tests/types/lint/architecture plus later742-test full build and built clinic regression; prior interruptions retained |
-| 2 |207current full build and source smoke completed; rerun appropriate gates for later code changes |742tests/139files, full typecheck/one-worker optimized build exit0 and built hospital/clinic source walkthrough |
-| 3 |207structured hospital capture now locally proven; connect its actual records into Patient Clinical History next |Existing stay source/assessment versions and history links retained; next patient view must respect the same patient/business/clinic and hospital page visibility, with no cross-clinic inference |
-| 4 | Reconcile remaining161staff-page actions/state evidence against UI-01–UI-09 | Exact existing owners and proof; distinguish partial local functionality, missing source/UI connections and deferred integration/policy. No new page count target |
-
-Individual ward/shift responsibility needs its existing explicit source/acceptance contract; do not infer assignment from nursing queue visibility, a bed, roster or care-note author. Conditional specialist completeness and universal clinical/legal/financial policies are not silently added to this manual UI goal.
+Latest requested main save remainsa10c0cc. Later source/proof and final acceptance docs are preserved under local recovery refs `refs/checkpoints/staff-ui-acceptance-2026-12-16` and `refs/checkpoints/staff-ui-complete-2026-12-16`. Main/real index/database paths are preserved; nothing pushed. Database/API integration, real auth/SSO/grants, operational policy/engines, external actions/AI, other apps/native, QA/work rounds and hosting remain separate deferred phases. No whole-product or production completion is claimed.
 
 ### Earlier Operating-Work Milestones
 
@@ -39,11 +28,11 @@ Jayant requested substantial connected fictional data for the temporary Vercel U
 Current fake-data UI implementation is preserved through expansion 176. Broader audit 177 is paused with 5/23 executable checks passed and 18 still open; no release-readiness claim. [Exact remaining checklist and finish line](../engineering/evidence/ui-rebuild/audit-177/README.md). Database/API integration and hosting remain deferred. Historical active-goal wording below does not override this pause.
 
 
-Owner: Codex for implementation and evidence; Jayant for product intent and material business decisions. Updated: 4 December 2026. This is the single active delivery queue. Earlier research next-step paragraphs are historical, not parallel queues.
+Owner: Codex for implementation and evidence; Jayant for product intent and material business decisions. Historical operating text updated4December2026; the9Decemberreconciliation above is current. Earlier research next-step paragraphs are historical, not parallel queues.
 
 **Current task, 4 December 2026:** continue the remaining staff-web UI catalogue using fictional local records and fake entry. The U2–U6foundation was an intermediate milestone, not the endpoint. Work through the UI expansion queue below without routine approval stops; preserve the accepted shell/shared packages and verify each connected increment. Real Auth, database/API integration, migrations, hosting, native apps, live actions and pushing remain deferred. Patient/helper and partner/company/public apps remain separately deferred.
 
-**Current UI state:** local fictional staff workflows now have contextual records, version/history/source ownership, shared table controls and a scoped management overview. Every mounted route has an exact central definition; that proves route coverage, not that every clinical/financial policy or UI state is complete. The latest suite passes 659 tests across 124 files. [Witnesses and limits](../engineering/evidence/ui-rebuild/README.md) own exact results. Continue self-auditing and completing the remaining UI behaviour; backend, hosting and live actions remain deferred.
+**Earlier UI state (historical):** local fictional staff workflows now have contextual records, version/history/source ownership, shared table controls and a scoped management overview. Every mounted route has an exact central definition; that proves route coverage, not that every clinical/financial policy or UI state is complete. The latest suite passes 659 tests across 124 files. [Witnesses and limits](../engineering/evidence/ui-rebuild/README.md) own exact results. Continue self-auditing and completing the remaining UI behaviour; backend, hosting and live actions remain deferred.
 
 **Earlier platform summary (retained history):** documentation transfer/organisation and P1.1–P1.5 design contracts are complete. Monorepo implementation has started; the local structural database is now implemented, while common/business guards and hosted access remain pending. **P1.W1–P1.W2 are now documented:** the [current whole-platform physical v1](../architecture/database/platform/README.md) resolves G40–G50 structurally and maps every workstream. **P1.6–P1.9 are now documented** at [execution contracts](../architecture/execution/README.md) and [toolchain](../architecture/toolchain/README.md). The later SSO requirement adds the provider/client/session design gate below before multi-client auth activation. P2.1 is now implemented and the remaining P2 foundation is in progress under confirmed authorisation; P3 local stack preflight has started. Historical design increments remain docs-only evidence. The original 75-table specification is a historical bounded input; no runtime completion is claimed. Application hosting/pilot is deferred, with P8 retained for a later explicit instruction; one hosted Supabase project for development and production is the user-selected arrangement, not a verified provisioned resource. No arbitrary completion percentage is inferred from file/table/research counts.
 
@@ -67,9 +56,11 @@ Owner: Codex. Updated: 2 December 2026. The [detailed UI rebuild execution plan]
 
 The full visual gate remains open. Earlier icon-size and border-layer defects were fixed before reset; those historical findings are not current failures. The later scoped U2–U6proof certifies only the bounded local interactions described there; it does not certify every catalogue page, exact-image fidelity, real authority or production workflows. Each task records actual paths/checks/screenshots and limitations in existing engineering/visual owners. Do not mark a phase complete from page count or a green build alone.
 
-## Remaining Staff UI — Continuous Execution
+<a id="remaining-staff-ui--continuous-execution"></a>
 
-This queue is authorised by Jayant's explicit continuation. Complete and verify each increment, then continue to the next without treating a checkpoint as the end of the goal. It does not activateU7backend integration. Source ownership and exact proposed destinations remain in the [catalogue](../applications/web-design-coverage.md#local-runtime-and-integration-readiness--2-december-2026).
+## Historical Domain Delivery Queue — Superseded By The Reconciled Status Above
+
+This earlier queue records the domain delivery history. Current status, remaining acceptance and pause state are owned by the reconciled status above. It does not activateU7backend integration. Source ownership and exact proposed destinations remain in the [catalogue](../applications/web-design-coverage.md#local-runtime-and-integration-readiness--2-december-2026).
 
 | Order | Connected UI work | Current status |
 | --- | --- | --- |
@@ -1013,4 +1004,23 @@ Imaging/clinical handoff in progress (8 December,194): same-patient supplied rep
 207hospital care: [structured source capture and built walkthrough](../engineering/evidence/ui-rebuild/stay-clinical-207/README.md) reuses the clinical field/edit/version owners on the actual stay.18targeted tests plus742full tests/139files, types/lint/boundaries,666mount catalogue and complete one-worker optimized Webpack build pass. Nurse/doctor capture, own-recorder corrections, retained source snapshot, exact Stay History links, invalid version and390px checks witnessed in the built app. Prior206optimized gate now closes through current built clinic regression. Next: patient-context hospital-source visibility and remaining staff acceptance. No actual grants, API/database/hosting or further push.
 
 
-208feature proof: [patient-context hospital care](../engineering/evidence/ui-rebuild/patient-hospital-care-208/README.md) adds a permission/scoped source-summary tab to Patient Clinical History, with actual stay links and record-versus-version counts.745tests/140files, final lint/architecture and complete optimized feature build pass; actual stay count/source links, clinic exclusion, Back and390px layout witnessed. A shared singular footer-copy fix has UI type/lint proof, but its later build yielded; final rendered singular-copy gate remains open. Departed care stays visible, recommendation-only work stays separate and unknown admission timing is not invented. No real grants/API/database/hosting/push.
+208feature proof: [patient-context hospital care](../engineering/evidence/ui-rebuild/patient-hospital-care-208/README.md) adds a permission/scoped source-summary tab to Patient Clinical History, with actual stay links and record-versus-version counts.745 tests/140 files, final lint/architecture and complete optimized feature build pass; actual stay count/source links, clinic exclusion, Back and390px layout witnessed. A shared singular footer-copy fix has UI type/lint proof, but its later build yielded; final rendered singular-copy gate remains open. Departed care stays visible, recommendation-only work stays separate and unknown admission timing is not invented. No real grants/API/database/hosting/push.
+
+
+209/210continuation (14December2026): [exact receipt sorting and footer](../engineering/evidence/ui-rebuild/finance-table-209/README.md) and [scoped document choices/selection boundaries](../engineering/evidence/ui-rebuild/document-choices-210/README.md) now pass751tests/141files, app lint/type contracts/boundaries/pins, complete optimized build and bounded desktop/narrow/scope browser checks. R01/R02are closed;22of30packages accepted. R03is next. No API/database/hosting/live action/push.
+
+### Shared Header Refinement — 16 December 2026
+
+Completed the user-requested shell-wide title/action placement and shorter record breadcrumbs, with scoped Patient Directory status tiles. [Built browser and validation proof](../engineering/evidence/ui-rebuild/top-bar-217/README.md). Original staff-UI acceptance scope remains complete; API/database/auth/hosting remain deferred.
+
+### Sidebar Search And Full-Card Actions — 16 December 2026
+
+Completed and verified [218](../engineering/evidence/ui-rebuild/sidebar-search-218/README.md): entire actionable cards, sidebar search with Ctrl/Cmd+K, and one detail Actions menu including Edit and sheet-backed actions. Local fictional UI only.
+
+### Concise Sidebar Labels — 16 December 2026
+
+Completed [219](../engineering/evidence/ui-rebuild/sidebar-labels-219/README.md): central short labels and single-line group/child/record navigation, full titles preserved, tested at256px/200px and390px mobile.
+
+### Sidebar Conjunction Convention — 16 December 2026
+
+Completed [220](../engineering/evidence/ui-rebuild/sidebar-convention-220/README.md): all sidebar levels use &, including fallback labels and account links. Full page titles and stored names stay unchanged.

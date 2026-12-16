@@ -1,0 +1,78 @@
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/collection-table.test.ts (3 tests | 3 failed) 12ms
+   × sorts actual receipt decimals exactly in both directions, including unequal fractional widths and values beyond Number precision 9ms
+   × keeps receipt currency independent of reported currency and groups currencies without conversion 1ms
+   × does not resurrect an earlier receipt or substitute reported money after the latest source reports uncertainty or reversal 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/collection-table.test.ts > sorts actual receipt decimals exactly in both directions, including unequal fractional widths and values beyond Number precision
+AssertionError: expected [ '10.9', '10.10', …(2) ] to deeply equal [ '10.10', '10.9', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "10.10",
+    "10.9",
++   "10.10",
+    "999999999999999999.000001",
+    "999999999999999999.000002",
+  ]
+
+ ❯ tests/unit/collection-table.test.ts:32:58
+     30| it("sorts actual receipt decimals exactly in both directions, includin…
+     31|   const rows = ["10.9", "10.10", "999999999999999999.000002", "9999999…
+     32|   expect(sorted(rows).map(row => row.events[0]!.amount)).toEqual(["10.…
+       |                                                          ^
+     33|   expect(sorted(rows, true).map(row => row.events[0]!.amount)).toEqual…
+     34| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/collection-table.test.ts > keeps receipt currency independent of reported currency and groups currencies without conversion
+AssertionError: expected [ '1 USD', '2 INR', '999 INR' ] to deeply equal [ '2 INR', '999 INR', '1 USD' ]
+
+- Expected
++ Received
+
+  [
++   "1 USD",
+    "2 INR",
+    "999 INR",
+-   "1 USD",
+  ]
+
+ ❯ tests/unit/collection-table.test.ts:37:75
+     35| it("keeps receipt currency independent of reported currency and groups…
+     36|   const rows = [collection("1", "USD"), collection("999", "INR"), coll…
+     37|   expect(sorted(rows).map(row => latestReceiptColumn.accessorFn(row, 0…
+       |                                                                           ^
+     38| });
+     39| it("does not resurrect an earlier receipt or substitute reported money…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/collection-table.test.ts > does not resurrect an earlier receipt or substitute reported money after the latest source reports uncertainty or reversal
+AssertionError: expected 'uncertain' to be 'received' // Object.is equality
+
+Expected: "received"
+Received: "uncertain"
+
+ ❯ tests/unit/collection-table.test.ts:45:75
+     43|     const before = structuredClone(row);
+     44|     expect(latestReceiptColumn.accessorFn(row, 0)).toBe("Not Establish…
+     45|     expect(sorted([row, collection("10.10")])[0]!.events.at(-1)!.outco…
+       |                                                                           ^
+     46|     expect(row).toEqual(before);
+     47|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  22:46:28
+   Duration  277ms (import 78%, transform 12%, tests 8%, worker 2%)

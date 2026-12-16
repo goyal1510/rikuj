@@ -12,6 +12,7 @@ import {
   type StewardshipAccountInput,
 } from "@rikuj/care-contracts/stewardship-view";
 import {
+  sourceReviewLabels,
   sourceEvidenceFieldDefinitions,
   sourceEvidenceEntryLabel,
   sameSourceDocuments,
@@ -85,7 +86,7 @@ export function StewardshipList() {
     helper.accessor("custodianContext", { header: "Source Custodian" }),
     helper.accessor((r) => stewardshipReview(r).length, {
       id: "review",
-      header: "Follow-Up Items",
+      header: sourceReviewLabels.title,
     }),
   ]);
   const { view, onViewChange } = useScopedTableView(
@@ -112,7 +113,7 @@ export function StewardshipList() {
           labelRows={2}
         />
         <MetricCard
-          label="Reviews With Follow-Up"
+          label={sourceReviewLabels.withFlags}
           value={
             stewardshipFor(state, context).filter(
               (row) => stewardshipReview(row).length > 0,
@@ -133,7 +134,7 @@ export function StewardshipList() {
           purpose: "Purpose",
           subject: "Record Context",
           custodianContext: "Source Custodian",
-          review: "Follow-Up Items",
+          review: sourceReviewLabels.title,
         }}
       />
     </PageLayout>
@@ -398,7 +399,7 @@ export function StewardshipDetail({
       )}
       {section === "overview" &&
         (stewardshipReview(row).length > 0 || !row.events.length) && (
-          <FormSection title="Follow-Up Review">
+          <FormSection title={sourceReviewLabels.title}>
             <ul className="grid gap-2 text-sm">
               {stewardshipReview(row).map((flag) => (
                 <li key={flag}>{flag}</li>

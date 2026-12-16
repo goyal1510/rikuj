@@ -26,6 +26,7 @@ import {
   collectionContext,
   collectionReview,
 } from "./collection-repository";
+import { latestReceiptColumn } from "./collection-list-columns";
 const helper = createColumnHelper<DataTableFeatures, CollectionView>();
 export function CollectionList() {
   const context = useLocalActionContext();
@@ -73,15 +74,7 @@ export function CollectionList() {
           b.original.reportedAmount,
         ),
     }),
-    helper.accessor(
-      (row) => {
-        const event = row.events.at(-1);
-        return event?.outcome === "received"
-          ? `${event.amount} ${event.currency}`
-          : "Not Established";
-      },
-      { id: "receipt", header: "Latest Source Receipt" },
-    ),
+    latestReceiptColumn,
     helper.accessor(collectionContext, {
       id: "context",
       header: "Evidence Context",

@@ -48,7 +48,10 @@ import { useUnsavedChanges } from "../local/use-unsaved-changes";
 import { SourceActivityForm } from "../local/source-activity-form";
 import { patientStore, patientRepository } from "../patients/local-repository";
 import { documentStore } from "./local-repository";
-import { selectLocalSourceDocuments } from "./source-selection";
+import {
+  selectLocalSourceDocuments,
+  sourceDocumentChoices,
+} from "./source-selection";
 import {
   disclosureStore,
   disclosuresFor,
@@ -349,14 +352,11 @@ function SelectionForm({
             name="documents"
             label="Selected Documents"
             values={values.documents.map((doc) => doc.publicId)}
-            options={documents.documents
-              .filter(
-                (doc) =>
-                  doc.patientId === row.patientId &&
-                  doc.organizationId === context.organizationId &&
-                  doc.facilityId === context.facilityId,
-              )
-              .map((doc) => ({ value: doc.publicId, label: doc.name }))}
+            options={sourceDocumentChoices(
+              documents.documents,
+              row.patientId,
+              context,
+            )}
             onValuesChange={(ids) => {
               try {
                 const selected = selectLocalSourceDocuments(

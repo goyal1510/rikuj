@@ -4,6 +4,7 @@ import { ArrowLeft, LayoutGrid, PanelLeftClose, Folder } from "lucide-react";
 import { RecordNavigationFrame } from "@rikuj/ui/record-navigation-frame";
 import { SidebarMenuButton } from "@rikuj/ui/sidebar";
 import { UiIcon } from "@rikuj/ui/icon";
+import { pageRegistry } from "../../config/navigation";
 import { navigationIcons } from "../../config/icons";
 import { WorkspaceLink } from "./workspace-link";
 import { WorkspaceNavigation } from "./workspace-navigation";
@@ -38,15 +39,18 @@ export function RecordNavigation() {
       }
       items={record.sections.map((section) => ({
         key: section.key,
-        label: section.title,
+        label: pageRegistry.sidebarLabel(section.key, section.title),
         active: section.active,
         link: (
           <WorkspaceLink
             href={section.href}
+            title={pageRegistry.get(section.key).title}
             aria-current={section.active ? "page" : undefined}
           >
             <UiIcon icon={navigationIcons[section.icon] ?? Folder} />
-            <span>{section.title}</span>
+            <span className="min-w-0 truncate">
+              {pageRegistry.sidebarLabel(section.key, section.title)}
+            </span>
           </WorkspaceLink>
         ),
       }))}

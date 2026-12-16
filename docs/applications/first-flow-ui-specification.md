@@ -1,5 +1,28 @@
 # First connected staff-web flow: UI specification
 
+## Current Shared Page Presentation — 16 December 2026
+
+Sidebar conjunction convention: use `&` consistently for all configured group, child and record-section labels, including fallback labels and the sidebar account links. One shared display formatter converts standalone `And`/`and`; it does not alter words such as Handovers, stored business/person names, full page titles, browser metadata, routes or access rules. Do not hand-format individual menus independently.
+
+Sidebar labels are concise navigation text, centrally configured with optional `sidebarLabel` on page definitions and groups. They do not replace the full page title, breadcrumb, browser metadata, route, scope or permission. Current group aliases: Records And Coordination → Records; Facilities And Services → Facility Ops; Pharmacy And Stock → Pharmacy & Stock. Long child names have meaningful short forms such as Handovers & Cover, Equipment Custody, Payables, Funding Sources and Codes & Terms. Search indexes both short and full labels. Record sections can use the same optional alias while keeping their existing breadcrumb fallback.
+
+All sidebar menu label spans stay on one line, including group labels followed by a chevron. They may ellipsize at the user's minimum resized width; a native hover title exposes the full page/group title, while collapsed icon navigation retains the existing tooltip. Do not shrink the font or change routes to make names fit.
+
+Latest refinement: page search lives below the customer/clinic selectors in the sidebar, not in the top bar. Ctrl+K or Cmd+K opens the same permission-filtered search from any signed-in workspace page, including when the sidebar is collapsed or mobile navigation is closed. Search uses the existing shadcn/Radix Sheet/Command primitives as a centered palette, with input focus, Escape and focus return. It never searches hidden patient data or invents additional navigation access.
+
+Every actionable summary MetricCard has one full-card native button hit target; click its value or empty space, or use Enter/Space. Non-actionable metrics remain informational. Selected cohorts have an explicit pressed state. Do not place other interactive children inside a full-card action.
+
+Record detail page-level actions belong inside its one Actions dropdown, including Edit. Queue primary CTAs remain visible in the top bar. The shared PageHeader adapts its existing Button/link actions into menu items, retaining handlers, permission conditions and disabled state. Custom dialog launchers opt into shared action-menu context so opening the dialog does not unmount its state. Forms, row controls and action-history content remain next to the work.
+
+Jayant's latest instruction supersedes earlier content-heading decisions below, including My Day. All staff workspace pages use one title/navigation heading in the top bar, with page-level primary CTAs and permitted secondary Actions there. No duplicate content H1 or empty content-header row. This is owned by the shared PageHeadingProvider/PageHeader portal and ApplicationHeader, not copied per module. The login remains a standalone page. Form Save/Cancel, row actions, selected-row controls and work-specific actions remain next to the work; a page-header action does not replace these.
+
+Detail breadcrumbs identify the directory and readable record name only (for example Patient Directory > Qasim Khan). The active section belongs to contextual sidebar navigation. Browser-tab metadata retains the section-specific title; suppressing the visible breadcrumb segment does not change routes, permissions, record identity or metadata. Resolved record context continues to come from the scoped owning record. Do not show a previously resolved record after scope/route changes.
+
+PageHeader accepts primary actions plus any number of permitted secondaryActions. The shared Actions menu also works without a record reference, so queue actions need not invent a public ID. Existing controls retain their handlers and permission predicates. The header action area wraps on narrow screens.
+
+Summary tiles are optional and must express supported, useful counts rather than a mandatory set of four. Keep existing queue/report summaries. Patient Directory uses Total Patients plus Registered, Needs Review and Provisional, derived from the current organisation/clinic's patients. Each tile selects its exact status cohort and clears the gender filter; search/table controls remain independent, and selected state is explicit. Other summary semantics remain with their page owner. Record details and forms do not acquire decorative dashboard cards.
+
+
 Status: selected UI structure, reconciled manual contracts and saved-image/state review, **1 December 2026**. Owner: Codex for UI/API/record/state reconciliation; Jayant for product intent and material operating policy. Scope authorised by “Do it” after the proposed login-to-signed-consultation specification. **Documentation only: no runtime UI, API implementation, migrations, hosting or new images in this increment.**
 
 This specifies the normal and exception paths behind the liked warm manual-first design. It does not certify every generated pixel, publish state options, grant clinical authority or claim runtime API proof. The nine manual design gaps are now reconciled in the [canonical manual contract](../architecture/execution/manual-flow-contract.md); optional AI G09 remains deferred. The [exact binding snapshot](first-flow-ui-bindings.json) records current API and physical-source hashes; [known gaps](#contract-gaps-before-build) explicitly separate existing contracts from proposed additions.

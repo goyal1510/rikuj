@@ -22,7 +22,11 @@ import {
   currentBed,
   occupiedBy,
 } from "./local-repository";
-import { hospitalLabel, hospitalStateTone } from "./presentation";
+import {
+  hospitalLabel,
+  hospitalStateTone,
+  noCurrentOccupancyLabel,
+} from "./presentation";
 import { formatInstant } from "@rikuj/values/instant";
 import { profiles } from "../../config/workspace";
 export function HospitalDetail({ publicId }: { publicId: string }) {
@@ -175,9 +179,7 @@ export function HospitalDetail({ publicId }: { publicId: string }) {
               <dd>
                 {bed
                   ? stayBedLabel(bed.bedId, state.beds, context.facilityId)
-                  : record.departure && record.movements.length
-                    ? "Vacated"
-                    : "Not Recorded"}
+                  : noCurrentOccupancyLabel(record, "Not Recorded")}
               </dd>
             </div>
           </dl>

@@ -535,6 +535,7 @@ const administrationPageDefinitions = {
   },
   "admin.facility": {
     title: "Organisation And Services",
+    sidebarLabel: "Facility Setup",
     path: "/administration/facility",
     layout: "workspace",
     pattern: "form",

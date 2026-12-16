@@ -94,6 +94,7 @@ export const reportsPages = {
   },
   "management.work": {
     title: "Work And Exception Reports",
+    sidebarLabel: "Work & Exceptions",
     path: "/reports/work",
     parent: "reports.overview",
     layout: "workspace",

@@ -213,6 +213,7 @@ export const financePages = {
   },
   "finance.payables": {
     title: "Supplier And Partner Obligations",
+    sidebarLabel: "Payables",
     path: "/accounts/payables",
     layout: "workspace",
     pattern: "list",
@@ -403,6 +404,7 @@ export const financePages = {
   },
   "finance.claims": {
     title: "Claims And Payer Queries",
+    sidebarLabel: "Claims & Queries",
     path: "/billing/claims",
     layout: "workspace",
     pattern: "list",

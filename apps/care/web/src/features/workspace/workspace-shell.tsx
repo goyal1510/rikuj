@@ -29,7 +29,7 @@ import {
 import { PageActionsTarget } from "@rikuj/ui/page-heading-context";
 import { PageBreadcrumbs } from "./page-breadcrumbs";
 import { RecordBreadcrumbs } from "./record-breadcrumbs";
-import { PageSearch } from "./page-search";
+import { PageSearchProvider, PageSearchTrigger } from "./page-search";
 
 function WorkspaceFrame({
   children,
@@ -85,39 +85,42 @@ function WorkspaceFrame({
             </div>
           }
           context={
-            <div className="grid gap-2 group-data-[collapsible=icon]:hidden">
-              <SelectionChip
-                label="Organisation"
-                value={workspace.organization.id}
-                options={organizations
-                  .filter((item) =>
-                    workspace.availableFacilities.some(
-                      (facility) => facility.organization === item.id,
-                    ),
-                  )
-                  .map((item) => ({ value: item.id, label: item.name }))}
-                onValueChange={(id) => {
-                  const facility = workspace.availableFacilities.find(
-                    (item) => item.organization === id,
-                  );
-                  if (facility) workspace.selectFacility(facility.id);
-                }}
-              />
-              <SelectionChip
-                label="Clinic Or Hospital"
-                value={workspace.facility.id}
-                options={workspace.availableFacilities
-                  .filter(
-                    (item) =>
-                      item.organization === workspace.organization.id &&
+            <>
+              <div className="grid gap-2 group-data-[collapsible=icon]:hidden">
+                <SelectionChip
+                  label="Organisation"
+                  value={workspace.organization.id}
+                  options={organizations
+                    .filter((item) =>
                       workspace.availableFacilities.some(
-                        (facility) => facility.id === item.id,
+                        (facility) => facility.organization === item.id,
                       ),
-                  )
-                  .map((item) => ({ value: item.id, label: item.name }))}
-                onValueChange={workspace.selectFacility}
-              />
-            </div>
+                    )
+                    .map((item) => ({ value: item.id, label: item.name }))}
+                  onValueChange={(id) => {
+                    const facility = workspace.availableFacilities.find(
+                      (item) => item.organization === id,
+                    );
+                    if (facility) workspace.selectFacility(facility.id);
+                  }}
+                />
+                <SelectionChip
+                  label="Clinic Or Hospital"
+                  value={workspace.facility.id}
+                  options={workspace.availableFacilities
+                    .filter(
+                      (item) =>
+                        item.organization === workspace.organization.id &&
+                        workspace.availableFacilities.some(
+                          (facility) => facility.id === item.id,
+                        ),
+                    )
+                    .map((item) => ({ value: item.id, label: item.name }))}
+                  onValueChange={workspace.selectFacility}
+                />
+              </div>
+              <PageSearchTrigger />
+            </>
           }
           navigation={
             <RecordNavigation
@@ -140,13 +143,13 @@ function WorkspaceFrame({
                       href={pageRegistry.build("personal.preferences")}
                     >
                       <UiIcon icon={Settings2} className="size-4" />
-                      My Preferences
+                      {pageRegistry.sidebarLabel("personal.preferences")}
                     </WorkspaceLink>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="h-10 rounded-none px-3">
                     <WorkspaceLink href={pageRegistry.build("personal.help")}>
                       <UiIcon icon={CircleHelp} className="size-4" />
-                      Help And Support
+                      {pageRegistry.sidebarLabel("personal.help")}
                     </WorkspaceLink>
                   </DropdownMenuItem>
                 </>
@@ -164,7 +167,7 @@ function WorkspaceFrame({
       header={
         <ApplicationHeader
           title={title}
-          heading={Boolean(record)}
+          heading
           titleContent={
             record ? (
               <RecordBreadcrumbs />
@@ -180,10 +183,6 @@ function WorkspaceFrame({
           actions={
             <>
               <PageActionsTarget />
-              <PageSearch
-                key={`${workspace.scopeKey}/${path}`}
-                compact={Boolean(record)}
-              />
               <NotificationMenu key={workspace.scopeKey} />
             </>
           }
@@ -205,7 +204,9 @@ export function WorkspaceShell(props: {
     <WorkspaceProvider>
       <PersonalTableDefaultsProvider>
         <RecordWorkspaceBoundary>
-          <WorkspaceFrame {...props} />
+          <PageSearchProvider>
+            <WorkspaceFrame {...props} />
+          </PageSearchProvider>
         </RecordWorkspaceBoundary>
       </PersonalTableDefaultsProvider>
     </WorkspaceProvider>

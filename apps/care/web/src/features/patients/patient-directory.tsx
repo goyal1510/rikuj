@@ -14,6 +14,7 @@ import {
 } from "@rikuj/ui/data-table";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { Button } from "@rikuj/ui/button";
+import { MetricCard } from "@rikuj/ui/dashboard";
 import { UiIcon } from "@rikuj/ui/icon";
 import { SelectionChip, StatusBadge, FilterChip } from "@rikuj/ui/chips";
 import {
@@ -110,22 +111,23 @@ export function PatientDirectory() {
     "sourceGenderText",
     "registrationStatus",
   ]);
-  const rows = useMemo(
+  const scopedPatients = useMemo(
     () =>
       data.patients.filter(
         (patient) =>
           patient.organizationId === workspace.organization.id &&
-          patient.facilityIds.includes(workspace.facility.id) &&
+          patient.facilityIds.includes(workspace.facility.id),
+      ),
+    [data.patients, workspace.organization.id, workspace.facility.id],
+  );
+  const rows = useMemo(
+    () =>
+      scopedPatients.filter(
+        (patient) =>
           (status === "all" || patient.registrationStatus === status) &&
           (gender === "all" || patient.sourceGenderText === gender),
       ),
-    [
-      data.patients,
-      workspace.organization.id,
-      workspace.facility.id,
-      status,
-      gender,
-    ],
+    [scopedPatients, status, gender],
   );
   return (
     <Sheet>
@@ -145,6 +147,36 @@ export function PatientDirectory() {
             ) : undefined
           }
         />
+        <div
+          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+          aria-label="Patient Summary"
+        >
+          <MetricCard
+            label="Total Patients"
+            value={scopedPatients.length}
+            selected={status === "all" && gender === "all"}
+            onSelect={() => {
+              setStatus("all");
+              setGender("all");
+            }}
+          />
+          {registrationStatuses.map((item) => (
+            <MetricCard
+              key={item.value}
+              label={item.label}
+              value={
+                scopedPatients.filter(
+                  (patient) => patient.registrationStatus === item.value,
+                ).length
+              }
+              selected={status === item.value && gender === "all"}
+              onSelect={() => {
+                setStatus(item.value);
+                setGender("all");
+              }}
+            />
+          ))}
+        </div>
         <div className="flex flex-wrap gap-2">
           {status !== "all" && (
             <FilterChip

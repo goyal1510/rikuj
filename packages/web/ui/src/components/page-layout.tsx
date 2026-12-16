@@ -1,5 +1,7 @@
 "use client";
-import type { ReactNode } from "react";
+import { Children, Fragment, isValidElement, type ReactNode } from "react";
+import { Button } from "./button";
+import { DropdownMenuItem } from "./dropdown-menu";
 import { createPortal } from "react-dom";
 import { cn } from "../lib/cn";
 import {
@@ -42,6 +44,26 @@ export function PageLayout({
   );
 }
 
+/** Existing button/link handlers and permission predicates stay with their page owner. */
+function recordActionItems(actions: ReactNode): ReactNode {
+  return Children.map(actions, (action) => {
+    if (!isValidElement<{ children?: ReactNode; disabled?: boolean }>(action))
+      return action;
+    if (action.type === Fragment)
+      return recordActionItems(action.props.children);
+    if (action.type !== Button) return action;
+    return (
+      <DropdownMenuItem
+        asChild
+        disabled={action.props.disabled}
+        className="h-auto w-full justify-start border-0 bg-transparent px-2 py-1.5 font-normal text-popover-foreground shadow-none hover:bg-accent focus:bg-accent"
+      >
+        {action}
+      </DropdownMenuItem>
+    );
+  });
+}
+
 export function PageHeader({
   title,
   actions,
@@ -60,16 +82,17 @@ export function PageHeader({
   const contentBreadcrumbs = usePageBreadcrumbPlacement() === "content";
   const controls = (
     <>
-      {actions}
-      {reference && (
+      {!reference && actions}
+      {(reference || secondaryActions) && (
         <RecordReference reference={reference}>
+          {reference && recordActionItems(actions)}
           {secondaryActions}
         </RecordReference>
       )}
     </>
   );
   if (managed)
-    return target && (actions || reference)
+    return target && (actions || reference || secondaryActions)
       ? createPortal(controls, target)
       : null;
   return (
@@ -86,7 +109,7 @@ export function PageHeader({
             {title}
           </h1>
         )}
-        {(actions || reference) && (
+        {(actions || reference || secondaryActions) && (
           <div
             data-slot="page-actions"
             className="flex flex-wrap items-center gap-2"

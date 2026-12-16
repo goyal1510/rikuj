@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   createPageRegistry,
+  formatSidebarLabel,
   createLegacyPage,
   type PageDefinition,
 } from "../../packages/web/ui/src/lib/page-registry";
@@ -307,4 +308,65 @@ it("centralises record-link meaning without changing paths or page titles", () =
   expect(
     pages.build("version", { record: "SVR-WRK-00000001", version: "2" }),
   ).toBe("/work/SVR-WRK-00000001/versions/2");
+});
+
+it("uses concise sidebar labels without changing page identity, metadata, breadcrumbs or visibility", () => {
+  const pages = createPageRegistry(
+    {
+      records: {
+        ...standalone,
+        title: "Record Correction Requests",
+        sidebarLabel: "Corrections",
+        path: "/records/corrections",
+        navigation: { group: "records", order: 1, icon: "records" },
+        access: { allOf: ["records.correct"] },
+      },
+      home: { ...standalone, title: "Home", path: "/" },
+    },
+    "Rikuj",
+  );
+  const denied = {
+    capabilities: new Set<string>(),
+    modules: new Set<string>(),
+  };
+  expect(pages.sidebarLabel("records")).toBe("Corrections");
+  expect(pages.sidebarLabel("home", "Overview")).toBe("Overview");
+  expect(pages.sidebarLabel("home")).toBe("Home");
+  expect(pages.browserTitle("records")).toBe(
+    "Record Correction Requests | Rikuj",
+  );
+  expect(pages.breadcrumbs("records")[0]?.title).toBe(
+    "Record Correction Requests",
+  );
+  expect(pages.build("records")).toBe("/records/corrections");
+  expect(pages.navigation(denied)).toEqual([]);
+  expect(
+    pages
+      .navigation({ ...denied, capabilities: new Set(["records.correct"]) })
+      .map((x) => x.key),
+  ).toEqual(["records"]);
+});
+
+it("uses ampersands consistently for sidebar aliases and section fallbacks without editing words or metadata", () => {
+  const pages = createPageRegistry(
+    {
+      work: { ...standalone, title: "People And Contacts", path: "/people" },
+      history: {
+        ...standalone,
+        title: "History",
+        sidebarLabel: "Evidence and History",
+        path: "/history",
+      },
+    },
+    "Rikuj",
+  );
+  expect(pages.sidebarLabel("work")).toBe("People & Contacts");
+  expect(pages.sidebarLabel("history")).toBe("Evidence & History");
+  expect(pages.sidebarLabel("work", "Plan And Progress")).toBe(
+    "Plan & Progress",
+  );
+  expect(formatSidebarLabel("Handovers And Cover")).toBe("Handovers & Cover");
+  expect(formatSidebarLabel("Handovers & Cover")).toBe("Handovers & Cover");
+  expect(pages.get("work").title).toBe("People And Contacts");
+  expect(pages.browserTitle("work")).toBe("People And Contacts | Rikuj");
 });

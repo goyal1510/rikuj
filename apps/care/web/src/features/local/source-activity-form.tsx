@@ -86,6 +86,7 @@ export function SourceActivityForm<
       className="grid gap-5"
       onSubmit={(event) => {
         event.preventDefault();
+        setSaved(false);
         try {
           const count = onSave(values, basis, key);
           setBasis(count);

@@ -1,0 +1,70 @@
+[
+  {
+    "contentHeaders": 0,
+    "headerActions": [
+      "Book Appointment"
+    ],
+    "heading": [
+      "Appointments"
+    ],
+    "route": "/appointments",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "contentHeaders": 0,
+    "headerActions": [],
+    "heading": [
+      "Consultations"
+    ],
+    "route": "/clinical/consultations",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "contentHeaders": 0,
+    "headerActions": [
+      "New Laboratory Intake"
+    ],
+    "heading": [
+      "Laboratory Requests"
+    ],
+    "route": "/diagnostics/laboratory/requests",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "contentHeaders": 0,
+    "headerActions": [
+      "Record Collection"
+    ],
+    "heading": [
+      "Collections"
+    ],
+    "route": "/billing/collections",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "contentHeaders": 0,
+    "headerActions": [
+      "Record Equipment"
+    ],
+    "heading": [
+      "Equipment"
+    ],
+    "route": "/support/equipment",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "contentHeaders": 0,
+    "headerActions": [],
+    "heading": [
+      "Management Overview"
+    ],
+    "route": "/reports/overview",
+    "viewport": 1280,
+    "width": 1280
+  }
+]

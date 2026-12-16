@@ -1,0 +1,24 @@
+Nikhil Menon · Clarify Referral Details":
+          - checkbox "Select Nikhil Menon · Clarify Referral Details"
+        - cell "Follow-Up"
+        - cell "Nikhil Menon"
+        - cell "Clarify Referral Details":
+          - link "Clarify Referral Details":
+            - /url: /clinical/follow-up/SVR-FUP-00900075
+        - cell "Anjali Sharma"
+        - cell "Proposed":
+          - generic "Proposed":
+            - generic: Proposed
+        - cell "02 Dec 2026"
+        - cell "1"
+  - generic: 82 Records
+  - combobox "Rows Per Page":
+    - 'generic "Rows: 50"'
+  - generic: Page 1 Of 2
+  - button "First Page" [disabled]:
+  - button "Previous" [disabled]
+  - button "Next"
+  - button "Last Page":
+- dialog [active]:
+  - paragraph: Awaiting Follow-Up Acceptance
+  - paragraph: Follow-ups currently proposed to an intended receiver. An intended owner is not proof that they accepted responsibility.

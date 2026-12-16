@@ -13,7 +13,10 @@ import {
   type MaternityView,
   type MaternityAccountInput,
 } from "@rikuj/care-contracts/maternity-view";
-import { sourceEvidenceFieldDefinitions } from "@rikuj/care-contracts/source-evidence-view";
+import {
+  sourceReviewLabels,
+  sourceEvidenceFieldDefinitions,
+} from "@rikuj/care-contracts/source-evidence-view";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -81,7 +84,7 @@ export function MaternityList() {
     }),
     helper.accessor((r) => maternityReview(r).length, {
       id: "review",
-      header: "Follow-Up Items",
+      header: sourceReviewLabels.title,
     }),
   ]);
   const { view, onViewChange } = useScopedTableView(
@@ -111,7 +114,7 @@ export function MaternityList() {
           )}
         />
         <MetricCard
-          label="With Follow-Up Items"
+          label={sourceReviewLabels.withFlags}
           value={
             allRows.filter((row) => maternityReview(row).length > 0).length
           }
@@ -125,7 +128,7 @@ export function MaternityList() {
               value={contextFilter}
               options={[
                 { value: "all", label: "All Care Contexts" },
-                { value: "follow-up", label: "With Follow-Up Items" },
+                { value: "follow-up", label: sourceReviewLabels.withFlags },
               ]}
               onValueChange={setContextFilter}
             />
@@ -142,7 +145,7 @@ export function MaternityList() {
           maternalName: "Maternal Patient At Capture",
           timingContext: "Source Care Period",
           children: "Source Child Associations",
-          review: "Follow-Up Items",
+          review: sourceReviewLabels.title,
         }}
       />
     </PageLayout>
@@ -223,7 +226,7 @@ export function MaternityDetail({
     <PageLayout width="standard">
       <PageHeader title={row.title} reference={row.publicId} />
       {flags.length > 0 && (
-        <FormSection title="Documentary Follow-Up">
+        <FormSection title={sourceReviewLabels.title}>
           <ul className="grid gap-2 text-sm">
             {flags.map((f) => (
               <li key={f}>{f}</li>

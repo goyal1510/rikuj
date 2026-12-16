@@ -67,6 +67,14 @@ export const sourceEvidenceFieldDefinitions = [
   { key: "evidence", label: "Supporting Evidence", mode: "area" },
 ] as const;
 
+/** Derived evidence gaps are review flags, not assigned follow-up work or clinical clearance. */
+export const sourceReviewLabels = {
+  title: "Review Flags",
+  withFlags: "With Review Flags",
+  visibleTitle: "Visible Review Flags",
+  withVisibleFlags: "With Visible Review Flags",
+} as const;
+
 /** Human selection label for an already-scoped append history; ordinal is recording order, not source-event chronology. */
 export function sourceEvidenceEntryLabel<
   T extends { publicId: string; recordedAt: string },

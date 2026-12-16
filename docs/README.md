@@ -1,10 +1,10 @@
 # Rikuj documentation
 
-## Current UI Work
+## Current UI Status — Accepted16December2026
 
-The latest requested direct-main save is `4ae805b`, including local clinical source work through expansion205. The goal continues locally with [patient-context hospital care and current verification gates](engineering/evidence/ui-rebuild/patient-hospital-care-208/README.md); subsequent changes are not automatically pushed. Historical progress entries below retain their dates.
+[Current completion and deferrals](product/staff-ui-status.md):**30completed/0partial/0pending—100%of this fake-data staff-UI acceptance phase**. All161staffdestinations have owners;29other audiences remain deferred. [216evidence](engineering/evidence/ui-rebuild/connected-regression-216/README.md) and [final receipt](engineering/evidence/ui-rebuild/connected-regression-216/acceptance-final.json) record752tests, complete optimized build, connected workflow/state/access checks and preserved local recovery.
 
-[Current catalogue coverage and remaining verification gates](engineering/evidence/ui-rebuild/catalogue-review-187/README.md) reconciles161staff/conditional destinations,29deferred audiences and the earlier658mounted runtime patterns. This is structural coverage, not full workflow completion. The local goal remains active; the later patient-context additions bring current runtime patterns to 660. Earlier guarded explicit Webpack builds passed; the latest optimized gate is open after resource interruptions. Wider regression remains active.
+The16December direct-main delivery checkpoint includes209–220UI refinements, tests and evidence; see the current status owner and Git history for the saved revision. Database/API integration, real auth/grants, operational policy/engines, external systems/AI, other apps/native, QA/work rounds and hosting remain deferred. This is not whole-platform or production completion. Historical notes below do not override the current owner.
 
 **Direct-Main Save — 8 December 2026:** Jayant requested saving all current local work directly to `main`. This includes Team Work and the in-progress follow-up handover slice: proposal, named receiver acceptance/decline, lead withdrawal, stale-revision protection and My Work links. The later [handover browser review](engineering/evidence/ui-rebuild/handover-183/README.md) verifies acceptance/decline and fixes narrow header crowding; broader allocation/temporary-cover behaviour remains pending. This save does not certify those workflows as finished. Database/API integration and further hosting work remain deferred.
 

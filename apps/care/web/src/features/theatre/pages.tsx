@@ -11,7 +11,10 @@ import {
   type TheatreView,
   type TheatreAccountInput,
 } from "@rikuj/care-contracts/theatre-view";
-import { sourceEvidenceFieldDefinitions } from "@rikuj/care-contracts/source-evidence-view";
+import {
+  sourceReviewLabels,
+  sourceEvidenceFieldDefinitions,
+} from "@rikuj/care-contracts/source-evidence-view";
 import { workCompletionLabels } from "@rikuj/care-contracts/performed-work-view";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -95,7 +98,7 @@ export function TheatreList() {
     }),
     helper.accessor((r) => theatreReview(r).length, {
       id: "review",
-      header: "Follow-Up Items",
+      header: sourceReviewLabels.title,
     }),
   ]);
   const { view, onViewChange } = useScopedTableView(
@@ -118,7 +121,7 @@ export function TheatreList() {
       <div className="grid gap-3 sm:grid-cols-3">
         <MetricCard label="Coordination Records" value={allRows.length} />
         <MetricCard
-          label="With Follow-Up Items"
+          label={sourceReviewLabels.withFlags}
           value={allRows.filter((row) => theatreReview(row).length > 0).length}
         />
         <MetricCard
@@ -134,7 +137,7 @@ export function TheatreList() {
               value={contextFilter}
               options={[
                 { value: "all", label: "All Coordination Records" },
-                { value: "follow-up", label: "With Follow-Up Items" },
+                { value: "follow-up", label: sourceReviewLabels.withFlags },
               ]}
               onValueChange={setContextFilter}
             />
@@ -151,7 +154,7 @@ export function TheatreList() {
           patientName: "Patient",
           scheduleContext: "Source Slot Context",
           plan: "Planned Item At Capture",
-          review: "Follow-Up Items",
+          review: sourceReviewLabels.title,
         }}
       />
     </PageLayout>
@@ -264,7 +267,7 @@ export function TheatreDetail({
     <PageLayout width="standard">
       <PageHeader title={row.title} reference={row.publicId} />
       {flags.length > 0 && (
-        <FormSection title="Documentary Follow-Up">
+        <FormSection title={sourceReviewLabels.title}>
           <ul className="grid gap-2 text-sm">
             {flags.map((flag) => (
               <li key={flag}>{flag}</li>

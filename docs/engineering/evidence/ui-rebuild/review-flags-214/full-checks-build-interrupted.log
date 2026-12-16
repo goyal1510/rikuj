@@ -1,0 +1,26 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+
+ Test Files  141 passed (141)
+      Tests  751 passed (751)
+   Start at  23:44:12
+   Duration  18.26s (import 66%, tests 28%, transform 3%, worker 2%)
+
+    Isolate  141 workers spawned · ~104ms startup each (spawn + environment, per file)
+             at least ~7.24s faster with isolate: false — reuses workers across files instead of one per file
+
+$ tsc --noEmit
+$ tsc --noEmit
+$ eslint src --max-warnings 0
+$ next build --webpack
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 37ms
+- Experiments (use with caution):
+  · cpus: 1
+  ✓ webpackMemoryOptimizations
+
+  Creating an optimized production build ...
+[resource-guard] Stopping only this managed development job: sustained-system-memory-pressure (standard, limit 4096 MiB, observed 471 MiB, pressure 2). Use smaller checks or remote validation; no automatic retry.

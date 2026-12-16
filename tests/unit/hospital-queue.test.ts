@@ -132,3 +132,39 @@ it("labels an admitted stay with its original request recording time rather than
   ).toBe("Admitted · Request Recorded 1 Dec 2026, 8:30 am");
   expect(record.admission).toBeUndefined();
 });
+
+it("distinguishes a documented vacated occupancy from an unrecorded occupancy after departure", () => {
+  const departed: HospitalCaseView = {
+    ...structuredClone(record),
+    admission: { at: "2026-12-02T03:00:00Z", actorId: "admin" },
+    bedAllocations: [
+      { bedId: "previous-bed", at: "2026-12-02T04:00:00Z", actorId: "admin" },
+    ],
+    movements: [
+      {
+        bedId: "previous-bed",
+        fromAt: "2026-12-02T05:00:00Z",
+        toAt: "2026-12-02T10:00:00Z",
+        actorId: "admin",
+      },
+    ],
+    departure: { at: "2026-12-02T10:00:00Z", actorId: "admin" },
+  };
+  const before = structuredClone(departed);
+  const row = hospitalQueueRows([departed], [], [patient], scope)[0]!;
+  expect(row.state).toBe("Departed");
+  expect(row.ward).toBe("Vacated");
+  expect(row.bed).toBe("Vacated");
+  expect(row.occupied).toBe(false);
+  expect(row.departedAt).toBe(departed.departure!.at);
+  const withoutOccupancy = hospitalQueueRows(
+    [{ ...departed, movements: [] }],
+    [],
+    [patient],
+    scope,
+  )[0]!;
+  expect(withoutOccupancy.ward).toBe("Occupancy Not Recorded");
+  expect(withoutOccupancy.bed).toBe("Occupancy Not Recorded");
+  expect(withoutOccupancy.occupied).toBe(false);
+  expect(departed).toEqual(before);
+});

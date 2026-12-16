@@ -1,0 +1,13 @@
+{
+  "initialWidth": 256,
+  "widerWidth": 264,
+  "restoredWidth": 256,
+  "collapsed": {
+    "organisationPickers": 0,
+    "patientDirectoryLinks": 0
+  },
+  "skipFocus": {
+    "id": "page-content",
+    "tag": "MAIN"
+  }
+}

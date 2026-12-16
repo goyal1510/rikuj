@@ -7,7 +7,11 @@ import type {
   PatientScope,
 } from "@rikuj/care-contracts/patient-view";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
-import { hospitalLabel, currentNursingReceipt } from "./presentation";
+import {
+  hospitalLabel,
+  currentNursingReceipt,
+  noCurrentOccupancyLabel,
+} from "./presentation";
 import { stayBedLabel } from "./hospital-history";
 
 export type HospitalQueueRow = {
@@ -66,10 +70,10 @@ export function hospitalQueueRows(
         admittedAt: record.admission?.at,
         ward: occupancy
           ? (bed?.ward ?? "Ward Details Not Available")
-          : "Occupancy Not Recorded",
+          : noCurrentOccupancyLabel(record),
         bed: occupancy
           ? stayBedLabel(occupancy.bedId, beds, scope.facilityId)
-          : "Occupancy Not Recorded",
+          : noCurrentOccupancyLabel(record),
         occupied: Boolean(occupancy),
         summarySigned: Boolean(summary?.signedAt),
         allocation: allocation

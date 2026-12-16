@@ -2,6 +2,7 @@ import type { PageDefinition } from "@rikuj/ui/page-registry";
 export const directoriesPages = {
   "directory.services": {
     title: "Services And Procedures",
+    sidebarLabel: "Services & Procedures",
     path: "/directories/services",
     layout: "workspace",
     pattern: "list",
@@ -22,6 +23,7 @@ export const directoriesPages = {
   },
   "directory.products": {
     title: "Products And Devices",
+    sidebarLabel: "Products & Devices",
     path: "/directories/products",
     layout: "workspace",
     pattern: "list",
@@ -32,6 +34,7 @@ export const directoriesPages = {
   },
   "directory.payers": {
     title: "Payers Schemes And Employers",
+    sidebarLabel: "Funding Sources",
     path: "/directories/funding-parties",
     layout: "workspace",
     pattern: "list",
@@ -52,6 +55,7 @@ export const directoriesPages = {
   },
   "directory.codes": {
     title: "Classifications And Terminology",
+    sidebarLabel: "Codes & Terms",
     path: "/directories/classifications",
     layout: "workspace",
     pattern: "list",

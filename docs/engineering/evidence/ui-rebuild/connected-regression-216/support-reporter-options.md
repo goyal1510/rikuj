@@ -1,0 +1,22 @@
+k And Next Responsible Function"
+  - generic: Source Decision Or Evidence Basis
+  - textbox "Source Decision Or Evidence Basis"
+  - generic: Source Person Or Organisation
+  - textbox "Source Person Or Organisation"
+  - generic: Source Event Timing
+  - textbox "Source Event Timing"
+  - generic: Supporting Evidence
+  - textbox "Supporting Evidence"
+  - button "Save Source Activity"
+- dialog:
+  - generic: Source Activity
+  - combobox "Source Activity" [expanded] [active]
+  - listbox "Suggestions":
+    - option "Reply To Information Request, Not Selected" [selected]:
+      - generic: Reply To Information Request
+    - option "Response Receipt Account, Not Selected":
+      - generic: Response Receipt Account
+    - option "Reporter Withdrawal Account, Not Selected":
+      - generic: Reporter Withdrawal Account
+    - option "Source Clarification, Selected":
+      - generic: Source Clarification
