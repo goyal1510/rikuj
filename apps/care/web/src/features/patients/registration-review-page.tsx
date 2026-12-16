@@ -136,21 +136,25 @@ export function RegistrationReviewPage() {
           }
         />
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Registration Review"
-          value={reviewFilter}
-          options={[
-            { value: "all", label: "All Review Items" },
-            ...["Needs Review", "Review Note Recorded"].map((label) => ({
-              value: label,
-              label,
-            })),
-          ]}
-          onValueChange={setReviewFilter}
-        />
-      </div>
       <DataTable
+        activeFilterCount={Number(reviewFilter !== "all")}
+        onResetFilters={() => setReviewFilter("all")}
+        filters={
+          <div className="max-w-sm">
+            <SelectionChip
+              label="Registration Review"
+              value={reviewFilter}
+              options={[
+                { value: "all", label: "All Review Items" },
+                ...["Needs Review", "Review Note Recorded"].map((label) => ({
+                  value: label,
+                  label,
+                })),
+              ]}
+              onValueChange={setReviewFilter}
+            />
+          </div>
+        }
         columns={columns}
         data={rows.filter(
           (row) => reviewFilter === "all" || row.reviewState === reviewFilter,

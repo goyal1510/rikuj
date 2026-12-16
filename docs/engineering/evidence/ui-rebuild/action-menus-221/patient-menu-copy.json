@@ -1,0 +1,53 @@
+{
+  "before": {
+    "items": [
+      {
+        "label": "Edit Details",
+        "svg": 1,
+        "width": 16
+      },
+      {
+        "label": "Request Correction",
+        "svg": 1,
+        "width": 16
+      },
+      {
+        "label": "SVR-PAT-00000002",
+        "svg": 1,
+        "width": 16
+      }
+    ],
+    "rect": {
+      "bottom": 164.5,
+      "height": 115,
+      "left": 613.5,
+      "right": 798.78125,
+      "top": 49.5,
+      "width": 185.28125,
+      "x": 613.5,
+      "y": 49.5
+    }
+  },
+  "after": {
+    "height": 115,
+    "items": [
+      {
+        "icon": "lucide lucide-pencil-line size-4",
+        "label": "Edit Details"
+      },
+      {
+        "icon": "lucide lucide-file-pen-line lucide-file-signature size-4",
+        "label": "Request Correction"
+      },
+      {
+        "icon": "lucide lucide-check text-[var(--chip-success-fg)] size-4",
+        "label": "SVR-PAT-00000002"
+      }
+    ],
+    "status": "sr-only",
+    "title": "Copied"
+  },
+  "clipboardMatches": true,
+  "clipboardOriginallyEmpty": true,
+  "clipboardReturnedToEmpty": true
+}

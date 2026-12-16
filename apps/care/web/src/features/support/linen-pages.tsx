@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -126,6 +127,7 @@ export function LinenList() {
           pageRegistry.isVisible("support.linenNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("support.linenNew")}>
+                <ActionIcon intent="record" />
                 Record Dispatch
               </WorkspaceLink>
             </Button>
@@ -314,6 +316,7 @@ export function LinenDetail({
                   movement: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Movement Activity
               </WorkspaceLink>
             </Button>

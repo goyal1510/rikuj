@@ -2,6 +2,12 @@
 
 ## Current Shared Page Presentation — 16 December 2026
 
+Cursor convention: enabled buttons and semantic menu/option/checkbox/radio/tab controls use the hand cursor through one shared stylesheet policy. Native/ARIA/Radix disabled states retain a disabled cursor; text-entry fields and resize/drag handles keep their appropriate native cursors. Do not add per-page cursor fixes.
+
+Actions-menu convention: meaningful leading Lucide icons come from the typed shared ActionIcon intent map and the existing UiIcon physical size/stroke contract. Owners choose intent explicitly; do not infer behaviour or icons from display strings at runtime. Reuse this across detail menus, row actions and page CTAs. Keep native markers for selection controls and avoid making informational rows look actionable.
+
+Within the shared record Actions menu, clicking the visible reference itself copies it. Do not add a separate Copy Reference row. Show success on that same row using a check icon/tooltip and an accessible live announcement, rather than another visible status paragraph. Keep a compact, truthful error if clipboard access is unavailable; preserve selectable reference text. This convention applies across all record families, not just patients.
+
 Sidebar conjunction convention: use `&` consistently for all configured group, child and record-section labels, including fallback labels and the sidebar account links. One shared display formatter converts standalone `And`/`and`; it does not alter words such as Handovers, stored business/person names, full page titles, browser metadata, routes or access rules. Do not hand-format individual menus independently.
 
 Sidebar labels are concise navigation text, centrally configured with optional `sidebarLabel` on page definitions and groups. They do not replace the full page title, breadcrumb, browser metadata, route, scope or permission. Current group aliases: Records And Coordination → Records; Facilities And Services → Facility Ops; Pharmacy And Stock → Pharmacy & Stock. Long child names have meaningful short forms such as Handovers & Cover, Equipment Custody, Payables, Funding Sources and Codes & Terms. Search indexes both short and full labels. Record sections can use the same optional alias while keeping their existing breadcrumb fallback.

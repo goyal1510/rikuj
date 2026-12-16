@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "./action-icon";
 
 import { Tooltip, TooltipTrigger, TooltipContent } from "./tooltip";
 import { useTableViewDefaults } from "./table-view-defaults";
@@ -17,6 +18,8 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  SlidersHorizontal,
+  Settings2,
 } from "lucide-react";
 import {
   dataTableFeatures,
@@ -39,7 +42,9 @@ import {
   TableCell,
 } from "./table";
 import { Button } from "./button";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { Input } from "./input";
+import { Separator } from "./separator";
 import { Checkbox } from "./checkbox";
 import { UiIcon } from "./icon";
 import { SearchablePicker } from "./searchable-picker";
@@ -49,6 +54,23 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./dropdown-menu";
+
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetFooter,
+  SheetTitle,
+  SheetTrigger,
+} from "./sheet";
+
+/** Optional staged feature filters; the table owns presentation, the feature owns values. */
+export type TableFilterActions = {
+  activeCount?: number;
+  onOpen: () => void;
+  onClear: () => void;
+  onApply: () => void;
+};
 
 export { createColumnHelper };
 export type { DataTableFeatures, TableView };
@@ -71,6 +93,9 @@ export function DataTable<T extends RowData>({
   view,
   onViewChange,
   filters,
+  filterActions,
+  activeFilterCount,
+  onResetFilters,
   formatGroup,
   empty = "No Records Found",
   referenceColumnIds = defaultReferenceColumnIds,
@@ -83,6 +108,10 @@ export function DataTable<T extends RowData>({
   view?: TableView;
   onViewChange?: (view: TableView) => void;
   filters?: ReactNode;
+  filterActions?: TableFilterActions;
+  /** Applied domain filters, including summary-card selections; independent of staged edits. */
+  activeFilterCount?: number;
+  onResetFilters?: () => void;
   formatGroup?: (columnId: string, value: unknown) => string;
   empty?: string;
   /** Rikuj public references are optional lookup columns; source-issued business numbers are separate. */
@@ -95,6 +124,7 @@ export function DataTable<T extends RowData>({
   const current = onViewChange ? resolvedView : localView;
   const setView = (next: TableView) =>
     onViewChange ? onViewChange(next) : setLocalView(next);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [pageIndex, setPageIndex] = useState(0);
   const [selection, setSelection] = useState<RowSelectionState>({});
@@ -208,89 +238,122 @@ export function DataTable<T extends RowData>({
   const groupable = table
     .getAllLeafColumns()
     .filter((column) => column.getCanGroup());
+  const activeQueryCount =
+    (activeFilterCount ?? filterActions?.activeCount ?? 0) +
+    current.grouping.length;
   return (
     <div className="grid min-w-0 gap-4">
-      <div className="flex flex-wrap items-center gap-2">
+      <div
+        role="toolbar"
+        aria-label="Table Search And Filters"
+        className="flex flex-wrap items-center gap-2"
+      >
         <Input
           aria-label="Search Records"
           placeholder="Search Records..."
           value={search}
           onChange={(event) => table.setGlobalFilter(event.target.value)}
-          className="max-w-xs bg-card"
+          className="min-w-32 flex-1 bg-card"
         />
-        {filters}
-        <SearchablePicker
-          label="Columns"
-          triggerLabel="Columns"
-          multiple
-          options={hideable.map((column) => ({
-            value: column.id,
-            label: labels[column.id] ?? column.id,
-          }))}
-          values={hideable
-            .filter((column) => column.getIsVisible())
-            .map((column) => column.id)}
-          onValuesChange={(values) => {
-            setView({
-              ...current,
-              visibility: Object.fromEntries(
-                hideable.map((column) => [
-                  column.id,
-                  values.includes(column.id),
-                ]),
-              ),
-            });
-          }}
-        />
-        {groupable.length > 0 && (
-          <SearchablePicker
-            label="Group By"
-            triggerLabel={
-              current.grouping.length
-                ? `Group: ${labels[current.grouping[0]!]}`
-                : "Group By"
-            }
-            options={[
-              { value: "none", label: "No Grouping" },
-              ...groupable.map((column) => ({
-                value: column.id,
-                label: labels[column.id] ?? column.id,
-              })),
-            ]}
-            values={[current.grouping[0] ?? "none"]}
-            onValuesChange={(values) =>
-              table.setGrouping(values[0] === "none" ? [] : values)
-            }
-          />
+        {(filters || groupable.length > 0) && (
+          <Sheet
+            open={filtersOpen}
+            onOpenChange={(open) => {
+              if (open) filterActions?.onOpen();
+              setFiltersOpen(open);
+            }}
+          >
+            <SheetTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                data-active={activeQueryCount > 0}
+                className={`shrink-0 ${activeQueryCount > 0 ? "border-primary/40 bg-accent text-accent-foreground hover:bg-accent/80" : ""}`}
+              >
+                <UiIcon icon={SlidersHorizontal} size={16} />
+                Filters &amp; Groups
+                {activeQueryCount > 0 ? ` (${activeQueryCount})` : ""}
+              </Button>
+            </SheetTrigger>
+            <SheetContent className="gap-0 overflow-hidden">
+              <SheetHeader>
+                <SheetTitle>Filters &amp; Groups</SheetTitle>
+              </SheetHeader>
+              <div className="grid min-h-0 flex-1 content-start gap-6 overflow-y-auto p-5 [&_label]:text-xs [&_label]:font-medium [&_label]:text-muted-foreground">
+                {filters && (
+                  <fieldset className="grid min-w-0 gap-4">
+                    <legend className="mb-4 text-base font-semibold">
+                      Filters
+                    </legend>
+                    {filters}
+                  </fieldset>
+                )}
+                {filters && groupable.length > 0 && <Separator />}
+                {groupable.length > 0 && (
+                  <fieldset className="grid min-w-0 gap-4">
+                    <legend className="mb-4 text-base font-semibold">
+                      Grouping
+                    </legend>
+                    <SearchablePicker
+                      label="Group By"
+                      triggerLabel={
+                        current.grouping.length
+                          ? `Group: ${labels[current.grouping[0]!]}`
+                          : "Group By"
+                      }
+                      options={[
+                        { value: "none", label: "No Grouping" },
+                        ...groupable.map((column) => ({
+                          value: column.id,
+                          label: labels[column.id] ?? column.id,
+                        })),
+                      ]}
+                      values={[current.grouping[0] ?? "none"]}
+                      onValuesChange={(values) =>
+                        table.setGrouping(values[0] === "none" ? [] : values)
+                      }
+                    />
+                  </fieldset>
+                )}
+              </div>
+              <SheetFooter className="grid shrink-0 grid-cols-2 gap-3 border-t">
+                <Button
+                  type="button"
+                  variant="soft-destructive"
+                  onClick={() => {
+                    table.setGrouping([]);
+                    if (filterActions) filterActions.onClear();
+                    else onResetFilters?.();
+                  }}
+                >
+                  Reset
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => {
+                    filterActions?.onApply();
+                    setFiltersOpen(false);
+                  }}
+                >
+                  {filterActions ? "Apply" : "Done"}
+                </Button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
         )}
-        <SearchablePicker
-          label="Row Density"
-          triggerLabel={
-            current.density === "compact" ? "Compact Rows" : "Comfortable Rows"
-          }
-          values={[current.density]}
-          options={[
-            { value: "comfortable", label: "Comfortable Rows" },
-            { value: "compact", label: "Compact Rows" },
-          ]}
-          onValuesChange={(values) =>
-            setView({
-              ...current,
-              density: values[0] === "compact" ? "compact" : "comfortable",
-            })
-          }
-        />
         <Button
-          variant="ghost"
-          size="sm"
+          type="button"
+          variant="soft-destructive"
+          className="shrink-0"
           onClick={() => {
             setView(resetView);
             setSearch("");
             setSelection({});
             setPageIndex(0);
+            onResetFilters?.();
           }}
         >
-          Reset View
+          Reset
         </Button>
       </div>
       <div className="overflow-hidden rounded-md border bg-card">
@@ -335,16 +398,19 @@ export function DataTable<T extends RowData>({
                           <DropdownMenuItem
                             onSelect={() => header.column.toggleSorting(false)}
                           >
+                            <ActionIcon intent="ascending" />
                             Ascending
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() => header.column.toggleSorting(true)}
                           >
+                            <ActionIcon intent="descending" />
                             Descending
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() => header.column.clearSorting()}
                           >
+                            <ActionIcon intent="clear" />
                             Clear Sort
                           </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -416,27 +482,89 @@ export function DataTable<T extends RowData>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div
+        role="group"
+        aria-label="Table Controls"
+        className="flex flex-wrap items-center gap-3 text-sm"
+      >
         <span className="text-muted-foreground">
           {count} {count === 1 ? "Record" : "Records"}
           {Object.values(selection).some(Boolean)
             ? ` · ${table.getFilteredSelectedRowModel().flatRows.length} Selected`
             : ""}
         </span>
-        <div className="flex flex-wrap items-center gap-2">
-          <SearchablePicker
-            label="Rows Per Page"
-            triggerLabel={`Rows: ${current.pageSize}`}
-            values={[String(current.pageSize)]}
-            options={[10, 25, 50].map((value) => ({
-              value: String(value),
-              label: String(value),
-            }))}
-            onValuesChange={(values) => {
-              table.setPageSize(Number(values[0]));
-              setPageIndex(0);
-            }}
-          />
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button type="button" variant="outline" size="sm">
+              <UiIcon icon={Settings2} size={16} />
+              Table Options
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent
+            align="start"
+            side="top"
+            aria-label="Table Options"
+            className="grid w-64 max-w-[calc(100vw-2rem)] gap-3 [&>button]:w-full"
+          >
+            <SearchablePicker
+              label="Columns"
+              triggerLabel="Columns"
+              multiple
+              options={hideable.map((column) => ({
+                value: column.id,
+                label: labels[column.id] ?? column.id,
+              }))}
+              values={hideable
+                .filter((column) => column.getIsVisible())
+                .map((column) => column.id)}
+              onValuesChange={(values) => {
+                setView({
+                  ...current,
+                  visibility: Object.fromEntries(
+                    hideable.map((column) => [
+                      column.id,
+                      values.includes(column.id),
+                    ]),
+                  ),
+                });
+              }}
+            />
+            <SearchablePicker
+              label="Row Density"
+              triggerLabel={
+                current.density === "compact"
+                  ? "Compact Rows"
+                  : "Comfortable Rows"
+              }
+              values={[current.density]}
+              options={[
+                { value: "comfortable", label: "Comfortable Rows" },
+                { value: "compact", label: "Compact Rows" },
+              ]}
+              onValuesChange={(values) =>
+                setView({
+                  ...current,
+                  density: values[0] === "compact" ? "compact" : "comfortable",
+                })
+              }
+            />
+
+            <SearchablePicker
+              label="Rows Per Page"
+              triggerLabel={`Rows: ${current.pageSize}`}
+              values={[String(current.pageSize)]}
+              options={[10, 25, 50].map((value) => ({
+                value: String(value),
+                label: String(value),
+              }))}
+              onValuesChange={(values) => {
+                table.setPageSize(Number(values[0]));
+                setPageIndex(0);
+              }}
+            />
+          </PopoverContent>
+        </Popover>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
           <span>
             Page {Math.min(pageIndex + 1, Math.max(1, table.getPageCount()))} Of{" "}
             {Math.max(1, table.getPageCount())}

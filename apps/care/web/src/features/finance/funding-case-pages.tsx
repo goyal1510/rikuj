@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { ClaimSourceLinks } from "./claim-source-links";
 import {
@@ -160,6 +161,7 @@ export function FundingCaseList() {
           w.displayContext.capabilities.has("care.coverage.coordinate") ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.fundingNew")}>
+                <ActionIcon intent="create" />
                 New Funding Work
               </WorkspaceLink>
             </Button>
@@ -469,6 +471,7 @@ export function FundingCaseDetail({
                   case: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Activity
               </WorkspaceLink>
             </Button>
@@ -482,6 +485,7 @@ export function FundingCaseDetail({
                   patient: row.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Patient Arrangements
               </WorkspaceLink>
             </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection, FormField, FormActions } from "@rikuj/ui/form-layout";
@@ -148,6 +149,8 @@ function ConversationBody({
                   request: record.publicId,
                 })}
               >
+                <ActionIcon intent="reply" />
+
                 {record.state === "closed" ? "Reopen Request" : "Respond"}
               </WorkspaceLink>
             </Button>
@@ -162,6 +165,8 @@ function ConversationBody({
                     request: record.publicId,
                   })}
                 >
+                  <ActionIcon intent="reply" />
+
                   {record.state === "closed" ? "Reopen Request" : "Respond"}
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -172,6 +177,7 @@ function ConversationBody({
                   patient: record.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Patient Requests
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -179,6 +185,7 @@ function ConversationBody({
               pageRegistry.isVisible(relatedPage, w.displayContext) && (
                 <DropdownMenuItem asChild>
                   <WorkspaceLink href={relatedHref}>
+                    <ActionIcon intent="open" />
                     Open Related Record
                   </WorkspaceLink>
                 </DropdownMenuItem>

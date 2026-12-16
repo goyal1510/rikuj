@@ -1,0 +1,38 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+$ eslint src --max-warnings 0
+$ vitest run --maxWorkers=2
+
+ RUN  v5.1.2 /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj
+
+ ❯ tests/unit/scheduling-record-navigation.test.ts (5 tests | 1 failed) 25ms
+   × keeps patient booking and walk-in actions inside the patient context with reception-only capture 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/scheduling-record-navigation.test.ts > keeps patient booking and walk-in actions inside the patient context with reception-only capture
+AssertionError: expected 'patient.arrivals' to be 'patient.appointments' // Object.is equality
+
+Expected: "patient.appointments"
+Received: "patient.arrivals"
+
+ ❯ tests/unit/scheduling-record-navigation.test.ts:66:57
+     64|       "Asha Sharma",
+     65|     );
+     66|     expect(nav.sections.find((row) => row.active)?.key).toBe(
+       |                                                         ^
+     67|       "patient.appointments",
+     68|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 140 passed (141)
+      Tests  1 failed | 755 passed (756)
+   Start at  22:56:23
+   Duration  16.70s (import 67%, tests 28%, transform 3%, worker 2%)
+
+    Isolate  141 workers spawned · ~94ms startup each (spawn + environment, per file)
+             at least ~6.52s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Command failed with exit code 1.

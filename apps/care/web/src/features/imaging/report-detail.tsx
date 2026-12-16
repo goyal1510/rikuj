@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -92,6 +93,7 @@ export function ImagingReportDetail({
                   study: study.publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Another Report
               </WorkspaceLink>
             </Button>
@@ -105,6 +107,7 @@ export function ImagingReportDetail({
                   study: study.publicId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Study Reports
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -115,6 +118,8 @@ export function ImagingReportDetail({
                     document: linkedDocument.publicId,
                   })}
                 >
+                  <ActionIcon intent="document" />
+
                   {linkedDocument.name}
                 </WorkspaceLink>
               </DropdownMenuItem>

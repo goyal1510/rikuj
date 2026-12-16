@@ -1,0 +1,66 @@
+{
+  "appointmentMenu": [
+    {
+      "icons": 1,
+      "label": "Open Patient"
+    },
+    {
+      "icons": 1,
+      "label": "Record Check-In Now"
+    },
+    {
+      "icons": 1,
+      "label": "Reschedule"
+    },
+    {
+      "icons": 1,
+      "label": "Cancel Appointment"
+    },
+    {
+      "icons": 1,
+      "label": "SVR-APT-00000001"
+    }
+  ],
+  "billMenu": [
+    {
+      "icons": 1,
+      "label": "New Draft Version"
+    },
+    {
+      "icons": 1,
+      "label": "SVR-BDR-00000001"
+    }
+  ],
+  "rowMenu": [
+    {
+      "icons": 1,
+      "label": "Saved Selection"
+    },
+    {
+      "icons": 1,
+      "label": "Open Report With Selection"
+    },
+    {
+      "icons": 1,
+      "label": "Version History"
+    },
+    {
+      "icons": 1,
+      "label": "Archive"
+    }
+  ],
+  "sortMenu": [
+    {
+      "icons": 1,
+      "label": "Ascending"
+    },
+    {
+      "icons": 1,
+      "label": "Descending"
+    },
+    {
+      "icons": 1,
+      "label": "Clear Sort"
+    }
+  ]
+}

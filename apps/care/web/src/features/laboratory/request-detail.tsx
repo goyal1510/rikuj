@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection, FormField, FormActions } from "@rikuj/ui/form-layout";
@@ -84,6 +85,7 @@ export function LabRequestDetail({
                   request: row.publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Collection
               </WorkspaceLink>
             </Button>
@@ -98,6 +100,7 @@ export function LabRequestDetail({
                   patient: row.subject.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Open Patient
               </WorkspaceLink>
             </DropdownMenuItem>

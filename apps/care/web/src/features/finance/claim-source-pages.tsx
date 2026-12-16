@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -170,6 +171,7 @@ export function ClaimSourceList() {
           w.displayContext.capabilities.has("care.claim.open") ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.claimNew")}>
+                <ActionIcon intent="record" />
                 Record Supplied Claim
               </WorkspaceLink>
             </Button>
@@ -468,6 +470,7 @@ export function ClaimSourceDetail({
                   claim: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Activity
               </WorkspaceLink>
             </Button>
@@ -482,6 +485,7 @@ export function ClaimSourceDetail({
                     patient: row.patientId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Patient Account
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -497,6 +501,7 @@ export function ClaimSourceDetail({
                       case: liveFunding.publicId,
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Open Related Funding Work
                   </WorkspaceLink>
                 </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { purchaseOrderStore } from "./order-repository";
 import { Button } from "@rikuj/ui/button";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -57,6 +58,7 @@ export function PurchaseRequestDetail({
                   request: publicId,
                 })}
               >
+                <ActionIcon intent="prepare" />
                 Prepare Order
               </WorkspaceLink>
             </Button>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -119,6 +120,7 @@ export function FulfilmentList() {
               <WorkspaceLink
                 href={pageRegistry.build("pharmacy.fulfilmentNew")}
               >
+                <ActionIcon intent="request" />
                 New Fulfilment Request
               </WorkspaceLink>
             </Button>
@@ -389,6 +391,7 @@ export function FulfilmentDetail({
                   fulfilment: row.publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Account
               </WorkspaceLink>
             </Button>
@@ -406,6 +409,7 @@ export function FulfilmentDetail({
                   supply: row.supplyId,
                 })}
               >
+                <ActionIcon intent="prepare" />
                 Prepared Supply
               </WorkspaceLink>
             </DropdownMenuItem>

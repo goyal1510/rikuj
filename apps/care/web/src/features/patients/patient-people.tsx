@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { FormSection } from "@rikuj/ui/form-layout";
 import { Button } from "@rikuj/ui/button";
 import { EmptyState } from "@rikuj/ui/page-state";
@@ -19,6 +20,7 @@ export function PatientPeople({ publicId }: { publicId: string }) {
             <WorkspaceLink
               href={pageRegistry.build("patient.edit", { patient: publicId })}
             >
+              <ActionIcon intent="edit" />
               Edit Contacts
             </WorkspaceLink>
           </Button>

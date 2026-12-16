@@ -1,4 +1,7 @@
 "use client";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { LoadingState } from "@rikuj/ui/page-state";
 import { hospitalStore } from "../hospital/local-repository";
 import { patientStore } from "./local-repository";
 import { patientStayCareRows } from "../hospital/patient-care-projection";
@@ -18,12 +21,26 @@ import { useScopedTableView } from "../workspace/use-table-view";
 import { WorkspaceLink } from "../workspace/workspace-link";
 import { profiles } from "../../config/workspace";
 import { pageRegistry } from "../../config/navigation";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@rikuj/ui/tabs";
 import { PrescriptionList } from "../clinical/prescription-list";
 import { PerformedWorkList } from "../clinical/performed-work-list";
 import { PatientPage } from "./patient-page";
 const helper = createColumnHelper<DataTableFeatures, ConsultationView>();
-export function PatientCare({ publicId }: { publicId: string }) {
+const carePages = {
+  consultations: "patient.careConsultations",
+  hospital: "patient.careHospital",
+  work: "patient.careWork",
+  prescriptions: "patient.carePrescriptions",
+  investigations: "patient.careInvestigations",
+} as const;
+export type PatientCareSection = keyof typeof carePages;
+export function PatientCare({
+  publicId,
+  section,
+}: {
+  publicId: string;
+  section?: PatientCareSection;
+}) {
+  const router = useRouter();
   const w = useWorkspace();
   const state = clinicalStore.useValue();
   const hospital = hospitalStore.useValue(),
@@ -42,6 +59,20 @@ export function PatientCare({ publicId }: { publicId: string }) {
       actorId: w.profile.id,
     },
   );
+  const patientAvailable = patients.patients.some(
+    (patient) =>
+      patient.publicId === publicId &&
+      patient.organizationId === w.organization.id &&
+      patient.facilityIds.includes(w.facility.id),
+  );
+  const defaultPage =
+    hospitalVisible && hospitalRows.length
+      ? "patient.careHospital"
+      : "patient.careConsultations";
+  useEffect(() => {
+    if (!section && patientAvailable)
+      router.replace(pageRegistry.build(defaultPage, { patient: publicId }));
+  }, [section, patientAvailable, defaultPage, publicId, router]);
   const rows = state.consultations.filter(
     (row) =>
       row.patientId === publicId &&
@@ -157,56 +188,44 @@ export function PatientCare({ publicId }: { publicId: string }) {
     ["state"],
   );
   return (
-    <PatientPage publicId={publicId} pageKey="patient.care">
-      <Tabs
-        key={`${w.scopeKey}/${publicId}`}
-        defaultValue={hospitalRows.length ? "hospital" : "consultations"}
-      >
-        <TabsList className="max-w-full overflow-x-auto">
-          <TabsTrigger value="consultations">Consultations</TabsTrigger>
-          {hospitalVisible && (
-            <TabsTrigger value="hospital">Hospital Care</TabsTrigger>
-          )}
-          <TabsTrigger value="work">Recorded Work</TabsTrigger>
-          <TabsTrigger value="prescriptions">Prescriptions</TabsTrigger>
-          <TabsTrigger value="investigations">Investigations</TabsTrigger>
-        </TabsList>
-        <TabsContent value="consultations" className="mt-5">
-          <DataTable
-            columns={columns}
-            data={rows}
-            getRowId={(row) => row.publicId}
-            rowLabel={(row) =>
-              `${formatInstant(row.startedAt, w.facility.timezone)} · ${profiles.find((profile) => profile.id === row.clinicianId)?.name ?? "Doctor Account Unavailable"}`
-            }
-            labels={{
-              startedAt: "Started At",
-              clinicianId: "Doctor",
-              state: "Note State",
-              versions: "Note Versions",
-              observations: "Observations",
-              assessments: "Assessments",
-              historyStatements: "Captured Statements",
-            }}
-            view={view}
-            onViewChange={onViewChange}
-          />
-        </TabsContent>
-        {hospitalVisible && (
-          <TabsContent value="hospital" className="mt-5">
-            <PatientHospitalCareTable rows={hospitalRows} />
-          </TabsContent>
-        )}
-        <TabsContent value="work" className="mt-5">
-          <PerformedWorkList patientId={publicId} embedded />
-        </TabsContent>
-        <TabsContent value="prescriptions" className="mt-5">
-          <PrescriptionList patientId={publicId} embedded />
-        </TabsContent>
-        <TabsContent value="investigations" className="mt-5">
-          <InvestigationList patientId={publicId} embedded />
-        </TabsContent>
-      </Tabs>
+    <PatientPage
+      publicId={publicId}
+      pageKey={section ? carePages[section] : "patient.care"}
+    >
+      {!section && <LoadingState label="Opening Clinical History" />}
+      {section === "consultations" && (
+        <DataTable
+          columns={columns}
+          data={rows}
+          getRowId={(row) => row.publicId}
+          rowLabel={(row) =>
+            `${formatInstant(row.startedAt, w.facility.timezone)} · ${profiles.find((profile) => profile.id === row.clinicianId)?.name ?? "Doctor Account Unavailable"}`
+          }
+          labels={{
+            startedAt: "Started At",
+            clinicianId: "Doctor",
+            state: "Note State",
+            versions: "Note Versions",
+            observations: "Observations",
+            assessments: "Assessments",
+            historyStatements: "Captured Statements",
+          }}
+          view={view}
+          onViewChange={onViewChange}
+        />
+      )}
+      {section === "hospital" && hospitalVisible && (
+        <PatientHospitalCareTable rows={hospitalRows} />
+      )}
+      {section === "work" && (
+        <PerformedWorkList patientId={publicId} embedded />
+      )}
+      {section === "prescriptions" && (
+        <PrescriptionList patientId={publicId} embedded />
+      )}
+      {section === "investigations" && (
+        <InvestigationList patientId={publicId} embedded />
+      )}
     </PatientPage>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { clinicalStore } from "./local-repository";
 import { useRouter } from "next/navigation";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -88,6 +89,7 @@ export function PlanDetail({
                   plan: plan.publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Plan
               </WorkspaceLink>
             </Button>
@@ -101,6 +103,7 @@ export function PlanDetail({
                   patient: plan.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Patient Plans
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -112,6 +115,7 @@ export function PlanDetail({
                     version: String(version.version),
                   })}
                 >
+                  <ActionIcon intent="prepare" />
                   Prepare Estimate
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -123,6 +127,7 @@ export function PlanDetail({
                     plan: plan.publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
                   Revise Plan
                 </WorkspaceLink>
               </DropdownMenuItem>

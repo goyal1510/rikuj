@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
 import { validationMessage } from "@rikuj/care-contracts/validation-message";
@@ -150,6 +151,7 @@ export function AppointmentRequestList() {
           w.displayContext.capabilities.has("care.appointment.confirm") ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("schedule.requestNew")}>
+                <ActionIcon intent="request" />
                 New Request
               </WorkspaceLink>
             </Button>
@@ -170,20 +172,28 @@ export function AppointmentRequestList() {
           ),
         )}
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Request State"
-          value={stateFilter}
-          options={[
-            { value: "all", label: "All States" },
-            ...["Received", "Needs Clarification", "Arranged", "Withdrawn"].map(
-              (value) => ({ value, label: value }),
-            ),
-          ]}
-          onValueChange={setStateFilter}
-        />
-      </div>
+
       <DataTable
+        onResetFilters={() => {
+          setStateFilter("all");
+        }}
+        activeFilterCount={Number(stateFilter !== "all")}
+        filters={
+          <SelectionChip
+            label="Request Status"
+            value={stateFilter}
+            options={[
+              { value: "all", label: "All Statuses" },
+              ...[
+                "Received",
+                "Needs Clarification",
+                "Arranged",
+                "Withdrawn",
+              ].map((value) => ({ value, label: value })),
+            ]}
+            onValueChange={setStateFilter}
+          />
+        }
         columns={columns}
         data={rows}
         getRowId={(row) => row.publicId}
@@ -394,6 +404,7 @@ export function AppointmentRequestDetail({
                   request: row.publicId,
                 })}
               >
+                <ActionIcon intent="schedule" />
                 Arrange Appointment
               </WorkspaceLink>
             </Button>
@@ -408,6 +419,7 @@ export function AppointmentRequestDetail({
                     appointment: linkedAppointment.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Appointment
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -420,6 +432,7 @@ export function AppointmentRequestDetail({
                       request: row.publicId,
                     })}
                   >
+                    <ActionIcon intent="schedule" />
                     Arrange Appointment
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -429,6 +442,7 @@ export function AppointmentRequestDetail({
                       request: row.publicId,
                     })}
                   >
+                    <ActionIcon intent="edit" />
                     Update Request
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -440,6 +454,7 @@ export function AppointmentRequestDetail({
                   patient: row.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Open Patient
               </WorkspaceLink>
             </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -139,6 +140,7 @@ export function WasteList() {
           pageRegistry.isVisible("support.wasteNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("support.wasteNew")}>
+                <ActionIcon intent="record" />
                 Record Handover
               </WorkspaceLink>
             </Button>
@@ -338,6 +340,7 @@ export function WasteDetail({
                   handover: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Custody Activity
               </WorkspaceLink>
             </Button>

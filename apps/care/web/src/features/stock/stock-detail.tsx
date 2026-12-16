@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { stockCountStore } from "./count-repository";
 import { WorkspaceLink } from "../workspace/workspace-link";
 import { pageRegistry } from "../../config/navigation";
@@ -118,6 +119,7 @@ export function StockDetail({
                   batch: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Movement
               </WorkspaceLink>
             </Button>
@@ -138,6 +140,8 @@ export function StockDetail({
                   <WorkspaceLink
                     href={pageRegistry.build(key!, { batch: publicId })}
                   >
+                    <ActionIcon intent="open" />
+
                     {label}
                   </WorkspaceLink>
                 </DropdownMenuItem>

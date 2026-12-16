@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { followUpDisplaySource } from "./follow-up-source-label";
 import { useRouter } from "next/navigation";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -176,6 +177,7 @@ function FollowUpBody({
                   followup: record.publicId,
                 })}
               >
+                <ActionIcon intent="review" />
                 Review Handover
               </WorkspaceLink>
             </Button>
@@ -186,6 +188,7 @@ function FollowUpBody({
                   followup: record.publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Action
               </WorkspaceLink>
             </Button>

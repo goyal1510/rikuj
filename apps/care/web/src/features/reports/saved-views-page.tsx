@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import {
   savedReportKindLabels,
@@ -108,12 +109,14 @@ export function SavedReportViews() {
                     view: view.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Saved Selection
                 </WorkspaceLink>
               </DropdownMenuItem>
               {!latest.archived && (
                 <DropdownMenuItem asChild>
                   <WorkspaceLink href={savedReportHref(latest.selection)}>
+                    <ActionIcon intent="open" />
                     Open Report With Selection
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -124,6 +127,7 @@ export function SavedReportViews() {
                     view: view.publicId,
                   })}
                 >
+                  <ActionIcon intent="history" />
                   Version History
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -145,6 +149,8 @@ export function SavedReportViews() {
                   }
                 }}
               >
+                <ActionIcon intent={latest.archived ? "restore" : "archive"} />
+
                 {latest.archived ? "Restore" : "Archive"}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -178,6 +184,13 @@ export function SavedReportViews() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setStateFilter("active");
+          setKindFilter("all");
+        }}
+        activeFilterCount={
+          Number(stateFilter !== "active") + Number(kindFilter !== "all")
+        }
         filters={
           <>
             <div className="w-full sm:w-48">

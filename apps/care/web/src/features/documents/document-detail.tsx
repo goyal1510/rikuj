@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -70,6 +71,8 @@ export function DocumentDetail({
             disabled={Boolean(download.busyId)}
             onClick={() => download.start(publicId)}
           >
+            <ActionIcon intent="download" />
+
             {download.busyId ? "Opening File…" : "Download Original"}
           </Button>
         }
@@ -82,6 +85,8 @@ export function DocumentDetail({
                 void download.start(publicId);
               }}
             >
+              <ActionIcon intent="download" />
+
               {download.busyId ? "Opening File…" : "Download Original"}
             </DropdownMenuItem>
             {canCorrect && (
@@ -91,6 +96,7 @@ export function DocumentDetail({
                     document: publicId,
                   })}
                 >
+                  <ActionIcon intent="correction" />
                   Request Correction
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -101,6 +107,7 @@ export function DocumentDetail({
                   patient: record.patientId,
                 })}
               >
+                <ActionIcon intent="document" />
                 Patient Documents
               </WorkspaceLink>
             </DropdownMenuItem>

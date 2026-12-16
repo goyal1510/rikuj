@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { profiles } from "../../config/workspace";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -84,6 +85,7 @@ export function EstimateDetail({
                   estimate: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Estimate
               </WorkspaceLink>
             </Button>
@@ -102,6 +104,7 @@ export function EstimateDetail({
                       estimate: publicId,
                     })}
                   >
+                    <ActionIcon intent="edit" />
                     Revise Latest Estimate
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -113,6 +116,7 @@ export function EstimateDetail({
                     estimate: publicId,
                   })}
                 >
+                  <ActionIcon intent="history" />
                   Open Version History
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -124,6 +128,7 @@ export function EstimateDetail({
                     patient: row.patientId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Patient Account
                 </WorkspaceLink>
               </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -124,6 +125,7 @@ export function PayableSourceList() {
           pageRegistry.isVisible("finance.payableNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.payableNew")}>
+                <ActionIcon intent="record" />
                 Record Supplied Obligation
               </WorkspaceLink>
             </Button>
@@ -383,6 +385,7 @@ export function PayableSourceDetail({
                   payable: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Activity
               </WorkspaceLink>
             </Button>
@@ -400,6 +403,7 @@ export function PayableSourceDetail({
                       version: String(row.orderSnapshot.version),
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Open Captured Order Version
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -415,6 +419,7 @@ export function PayableSourceDetail({
                       receipt: currentReceipt.publicId,
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Open Related Delivery
                   </WorkspaceLink>
                 </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { patientStore } from "../patients/local-repository";
 import { useState } from "react";
@@ -109,6 +110,10 @@ export function HomeHandoverList() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setQueueScope("pending");
+        }}
+        activeFilterCount={Number(queueScope !== "pending")}
         filters={
           <div className="max-w-xs">
             <FormSelection
@@ -317,6 +322,7 @@ export function HomeHandoverDetail({
                   handover: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Response
               </WorkspaceLink>
             </Button>
@@ -331,6 +337,7 @@ export function HomeHandoverDetail({
                     handover: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Response
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -342,6 +349,7 @@ export function HomeHandoverDetail({
                     service: row.serviceId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Service
                 </WorkspaceLink>
               </DropdownMenuItem>

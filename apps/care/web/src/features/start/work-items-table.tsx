@@ -4,6 +4,7 @@ import {
   DataTable,
   createColumnHelper,
   type DataTableFeatures,
+  type TableFilterActions,
 } from "@rikuj/ui/data-table";
 import { StatusBadge } from "@rikuj/ui/chips";
 import { formatCivilDate } from "@rikuj/values/civil-date";
@@ -17,11 +18,17 @@ export function WorkItemsTable({
   rows,
   viewKey,
   filters,
+  filterActions,
+  activeFilterCount,
+  onResetFilters,
   revisionLabel = "Captured Revision",
 }: {
   rows: WorkReportRow[];
   viewKey: "management.work" | "start.team";
   filters?: ReactNode;
+  filterActions?: TableFilterActions;
+  activeFilterCount?: number;
+  onResetFilters?: () => void;
   revisionLabel?: string;
 }) {
   const teamView = viewKey === "start.team";
@@ -139,6 +146,9 @@ export function WorkItemsTable({
   return (
     <DataTable
       filters={filters}
+      filterActions={filterActions}
+      activeFilterCount={activeFilterCount}
+      onResetFilters={onResetFilters}
       columns={columns}
       data={rows}
       getRowId={(row) => row.id}

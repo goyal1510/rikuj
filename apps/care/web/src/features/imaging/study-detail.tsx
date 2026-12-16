@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -77,6 +78,7 @@ export function ImagingStudyDetail({
                   study: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Supplied Report
               </WorkspaceLink>
             </Button>
@@ -90,6 +92,7 @@ export function ImagingStudyDetail({
                   request: request.publicId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Request Studies
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -100,6 +103,7 @@ export function ImagingStudyDetail({
                     request: request.publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Source Study
                 </WorkspaceLink>
               </DropdownMenuItem>

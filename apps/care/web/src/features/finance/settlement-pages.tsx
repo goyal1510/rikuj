@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -175,6 +176,7 @@ export function SettlementList({
           pageRegistry.isVisible("finance.settlementNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.settlementNew")}>
+                <ActionIcon intent="record" />
                 Record Settlement Source
               </WorkspaceLink>
             </Button>
@@ -479,6 +481,8 @@ export function SettlementDetail({
               <WorkspaceLink
                 href={pageRegistry.build(action, { settlement: publicId })}
               >
+                <ActionIcon intent="record" />
+
                 {pageRegistry.get(action).title}
               </WorkspaceLink>
             </Button>
@@ -498,6 +502,7 @@ export function SettlementDetail({
                       settlement: publicId,
                     })}
                   >
+                    <ActionIcon intent="review" />
                     Record Comparison Review
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -514,6 +519,7 @@ export function SettlementDetail({
                       settlement: publicId,
                     })}
                   >
+                    <ActionIcon intent="record" />
                     Record Bank Or Custody Evidence
                   </WorkspaceLink>
                 </DropdownMenuItem>

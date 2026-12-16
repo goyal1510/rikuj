@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -133,6 +134,7 @@ export function ChargeList() {
           pageRegistry.isVisible("finance.chargeNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.chargeNew")}>
+                <ActionIcon intent="prepare" />
                 Prepare Charge
               </WorkspaceLink>
             </Button>

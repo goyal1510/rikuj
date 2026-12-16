@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { clinicalStore } from "./local-repository";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -93,6 +94,7 @@ export function PrescriptionDetail({
                   prescription: record.publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Prescription
               </WorkspaceLink>
             </Button>
@@ -106,6 +108,7 @@ export function PrescriptionDetail({
                   patient: record.patientId,
                 })}
               >
+                <ActionIcon intent="history" />
                 Clinical History
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -116,6 +119,7 @@ export function PrescriptionDetail({
                     prescription: record.publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
                   Revise Prescription
                 </WorkspaceLink>
               </DropdownMenuItem>

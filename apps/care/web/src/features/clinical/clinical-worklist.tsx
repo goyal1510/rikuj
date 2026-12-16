@@ -171,24 +171,28 @@ export function ClinicalWorklist() {
           />
         ))}
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Note Context"
-          value={stateFilter}
-          options={[
-            { value: "all", label: "All Note Contexts" },
-            ...[
-              "Waiting",
-              "Started",
-              "Draft",
-              "Signed",
-              "Departure Recorded",
-            ].map((value) => ({ value, label: value })),
-          ]}
-          onValueChange={setStateFilter}
-        />
-      </div>
       <DataTable
+        activeFilterCount={Number(stateFilter !== "all")}
+        onResetFilters={() => setStateFilter("all")}
+        filters={
+          <div className="max-w-sm">
+            <SelectionChip
+              label="Note Context"
+              value={stateFilter}
+              options={[
+                { value: "all", label: "All Note Contexts" },
+                ...[
+                  "Waiting",
+                  "Started",
+                  "Draft",
+                  "Signed",
+                  "Departure Recorded",
+                ].map((value) => ({ value, label: value })),
+              ]}
+              onValueChange={setStateFilter}
+            />
+          </div>
+        }
         columns={columns}
         data={rows}
         getRowId={(row) => row.publicId}

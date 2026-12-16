@@ -242,6 +242,8 @@ export function PatientFlowReport() {
             </p>
           )}
           <DataTable
+            onResetFilters={() => setCohort("all")}
+            activeFilterCount={Number(cohort !== "all")}
             filters={
               <div className="w-full sm:w-72">
                 <SelectionChip

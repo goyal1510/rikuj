@@ -1,0 +1,337 @@
+{
+  "scope": "All shared table filter compositions in current staff features; wrapper forwarding included, not a count of routes or domains.",
+  "sites": 35,
+  "immediate": 31,
+  "staged": 3,
+  "forwarded": 1,
+  "missing": [],
+  "actionableSummaryCardSites": [
+    {
+      "path": "apps/care/web/src/features/patients/patient-directory.tsx",
+      "selected": "{status === \"all\" && gender === \"all\"}",
+      "onSelect": "{() => {\n            setStatus(\"all\");\n            setGender(\"all\");\n          }}"
+    },
+    {
+      "path": "apps/care/web/src/features/patients/patient-directory.tsx",
+      "selected": "{status === item.value}",
+      "onSelect": "{() => {\n              setStatus(item.value);\n            }}"
+    }
+  ],
+  "rows": [
+    {
+      "path": "apps/care/web/src/features/clinical/clinical-worklist.tsx",
+      "component": "DataTable",
+      "line": 174,
+      "mode": "immediate",
+      "active": "{Number(stateFilter !== \"all\")}",
+      "reset": "{() => setStateFilter(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/clinical/follow-up-list.tsx",
+      "component": "DataTable",
+      "line": 143,
+      "mode": "staged",
+      "active": "{{\n          activeCount:\n            Number(filters.state !== \"all\") + Number(filters.owner !== \"all\"),\n          onOpen: () => setDraft(filters),\n          onClear: () => setDraft(empty),\n          onApply: () => setFilters(draft),\n        }}",
+      "reset": "{() => {\n          setFilters(empty);\n          setDraft(empty);\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/coordination/referral-pages.tsx",
+      "component": "DataTable",
+      "line": 188,
+      "mode": "immediate",
+      "active": "{Number(progressFilter !== \"all\")}",
+      "reset": "{() => setProgressFilter(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/coordination/transport-pages.tsx",
+      "component": "DataTable",
+      "line": 159,
+      "mode": "immediate",
+      "active": "{Number(activityFilter !== \"all\")}",
+      "reset": "{() => setActivityFilter(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/critical-care/pages.tsx",
+      "component": "DataTable",
+      "line": 142,
+      "mode": "immediate",
+      "active": "{Number(contextFilter !== \"all\")}",
+      "reset": "{() => {\n          setContextFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/dialysis/pages.tsx",
+      "component": "DataTable",
+      "line": 140,
+      "mode": "immediate",
+      "active": "{Number(contextFilter !== \"all\")}",
+      "reset": "{() => {\n          setContextFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/directories/directory-list.tsx",
+      "component": "DataTable",
+      "line": 115,
+      "mode": "immediate",
+      "active": "{Number(status !== \"all\")}",
+      "reset": "{() => {\n          setStatus(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/documents/correction-pages.tsx",
+      "component": "DataTable",
+      "line": 147,
+      "mode": "immediate",
+      "active": "{\n          Number(scope !== \"pending\") + Number(responseFilter !== \"all\")\n        }",
+      "reset": "{() => {\n          setScope(\"pending\");\n          setResponseFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+      "component": "DataTable",
+      "line": 138,
+      "mode": "immediate",
+      "active": "{Number(responseFilter !== \"all\")}",
+      "reset": "{() => {\n          setResponseFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/documents/document-list.tsx",
+      "component": "DataTable",
+      "line": 116,
+      "mode": "immediate",
+      "active": "{Number(purposeFilter !== \"all\")}",
+      "reset": "{() => setPurposeFilter(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/emergency/pages.tsx",
+      "component": "DataTable",
+      "line": 146,
+      "mode": "immediate",
+      "active": "{Number(contextFilter !== \"all\")}",
+      "reset": "{() => {\n          setContextFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+      "component": "DataTable",
+      "line": 144,
+      "mode": "immediate",
+      "active": "{Number(accountFilter !== \"all\")}",
+      "reset": "{() => {\n          setAccountFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/equipment-pages.tsx",
+      "component": "DataTable",
+      "line": 145,
+      "mode": "immediate",
+      "active": "{Number(accountFilter !== \"all\")}",
+      "reset": "{() => {\n          setAccountFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/handover-pages.tsx",
+      "component": "DataTable",
+      "line": 112,
+      "mode": "immediate",
+      "active": "{Number(queueScope !== \"pending\")}",
+      "reset": "{() => {\n          setQueueScope(\"pending\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/request-pages.tsx",
+      "component": "DataTable",
+      "line": 156,
+      "mode": "immediate",
+      "active": "{Number(decisionFilter !== \"all\")}",
+      "reset": "{() => {\n          setDecisionFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/service-pages.tsx",
+      "component": "DataTable",
+      "line": 166,
+      "mode": "immediate",
+      "active": "{Number(assignmentFilter !== \"all\")}",
+      "reset": "{() => {\n          setAssignmentFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/work-queue.tsx",
+      "component": "DataTable",
+      "line": 135,
+      "mode": "staged",
+      "active": "{{\n          activeCount:\n            Number(filters.owner !== \"all\") +\n            Number(filters.kind !== \"all\") +\n            Number(filters.state !== \"pending\"),\n          onOpen: () => setDraft(filters),\n          onClear: () => setDraft(initial),\n          onApply: () => setFilters(draft),\n        }}",
+      "reset": "{() => {\n          setFilters(initial);\n          setDraft(initial);\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/local/patient-source-pages.tsx",
+      "component": "DataTable",
+      "line": 175,
+      "mode": "immediate",
+      "active": "{Number(contextFilter !== \"all\")}",
+      "reset": "{() => {\n            setContextFilter(\"all\");\n          }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/maternity/pages.tsx",
+      "component": "DataTable",
+      "line": 125,
+      "mode": "immediate",
+      "active": "{Number(contextFilter !== \"all\")}",
+      "reset": "{() => {\n          setContextFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/patients/patient-directory.tsx",
+      "component": "DataTable",
+      "line": 171,
+      "mode": "immediate",
+      "active": "{Number(status !== \"all\") + Number(gender !== \"all\")}",
+      "reset": "{() => {\n          setStatus(\"all\");\n          setGender(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/patients/registration-review-page.tsx",
+      "component": "DataTable",
+      "line": 139,
+      "mode": "immediate",
+      "active": "{Number(reviewFilter !== \"all\")}",
+      "reset": "{() => setReviewFilter(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/personal/help-requests.tsx",
+      "component": "DataTable",
+      "line": 83,
+      "mode": "immediate",
+      "active": "{\n            Number(stateFilter !== \"all\") + Number(kindFilter !== \"all\")\n          }",
+      "reset": "{() => {\n            setStateFilter(\"all\");\n            setKindFilter(\"all\");\n          }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/financial-report.tsx",
+      "component": "DataTable",
+      "line": 214,
+      "mode": "immediate",
+      "active": "{Number(kind !== \"all\")}",
+      "reset": "{() => setKind(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/report-pages.tsx",
+      "component": "DataTable",
+      "line": 244,
+      "mode": "immediate",
+      "active": "{Number(cohort !== \"all\")}",
+      "reset": "{() => setCohort(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/resource-report.tsx",
+      "component": "DataTable",
+      "line": 192,
+      "mode": "immediate",
+      "active": "{Number(filter !== \"all\")}",
+      "reset": "{() => setFilter(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/saved-views-page.tsx",
+      "component": "DataTable",
+      "line": 186,
+      "mode": "immediate",
+      "active": "{\n          Number(stateFilter !== \"active\") + Number(kindFilter !== \"all\")\n        }",
+      "reset": "{() => {\n          setStateFilter(\"active\");\n          setKindFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/work-report.tsx",
+      "component": "WorkItemsTable",
+      "line": 111,
+      "mode": "immediate",
+      "active": "{Number(cohort !== \"all\")}",
+      "reset": "{() => setCohort(\"all\")}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/scheduling/appointment-list.tsx",
+      "component": "DataTable",
+      "line": 86,
+      "mode": "immediate",
+      "active": "{Number(stateFilter !== \"all\")}",
+      "reset": "{() => {\n          setStateFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/scheduling/arrivals-page.tsx",
+      "component": "DataTable",
+      "line": 200,
+      "mode": "immediate",
+      "active": "{Number(stateFilter !== \"all\")}",
+      "reset": "{() => {\n          setStateFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/scheduling/request-pages.tsx",
+      "component": "DataTable",
+      "line": 176,
+      "mode": "immediate",
+      "active": "{Number(stateFilter !== \"all\")}",
+      "reset": "{() => {\n          setStateFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/setup/access-page.tsx",
+      "component": "DataTable",
+      "line": 216,
+      "mode": "immediate",
+      "active": "{\n              Number(areaFilter !== \"all\") + Number(kindFilter !== \"all\")\n            }",
+      "reset": "{() => {\n              setAreaFilter(\"all\");\n              setKindFilter(\"all\");\n            }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/setup/change-audit-page.tsx",
+      "component": "DataTable",
+      "line": 110,
+      "mode": "immediate",
+      "active": "{\n          Number(areaFilter !== \"all\") + Number(actorFilter !== \"all\")\n        }",
+      "reset": "{() => {\n          setAreaFilter(\"all\");\n          setActorFilter(\"all\");\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/start/team-work.tsx",
+      "component": "WorkItemsTable",
+      "line": 89,
+      "mode": "staged",
+      "active": "{{\n          activeCount:\n            Number(filters.owner !== \"all\") +\n            Number(filters.kind !== \"all\") +\n            Number(filters.state !== \"active\"),\n          onOpen: () => setDraft(filters),\n          onClear: () => setDraft(initialTeamWorkFilters),\n          onApply: () => setFilters(draft),\n        }}",
+      "reset": "{() => {\n          setFilters(initialTeamWorkFilters);\n          setDraft(initialTeamWorkFilters);\n        }}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/start/work-items-table.tsx",
+      "component": "DataTable",
+      "line": 146,
+      "mode": "forwarded",
+      "active": "{activeFilterCount}",
+      "reset": "{onResetFilters}",
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/theatre/pages.tsx",
+      "component": "DataTable",
+      "line": 134,
+      "mode": "immediate",
+      "active": "{Number(contextFilter !== \"all\")}",
+      "reset": "{() => {\n          setContextFilter(\"all\");\n        }}",
+      "complete": true
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
@@ -120,6 +121,7 @@ export function AppointmentDetail({
         actions={
           canChange ? (
             <Button className="hidden lg:inline-flex" onClick={checkIn}>
+              <ActionIcon intent="record" />
               Record Check-In Now
             </Button>
           ) : undefined
@@ -132,12 +134,14 @@ export function AppointmentDetail({
                   patient: item.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Open Patient
               </WorkspaceLink>
             </DropdownMenuItem>
             {canChange && (
               <>
                 <DropdownMenuItem className="lg:hidden" onSelect={checkIn}>
+                  <ActionIcon intent="record" />
                   Record Check-In Now
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -146,6 +150,7 @@ export function AppointmentDetail({
                     setOpen(true);
                   }}
                 >
+                  <ActionIcon intent="schedule" />
                   Reschedule
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -163,6 +168,7 @@ export function AppointmentDetail({
                     })
                   }
                 >
+                  <ActionIcon intent="cancel" />
                   Cancel Appointment
                 </DropdownMenuItem>
               </>
@@ -170,6 +176,7 @@ export function AppointmentDetail({
             {attendance && (
               <DropdownMenuItem asChild>
                 <WorkspaceLink href={pageRegistry.build("schedule.arrivals")}>
+                  <ActionIcon intent="open" />
                   Open Arrivals
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -181,6 +188,7 @@ export function AppointmentDetail({
                     consultation: contact.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Consultation
                 </WorkspaceLink>
               </DropdownMenuItem>

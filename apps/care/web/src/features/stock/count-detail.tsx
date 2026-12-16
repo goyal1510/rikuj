@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -76,6 +77,7 @@ export function StockCountDetail({
                   count: publicId,
                 })}
               >
+                <ActionIcon intent="correction" />
                 Correct Count Evidence
               </WorkspaceLink>
             </Button>
@@ -89,6 +91,7 @@ export function StockCountDetail({
                   batch: holding.publicId,
                 })}
               >
+                <ActionIcon intent="history" />
                 Holding Counts
               </WorkspaceLink>
             </DropdownMenuItem>

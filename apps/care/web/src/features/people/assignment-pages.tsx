@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { workforceFieldValue } from "./presentation";
 import { useRouter } from "next/navigation";
@@ -165,6 +166,7 @@ export function AssignmentList() {
           pageRegistry.isVisible("people.assignmentNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("people.assignmentNew")}>
+                <ActionIcon intent="record" />
                 Record Site Responsibility
               </WorkspaceLink>
             </Button>
@@ -508,6 +510,7 @@ export function AssignmentDetail({
                   assignment: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Responsibility
               </WorkspaceLink>
             </Button>
@@ -521,6 +524,7 @@ export function AssignmentDetail({
                   assignment: publicId,
                 })}
               >
+                <ActionIcon intent="history" />
                 Open Version History
               </WorkspaceLink>
             </DropdownMenuItem>

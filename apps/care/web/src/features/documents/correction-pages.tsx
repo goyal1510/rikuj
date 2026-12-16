@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -129,6 +130,7 @@ export function CorrectionList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("records.correctionNew")}>
+              <ActionIcon intent="correction" />
               New Correction Request
             </WorkspaceLink>
           </Button>
@@ -143,6 +145,13 @@ export function CorrectionList() {
         <MetricCard label="Result Records Linked" value={linked} />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setScope("pending");
+          setResponseFilter("all");
+        }}
+        activeFilterCount={
+          Number(scope !== "pending") + Number(responseFilter !== "all")
+        }
         filters={
           <>
             <div className="w-full sm:w-56">
@@ -401,6 +410,7 @@ export function CorrectionDetail({
                   request: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Response
               </WorkspaceLink>
             </Button>
@@ -415,6 +425,7 @@ export function CorrectionDetail({
                     request: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Response
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -423,6 +434,7 @@ export function CorrectionDetail({
               pageRegistry.isVisible(sourcePage, w.displayContext)) && (
               <DropdownMenuItem asChild>
                 <WorkspaceLink href={sourceHref(row.snapshot)}>
+                  <ActionIcon intent="open" />
                   Open Original Source
                 </WorkspaceLink>
               </DropdownMenuItem>

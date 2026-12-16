@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
@@ -105,6 +106,7 @@ export function InboxPage() {
             disabled={!all.some((row) => !row.read)}
             onClick={() => inboxRepository.markAllRead(context)}
           >
+            <ActionIcon intent="markRead" />
             Mark All Read
           </Button>
         }

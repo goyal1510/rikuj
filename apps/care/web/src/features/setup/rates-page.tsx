@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -73,6 +74,7 @@ export function RatesPage() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("admin.rateNew")}>
+              <ActionIcon intent="create" />
               Add Tariff
             </WorkspaceLink>
           </Button>

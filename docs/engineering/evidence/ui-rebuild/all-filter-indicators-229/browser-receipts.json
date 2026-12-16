@@ -1,0 +1,42 @@
+[
+  {
+    "active": "true",
+    "page": "/patients/registration-review",
+    "text": "Filters & Groups (1)Reset"
+  },
+  {
+    "active": "false",
+    "afterReset": "Filters & GroupsReset",
+    "page": "/patients/registration-review"
+  },
+  {
+    "active": "true",
+    "page": "/appointments",
+    "text": "Filters & Groups (1)Reset"
+  },
+  {
+    "active": "true",
+    "page": "/records/documents",
+    "text": "Filters & Groups (1)Reset"
+  },
+  {
+    "active": "false",
+    "draftClosed": "Filters & GroupsReset",
+    "page": "/team-work"
+  },
+  {
+    "active": "true",
+    "applied": "Filters & Groups (1)Reset",
+    "page": "/team-work"
+  },
+  {
+    "active": "false",
+    "afterReset": "Filters & GroupsReset",
+    "page": "/team-work"
+  },
+  {
+    "active": "true",
+    "page": "/reports/work",
+    "text": "Filters & Groups (1)Reset"
+  }
+]

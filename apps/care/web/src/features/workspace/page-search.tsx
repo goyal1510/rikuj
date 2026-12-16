@@ -132,14 +132,16 @@ export function PageSearchTrigger() {
         sidebar.setOpenMobile(false);
         search.open();
       }}
-      className="w-full justify-start text-muted-foreground group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
-      aria-label="Search Pages"
+      className="min-w-0 w-full justify-start gap-2 overflow-hidden px-3 text-muted-foreground group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+      aria-label="Search"
       aria-keyshortcuts="Control+k Meta+k"
-      title={`Search Pages (${search.shortcut})`}
+      title={`Search (${search.shortcut})`}
     >
       <UiIcon icon={Search} />
-      <span className="group-data-[collapsible=icon]:hidden">Search Pages</span>
-      <kbd className="ml-auto text-xs group-data-[collapsible=icon]:hidden">
+      <span className="min-w-0 flex-1 truncate text-left group-data-[collapsible=icon]:hidden">
+        Search
+      </span>
+      <kbd className="ml-auto shrink-0 text-xs group-data-[collapsible=icon]:hidden">
         {search.shortcut}
       </kbd>
     </Button>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { homeAllocationReview } from "./allocation-review";
 import { homeRequestStore } from "./request-repository";
 import { MetricCard } from "@rikuj/ui/dashboard";
@@ -136,6 +137,7 @@ export function HomeServiceList({ own = false }: { own?: boolean }) {
           !own ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("home.serviceNew")}>
+                <ActionIcon intent="assign" />
                 Allocate Home Service
               </WorkspaceLink>
             </Button>
@@ -162,6 +164,10 @@ export function HomeServiceList({ own = false }: { own?: boolean }) {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setAssignmentFilter("all");
+        }}
+        activeFilterCount={Number(assignmentFilter !== "all")}
         filters={
           <div className="w-full sm:w-auto sm:min-w-48">
             <SelectionChip
@@ -445,6 +451,8 @@ export function HomeServiceDetail({
                   service: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
+
                 {coordinator ? "Record Coordination" : "Record Contribution"}
               </WorkspaceLink>
             </Button>
@@ -459,6 +467,8 @@ export function HomeServiceDetail({
                     service: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
+
                   {coordinator ? "Record Coordination" : "Record Contribution"}
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -470,6 +480,7 @@ export function HomeServiceDetail({
                     service: publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
                   Revise Allocation
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -481,6 +492,7 @@ export function HomeServiceDetail({
                     service: publicId,
                   })}
                 >
+                  <ActionIcon intent="request" />
                   Request Next Handover
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -496,6 +508,7 @@ export function HomeServiceDetail({
                       service: publicId,
                     })}
                   >
+                    <ActionIcon intent="request" />
                     Request Equipment Supply
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -507,6 +520,7 @@ export function HomeServiceDetail({
                     arrangement: row.arrangementId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Arrangement
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -518,6 +532,7 @@ export function HomeServiceDetail({
                     patient: patient.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Patient
                 </WorkspaceLink>
               </DropdownMenuItem>

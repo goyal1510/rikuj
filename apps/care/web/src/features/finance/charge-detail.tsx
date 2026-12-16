@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { billDraftStore } from "./bill-repository";
 import { chargeBillVersions } from "./charge-bill-projection";
 import { profiles } from "../../config/workspace";
@@ -100,6 +101,7 @@ export function ChargeDetail({
                   charge: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Charge
               </WorkspaceLink>
             </Button>
@@ -118,6 +120,7 @@ export function ChargeDetail({
                       charge: publicId,
                     })}
                   >
+                    <ActionIcon intent="edit" />
                     Revise Latest Charge
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -129,6 +132,7 @@ export function ChargeDetail({
                     charge: publicId,
                   })}
                 >
+                  <ActionIcon intent="history" />
                   Open Version History
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -144,6 +148,7 @@ export function ChargeDetail({
                       charge: publicId,
                     })}
                   >
+                    <ActionIcon intent="prepare" />
                     Prepare Bill From Latest Charge
                   </WorkspaceLink>
                 </DropdownMenuItem>

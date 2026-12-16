@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { Button } from "@rikuj/ui/button";
@@ -97,6 +98,7 @@ export function DocumentList() {
           pageRegistry.isVisible("records.documentNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("records.documentNew")}>
+                <ActionIcon intent="create" />
                 Add Document
               </WorkspaceLink>
             </Button>
@@ -111,21 +113,25 @@ export function DocumentList() {
         />
         <MetricCard label="Document Purposes" value={purposes.length} />
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Document Purpose"
-          value={purposeFilter}
-          options={[
-            { value: "all", label: "All Purposes" },
-            ...purposes.map((value) => ({
-              value: `purpose:${value}`,
-              label: value,
-            })),
-          ]}
-          onValueChange={setPurposeFilter}
-        />
-      </div>
       <DataTable
+        activeFilterCount={Number(purposeFilter !== "all")}
+        onResetFilters={() => setPurposeFilter("all")}
+        filters={
+          <div className="max-w-sm">
+            <SelectionChip
+              label="Document Purpose"
+              value={purposeFilter}
+              options={[
+                { value: "all", label: "All Purposes" },
+                ...purposes.map((value) => ({
+                  value: `purpose:${value}`,
+                  label: value,
+                })),
+              ]}
+              onValueChange={setPurposeFilter}
+            />
+          </div>
+        }
         columns={columns}
         data={rows}
         getRowId={(row) => row.publicId}

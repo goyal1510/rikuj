@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useRouter } from "next/navigation";
 import { DropdownMenuItem } from "@rikuj/ui/dropdown-menu";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -79,6 +80,7 @@ export function ImagingRequestDetail({
                   request: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Request Event
               </WorkspaceLink>
             </Button>
@@ -93,6 +95,7 @@ export function ImagingRequestDetail({
                     request: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Source Study
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -105,6 +108,7 @@ export function ImagingRequestDetail({
                       patient: row.subject.patientId,
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Open Patient
                   </WorkspaceLink>
                 </DropdownMenuItem>

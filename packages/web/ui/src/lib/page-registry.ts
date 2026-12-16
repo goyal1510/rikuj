@@ -39,9 +39,15 @@ export type PageDefinition = {
     readonly family: string;
     readonly parameter: string;
     readonly index: string | readonly string[];
+    readonly groups?: readonly {
+      readonly key: string;
+      readonly title: string;
+      readonly icon: string;
+    }[];
     readonly sections: readonly {
       readonly page: string;
       readonly icon: string;
+      readonly group?: string;
     }[];
   };
 };
@@ -187,6 +193,22 @@ export function createPageRegistry<
         )
       )
         throw new Error(`Invalid record directory: ${key}`);
+      const groupKeys = (record.groups ?? []).map((group) => group.key);
+      if (
+        new Set(groupKeys).size !== groupKeys.length ||
+        (record.groups ?? []).some(
+          (group) =>
+            !group.key.trim() || !group.title.trim() || !group.icon.trim(),
+        )
+      )
+        throw new Error(`Invalid record navigation groups: ${key}`);
+      if (
+        record.sections.some(
+          (section) =>
+            section.group !== undefined && !groupKeys.includes(section.group),
+        )
+      )
+        throw new Error(`Unknown record navigation group: ${key}`);
       const sectionKeys = record.sections.map((item) => item.page);
       if (
         !sectionKeys.includes(key) ||
@@ -397,6 +419,13 @@ export function createPageRegistry<
                   href: pathFor(get(directory as Key)),
                 }
               : undefined,
+            groups: (record.groups ?? []).filter((group) =>
+              record.sections.some(
+                (section) =>
+                  section.group === group.key &&
+                  isVisible(section.page as Key, context),
+              ),
+            ),
             sections: record.sections
               .filter((section) => isVisible(section.page as Key, context))
               .map((section) => {
@@ -407,6 +436,7 @@ export function createPageRegistry<
                   href: buildSection(section.page),
                   icon: section.icon,
                   active: section.page === sectionForRoute,
+                  ...(section.group ? { group: section.group } : {}),
                 };
               }),
           };

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -128,6 +129,7 @@ export function PeriodReviewList() {
           pageRegistry.isVisible("finance.periodNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.periodNew")}>
+                <ActionIcon intent="review" />
                 New Period Review
               </WorkspaceLink>
             </Button>
@@ -497,6 +499,7 @@ export function PeriodReviewDetail({
                   period: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Account
               </WorkspaceLink>
             </Button>
@@ -510,6 +513,7 @@ export function PeriodReviewDetail({
                   period: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Snapshot
               </WorkspaceLink>
             </DropdownMenuItem>

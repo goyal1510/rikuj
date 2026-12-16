@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -114,11 +115,13 @@ export function ConnectionList() {
               <WorkspaceLink
                 href={pageRegistry.build("admin.deliveryExceptions")}
               >
+                <ActionIcon intent="open" />
                 Delivery Exceptions
               </WorkspaceLink>
             </Button>
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("admin.connectionNew")}>
+                <ActionIcon intent="create" />
                 New Connection Metadata
               </WorkspaceLink>
             </Button>
@@ -322,6 +325,7 @@ export function ConnectionDetail({
                   connection: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Metadata
               </WorkspaceLink>
             </Button>
@@ -657,6 +661,7 @@ export function DeliveryExceptionDetail({
                   exception: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Account
               </WorkspaceLink>
             </Button>

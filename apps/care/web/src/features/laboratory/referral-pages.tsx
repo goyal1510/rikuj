@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -103,6 +104,7 @@ export function LabReferralList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("lab.referralNew")}>
+              <ActionIcon intent="create" />
               New Referral Work
             </WorkspaceLink>
           </Button>
@@ -371,6 +373,7 @@ export function LabReferralDetail({
                   referral: row.publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Account
               </WorkspaceLink>
             </Button>
@@ -383,6 +386,7 @@ export function LabReferralDetail({
                 request: row.requestId,
               })}
             >
+              <ActionIcon intent="open" />
               Requested Test
             </WorkspaceLink>
           </DropdownMenuItem>

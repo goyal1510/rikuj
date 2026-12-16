@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState, type ReactNode } from "react";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { SelectionChip } from "@rikuj/ui/chips";
@@ -151,6 +152,8 @@ export function createPatientSourcePages<
           actions={
             <Button asChild>
               <WorkspaceLink href={config.routes.create()}>
+                <ActionIcon intent="create" />
+
                 {pageRegistry.get(config.keys.create).title}
               </WorkspaceLink>
             </Button>
@@ -170,6 +173,10 @@ export function createPatientSourcePages<
           />
         </div>
         <DataTable
+          onResetFilters={() => {
+            setContextFilter("all");
+          }}
+          activeFilterCount={Number(contextFilter !== "all")}
           filters={
             <div className="w-full sm:w-auto sm:min-w-48">
               <SelectionChip
@@ -254,6 +261,7 @@ export function createPatientSourcePages<
             section !== "activity" ? (
               <DropdownMenuItem asChild className="lg:hidden">
                 <WorkspaceLink href={config.routes.activity(row.publicId)}>
+                  <ActionIcon intent="record" />
                   Record Activity
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -263,6 +271,7 @@ export function createPatientSourcePages<
             section !== "activity" ? (
               <Button asChild className="hidden lg:inline-flex">
                 <WorkspaceLink href={config.routes.activity(row.publicId)}>
+                  <ActionIcon intent="record" />
                   Record Activity
                 </WorkspaceLink>
               </Button>

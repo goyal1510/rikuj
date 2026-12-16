@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -111,6 +112,7 @@ export function CollectionList() {
           pageRegistry.isVisible("finance.collectionNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.collectionNew")}>
+                <ActionIcon intent="record" />
                 Record Collection
               </WorkspaceLink>
             </Button>

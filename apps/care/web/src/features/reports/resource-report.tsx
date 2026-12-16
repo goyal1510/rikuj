@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import {
   stockReportMetricDefinitions,
   type StockReportCohort,
@@ -143,6 +144,7 @@ export function ResourceReport() {
                 })
               }
             >
+              <ActionIcon intent="run" />
               Run Report
             </Button>
             <SaveReportViewButton
@@ -188,6 +190,8 @@ export function ResourceReport() {
             ))}
           </div>
           <DataTable
+            onResetFilters={() => setFilter("all")}
+            activeFilterCount={Number(filter !== "all")}
             filters={
               <div className="w-full sm:w-72">
                 <SelectionChip

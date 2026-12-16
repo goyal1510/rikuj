@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supplierReturnStore } from "./supplier-return-repository";
@@ -98,6 +99,7 @@ export function GoodsReceiptDetail({
                   receipt: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Acceptance
               </WorkspaceLink>
             </Button>
@@ -115,6 +117,7 @@ export function GoodsReceiptDetail({
                       version: String(row.orderVersion),
                     })}
                   >
+                    <ActionIcon intent="open" />
                     {version.supplierName} · Version {row.orderVersion}{" "}
                     Deliveries
                   </WorkspaceLink>
@@ -131,6 +134,7 @@ export function GoodsReceiptDetail({
                       receipt: publicId,
                     })}
                   >
+                    <ActionIcon intent="record" />
                     Record Supplier Return
                   </WorkspaceLink>
                 </DropdownMenuItem>

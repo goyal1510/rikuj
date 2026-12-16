@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Filter, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { formatCivilDate } from "@rikuj/values/civil-date";
 import {
   patientDisplayName,
@@ -16,14 +16,7 @@ import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { Button } from "@rikuj/ui/button";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { UiIcon } from "@rikuj/ui/icon";
-import { SelectionChip, StatusBadge, FilterChip } from "@rikuj/ui/chips";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@rikuj/ui/sheet";
+import { SelectionChip, StatusBadge } from "@rikuj/ui/chips";
 import { useWorkspace } from "../workspace/workspace-provider";
 import { useScopedTableView } from "../workspace/use-table-view";
 import {
@@ -130,98 +123,77 @@ export function PatientDirectory() {
     [scopedPatients, status, gender],
   );
   return (
-    <Sheet>
-      <PageLayout width="full">
-        <PageHeader
-          title={pageRegistry.get("patient.list").title}
-          actions={
-            workspace.displayContext.capabilities.has(
-              "care.registration.create",
-            ) ? (
-              <Button asChild>
-                <Link href={pageRegistry.build("patient.new")}>
-                  <UiIcon icon={Plus} />
-                  Register Patient
-                </Link>
-              </Button>
-            ) : undefined
-          }
+    <PageLayout width="full">
+      <PageHeader
+        title={pageRegistry.get("patient.list").title}
+        actions={
+          workspace.displayContext.capabilities.has(
+            "care.registration.create",
+          ) ? (
+            <Button asChild>
+              <Link href={pageRegistry.build("patient.new")}>
+                <UiIcon icon={Plus} />
+                Register Patient
+              </Link>
+            </Button>
+          ) : undefined
+        }
+      />
+      <div
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Patient Summary"
+      >
+        <MetricCard
+          label="Total Patients"
+          value={scopedPatients.length}
+          selected={status === "all" && gender === "all"}
+          onSelect={() => {
+            setStatus("all");
+            setGender("all");
+          }}
         />
-        <div
-          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-          aria-label="Patient Summary"
-        >
+        {registrationStatuses.map((item) => (
           <MetricCard
-            label="Total Patients"
-            value={scopedPatients.length}
-            selected={status === "all" && gender === "all"}
+            key={item.value}
+            label={item.label}
+            value={
+              scopedPatients.filter(
+                (patient) => patient.registrationStatus === item.value,
+              ).length
+            }
+            selected={status === item.value}
             onSelect={() => {
-              setStatus("all");
-              setGender("all");
+              setStatus(item.value);
             }}
           />
-          {registrationStatuses.map((item) => (
-            <MetricCard
-              key={item.value}
-              label={item.label}
-              value={
-                scopedPatients.filter(
-                  (patient) => patient.registrationStatus === item.value,
-                ).length
-              }
-              selected={status === item.value && gender === "all"}
-              onSelect={() => {
-                setStatus(item.value);
-                setGender("all");
-              }}
-            />
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {status !== "all" && (
-            <FilterChip
-              label={
-                registrationStatuses.find((item) => item.value === status)
-                  ?.label ?? status
-              }
-              onRemove={() => setStatus("all")}
-            />
-          )}
-          {gender !== "all" && (
-            <FilterChip label={gender} onRemove={() => setGender("all")} />
-          )}
-        </div>
-        <DataTable
-          key={`${workspace.scopeKey}/${status}/${gender}`}
-          columns={columns}
-          data={rows}
-          getRowId={id}
-          rowLabel={name}
-          formatGroup={(column, value) =>
-            column === "registrationStatus"
-              ? (registrationStatuses.find((item) => item.value === value)
-                  ?.label ?? String(value))
-              : String(value)
-          }
-          labels={labels}
-          view={view}
-          onViewChange={onViewChange}
-          filters={
-            <SheetTrigger asChild>
-              <Button variant="outline">
-                <UiIcon icon={Filter} />
-                Filters
-              </Button>
-            </SheetTrigger>
-          }
-        />
-        <SheetContent>
-          <SheetHeader>
-            <SheetTitle>Filters</SheetTitle>
-          </SheetHeader>
-          <div className="grid gap-5 p-4">
+        ))}
+      </div>
+      <DataTable
+        key={workspace.scopeKey}
+        columns={columns}
+        data={rows}
+        getRowId={id}
+        rowLabel={name}
+        formatGroup={(column, value) =>
+          column === "registrationStatus"
+            ? (registrationStatuses.find((item) => item.value === value)
+                ?.label ?? String(value))
+            : String(value)
+        }
+        labels={labels}
+        view={view}
+        onViewChange={onViewChange}
+        activeFilterCount={Number(status !== "all") + Number(gender !== "all")}
+        onResetFilters={() => {
+          setStatus("all");
+          setGender("all");
+        }}
+        filters={
+          <>
             <div className="grid gap-2">
-              <span className="text-sm font-medium">Status</span>
+              <span className="text-xs font-medium text-muted-foreground">
+                Status
+              </span>
               <SelectionChip
                 label="Registration Status"
                 value={status}
@@ -233,7 +205,9 @@ export function PatientDirectory() {
               />
             </div>
             <div className="grid gap-2">
-              <span className="text-sm font-medium">Gender</span>
+              <span className="text-xs font-medium text-muted-foreground">
+                Gender
+              </span>
               <SelectionChip
                 label="Patient Gender"
                 value={gender}
@@ -247,18 +221,9 @@ export function PatientDirectory() {
                 onValueChange={setGender}
               />
             </div>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setStatus("all");
-                setGender("all");
-              }}
-            >
-              Clear Filters
-            </Button>
-          </div>
-        </SheetContent>
-      </PageLayout>
-    </Sheet>
+          </>
+        }
+      />
+    </PageLayout>
   );
 }

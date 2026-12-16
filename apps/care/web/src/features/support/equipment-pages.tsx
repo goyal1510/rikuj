@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -111,6 +112,7 @@ export function EquipmentList() {
           pageRegistry.isVisible("support.equipmentNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("support.equipmentNew")}>
+                <ActionIcon intent="record" />
                 Record Equipment
               </WorkspaceLink>
             </Button>
@@ -319,6 +321,7 @@ export function EquipmentDetail({
                   unit: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Equipment Activity
               </WorkspaceLink>
             </Button>

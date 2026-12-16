@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -313,6 +314,7 @@ export function TariffEditor({
         actions={
           <Button asChild variant="outline">
             <WorkspaceLink href={pageRegistry.build("admin.rates")}>
+              <ActionIcon intent="open" />
               Rates And Funding
             </WorkspaceLink>
           </Button>

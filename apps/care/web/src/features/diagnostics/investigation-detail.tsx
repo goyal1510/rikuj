@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { clinicalStore } from "../clinical/local-repository";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -77,6 +78,7 @@ export function InvestigationDetail({
                   patient: patient.publicId,
                 })}
               >
+                <ActionIcon intent="history" />
                 Clinical History
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -88,6 +90,7 @@ export function InvestigationDetail({
                       stay: stay.publicId,
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Stay Care Record
                   </WorkspaceLink>
                 </DropdownMenuItem>

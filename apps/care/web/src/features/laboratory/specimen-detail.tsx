@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useRouter } from "next/navigation";
 import { DropdownMenuItem } from "@rikuj/ui/dropdown-menu";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -94,6 +95,7 @@ export function SpecimenDetail({
                   specimen: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Receiving Event
               </WorkspaceLink>
             </Button>
@@ -108,6 +110,7 @@ export function SpecimenDetail({
                     specimen: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Rejection Account
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -118,6 +121,7 @@ export function SpecimenDetail({
                   request: request.publicId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Request Specimens
               </WorkspaceLink>
             </DropdownMenuItem>

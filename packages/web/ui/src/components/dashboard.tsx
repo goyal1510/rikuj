@@ -18,7 +18,7 @@ export function MetricCard({
 }) {
   return (
     <Card
-      className={`relative gap-2 rounded-lg shadow-none ${selected ? "border-primary" : ""}`}
+      className={`relative gap-2 rounded-lg shadow-none ${selected ? "border-primary bg-accent/40" : ""}`}
     >
       {onSelect && (
         <button

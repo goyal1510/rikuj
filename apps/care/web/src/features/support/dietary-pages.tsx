@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -131,6 +132,7 @@ export function DietaryList() {
           pageRegistry.isVisible("support.dietaryNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("support.dietaryNew")}>
+                <ActionIcon intent="request" />
                 New Dietary Request
               </WorkspaceLink>
             </Button>
@@ -398,6 +400,7 @@ export function DietaryDetail({
                   request: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Service Account
               </WorkspaceLink>
             </Button>

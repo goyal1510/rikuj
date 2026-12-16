@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { Button } from "@rikuj/ui/button";
@@ -140,6 +141,7 @@ export function HospitalQueue({ pageKey }: { pageKey: QueueKey }) {
           w.profile.capabilities.some((duty) => duty === "hospital") ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("hospital.new")}>
+                <ActionIcon intent="record" />
                 Record Admission Request
               </WorkspaceLink>
             </Button>

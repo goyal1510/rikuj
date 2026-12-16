@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { ClaimSourceLinks } from "../finance/claim-source-links";
 import { PatientFundingWorkLinks } from "../finance/funding-case-links";
@@ -103,7 +104,10 @@ export function PatientFunding({ publicId }: { publicId: string }) {
       pageKey="patient.funding"
       actions={
         canEdit ? (
-          <Button onClick={() => start()}>Add Arrangement</Button>
+          <Button onClick={() => start()}>
+            <ActionIcon intent="create" />
+            Add Arrangement
+          </Button>
         ) : undefined
       }
     >

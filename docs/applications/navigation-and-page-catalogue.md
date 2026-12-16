@@ -298,3 +298,31 @@ These group-level pointers connect the catalogue to existing research; they do n
 ### Runtime Breadcrumb Ownership — 4 December 2026
 
 Within staff-web, the shared page-presentation provider places workspace breadcrumbs in the application header independently of whether the page heading belongs in content or the shell. Nested nonrecord pages use central page metadata; record pages use their scoped saved name and section. PageHeader callers can retain their declarative breadcrumb prop without rendering a second content breadcrumb. Ordinary list/form h1 placement and record action portals remain separate contracts. [Witnessed header regression checks](../engineering/evidence/ui-rebuild/README.md#shared-workspace-breadcrumb-placement--expansion-116-4-december-2026).
+
+## Nested Record Views — 16 December 2026
+
+Current staff implementation: record-navigation metadata can declare named groups and associate visible page sections with them. The shared sidebar renders collapsible groups and permission-filtered children; empty groups disappear. Patient Scheduling contains Appointments and Arrivals. Clinical History contains the separately routed clinical views. Independent destinations use routes; local cohort filters and paired task workspaces need not become new sidebar levels. [Implementation and scoped verification](../engineering/evidence/ui-rebuild/nested-record-navigation-223/README.md).
+
+## Shared Table Control Placement — 16 December 2026
+
+The current shared staff table puts expanding search, Filters & Groups and Reset above the rows. Page filters and grouping share one side sheet. Column visibility, row density, page size and pagination live below the rows. Each feature owns its filter defaults and reset callback; staged work queues retain Apply semantics, while existing immediate filters remain immediate. Report generation/date ranges and selected organisation/clinic are separate from table Reset. [Implementation and verification](../engineering/evidence/ui-rebuild/table-controls-224/README.md).
+
+### Compact Options And Filter Sections
+
+The table footer combines column visibility, density and page size under one Table Options popover; count and pagination stay visible. The shared side sheet separates Filters from Grouping with named sections and a divider when both are present. [Current source review](../engineering/evidence/ui-rebuild/table-options-225/README.md).
+
+### Side-Sheet Header Alignment
+
+Visible working sheet headers use a shared bottom divider aligned with the measured application-header height, including responsive header growth. The hidden mobile-navigation header remains hidden. [Geometry proof](../engineering/evidence/ui-rebuild/table-options-225/README.md#shared-side-sheet-header-divider).
+
+### Shared Control Height Contract
+
+Regular form, search, table and action controls consume one36px CSS height token in the UI package. Small button variants reduce spacing, not baseline height; explicit xs/large controls and navigation/menu rows remain intentional exceptions. Table toolbars and footers must not introduce independent normal-control heights. Reset uses the shared soft-destructive variant. Sidebar command trigger reads Search and keeps its shortcut bounded. [Source and computed browser proof](../engineering/evidence/ui-rebuild/control-sizing-227/README.md).
+
+### Summary Cards As Filters
+
+Actionable summary cards and sheet fields use the same applied filter state. Show selection on the card and the active count/tint on Filters & Groups; do not add a duplicate chip row between cards and table controls. Additional field filters must not hide the active status-card selection. [Implementation and observed proof](../engineering/evidence/ui-rebuild/active-card-filters-228/README.md).
+
+### Applied Table Filter Coverage
+
+Every current table-filter composition declares its active count and reset callback, including the report-table forwarding wrapper. The indicator represents changes from that queue's reset defaults plus selected grouping; staged draft values count only after Apply. Remaining standalone list filters now live in the shared sheet. Summary cards are filters only where an actual selection handler exists; descriptive cards are not converted into new behaviour. [Complete35-owner audit and checks](../engineering/evidence/ui-rebuild/all-filter-indicators-229/README.md).

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -136,6 +137,7 @@ export function SupportCaseList({ kind }: { kind: Kind }) {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build(page.create)}>
+              <ActionIcon intent="create" />
               New {kind === "incident" ? "Incident Report" : "Grievance"}
             </WorkspaceLink>
           </Button>
@@ -337,6 +339,7 @@ export function SupportCaseDetail({
               <WorkspaceLink
                 href={pageRegistry.build(page.activity, { case: publicId })}
               >
+                <ActionIcon intent="record" />
                 Record Case Account
               </WorkspaceLink>
             </Button>

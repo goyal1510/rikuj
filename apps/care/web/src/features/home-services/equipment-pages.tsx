@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { SelectionChip } from "@rikuj/ui/chips";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { patientStore } from "../patients/local-repository";
@@ -121,6 +122,7 @@ export function HomeEquipmentList() {
           ) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("home.equipmentNew")}>
+                <ActionIcon intent="request" />
                 New Equipment Supply Request
               </WorkspaceLink>
             </Button>
@@ -141,6 +143,10 @@ export function HomeEquipmentList() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setAccountFilter("all");
+        }}
+        activeFilterCount={Number(accountFilter !== "all")}
         filters={
           <div className="w-full sm:w-auto sm:min-w-48">
             <SelectionChip
@@ -374,6 +380,7 @@ export function HomeEquipmentDetail({
                   supply: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Custody Account
               </WorkspaceLink>
             </Button>
@@ -388,6 +395,7 @@ export function HomeEquipmentDetail({
                     supply: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Custody Account
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -399,6 +407,7 @@ export function HomeEquipmentDetail({
                     service: service.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Service
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -413,6 +422,7 @@ export function HomeEquipmentDetail({
                       unit: unit.publicId,
                     })}
                   >
+                    <ActionIcon intent="history" />
                     Equipment History
                   </WorkspaceLink>
                 </DropdownMenuItem>

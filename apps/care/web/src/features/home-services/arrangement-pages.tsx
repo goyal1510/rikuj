@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { patientStore, patientRepository } from "../patients/local-repository";
 import { MetricCard } from "@rikuj/ui/dashboard";
@@ -116,6 +117,7 @@ export function HomeArrangementList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("home.arrangementNew")}>
+              <ActionIcon intent="create" />
               New Service Arrangement
             </WorkspaceLink>
           </Button>
@@ -140,6 +142,10 @@ export function HomeArrangementList() {
         ))}
       </div>
       <DataTable
+        onResetFilters={() => {
+          setAccountFilter("all");
+        }}
+        activeFilterCount={Number(accountFilter !== "all")}
         filters={
           <div className="w-full sm:w-auto sm:min-w-48">
             <SelectionChip
@@ -419,6 +425,7 @@ export function HomeArrangementDetail({
                   arrangement: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Arrangement
               </WorkspaceLink>
             </Button>
@@ -436,6 +443,7 @@ export function HomeArrangementDetail({
                     arrangement: publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
                   Revise Arrangement
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -450,6 +458,7 @@ export function HomeArrangementDetail({
                     arrangement: publicId,
                   })}
                 >
+                  <ActionIcon intent="assign" />
                   Allocate Home Service
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -460,6 +469,7 @@ export function HomeArrangementDetail({
                   request: row.requestId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Open Request
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -470,6 +480,7 @@ export function HomeArrangementDetail({
                     patient: patient.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Patient
                 </WorkspaceLink>
               </DropdownMenuItem>

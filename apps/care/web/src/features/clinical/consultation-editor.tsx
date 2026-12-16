@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { Button } from "@rikuj/ui/button";
 import { StatusBadge } from "@rikuj/ui/chips";
@@ -80,6 +81,7 @@ function EditorBody({ contact }: { contact: ConsultationView }) {
                 patient: contact.patientId,
               })}
             >
+              <ActionIcon intent="open" />
               Open Patient
             </WorkspaceLink>
           </Button>

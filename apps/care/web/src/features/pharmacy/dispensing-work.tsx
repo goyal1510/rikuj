@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
@@ -119,6 +120,7 @@ export function DispensingWork() {
           pageRegistry.isVisible("pharmacy.new", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("pharmacy.new")}>
+                <ActionIcon intent="prepare" />
                 Prepare Supply
               </WorkspaceLink>
             </Button>

@@ -64,7 +64,7 @@ it("keeps patient booking and walk-in actions inside the patient context with re
       "Asha Sharma",
     );
     expect(nav.sections.find((row) => row.active)?.key).toBe(
-      "patient.appointments",
+      key === "patient.walkIn" ? "patient.arrivals" : "patient.appointments",
     );
     expect(
       pageRegistry.isVisible(key, {

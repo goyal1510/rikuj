@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -109,6 +110,7 @@ export function SupplyReturnList() {
           pageRegistry.isVisible("pharmacy.returnNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("pharmacy.returnNew")}>
+                <ActionIcon intent="record" />
                 Record Return Request
               </WorkspaceLink>
             </Button>

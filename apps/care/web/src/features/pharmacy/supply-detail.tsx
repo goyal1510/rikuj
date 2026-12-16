@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { fulfilmentStore, fulfilmentsFor } from "./fulfilment-repository";
 import { supplyReturnStore } from "./return-repository";
 import { useState } from "react";
@@ -120,6 +121,7 @@ export function SupplyDetail({
                   version: String(row.prescriptionVersion),
                 })}
               >
+                <ActionIcon intent="open" />
                 Issued Instruction · Version {row.prescriptionVersion}
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -137,6 +139,7 @@ export function SupplyDetail({
                   supply: row.publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Return Request
               </WorkspaceLink>
             </Button>

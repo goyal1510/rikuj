@@ -54,7 +54,8 @@
     "./status-indicator": "./src/components/status-indicator.tsx",
     "./record-version-list": "./src/components/record-version-list.tsx",
     "./record-reference": "./src/components/record-reference.tsx",
-    "./versioned-record-list": "./src/components/versioned-record-list.tsx"
+    "./versioned-record-list": "./src/components/versioned-record-list.tsx",
+    "./action-icon": "./src/components/action-icon.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
 import { DropdownMenuItem } from "@rikuj/ui/dropdown-menu";
@@ -88,6 +89,7 @@ export function SupplyReturnDetail({
                   supply: original.publicId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Original Supply
               </WorkspaceLink>
             </DropdownMenuItem>

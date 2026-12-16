@@ -81,15 +81,22 @@ export function HelpRequests() {
     <>
       <div ref={table} tabIndex={-1} className="min-w-0">
         <DataTable
+          onResetFilters={() => {
+            setStateFilter("all");
+            setKindFilter("all");
+          }}
+          activeFilterCount={
+            Number(stateFilter !== "all") + Number(kindFilter !== "all")
+          }
           filters={
             <>
               <div className="w-full sm:w-44">
                 <SelectionChip
-                  label="Request State"
+                  label="Request Status"
                   value={stateFilter}
                   onValueChange={setStateFilter}
                   options={[
-                    { value: "all", label: "All States" },
+                    { value: "all", label: "All Statuses" },
                     ...Object.entries(helpRequestStates).map(
                       ([value, label]) => ({ value, label }),
                     ),

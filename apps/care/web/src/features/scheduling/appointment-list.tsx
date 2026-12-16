@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { pageRegistry } from "../../config/navigation";
@@ -82,21 +83,25 @@ export function AppointmentList({
   );
   const table = (
     <>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Appointment State"
-          value={stateFilter}
-          options={[
-            { value: "all", label: "All States" },
-            ...["Confirmed", "Checked In", "Cancelled"].map((value) => ({
-              value,
-              label: value,
-            })),
-          ]}
-          onValueChange={setStateFilter}
-        />
-      </div>
       <DataTable
+        onResetFilters={() => {
+          setStateFilter("all");
+        }}
+        activeFilterCount={Number(stateFilter !== "all")}
+        filters={
+          <SelectionChip
+            label="Appointment Status"
+            value={stateFilter}
+            options={[
+              { value: "all", label: "All Statuses" },
+              ...["Confirmed", "Checked In", "Cancelled"].map((value) => ({
+                value,
+                label: value,
+              })),
+            ]}
+            onValueChange={setStateFilter}
+          />
+        }
         columns={columns}
         data={rows}
         getRowId={(row) => row.publicId}
@@ -131,6 +136,7 @@ export function AppointmentList({
           w.displayContext.capabilities.has("care.appointment.confirm") ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("schedule.new")}>
+                <ActionIcon intent="schedule" />
                 Book Appointment
               </WorkspaceLink>
             </Button>

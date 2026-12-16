@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { StayClinicalRecords } from "./clinical-records";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -55,6 +56,7 @@ export function HospitalStayPage({
                 patient: patient.publicId,
               })}
             >
+              <ActionIcon intent="open" />
               Open Patient
             </WorkspaceLink>
           </DropdownMenuItem>

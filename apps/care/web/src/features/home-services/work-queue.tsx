@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { MetricCard } from "@rikuj/ui/dashboard";
-import { FilterSheet } from "@rikuj/ui/filter-sheet";
 import { FormSelection } from "@rikuj/ui/form-selection";
 import {
   DataTable,
@@ -150,17 +149,21 @@ export function HomeWorkQueue() {
           recordedActions: "Recorded Actions",
           reviewReasons: "Allocation Review",
         }}
+        filterActions={{
+          activeCount:
+            Number(filters.owner !== "all") +
+            Number(filters.kind !== "all") +
+            Number(filters.state !== "pending"),
+          onOpen: () => setDraft(filters),
+          onClear: () => setDraft(initial),
+          onApply: () => setFilters(draft),
+        }}
+        onResetFilters={() => {
+          setFilters(initial);
+          setDraft(initial);
+        }}
         filters={
-          <FilterSheet
-            activeCount={
-              Number(filters.owner !== "all") +
-              Number(filters.kind !== "all") +
-              Number(filters.state !== "pending")
-            }
-            onOpen={() => setDraft(filters)}
-            onClear={() => setDraft(initial)}
-            onApply={() => setFilters(draft)}
-          >
+          <>
             <FormSelection
               name="homeWorkOwner"
               label="Assigned Receiver"
@@ -206,7 +209,7 @@ export function HomeWorkQueue() {
               ]}
               onValueChange={(state) => setDraft({ ...draft, state })}
             />
-          </FilterSheet>
+          </>
         }
       />
     </div>

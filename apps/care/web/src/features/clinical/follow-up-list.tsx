@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -9,7 +10,6 @@ import {
 } from "@rikuj/ui/data-table";
 import { Button } from "@rikuj/ui/button";
 import { StatusBadge } from "@rikuj/ui/chips";
-import { FilterSheet } from "@rikuj/ui/filter-sheet";
 import { FormSelection } from "@rikuj/ui/form-selection";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import {
@@ -111,6 +111,7 @@ export function FollowUpList() {
           w.profile.id === "doctor" ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("clinical.followUpNew")}>
+                <ActionIcon intent="create" />
                 New Follow-Up
               </WorkspaceLink>
             </Button>
@@ -163,21 +164,25 @@ export function FollowUpList() {
         }}
         view={view}
         onViewChange={onViewChange}
+        filterActions={{
+          activeCount:
+            Number(filters.state !== "all") + Number(filters.owner !== "all"),
+          onOpen: () => setDraft(filters),
+          onClear: () => setDraft(empty),
+          onApply: () => setFilters(draft),
+        }}
+        onResetFilters={() => {
+          setFilters(empty);
+          setDraft(empty);
+        }}
         filters={
-          <FilterSheet
-            activeCount={
-              Number(filters.state !== "all") + Number(filters.owner !== "all")
-            }
-            onOpen={() => setDraft(filters)}
-            onClear={() => setDraft(empty)}
-            onApply={() => setFilters(draft)}
-          >
+          <>
             <FormSelection
               name="stateFilter"
-              label="State"
+              label="Status"
               value={draft.state}
               options={[
-                { value: "all", label: "All States" },
+                { value: "all", label: "All Statuses" },
                 ...Object.entries(followUpStateLabels).map(
                   ([value, label]) => ({ value, label }),
                 ),
@@ -203,7 +208,7 @@ export function FollowUpList() {
               ]}
               onValueChange={(value) => setDraft({ ...draft, owner: value })}
             />
-          </FilterSheet>
+          </>
         }
       />
     </PageLayout>

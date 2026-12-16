@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { FormSection, FormField, FormActions } from "@rikuj/ui/form-layout";
 import { Input } from "@rikuj/ui/input";
@@ -64,6 +65,7 @@ export function PatientReferences({ publicId }: { publicId: string }) {
               setOpen(true);
             }}
           >
+            <ActionIcon intent="create" />
             Add Source Reference
           </Button>
         ) : undefined

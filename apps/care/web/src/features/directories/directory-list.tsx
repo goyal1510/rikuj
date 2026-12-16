@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useMemo, useState } from "react";
 import type {
   DirectoryEntry,
@@ -104,6 +105,7 @@ export function DirectoryList({ kind }: { kind: DirectoryKind }) {
               <WorkspaceLink
                 href={pageRegistry.build("directory.new", { kind })}
               >
+                <ActionIcon intent="create" />
                 Add Entry
               </WorkspaceLink>
             </Button>
@@ -125,6 +127,10 @@ export function DirectoryList({ kind }: { kind: DirectoryKind }) {
           ),
           status: "Status",
         }}
+        onResetFilters={() => {
+          setStatus("all");
+        }}
+        activeFilterCount={Number(status !== "all")}
         filters={
           <SelectionChip
             label="Directory Status"

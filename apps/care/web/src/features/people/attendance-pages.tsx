@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { workforceFieldValue } from "./presentation";
 import { useRouter } from "next/navigation";
@@ -145,6 +146,7 @@ export function WorkforceAttendanceList() {
           pageRegistry.isVisible("people.attendanceNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("people.attendanceNew")}>
+                <ActionIcon intent="record" />
                 Record Attendance Source
               </WorkspaceLink>
             </Button>
@@ -516,6 +518,7 @@ export function WorkforceAttendanceDetail({
                   attendance: publicId,
                 })}
               >
+                <ActionIcon intent="correction" />
                 Correct Source Record
               </WorkspaceLink>
             </Button>
@@ -529,6 +532,7 @@ export function WorkforceAttendanceDetail({
                   attendance: publicId,
                 })}
               >
+                <ActionIcon intent="history" />
                 Open Version History
               </WorkspaceLink>
             </DropdownMenuItem>

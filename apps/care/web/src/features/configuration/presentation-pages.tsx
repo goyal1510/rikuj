@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -109,11 +110,13 @@ export function PresentationList() {
           <>
             <Button asChild variant="outline">
               <WorkspaceLink href={pageRegistry.build("admin.optionNew")}>
+                <ActionIcon intent="create" />
                 New Option Set
               </WorkspaceLink>
             </Button>
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("admin.templateNew")}>
+                <ActionIcon intent="create" />
                 New Message Template
               </WorkspaceLink>
             </Button>
@@ -658,6 +661,7 @@ export function PresentationDetail({
                   configuration: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Definition
               </WorkspaceLink>
             </Button>

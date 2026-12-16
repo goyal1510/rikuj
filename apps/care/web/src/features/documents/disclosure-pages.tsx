@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -113,6 +114,7 @@ export function DisclosureList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("records.releaseNew")}>
+              <ActionIcon intent="request" />
               New Sharing Request
             </WorkspaceLink>
           </Button>
@@ -134,6 +136,10 @@ export function DisclosureList() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setResponseFilter("all");
+        }}
+        activeFilterCount={Number(responseFilter !== "all")}
         filters={
           <div className="max-w-sm">
             <SelectionChip
@@ -474,6 +480,7 @@ export function DisclosureDetail({
                   request: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Account
               </WorkspaceLink>
             </Button>
@@ -488,6 +495,7 @@ export function DisclosureDetail({
                     request: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Account
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -499,6 +507,8 @@ export function DisclosureDetail({
                     request: publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
+
                   {packet ? "Revise Selection" : "Propose Selection"}
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -521,6 +531,7 @@ export function DisclosureDetail({
                   }
                 }}
               >
+                <ActionIcon intent="freeze" />
                 Freeze Selection
               </DropdownMenuItem>
             )}
@@ -531,6 +542,7 @@ export function DisclosureDetail({
                     patient: row.patientId,
                   })}
                 >
+                  <ActionIcon intent="document" />
                   Patient Documents
                 </WorkspaceLink>
               </DropdownMenuItem>

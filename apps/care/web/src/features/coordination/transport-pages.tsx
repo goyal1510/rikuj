@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { SelectionChip } from "@rikuj/ui/chips";
 import { useState } from "react";
@@ -136,6 +137,7 @@ export function TransportList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("records.transportNew")}>
+              <ActionIcon intent="request" />
               New Transport Request
             </WorkspaceLink>
           </Button>
@@ -154,21 +156,25 @@ export function TransportList() {
           }
         />
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Latest Recorded Activity"
-          value={activityFilter}
-          options={[
-            { value: "all", label: "All Activities" },
-            ...activities.map((label) => ({
-              value: `activity:${label}`,
-              label,
-            })),
-          ]}
-          onValueChange={setActivityFilter}
-        />
-      </div>
       <DataTable
+        activeFilterCount={Number(activityFilter !== "all")}
+        onResetFilters={() => setActivityFilter("all")}
+        filters={
+          <div className="max-w-sm">
+            <SelectionChip
+              label="Latest Recorded Activity"
+              value={activityFilter}
+              options={[
+                { value: "all", label: "All Activities" },
+                ...activities.map((label) => ({
+                  value: `activity:${label}`,
+                  label,
+                })),
+              ]}
+              onValueChange={setActivityFilter}
+            />
+          </div>
+        }
         columns={columns}
         data={rows}
         getRowId={(row) => row.publicId}
@@ -411,6 +417,7 @@ export function TransportDetail({
                   trip: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Journey Account
               </WorkspaceLink>
             </Button>
@@ -425,6 +432,7 @@ export function TransportDetail({
                     trip: publicId,
                   })}
                 >
+                  <ActionIcon intent="record" />
                   Record Journey Account
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -436,6 +444,7 @@ export function TransportDetail({
                     patient: patient.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Patient
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -447,6 +456,7 @@ export function TransportDetail({
                     referral: referral.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Referral
                 </WorkspaceLink>
               </DropdownMenuItem>

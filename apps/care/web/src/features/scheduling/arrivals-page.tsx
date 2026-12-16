@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { WalkInFields } from "./walk-in-fields";
 import { arrivalRows, arrivalState } from "./arrival-presentation";
 import {
@@ -152,7 +153,10 @@ export function ArrivalsPage({
             }}
           >
             <SheetTrigger asChild>
-              <Button>Record Walk-In</Button>
+              <Button>
+                <ActionIcon intent="record" />
+                Record Walk-In
+              </Button>
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
@@ -193,21 +197,25 @@ export function ArrivalsPage({
           />
         ))}
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Routing"
-          value={stateFilter}
-          options={[
-            { value: "all", label: "All Routing States" },
-            ...["Routing Needed", "Routed", "Departed"].map((value) => ({
-              value,
-              label: value,
-            })),
-          ]}
-          onValueChange={setStateFilter}
-        />
-      </div>
       <DataTable
+        onResetFilters={() => {
+          setStateFilter("all");
+        }}
+        activeFilterCount={Number(stateFilter !== "all")}
+        filters={
+          <SelectionChip
+            label="Routing Status"
+            value={stateFilter}
+            options={[
+              { value: "all", label: "All Statuses" },
+              ...["Routing Needed", "Routed", "Departed"].map((value) => ({
+                value,
+                label: value,
+              })),
+            ]}
+            onValueChange={setStateFilter}
+          />
+        }
         data={rows}
         columns={columns}
         getRowId={(row) => row.publicId}

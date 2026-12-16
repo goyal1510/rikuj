@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -167,6 +168,7 @@ export function SterileSetList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("support.sterileSetNew")}>
+              <ActionIcon intent="record" />
               Record Set Definition
             </WorkspaceLink>
           </Button>
@@ -435,6 +437,7 @@ export function SterileSetDetail({
                   set: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Contents
               </WorkspaceLink>
             </Button>
@@ -585,6 +588,7 @@ export function SterilePackList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("support.sterilePackNew")}>
+              <ActionIcon intent="record" />
               Record Physical Pack
             </WorkspaceLink>
           </Button>

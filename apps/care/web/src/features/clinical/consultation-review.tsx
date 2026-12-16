@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { ConsultationHistoryStatements } from "./history-statements";
 import { ConsultationAssessments } from "./assessments";
 import { ConsultationObservations } from "./observations";
@@ -81,6 +82,8 @@ export function ConsultationReview({
                   consultation: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
+
                 {editorLabel}
               </WorkspaceLink>
             </Button>
@@ -94,6 +97,7 @@ export function ConsultationReview({
                   patient: contact.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Open Patient
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -110,6 +114,7 @@ export function ConsultationReview({
                       consultationId: contact.publicId,
                     })}
                   >
+                    <ActionIcon intent="create" />
                     New Investigation Request
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -128,6 +133,7 @@ export function ConsultationReview({
                       consultationId: contact.publicId,
                     })}
                   >
+                    <ActionIcon intent="create" />
                     New Prescription
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -142,6 +148,7 @@ export function ConsultationReview({
                       consultationId: contact.publicId,
                     })}
                   >
+                    <ActionIcon intent="record" />
                     Record Clinical Work
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -156,6 +163,7 @@ export function ConsultationReview({
                       consultationId: contact.publicId,
                     })}
                   >
+                    <ActionIcon intent="create" />
                     New Treatment Plan
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -167,6 +175,8 @@ export function ConsultationReview({
                     consultation: publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
+
                   {editorLabel}
                 </WorkspaceLink>
               </DropdownMenuItem>

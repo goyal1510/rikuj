@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -101,6 +102,7 @@ export function StewardshipList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("admin.stewardshipNew")}>
+              <ActionIcon intent="review" />
               New Review Request
             </WorkspaceLink>
           </Button>
@@ -347,6 +349,7 @@ export function StewardshipDetail({
                   request: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Account
               </WorkspaceLink>
             </Button>

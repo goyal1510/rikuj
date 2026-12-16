@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -133,6 +134,7 @@ export function BillList() {
           pageRegistry.isVisible("finance.billNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.billNew")}>
+                <ActionIcon intent="create" />
                 New Bill Draft
               </WorkspaceLink>
             </Button>

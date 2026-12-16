@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { Bell } from "lucide-react";
 import { UiIcon } from "@rikuj/ui/icon";
 import { Button } from "@rikuj/ui/button";
@@ -74,6 +75,7 @@ export function NotificationMenu() {
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <WorkspaceLink href={pageRegistry.build("personal.inbox")}>
+            <ActionIcon intent="notifications" />
             View All Notifications
           </WorkspaceLink>
         </DropdownMenuItem>

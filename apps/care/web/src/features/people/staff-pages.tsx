@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -92,6 +93,7 @@ export function StaffList() {
               <WorkspaceLink
                 href={pageRegistry.build("directory.professionals")}
               >
+                <ActionIcon intent="open" />
                 Manage Directory
               </WorkspaceLink>
             </Button>
@@ -167,6 +169,7 @@ export function StaffPerson({
                   entry: publicId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Open Directory Record
               </WorkspaceLink>
             </Button>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -55,6 +56,8 @@ function NewEntryForm({ kind }: { kind: DirectoryKind }) {
         actions={
           <Button asChild variant="outline">
             <WorkspaceLink href={pageRegistry.build(definition.pageKey)}>
+              <ActionIcon intent="open" />
+
               {definition.title}
             </WorkspaceLink>
           </Button>

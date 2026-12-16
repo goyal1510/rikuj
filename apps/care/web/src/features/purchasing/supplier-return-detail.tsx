@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { RecordFieldList } from "@rikuj/ui/record-field-list";
@@ -99,6 +100,8 @@ export function SupplierReturnDetail({
                   supplierReturn: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
+
                 {receiptSection
                   ? "Record Supplier Receipt"
                   : "Record Source Handover"}
@@ -119,6 +122,7 @@ export function SupplierReturnDetail({
                       receipt: original.publicId,
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Original Delivery · {original.deliveredDescription}
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -136,6 +140,7 @@ export function SupplierReturnDetail({
                       supplierReturn: publicId,
                     })}
                   >
+                    <ActionIcon intent="record" />
                     Record Supplier Receipt
                   </WorkspaceLink>
                 </DropdownMenuItem>

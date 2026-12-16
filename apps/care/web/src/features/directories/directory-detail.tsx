@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { directoryVersion } from "./directory-version";
 import { formatInstant } from "@rikuj/values/instant";
 import { profiles } from "../../config/workspace";
@@ -105,7 +106,10 @@ function DirectoryDetailBody({
           title={pageRegistry.get("directory.version").title}
           actions={
             <Button variant="outline" asChild>
-              <WorkspaceLink href={href}>Current Entry</WorkspaceLink>
+              <WorkspaceLink href={href}>
+                <ActionIcon intent="open" />
+                Current Entry
+              </WorkspaceLink>
             </Button>
           }
         />
@@ -162,6 +166,7 @@ function DirectoryDetailBody({
                   entry: entry.publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Edit Entry
               </WorkspaceLink>
             </Button>

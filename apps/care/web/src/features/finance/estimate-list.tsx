@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -113,6 +114,7 @@ export function EstimateList() {
           pageRegistry.isVisible("finance.estimateNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.estimateNew")}>
+                <ActionIcon intent="create" />
                 New Estimate
               </WorkspaceLink>
             </Button>

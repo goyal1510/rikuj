@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
 import { sourceDocumentChoices } from "../documents/source-selection";
@@ -162,6 +163,7 @@ export function ReferralList() {
           w.displayContext.capabilities.has("care.referral.request") ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("records.referralNew")}>
+                <ActionIcon intent="record" />
                 Record Referral Or Transfer
               </WorkspaceLink>
             </Button>
@@ -183,21 +185,25 @@ export function ReferralList() {
           }
         />
       </div>
-      <div className="max-w-sm">
-        <SelectionChip
-          label="Recorded Progress"
-          value={progressFilter}
-          options={[
-            { value: "all", label: "All Recorded Progress" },
-            ...progressOptions.map((label) => ({
-              value: `progress:${label}`,
-              label,
-            })),
-          ]}
-          onValueChange={setProgressFilter}
-        />
-      </div>
       <DataTable
+        activeFilterCount={Number(progressFilter !== "all")}
+        onResetFilters={() => setProgressFilter("all")}
+        filters={
+          <div className="max-w-sm">
+            <SelectionChip
+              label="Recorded Progress"
+              value={progressFilter}
+              options={[
+                { value: "all", label: "All Recorded Progress" },
+                ...progressOptions.map((label) => ({
+                  value: `progress:${label}`,
+                  label,
+                })),
+              ]}
+              onValueChange={setProgressFilter}
+            />
+          </div>
+        }
         columns={columns}
         data={filtered}
         getRowId={(row) => row.publicId}
@@ -506,6 +512,7 @@ export function ReferralDetail({
                   referral: row.publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Evidence
               </WorkspaceLink>
             </Button>
@@ -523,6 +530,7 @@ export function ReferralDetail({
                       referral: row.publicId,
                     })}
                   >
+                    <ActionIcon intent="record" />
                     Record Source Evidence
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -534,6 +542,7 @@ export function ReferralDetail({
                     referral: row.publicId,
                   })}
                 >
+                  <ActionIcon intent="request" />
                   Request Transport
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -544,6 +553,7 @@ export function ReferralDetail({
                   patient: row.patientId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Open Patient
               </WorkspaceLink>
             </DropdownMenuItem>

@@ -108,6 +108,13 @@ export function ChangeAuditPage() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setAreaFilter("all");
+          setActorFilter("all");
+        }}
+        activeFilterCount={
+          Number(areaFilter !== "all") + Number(actorFilter !== "all")
+        }
         filters={
           <>
             <div className="w-full sm:w-48">

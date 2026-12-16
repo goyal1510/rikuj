@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useRouter } from "next/navigation";
 import type { TariffVersionView } from "@rikuj/care-contracts/tariff-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -71,6 +72,7 @@ export function RateDetail({
                   tariff: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Latest Version
               </WorkspaceLink>
             </Button>

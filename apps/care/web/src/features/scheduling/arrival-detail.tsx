@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -68,6 +69,7 @@ export function ArrivalDetail({ publicId }: { publicId: string }) {
                 }
               }}
             >
+              <ActionIcon intent="assign" />
               Route To Doctor
             </Button>
           ) : undefined

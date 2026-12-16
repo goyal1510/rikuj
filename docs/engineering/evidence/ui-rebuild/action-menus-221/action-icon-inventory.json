@@ -1,0 +1,1382 @@
+[
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-editor.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-review.tsx",
+    "label": "editorLabel",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-review.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-review.tsx",
+    "label": "New Investigation Request",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-review.tsx",
+    "label": "New Prescription",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-review.tsx",
+    "label": "Record Clinical Work",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-review.tsx",
+    "label": "New Treatment Plan",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/consultation-review.tsx",
+    "label": "editorLabel",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/follow-up-detail.tsx",
+    "label": "Review Handover",
+    "intent": "\"review\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/follow-up-detail.tsx",
+    "label": "Record Action",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/follow-up-list.tsx",
+    "label": "New Follow-Up",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/performed-work-detail.tsx",
+    "label": "Add Correction",
+    "intent": "\"correction\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/performed-work-detail.tsx",
+    "label": "Clinical History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/performed-work-detail.tsx",
+    "label": "Prepare Charge From Latest Work",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/performed-work-detail.tsx",
+    "label": "Add Correction",
+    "intent": "\"correction\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/plan-detail.tsx",
+    "label": "Revise Plan",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/plan-detail.tsx",
+    "label": "Patient Plans",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/plan-detail.tsx",
+    "label": "Prepare Estimate",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/plan-detail.tsx",
+    "label": "Revise Plan",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/prescription-detail.tsx",
+    "label": "Revise Prescription",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/prescription-detail.tsx",
+    "label": "Clinical History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/clinical/prescription-detail.tsx",
+    "label": "Revise Prescription",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/connection-pages.tsx",
+    "label": "Delivery Exceptions",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/connection-pages.tsx",
+    "label": "New Connection Metadata",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/connection-pages.tsx",
+    "label": "Revise Metadata",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/connection-pages.tsx",
+    "label": "Record Source Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/presentation-pages.tsx",
+    "label": "New Option Set",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/presentation-pages.tsx",
+    "label": "New Message Template",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/presentation-pages.tsx",
+    "label": "Revise Definition",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/stewardship-pages.tsx",
+    "label": "New Review Request",
+    "intent": "\"review\""
+  },
+  {
+    "file": "apps/care/web/src/features/configuration/stewardship-pages.tsx",
+    "label": "Record Source Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/conversation-detail.tsx",
+    "label": "record.state === \"closed\" ? \"Reopen Request\" : \"Respond\"",
+    "intent": "\"reply\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/conversation-detail.tsx",
+    "label": "record.state === \"closed\" ? \"Reopen Request\" : \"Respond\"",
+    "intent": "\"reply\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/conversation-detail.tsx",
+    "label": "Patient Requests",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/conversation-detail.tsx",
+    "label": "Open Related Record",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/referral-pages.tsx",
+    "label": "Record Referral Or Transfer",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/referral-pages.tsx",
+    "label": "Record Source Evidence",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/referral-pages.tsx",
+    "label": "Record Source Evidence",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/referral-pages.tsx",
+    "label": "Request Transport",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/referral-pages.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/transport-pages.tsx",
+    "label": "New Transport Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/transport-pages.tsx",
+    "label": "Record Journey Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/transport-pages.tsx",
+    "label": "Record Journey Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/transport-pages.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/coordination/transport-pages.tsx",
+    "label": "Open Referral",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/critical-care/pages.tsx",
+    "label": "Record Care Context",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/diagnostics/investigation-detail.tsx",
+    "label": "Clinical History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/diagnostics/investigation-detail.tsx",
+    "label": "Stay Care Record",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/diagnostics/report-review.tsx",
+    "label": "Investigation Request",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/dialysis/pages.tsx",
+    "label": "Record Session Context",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/directories/directory-detail.tsx",
+    "label": "Current Entry",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/directories/directory-detail.tsx",
+    "label": "Edit Entry",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/directories/directory-list.tsx",
+    "label": "Add Entry",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/directories/directory-new.tsx",
+    "label": "definition.title",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/correction-pages.tsx",
+    "label": "New Correction Request",
+    "intent": "\"correction\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/correction-pages.tsx",
+    "label": "Record Response",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/correction-pages.tsx",
+    "label": "Record Response",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/correction-pages.tsx",
+    "label": "Open Original Source",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+    "label": "New Sharing Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+    "label": "Record Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+    "label": "Record Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+    "label": "packet ? \"Revise Selection\" : \"Propose Selection\"",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+    "label": "Freeze Selection",
+    "intent": "\"freeze\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+    "label": "Patient Documents",
+    "intent": "\"document\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/document-capture.tsx",
+    "label": "Back",
+    "intent": "\"back\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/document-detail.tsx",
+    "label": "download.busyId ? \"Opening File…\" : \"Download Original\"",
+    "intent": "\"download\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/document-detail.tsx",
+    "label": "download.busyId ? \"Opening File…\" : \"Download Original\"",
+    "intent": "\"download\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/document-detail.tsx",
+    "label": "Request Correction",
+    "intent": "\"correction\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/document-detail.tsx",
+    "label": "Patient Documents",
+    "intent": "\"document\""
+  },
+  {
+    "file": "apps/care/web/src/features/documents/document-list.tsx",
+    "label": "Add Document",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/emergency/pages.tsx",
+    "label": "Record Work Context",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/bill-detail.tsx",
+    "label": "New Draft Version",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/bill-detail.tsx",
+    "label": "Revise Latest Draft",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/bill-detail.tsx",
+    "label": "Open Version History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/bill-detail.tsx",
+    "label": "Freeze For Review",
+    "intent": "\"freeze\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/bill-list.tsx",
+    "label": "New Bill Draft",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/charge-detail.tsx",
+    "label": "Revise Charge",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/charge-detail.tsx",
+    "label": "Revise Latest Charge",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/charge-detail.tsx",
+    "label": "Open Version History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/charge-detail.tsx",
+    "label": "Prepare Bill From Latest Charge",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/charge-list.tsx",
+    "label": "Prepare Charge",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/claim-source-pages.tsx",
+    "label": "Record Supplied Claim",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/claim-source-pages.tsx",
+    "label": "Record Source Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/claim-source-pages.tsx",
+    "label": "Patient Account",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/claim-source-pages.tsx",
+    "label": "Open Related Funding Work",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/collection-detail.tsx",
+    "label": "Record Receipt Evidence",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/collection-detail.tsx",
+    "label": "Patient Account",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/collection-list.tsx",
+    "label": "Record Collection",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/estimate-detail.tsx",
+    "label": "Revise Estimate",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/estimate-detail.tsx",
+    "label": "Revise Latest Estimate",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/estimate-detail.tsx",
+    "label": "Open Version History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/estimate-detail.tsx",
+    "label": "Patient Account",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/estimate-list.tsx",
+    "label": "New Estimate",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/funding-case-pages.tsx",
+    "label": "New Funding Work",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/funding-case-pages.tsx",
+    "label": "Record Source Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/funding-case-pages.tsx",
+    "label": "Patient Arrangements",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/payable-source-pages.tsx",
+    "label": "Record Supplied Obligation",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/payable-source-pages.tsx",
+    "label": "Record Source Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/payable-source-pages.tsx",
+    "label": "Open Captured Order Version",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/payable-source-pages.tsx",
+    "label": "Open Related Delivery",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/period-pages.tsx",
+    "label": "New Period Review",
+    "intent": "\"review\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/period-pages.tsx",
+    "label": "Record Source Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/period-pages.tsx",
+    "label": "Revise Snapshot",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/refund-source-pages.tsx",
+    "label": "Record Credit Or Refund Request",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/refund-source-pages.tsx",
+    "label": "Record Source Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/refund-source-pages.tsx",
+    "label": "Patient Account",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/refund-source-pages.tsx",
+    "label": "Open Original Collection",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/settlement-pages.tsx",
+    "label": "Record Settlement Source",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/settlement-pages.tsx",
+    "label": "pageRegistry.get(action).title",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/settlement-pages.tsx",
+    "label": "Record Comparison Review",
+    "intent": "\"review\""
+  },
+  {
+    "file": "apps/care/web/src/features/finance/settlement-pages.tsx",
+    "label": "Record Bank Or Custody Evidence",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+    "label": "New Service Arrangement",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+    "label": "Revise Arrangement",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+    "label": "Revise Arrangement",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+    "label": "Allocate Home Service",
+    "intent": "\"assign\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+    "label": "Open Request",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/equipment-pages.tsx",
+    "label": "New Equipment Supply Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/equipment-pages.tsx",
+    "label": "Record Custody Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/equipment-pages.tsx",
+    "label": "Record Custody Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/equipment-pages.tsx",
+    "label": "Open Service",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/equipment-pages.tsx",
+    "label": "Equipment History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/handover-pages.tsx",
+    "label": "Record Response",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/handover-pages.tsx",
+    "label": "Record Response",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/handover-pages.tsx",
+    "label": "Open Service",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/request-pages.tsx",
+    "label": "New Home-Service Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/request-pages.tsx",
+    "label": "Record Request Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/request-pages.tsx",
+    "label": "Record Request Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/request-pages.tsx",
+    "label": "New Service Arrangement",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/request-pages.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "Allocate Home Service",
+    "intent": "\"assign\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "coordinator ? \"Record Coordination\" : \"Record Contribution\"",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "coordinator ? \"Record Coordination\" : \"Record Contribution\"",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "Revise Allocation",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "Request Next Handover",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "Request Equipment Supply",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "Open Arrangement",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/home-services/service-pages.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/hospital/hospital-detail.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/hospital/hospital-queue.tsx",
+    "label": "Record Admission Request",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/hospital/stay-page.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/report-detail.tsx",
+    "label": "Record Another Report",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/report-detail.tsx",
+    "label": "Study Reports",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/report-detail.tsx",
+    "label": "linkedDocument.name",
+    "intent": "\"document\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/request-detail.tsx",
+    "label": "Record Request Event",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/request-detail.tsx",
+    "label": "Record Source Study",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/request-detail.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/request-list.tsx",
+    "label": "New Imaging Intake",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/study-detail.tsx",
+    "label": "Record Supplied Report",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/study-detail.tsx",
+    "label": "Request Studies",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/imaging/study-detail.tsx",
+    "label": "Record Source Study",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/collection-list.tsx",
+    "label": "Laboratory Requests",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/referral-pages.tsx",
+    "label": "New Referral Work",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/referral-pages.tsx",
+    "label": "Record Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/referral-pages.tsx",
+    "label": "Requested Test",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/report-detail.tsx",
+    "label": "entry.verification ? \"Record Source Issue\" : \"Record Source Verification\"",
+    "intent": "\"review\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/report-detail.tsx",
+    "label": "Prepare New Version",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/report-detail.tsx",
+    "label": "Request Reports",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/request-detail.tsx",
+    "label": "Record Collection",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/request-detail.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/request-list.tsx",
+    "label": "New Laboratory Intake",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/specimen-detail.tsx",
+    "label": "Record Receiving Event",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/specimen-detail.tsx",
+    "label": "Record Rejection Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/specimen-detail.tsx",
+    "label": "Request Specimens",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/laboratory/work-new.tsx",
+    "label": "Laboratory Request",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/local/patient-source-pages.tsx",
+    "label": "pageRegistry.get(config.keys.create).title",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/local/patient-source-pages.tsx",
+    "label": "Record Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/local/patient-source-pages.tsx",
+    "label": "Record Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/maternity/pages.tsx",
+    "label": "Record Care Context",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-account.tsx",
+    "label": "Record Collection",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-appointments.tsx",
+    "label": "pageRegistry.get(\"patient.appointmentNew\").title",
+    "intent": "\"schedule\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-appointments.tsx",
+    "label": "pageRegistry.get(\"patient.walkIn\").title",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-detail.tsx",
+    "label": "Edit Details",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-detail.tsx",
+    "label": "Request Correction",
+    "intent": "\"correction\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-funding.tsx",
+    "label": "Add Arrangement",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-people.tsx",
+    "label": "Edit Contacts",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/patients/patient-references.tsx",
+    "label": "Add Source Reference",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/assignment-pages.tsx",
+    "label": "Record Site Responsibility",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/assignment-pages.tsx",
+    "label": "Revise Responsibility",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/assignment-pages.tsx",
+    "label": "Open Version History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/attendance-pages.tsx",
+    "label": "Record Attendance Source",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/attendance-pages.tsx",
+    "label": "Correct Source Record",
+    "intent": "\"correction\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/attendance-pages.tsx",
+    "label": "Open Version History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/engagement-pages.tsx",
+    "label": "Revise Engagement",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/engagement-pages.tsx",
+    "label": "Open Version History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/engagement-pages.tsx",
+    "label": "New Payroll Work",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/payroll-pages.tsx",
+    "label": "New Payroll Work",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/payroll-pages.tsx",
+    "label": "Record Source Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/payroll-pages.tsx",
+    "label": "Revise Latest Inputs",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/payroll-pages.tsx",
+    "label": "Open Input History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/staff-pages.tsx",
+    "label": "Manage Directory",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/people/staff-pages.tsx",
+    "label": "Open Directory Record",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/personal/inbox-page.tsx",
+    "label": "Mark All Read",
+    "intent": "\"markRead\""
+  },
+  {
+    "file": "apps/care/web/src/features/personal/notification-menu.tsx",
+    "label": "View All Notifications",
+    "intent": "\"notifications\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/dispensing-work.tsx",
+    "label": "Prepare Supply",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/fulfilment-pages.tsx",
+    "label": "New Fulfilment Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/fulfilment-pages.tsx",
+    "label": "Record Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/fulfilment-pages.tsx",
+    "label": "Prepared Supply",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/return-detail.tsx",
+    "label": "Original Supply",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/return-list.tsx",
+    "label": "Record Return Request",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/supply-detail.tsx",
+    "label": "Issued Instruction · Version row.prescriptionVersion",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/pharmacy/supply-detail.tsx",
+    "label": "Record Return Request",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/order-detail.tsx",
+    "label": "New Version",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/order-detail.tsx",
+    "label": "All Versions",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/order-detail.tsx",
+    "label": "Current Version",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/order-detail.tsx",
+    "label": "Exact Version current.version",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/order-detail.tsx",
+    "label": "Record Source Issue",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/order-detail.tsx",
+    "label": "Record Delivery",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/order-list.tsx",
+    "label": "New Order",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/receipt-detail.tsx",
+    "label": "Record Source Acceptance",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/receipt-detail.tsx",
+    "label": "version.supplierName · Version row.orderVersion \" \" Deliveries",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/receipt-detail.tsx",
+    "label": "Record Supplier Return",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/receipt-list.tsx",
+    "label": "Record Delivery",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/request-detail.tsx",
+    "label": "Prepare Order",
+    "intent": "\"prepare\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/request-list.tsx",
+    "label": "New Purchase Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/supplier-return-detail.tsx",
+    "label": "receiptSection ? \"Record Supplier Receipt\" : \"Record Source Handover\"",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/supplier-return-detail.tsx",
+    "label": "Original Delivery · original.deliveredDescription",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/supplier-return-detail.tsx",
+    "label": "Record Supplier Receipt",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/purchasing/supplier-return-list.tsx",
+    "label": "Record Return Request",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/reports/financial-report.tsx",
+    "label": "Run Report",
+    "intent": "\"run\""
+  },
+  {
+    "file": "apps/care/web/src/features/reports/resource-report.tsx",
+    "label": "Run Report",
+    "intent": "\"run\""
+  },
+  {
+    "file": "apps/care/web/src/features/reports/saved-view-detail.tsx",
+    "label": "Open Report With Selection",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/reports/saved-view-form.tsx",
+    "label": "existing ? \"Rename\" : \"Save View\"",
+    "intent": "{existing ? \"edit\" : \"save\"}"
+  },
+  {
+    "file": "apps/care/web/src/features/reports/saved-views-page.tsx",
+    "label": "Saved Selection",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/reports/saved-views-page.tsx",
+    "label": "Open Report With Selection",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/reports/saved-views-page.tsx",
+    "label": "Version History",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/reports/saved-views-page.tsx",
+    "label": "latest.archived ? \"Restore\" : \"Archive\"",
+    "intent": "{latest.archived ? \"restore\" : \"archive\"}"
+  },
+  {
+    "file": "apps/care/web/src/features/reports/work-report.tsx",
+    "label": "Run Report",
+    "intent": "\"run\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-detail.tsx",
+    "label": "Record Check-In Now",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-detail.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-detail.tsx",
+    "label": "Record Check-In Now",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-detail.tsx",
+    "label": "Reschedule",
+    "intent": "\"schedule\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-detail.tsx",
+    "label": "Cancel Appointment",
+    "intent": "\"cancel\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-detail.tsx",
+    "label": "Open Arrivals",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-detail.tsx",
+    "label": "Open Consultation",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/appointment-list.tsx",
+    "label": "Book Appointment",
+    "intent": "\"schedule\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/arrival-detail.tsx",
+    "label": "Route To Doctor",
+    "intent": "\"assign\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/arrivals-page.tsx",
+    "label": "Record Walk-In",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/request-pages.tsx",
+    "label": "New Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/request-pages.tsx",
+    "label": "Arrange Appointment",
+    "intent": "\"schedule\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/request-pages.tsx",
+    "label": "Open Appointment",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/request-pages.tsx",
+    "label": "Arrange Appointment",
+    "intent": "\"schedule\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/request-pages.tsx",
+    "label": "Update Request",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/scheduling/request-pages.tsx",
+    "label": "Open Patient",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/setup/facility-setup.tsx",
+    "label": "Add Offering",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/setup/facility-setup.tsx",
+    "label": "row.active ? \"Deactivate Offering\" : \"Activate Offering\"",
+    "intent": "\"toggle\""
+  },
+  {
+    "file": "apps/care/web/src/features/setup/rate-detail.tsx",
+    "label": "Revise Latest Version",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/setup/rates-page.tsx",
+    "label": "Add Tariff",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/setup/schedules-page.tsx",
+    "label": "Add Session",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/setup/session-detail.tsx",
+    "label": "row.closed ? \"Reopen Session\" : \"Close Session\"",
+    "intent": "\"toggle\""
+  },
+  {
+    "file": "apps/care/web/src/features/setup/tariff-editor.tsx",
+    "label": "Rates And Funding",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/start/my-day.tsx",
+    "label": "Register Patient",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/stock/count-detail.tsx",
+    "label": "Correct Count Evidence",
+    "intent": "\"correction\""
+  },
+  {
+    "file": "apps/care/web/src/features/stock/count-detail.tsx",
+    "label": "Holding Counts",
+    "intent": "\"history\""
+  },
+  {
+    "file": "apps/care/web/src/features/stock/count-list.tsx",
+    "label": "Record Stock Count",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/stock/stock-detail.tsx",
+    "label": "Record Source Movement",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/stock/stock-detail.tsx",
+    "label": "label",
+    "intent": "\"open\""
+  },
+  {
+    "file": "apps/care/web/src/features/stock/stock-list.tsx",
+    "label": "Record Stock Opening",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/case-pages.tsx",
+    "label": "New kind === \"incident\" ? \"Incident Report\" : \"Grievance\"",
+    "intent": "\"create\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/case-pages.tsx",
+    "label": "Record Case Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/dietary-pages.tsx",
+    "label": "New Dietary Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/dietary-pages.tsx",
+    "label": "Record Service Account",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/equipment-pages.tsx",
+    "label": "Record Equipment",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/equipment-pages.tsx",
+    "label": "Record Equipment Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/facility-work-pages.tsx",
+    "label": "New Work Request",
+    "intent": "\"request\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/facility-work-pages.tsx",
+    "label": "Record Work Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/linen-pages.tsx",
+    "label": "Record Dispatch",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/linen-pages.tsx",
+    "label": "Record Movement Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/sterile-processing-pages.tsx",
+    "label": "Record Cycle Evidence",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/sterile-processing-pages.tsx",
+    "label": "Revise Cycle Evidence",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/sterile-supply-pages.tsx",
+    "label": "Record Set Definition",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/sterile-supply-pages.tsx",
+    "label": "Revise Contents",
+    "intent": "\"edit\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/sterile-supply-pages.tsx",
+    "label": "Record Physical Pack",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/waste-pages.tsx",
+    "label": "Record Handover",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/support/waste-pages.tsx",
+    "label": "Record Custody Activity",
+    "intent": "\"record\""
+  },
+  {
+    "file": "apps/care/web/src/features/theatre/pages.tsx",
+    "label": "Record Procedure Context",
+    "intent": "\"record\""
+  }
+]

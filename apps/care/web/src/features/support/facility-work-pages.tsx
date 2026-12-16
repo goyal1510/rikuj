@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -110,6 +111,7 @@ export function FacilityWorkList() {
               <WorkspaceLink
                 href={pageRegistry.build("support.facilityWorkNew")}
               >
+                <ActionIcon intent="request" />
                 New Work Request
               </WorkspaceLink>
             </Button>
@@ -278,6 +280,7 @@ export function FacilityWorkDetail({
                   work: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Work Activity
               </WorkspaceLink>
             </Button>

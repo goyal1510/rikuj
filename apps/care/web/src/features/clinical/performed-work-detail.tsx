@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { clinicalStore } from "./local-repository";
 import { useRouter } from "next/navigation";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -82,6 +83,7 @@ export function PerformedWorkDetail({
                   work: record.publicId,
                 })}
               >
+                <ActionIcon intent="correction" />
                 Add Correction
               </WorkspaceLink>
             </Button>
@@ -95,6 +97,7 @@ export function PerformedWorkDetail({
                   patient: record.patientId,
                 })}
               >
+                <ActionIcon intent="history" />
                 Clinical History
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -107,6 +110,7 @@ export function PerformedWorkDetail({
                       work: record.publicId,
                     })}
                   >
+                    <ActionIcon intent="prepare" />
                     Prepare Charge From Latest Work
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -118,6 +122,7 @@ export function PerformedWorkDetail({
                     work: record.publicId,
                   })}
                 >
+                  <ActionIcon intent="correction" />
                   Add Correction
                 </WorkspaceLink>
               </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import type {
   ReportSelection,
@@ -61,10 +62,13 @@ export function SaveReportViewButton({
         <SheetTrigger asChild>
           {inActionMenu ? (
             <DropdownMenuItem onSelect={(event) => event.preventDefault()}>
+              <ActionIcon intent={existing ? "edit" : "save"} />
+
               {existing ? "Rename" : "Save View"}
             </DropdownMenuItem>
           ) : (
             <Button variant="outline" size={existing ? "sm" : "default"}>
+              <ActionIcon intent={existing ? "edit" : "save"} />
               {existing ? "Rename" : "Save View"}
             </Button>
           )}

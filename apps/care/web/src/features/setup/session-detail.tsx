@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import type { AppointmentView } from "@rikuj/care-contracts/scheduling-view";
 import {
@@ -145,6 +146,8 @@ export function ServiceSessionDetail({
               }
             }}
           >
+            <ActionIcon intent="toggle" />
+
             {row.closed ? "Reopen Session" : "Close Session"}
           </Button>
         }

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { goodsReceiptStore } from "./receipt-repository";
@@ -101,6 +102,7 @@ export function PurchaseOrderDetail({
               <WorkspaceLink
                 href={pageRegistry.build("purchase.edit", { order: publicId })}
               >
+                <ActionIcon intent="create" />
                 New Version
               </WorkspaceLink>
             </Button>
@@ -114,6 +116,7 @@ export function PurchaseOrderDetail({
                   order: publicId,
                 })}
               >
+                <ActionIcon intent="history" />
                 All Versions
               </WorkspaceLink>
             </DropdownMenuItem>
@@ -124,6 +127,7 @@ export function PurchaseOrderDetail({
                     order: publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Current Version
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -133,6 +137,7 @@ export function PurchaseOrderDetail({
                 <WorkspaceLink
                   href={pageRegistry.build("purchase.version", parameters)}
                 >
+                  <ActionIcon intent="open" />
                   Exact Version {current.version}
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -151,6 +156,7 @@ export function PurchaseOrderDetail({
                       parameters,
                     )}
                   >
+                    <ActionIcon intent="record" />
                     Record Source Issue
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -167,6 +173,7 @@ export function PurchaseOrderDetail({
                       parameters,
                     )}
                   >
+                    <ActionIcon intent="record" />
                     Record Delivery
                   </WorkspaceLink>
                 </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { ConfiguredFields } from "@rikuj/ui/configured-fields";
 import { useState } from "react";
 import { formatRecordedLabel } from "@rikuj/values/instant";
@@ -92,6 +93,7 @@ export function LabWorkNew({
                 request: request.publicId,
               })}
             >
+              <ActionIcon intent="open" />
               Laboratory Request
             </WorkspaceLink>
           </Button>

@@ -7,7 +7,8 @@ import { useWorkspace } from "../workspace/workspace-provider";
 import { patientStore } from "./local-repository";
 import type { patientsPages } from "../../config/pages/patients";
 export type PatientSection =
-  (typeof patientsPages)["patient.detail"]["recordNavigation"]["sections"][number]["page"];
+  | (typeof patientsPages)["patient.detail"]["recordNavigation"]["sections"][number]["page"]
+  | "patient.care";
 export function useScopedPatient(publicId: string) {
   const w = useWorkspace();
   const data = patientStore.useValue();

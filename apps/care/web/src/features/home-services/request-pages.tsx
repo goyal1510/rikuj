@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -130,6 +131,7 @@ export function HomeRequestList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("home.requestNew")}>
+              <ActionIcon intent="request" />
               New Home-Service Request
             </WorkspaceLink>
           </Button>
@@ -152,6 +154,10 @@ export function HomeRequestList() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setDecisionFilter("all");
+        }}
+        activeFilterCount={Number(decisionFilter !== "all")}
         filters={
           <div className="w-full sm:w-auto sm:min-w-48">
             <SelectionChip
@@ -337,6 +343,7 @@ export function HomeRequestDetail({
                   request: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Request Account
               </WorkspaceLink>
             </Button>
@@ -355,6 +362,7 @@ export function HomeRequestDetail({
                       request: publicId,
                     })}
                   >
+                    <ActionIcon intent="record" />
                     Record Request Account
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -369,6 +377,7 @@ export function HomeRequestDetail({
                     request: publicId,
                   })}
                 >
+                  <ActionIcon intent="create" />
                   New Service Arrangement
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -380,6 +389,7 @@ export function HomeRequestDetail({
                     patient: patient.publicId,
                   })}
                 >
+                  <ActionIcon intent="open" />
                   Open Patient
                 </WorkspaceLink>
               </DropdownMenuItem>

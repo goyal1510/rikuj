@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import type { ServiceSessionView } from "@rikuj/care-contracts/scheduling-view";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -172,7 +173,10 @@ export function SchedulesPage() {
             }}
           >
             <SheetTrigger asChild>
-              <Button>Add Session</Button>
+              <Button>
+                <ActionIcon intent="create" />
+                Add Session
+              </Button>
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>

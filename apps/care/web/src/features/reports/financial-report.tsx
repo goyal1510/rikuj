@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { readReportChoice } from "@rikuj/care-contracts/saved-report-view";
@@ -157,6 +158,7 @@ export function FinancialReport() {
                 })
               }
             >
+              <ActionIcon intent="run" />
               Run Report
             </Button>
             <SaveReportViewButton
@@ -210,6 +212,8 @@ export function FinancialReport() {
             </p>
           )}
           <DataTable
+            onResetFilters={() => setKind("all")}
+            activeFilterCount={Number(kind !== "all")}
             filters={
               <div className="w-full sm:w-72">
                 <SelectionChip

@@ -33,7 +33,11 @@ it("uses canonical patient overview URLs and derives every record section from c
     "People And Contacts",
     "Identifiers",
     "Appointments",
-    "Clinical History",
+    "Arrivals",
+    "Consultations",
+    "Recorded Work",
+    "Prescriptions",
+    "Investigations",
     "Plans",
     "Documents",
     "Funding",
@@ -60,7 +64,8 @@ it("filters record sections and the active route independently by the current di
     { patient: "PAT-1" },
     display("reception"),
   )!;
-  expect(nav.sections.some((s) => s.key === "patient.care")).toBe(false);
+  expect(nav.sections.some((s) => s.group === "clinical")).toBe(false);
+  expect(nav.groups.map((group) => group.key)).toEqual(["scheduling"]);
   expect(nav.sections.some((s) => s.key === "patient.account")).toBe(false);
   expect(nav.sections.some((s) => s.key === "patient.people")).toBe(true);
   expect(
@@ -513,4 +518,135 @@ it("retains only validated route parameters for exact historical-version context
       display(),
     ),
   ).toBeUndefined();
+});
+
+it("keeps patient views in permission-filtered groups and capture actions under the correct child", () => {
+  const params = { patient: "PAT-1" };
+  const arrivals = pageRegistry.recordNavigation(
+    "patient.arrivals",
+    params,
+    display(),
+  )!;
+  expect(arrivals.groups.map((g) => g.key)).toEqual(["scheduling", "clinical"]);
+  expect(
+    arrivals.sections.filter((s) => s.group === "scheduling").map((s) => s.key),
+  ).toEqual(["patient.appointments", "patient.arrivals"]);
+  expect(arrivals.sections.filter((s) => s.active).map((s) => s.key)).toEqual([
+    "patient.arrivals",
+  ]);
+  expect(
+    pageRegistry
+      .recordNavigation("patient.walkIn", params, display())!
+      .sections.filter((s) => s.active)
+      .map((s) => s.key),
+  ).toEqual(["patient.arrivals"]);
+  expect(
+    pageRegistry
+      .recordNavigation("patient.appointmentNew", params, display())!
+      .sections.filter((s) => s.active)
+      .map((s) => s.key),
+  ).toEqual(["patient.appointments"]);
+  const clinical = pageRegistry.recordNavigation(
+    "patient.careWork",
+    params,
+    display(),
+  )!;
+  expect(clinical.sections.filter((s) => s.active).map((s) => s.key)).toEqual([
+    "patient.careWork",
+  ]);
+  expect(clinical.sections.some((s) => s.key === "patient.careHospital")).toBe(
+    false,
+  );
+  expect(
+    pageRegistry
+      .recordNavigation(
+        "patient.careHospital",
+        params,
+        display("administrator", "hospital"),
+      )!
+      .sections.some((s) => s.key === "patient.careHospital"),
+  ).toBe(true);
+  expect(
+    pageRegistry.recordNavigation(
+      "patient.careWork",
+      params,
+      display("reception"),
+    ),
+  ).toBeUndefined();
+  expect(pageRegistry.build("patient.appointments", params)).toBe(
+    "/patients/PAT-1/appointments",
+  );
+  expect(pageRegistry.build("patient.care", params)).toBe(
+    "/patients/PAT-1/clinical-records",
+  );
+});
+
+it("rejects unknown record navigation groups and omits groups without visible children", () => {
+  const base = {
+    layout: "workspace",
+    pattern: "detail",
+    availability: "enabled",
+  } as const;
+  const sections = [
+    { page: "owner", icon: "overview" },
+    { page: "child", icon: "calendar", group: "work" },
+  ];
+  const definitions = {
+    list: { ...base, title: "List", path: "/p" },
+    owner: {
+      ...base,
+      title: "Patient",
+      path: "/p/[patient]",
+      parent: "list",
+      recordNavigation: {
+        family: "patient",
+        parameter: "patient",
+        index: "list",
+        groups: [{ key: "work", title: "Work", icon: "calendar" }],
+        sections,
+      },
+    },
+    child: {
+      ...base,
+      title: "Child",
+      path: "/p/[patient]/work",
+      parent: "owner",
+      access: { allOf: ["work.read"] },
+    },
+  };
+  const registry = createPageRegistry(definitions, "Rikuj");
+  const context = {
+    capabilities: new Set<string>(),
+    modules: new Set<string>(),
+  };
+  expect(
+    registry.recordNavigation("owner", { patient: "PAT-1" }, context)!.groups,
+  ).toEqual([]);
+  expect(
+    registry
+      .recordNavigation(
+        "owner",
+        { patient: "PAT-1" },
+        { ...context, capabilities: new Set(["work.read"]) },
+      )!
+      .groups.map((g) => g.key),
+  ).toEqual(["work"]);
+  expect(() =>
+    createPageRegistry(
+      {
+        ...definitions,
+        owner: {
+          ...definitions.owner,
+          recordNavigation: {
+            ...definitions.owner.recordNavigation,
+            sections: [
+              { page: "owner", icon: "overview" },
+              { page: "child", icon: "calendar", group: "unknown" },
+            ],
+          },
+        },
+      },
+      "Rikuj",
+    ),
+  ).toThrow("Unknown record navigation group");
 });

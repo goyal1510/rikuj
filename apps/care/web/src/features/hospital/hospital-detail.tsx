@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { DropdownMenuItem } from "@rikuj/ui/dropdown-menu";
 import { Button } from "@rikuj/ui/button";
@@ -78,6 +79,7 @@ export function HospitalDetail({ publicId }: { publicId: string }) {
                 patient: patient.publicId,
               })}
             >
+              <ActionIcon intent="open" />
               Open Patient
             </WorkspaceLink>
           </DropdownMenuItem>

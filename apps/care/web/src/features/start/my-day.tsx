@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { formatCivilDate } from "@rikuj/values/civil-date";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { PageLayout, PageHeader } from "@rikuj/ui/page-layout";
@@ -48,6 +49,7 @@ export function MyDay() {
           canRegister ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("patient.new")}>
+                <ActionIcon intent="create" />
                 Register Patient
               </WorkspaceLink>
             </Button>

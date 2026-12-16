@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -82,6 +83,7 @@ export function LabRequestList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("lab.new")}>
+              <ActionIcon intent="create" />
               New Laboratory Intake
             </WorkspaceLink>
           </Button>

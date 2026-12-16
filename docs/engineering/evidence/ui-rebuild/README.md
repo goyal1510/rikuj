@@ -2572,3 +2572,39 @@ The active local UI goal resumed with [exact collection receipt sorting](finance
 ## Sidebar Conjunction Convention — 220
 
 [111-label built audit and consistent & convention](sidebar-convention-220/README.md).
+
+## Shared Action Menus — 221
+
+[Cross-module icon, direct reference copy, clipboard and narrow-layout proof](action-menus-221/README.md).
+
+## Shared Interactive Cursors — 222
+
+[Built computed-cursor receipt and shared policy](cursors-222/README.md).
+
+## Nested Record Views — 223
+
+[Patient Scheduling, Clinical History and shared metadata-driven groups](nested-record-navigation-223/README.md).
+
+## Shared Table Controls — 224
+
+[Combined Filters & Groups sheet, expanding search and footer controls](table-controls-224/README.md).
+
+## Compact Table Options — 225
+
+[One footer options control and distinct Filters/Grouping sections](table-options-225/README.md).
+
+## Pinned Filter-Sheet Actions — 226
+
+[Equal-width bottom actions and distinct section/field typography](sheet-actions-226/README.md).
+
+## Shared Control Heights — 227
+
+[Root sizing token, sidebar Search and soft Reset styling](control-sizing-227/README.md).
+
+## Active Summary Filters — 228
+
+[Cards, sheet values and active Filters & Groups trigger share one state](active-card-filters-228/README.md).
+
+## Application-Wide Filter Indicators — 229
+
+[Complete current table-filter owner audit, reset baselines and cross-module browser checks](all-filter-indicators-229/README.md).

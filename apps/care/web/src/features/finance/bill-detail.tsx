@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSection } from "@rikuj/ui/form-layout";
@@ -97,6 +98,7 @@ export function BillDetail({
                   bill: publicId,
                 })}
               >
+                <ActionIcon intent="create" />
                 New Draft Version
               </WorkspaceLink>
             </Button>
@@ -111,6 +113,7 @@ export function BillDetail({
                     bill: publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
                   Revise Latest Draft
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -122,6 +125,7 @@ export function BillDetail({
                     bill: publicId,
                   })}
                 >
+                  <ActionIcon intent="history" />
                   Open Version History
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -150,6 +154,7 @@ export function BillDetail({
                     }
                   }}
                 >
+                  <ActionIcon intent="freeze" />
                   Freeze For Review
                 </DropdownMenuItem>
               )}

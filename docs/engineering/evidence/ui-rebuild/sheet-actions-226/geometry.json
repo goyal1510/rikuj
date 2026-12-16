@@ -1,0 +1,47 @@
+{
+  "buttons": [
+    {
+      "text": "Reset",
+      "width": 169.5
+    },
+    {
+      "text": "Done",
+      "width": 169.5
+    }
+  ],
+  "footer": {
+    "bottom": 823,
+    "height": 69,
+    "left": 526,
+    "right": 909,
+    "top": 754,
+    "width": 383,
+    "x": 526,
+    "y": 754
+  },
+  "labels": [
+    {
+      "color": "rgb(91, 96, 85)",
+      "font": "12px",
+      "text": "Status"
+    },
+    {
+      "color": "rgb(91, 96, 85)",
+      "font": "12px",
+      "text": "Gender"
+    }
+  ],
+  "legend": [
+    {
+      "font": "16px",
+      "text": "Filters",
+      "weight": "600"
+    },
+    {
+      "font": "16px",
+      "text": "Grouping",
+      "weight": "600"
+    }
+  ],
+  "viewport": 823
+}

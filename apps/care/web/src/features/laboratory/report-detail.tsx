@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
@@ -98,6 +99,8 @@ export function LabReportDetail({
                   version: String(entry.version),
                 })}
               >
+                <ActionIcon intent="review" />
+
                 {entry.verification
                   ? "Record Source Issue"
                   : "Record Source Verification"}
@@ -114,6 +117,7 @@ export function LabReportDetail({
                     report: publicId,
                   })}
                 >
+                  <ActionIcon intent="prepare" />
                   Prepare New Version
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -124,6 +128,7 @@ export function LabReportDetail({
                   request: request.publicId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Request Reports
               </WorkspaceLink>
             </DropdownMenuItem>

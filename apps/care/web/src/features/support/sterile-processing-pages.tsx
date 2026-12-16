@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -228,6 +229,7 @@ export function SterileCycleList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("support.sterileCycleNew")}>
+              <ActionIcon intent="record" />
               Record Cycle Evidence
             </WorkspaceLink>
           </Button>
@@ -469,6 +471,7 @@ export function SterileCycleDetail({
                   cycle: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Cycle Evidence
               </WorkspaceLink>
             </Button>

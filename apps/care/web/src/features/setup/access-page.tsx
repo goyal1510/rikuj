@@ -214,6 +214,13 @@ export function AccountVisibilityDetail({
       {section === "pages" && (
         <FormSection title="Page Visibility">
           <DataTable
+            onResetFilters={() => {
+              setAreaFilter("all");
+              setKindFilter("all");
+            }}
+            activeFilterCount={
+              Number(areaFilter !== "all") + Number(kindFilter !== "all")
+            }
             filters={
               <>
                 <div className="w-full sm:w-48">

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { readReportChoice } from "@rikuj/care-contracts/saved-report-view";
@@ -59,6 +60,7 @@ export function WorkReport() {
                 })
               }
             >
+              <ActionIcon intent="run" />
               Run Report
             </Button>
             <SaveReportViewButton selection={{ kind: "work", cohort }} />
@@ -109,6 +111,8 @@ export function WorkReport() {
           <WorkItemsTable
             viewKey="management.work"
             rows={workReportCohortRows(report.rows, cohort)}
+            onResetFilters={() => setCohort("all")}
+            activeFilterCount={Number(cohort !== "all")}
             filters={
               <div className="w-full sm:w-72">
                 <SelectionChip

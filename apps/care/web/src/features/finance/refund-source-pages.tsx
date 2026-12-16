@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { collectionOutcomeLabels } from "@rikuj/care-contracts/collection-view";
 import { useRouter } from "next/navigation";
@@ -173,6 +174,7 @@ export function RefundSourceList() {
           w.displayContext.capabilities.has("care.refund.request") ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("finance.refundNew")}>
+                <ActionIcon intent="record" />
                 Record Credit Or Refund Request
               </WorkspaceLink>
             </Button>
@@ -489,6 +491,7 @@ export function RefundSourceDetail({
                   refund: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Activity
               </WorkspaceLink>
             </Button>
@@ -504,6 +507,7 @@ export function RefundSourceDetail({
                       patient: patient.publicId,
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Patient Account
                   </WorkspaceLink>
                 </DropdownMenuItem>
@@ -519,6 +523,7 @@ export function RefundSourceDetail({
                       collection: currentCollection.publicId,
                     })}
                   >
+                    <ActionIcon intent="open" />
                     Open Original Collection
                   </WorkspaceLink>
                 </DropdownMenuItem>

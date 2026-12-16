@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ServiceSessionView } from "@rikuj/care-contracts/scheduling-view";
@@ -95,6 +96,7 @@ export function FacilitySetup() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("admin.serviceOfferNew")}>
+              <ActionIcon intent="create" />
               Add Offering
             </WorkspaceLink>
           </Button>
@@ -352,6 +354,8 @@ export function ServiceOfferingDetail({
               }
             }}
           >
+            <ActionIcon intent="toggle" />
+
             {row.active ? "Deactivate Offering" : "Activate Offering"}
           </Button>
         }

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { RefundSourceLinks } from "./refund-source-links";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -98,6 +99,7 @@ export function CollectionDetail({
                   collection: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Receipt Evidence
               </WorkspaceLink>
             </Button>
@@ -112,6 +114,7 @@ export function CollectionDetail({
                   patient: patient.publicId,
                 })}
               >
+                <ActionIcon intent="open" />
                 Patient Account
               </WorkspaceLink>
             </DropdownMenuItem>

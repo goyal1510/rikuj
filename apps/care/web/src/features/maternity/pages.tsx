@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { SelectionChip } from "@rikuj/ui/chips";
@@ -99,6 +100,7 @@ export function MaternityList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("specialty.maternityNew")}>
+              <ActionIcon intent="record" />
               Record Care Context
             </WorkspaceLink>
           </Button>
@@ -121,6 +123,10 @@ export function MaternityList() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setContextFilter("all");
+        }}
+        activeFilterCount={Number(contextFilter !== "all")}
         filters={
           <div className="w-full sm:w-auto sm:min-w-48">
             <SelectionChip

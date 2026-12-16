@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { WorkspaceLink } from "../workspace/workspace-link";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { formatCivilDate } from "@rikuj/values/civil-date";
@@ -82,6 +83,7 @@ export function PatientDetail({
                     patient: publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
                   Edit Details
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -96,6 +98,7 @@ export function PatientDetail({
                     patient: publicId,
                   })}
                 >
+                  <ActionIcon intent="correction" />
                   Request Correction
                 </WorkspaceLink>
               </DropdownMenuItem>

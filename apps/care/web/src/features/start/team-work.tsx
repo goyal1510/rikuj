@@ -6,7 +6,6 @@ import { HomeWorkQueue } from "../home-services/work-queue";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { UnavailablePage } from "@rikuj/ui/page-state";
-import { FilterSheet } from "@rikuj/ui/filter-sheet";
 import { FormSelection } from "@rikuj/ui/form-selection";
 import { pageRegistry } from "../../config/navigation";
 import { profiles } from "../../config/workspace";
@@ -91,17 +90,21 @@ function CoordinationTeamWork() {
         rows={rows}
         viewKey="start.team"
         revisionLabel="Revision"
+        filterActions={{
+          activeCount:
+            Number(filters.owner !== "all") +
+            Number(filters.kind !== "all") +
+            Number(filters.state !== "active"),
+          onOpen: () => setDraft(filters),
+          onClear: () => setDraft(initialTeamWorkFilters),
+          onApply: () => setFilters(draft),
+        }}
+        onResetFilters={() => {
+          setFilters(initialTeamWorkFilters);
+          setDraft(initialTeamWorkFilters);
+        }}
         filters={
-          <FilterSheet
-            activeCount={
-              Number(filters.owner !== "all") +
-              Number(filters.kind !== "all") +
-              Number(filters.state !== "active")
-            }
-            onOpen={() => setDraft(filters)}
-            onClear={() => setDraft(initialTeamWorkFilters)}
-            onApply={() => setFilters(draft)}
-          >
+          <>
             <FormSelection
               name="teamOwner"
               label="Owner"
@@ -124,11 +127,11 @@ function CoordinationTeamWork() {
             />
             <FormSelection
               name="teamState"
-              label="State"
+              label="Status"
               value={draft.state}
               options={[
                 { value: "active", label: "Active Work" },
-                { value: "all", label: "All Recorded States" },
+                { value: "all", label: "All Statuses" },
                 { value: "handover_pending", label: "Pending Handovers" },
                 ...Object.entries(followUpStateLabels).map(
                   ([value, label]) => ({ value, label }),
@@ -138,7 +141,7 @@ function CoordinationTeamWork() {
               ]}
               onValueChange={(state) => setDraft({ ...draft, state })}
             />
-          </FilterSheet>
+          </>
         }
       />
     </div>

@@ -1,0 +1,9 @@
+[resource-guard] Queued heavy development job; routine automations remain independent.
+[resource-guard] Starting standard profile: 4096 MiB job / 3072 MiB Node heap.
+$ tsc --noEmit
+src/components/record-reference.tsx(27,55): error TS18048: 'feedback' is possibly 'undefined'.
+src/components/record-reference.tsx(28,56): error TS18048: 'feedback' is possibly 'undefined'.
+[ELIFECYCLE] Command failed with exit code 2.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/jgoyal1510/Desktop/Jayant Goyal/Personal/GitHub/rikuj/packages/web/ui

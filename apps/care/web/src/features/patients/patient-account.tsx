@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { RefundSourceLinks } from "../finance/refund-source-links";
 import {
   collectionStore,
@@ -68,6 +69,7 @@ export function PatientAccount({ publicId }: { publicId: string }) {
                 patient: publicId,
               })}
             >
+              <ActionIcon intent="record" />
               Record Collection
             </WorkspaceLink>
           </Button>

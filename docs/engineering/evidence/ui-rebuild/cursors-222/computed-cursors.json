@@ -1,0 +1,49 @@
+{
+  "cursorMenu": {
+    "button": "pointer",
+    "items": [
+      {
+        "cursor": "pointer",
+        "label": "Edit Details"
+      },
+      {
+        "cursor": "pointer",
+        "label": "Request Correction"
+      },
+      {
+        "cursor": "pointer",
+        "label": "SVR-PAT-00000001"
+      }
+    ],
+    "resize": "col-resize"
+  },
+  "cursorList": {
+    "checkbox": "pointer",
+    "disabledButton": "not-allowed",
+    "input": "text",
+    "primary": "pointer",
+    "resize": "col-resize"
+  },
+  "optionCursors": [
+    {
+      "cursor": "pointer",
+      "label": "10"
+    },
+    {
+      "cursor": "pointer",
+      "label": "25"
+    },
+    {
+      "cursor": "pointer",
+      "label": "50"
+    }
+  ],
+  "searchCursors": {
+    "input": "text",
+    "options": [
+      "pointer",
+      "pointer",
+      "pointer"
+    ]
+  }
+}

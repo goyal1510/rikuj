@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -119,6 +120,7 @@ export function PayrollList() {
           pageRegistry.isVisible("people.payrollNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("people.payrollNew")}>
+                <ActionIcon intent="create" />
                 New Payroll Work
               </WorkspaceLink>
             </Button>
@@ -547,6 +549,7 @@ export function PayrollDetail({
                   payroll: publicId,
                 })}
               >
+                <ActionIcon intent="record" />
                 Record Source Account
               </WorkspaceLink>
             </Button>
@@ -561,6 +564,7 @@ export function PayrollDetail({
                     payroll: publicId,
                   })}
                 >
+                  <ActionIcon intent="edit" />
                   Revise Latest Inputs
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -572,6 +576,7 @@ export function PayrollDetail({
                     payroll: publicId,
                   })}
                 >
+                  <ActionIcon intent="history" />
                   Open Input History
                 </WorkspaceLink>
               </DropdownMenuItem>

@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { MetricCard } from "@rikuj/ui/dashboard";
 import { SelectionChip } from "@rikuj/ui/chips";
@@ -119,6 +120,7 @@ export function DialysisList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("specialty.dialysisNew")}>
+              <ActionIcon intent="record" />
               Record Session Context
             </WorkspaceLink>
           </Button>
@@ -136,6 +138,10 @@ export function DialysisList() {
         />
       </div>
       <DataTable
+        onResetFilters={() => {
+          setContextFilter("all");
+        }}
+        activeFilterCount={Number(contextFilter !== "all")}
         filters={
           <div className="w-full sm:w-auto sm:min-w-48">
             <SelectionChip

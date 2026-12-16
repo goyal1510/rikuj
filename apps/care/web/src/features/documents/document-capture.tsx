@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import { FormSelection } from "@rikuj/ui/form-selection";
@@ -34,6 +35,7 @@ export function DocumentCapture() {
         actions={
           <Button asChild variant="outline">
             <WorkspaceLink href={pageRegistry.build("records.documents")}>
+              <ActionIcon intent="back" />
               Back
             </WorkspaceLink>
           </Button>

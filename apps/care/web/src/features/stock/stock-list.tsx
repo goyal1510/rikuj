@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -128,6 +129,7 @@ export function StockList({ exceptions = false }: { exceptions?: boolean }) {
           pageRegistry.isVisible("stock.new", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("stock.new")}>
+                <ActionIcon intent="record" />
                 Record Stock Opening
               </WorkspaceLink>
             </Button>

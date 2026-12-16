@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -86,6 +87,7 @@ export function PurchaseRequestList() {
           pageRegistry.isVisible("purchase.requestNew", w.displayContext) ? (
             <Button asChild>
               <WorkspaceLink href={pageRegistry.build("purchase.requestNew")}>
+                <ActionIcon intent="request" />
                 New Purchase Request
               </WorkspaceLink>
             </Button>

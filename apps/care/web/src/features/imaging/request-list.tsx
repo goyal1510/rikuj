@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { PageHeader, PageLayout } from "@rikuj/ui/page-layout";
 import {
   DataTable,
@@ -81,6 +82,7 @@ export function ImagingRequestList() {
         actions={
           <Button asChild>
             <WorkspaceLink href={pageRegistry.build("imaging.new")}>
+              <ActionIcon intent="create" />
               New Imaging Intake
             </WorkspaceLink>
           </Button>

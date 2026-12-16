@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { patientDisplayName } from "@rikuj/care-contracts/patient-view";
 import { investigationReceiptLabels } from "@rikuj/care-contracts/investigation-view";
@@ -69,6 +70,7 @@ export function ReportReview({
                 request: requestId,
               })}
             >
+              <ActionIcon intent="open" />
               Investigation Request
             </WorkspaceLink>
           </DropdownMenuItem>

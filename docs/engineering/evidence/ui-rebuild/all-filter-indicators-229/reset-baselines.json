@@ -1,0 +1,415 @@
+{
+  "scope": "Immediate table filter counts compared with explicit per-page reset baselines. Staged object defaults retain their existing separate contracts.",
+  "compositions": 31,
+  "missing": [],
+  "checks": [
+    {
+      "path": "apps/care/web/src/features/clinical/clinical-worklist.tsx",
+      "fields": [
+        {
+          "field": "stateFilter",
+          "baseline": "all",
+          "setter": "setStateFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/coordination/referral-pages.tsx",
+      "fields": [
+        {
+          "field": "progressFilter",
+          "baseline": "all",
+          "setter": "setProgressFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/coordination/transport-pages.tsx",
+      "fields": [
+        {
+          "field": "activityFilter",
+          "baseline": "all",
+          "setter": "setActivityFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/critical-care/pages.tsx",
+      "fields": [
+        {
+          "field": "contextFilter",
+          "baseline": "all",
+          "setter": "setContextFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/dialysis/pages.tsx",
+      "fields": [
+        {
+          "field": "contextFilter",
+          "baseline": "all",
+          "setter": "setContextFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/directories/directory-list.tsx",
+      "fields": [
+        {
+          "field": "status",
+          "baseline": "all",
+          "setter": "setStatus",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/documents/correction-pages.tsx",
+      "fields": [
+        {
+          "field": "scope",
+          "baseline": "pending",
+          "setter": "setScope",
+          "matchesReset": true
+        },
+        {
+          "field": "responseFilter",
+          "baseline": "all",
+          "setter": "setResponseFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/documents/disclosure-pages.tsx",
+      "fields": [
+        {
+          "field": "responseFilter",
+          "baseline": "all",
+          "setter": "setResponseFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/documents/document-list.tsx",
+      "fields": [
+        {
+          "field": "purposeFilter",
+          "baseline": "all",
+          "setter": "setPurposeFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/emergency/pages.tsx",
+      "fields": [
+        {
+          "field": "contextFilter",
+          "baseline": "all",
+          "setter": "setContextFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/arrangement-pages.tsx",
+      "fields": [
+        {
+          "field": "accountFilter",
+          "baseline": "all",
+          "setter": "setAccountFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/equipment-pages.tsx",
+      "fields": [
+        {
+          "field": "accountFilter",
+          "baseline": "all",
+          "setter": "setAccountFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/handover-pages.tsx",
+      "fields": [
+        {
+          "field": "queueScope",
+          "baseline": "pending",
+          "setter": "setQueueScope",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/request-pages.tsx",
+      "fields": [
+        {
+          "field": "decisionFilter",
+          "baseline": "all",
+          "setter": "setDecisionFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/home-services/service-pages.tsx",
+      "fields": [
+        {
+          "field": "assignmentFilter",
+          "baseline": "all",
+          "setter": "setAssignmentFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/local/patient-source-pages.tsx",
+      "fields": [
+        {
+          "field": "contextFilter",
+          "baseline": "all",
+          "setter": "setContextFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/maternity/pages.tsx",
+      "fields": [
+        {
+          "field": "contextFilter",
+          "baseline": "all",
+          "setter": "setContextFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/patients/patient-directory.tsx",
+      "fields": [
+        {
+          "field": "status",
+          "baseline": "all",
+          "setter": "setStatus",
+          "matchesReset": true
+        },
+        {
+          "field": "gender",
+          "baseline": "all",
+          "setter": "setGender",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/patients/registration-review-page.tsx",
+      "fields": [
+        {
+          "field": "reviewFilter",
+          "baseline": "all",
+          "setter": "setReviewFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/personal/help-requests.tsx",
+      "fields": [
+        {
+          "field": "stateFilter",
+          "baseline": "all",
+          "setter": "setStateFilter",
+          "matchesReset": true
+        },
+        {
+          "field": "kindFilter",
+          "baseline": "all",
+          "setter": "setKindFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/financial-report.tsx",
+      "fields": [
+        {
+          "field": "kind",
+          "baseline": "all",
+          "setter": "setKind",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/report-pages.tsx",
+      "fields": [
+        {
+          "field": "cohort",
+          "baseline": "all",
+          "setter": "setCohort",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/resource-report.tsx",
+      "fields": [
+        {
+          "field": "filter",
+          "baseline": "all",
+          "setter": "setFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/saved-views-page.tsx",
+      "fields": [
+        {
+          "field": "stateFilter",
+          "baseline": "active",
+          "setter": "setStateFilter",
+          "matchesReset": true
+        },
+        {
+          "field": "kindFilter",
+          "baseline": "all",
+          "setter": "setKindFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/reports/work-report.tsx",
+      "fields": [
+        {
+          "field": "cohort",
+          "baseline": "all",
+          "setter": "setCohort",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/scheduling/appointment-list.tsx",
+      "fields": [
+        {
+          "field": "stateFilter",
+          "baseline": "all",
+          "setter": "setStateFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/scheduling/arrivals-page.tsx",
+      "fields": [
+        {
+          "field": "stateFilter",
+          "baseline": "all",
+          "setter": "setStateFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/scheduling/request-pages.tsx",
+      "fields": [
+        {
+          "field": "stateFilter",
+          "baseline": "all",
+          "setter": "setStateFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/setup/access-page.tsx",
+      "fields": [
+        {
+          "field": "areaFilter",
+          "baseline": "all",
+          "setter": "setAreaFilter",
+          "matchesReset": true
+        },
+        {
+          "field": "kindFilter",
+          "baseline": "all",
+          "setter": "setKindFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/setup/change-audit-page.tsx",
+      "fields": [
+        {
+          "field": "areaFilter",
+          "baseline": "all",
+          "setter": "setAreaFilter",
+          "matchesReset": true
+        },
+        {
+          "field": "actorFilter",
+          "baseline": "all",
+          "setter": "setActorFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "apps/care/web/src/features/theatre/pages.tsx",
+      "fields": [
+        {
+          "field": "contextFilter",
+          "baseline": "all",
+          "setter": "setContextFilter",
+          "matchesReset": true
+        }
+      ],
+      "complete": true
+    }
+  ]
+}

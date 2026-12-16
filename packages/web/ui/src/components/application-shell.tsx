@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useRef,
   type ComponentProps,
   type ReactNode,
@@ -87,8 +88,30 @@ export function ApplicationHeader({
   heading?: boolean;
   titleContent?: ReactNode;
 }) {
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const previous = root.style.getPropertyValue("--application-header-height");
+    const measure = () =>
+      root.style.setProperty(
+        "--application-header-height",
+        `${header.getBoundingClientRect().height}px`,
+      );
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      if (previous)
+        root.style.setProperty("--application-header-height", previous);
+      else root.style.removeProperty("--application-header-height");
+    };
+  }, []);
   return (
     <header
+      ref={headerRef}
       data-slot="application-header"
       className="flex min-h-14 shrink-0 flex-col items-stretch gap-2 border-b bg-card px-4 py-2 md:flex-row md:items-center md:justify-between md:gap-3 md:px-6"
     >

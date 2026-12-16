@@ -1024,3 +1024,35 @@ Completed [219](../engineering/evidence/ui-rebuild/sidebar-labels-219/README.md)
 ### Sidebar Conjunction Convention — 16 December 2026
 
 Completed [220](../engineering/evidence/ui-rebuild/sidebar-convention-220/README.md): all sidebar levels use &, including fallback labels and account links. Full page titles and stored names stay unchanged.
+
+### Shared Action Menus — 16 December 2026
+
+Completed [221](../engineering/evidence/ui-rebuild/action-menus-221/README.md): shared typed action icons across existing menus/CTAs and direct reference copying with compact, accessible feedback. Local/unpushed after2ae1c28.
+
+### Shared Interactive Cursors — 16 December 2026
+
+Completed [222](../engineering/evidence/ui-rebuild/cursors-222/README.md): enabled hand cursors across semantic controls; disabled/text/resize cursor exceptions verified in the built app.
+
+### Nested Record Navigation And Shared Table Controls — 16 December 2026
+
+Completed [223](../engineering/evidence/ui-rebuild/nested-record-navigation-223/README.md): patient Scheduling/Clinical History groups and explicit view routes. Completed local browser review for [224](../engineering/evidence/ui-rebuild/table-controls-224/README.md): expanding table search, combined Filters & Groups sheet, footer Columns/Row Density and explicit feature-filter reset callbacks. Existing staged Apply behaviour retained. Validation limits and final build result are recorded in each evidence owner. Local/unpushed; no database/API or hosting operation.
+
+### Compact Table Options And Filter Sections — 16 December 2026
+
+[225](../engineering/evidence/ui-rebuild/table-options-225/README.md) combines column visibility/density/page size under Table Options and separates Filters/Grouping fieldsets in the shared sheet. Current-source browser and narrow-popover checks passed; automated check state is explicitly retained in the evidence owner. Local/unpushed, no database/API or hosting.
+
+### Filter-Sheet Footer And Field Hierarchy — 16 December 2026
+
+Completed [226](../engineering/evidence/ui-rebuild/sheet-actions-226/README.md): bottom-pinned equal-width Reset/Done or Reset/Apply, independently scrollable filter body, larger section legends and muted smaller field labels. Verified Directory/Team Work and short viewport; local/unpushed.
+
+### Shared Control Height Contract — 16 December 2026
+
+Completed [227](../engineering/evidence/ui-rebuild/control-sizing-227/README.md): standard36px regular controls in shared primitives, shorter bounded sidebar Search, soft Reset button styling and measured toolbar/footer/picker parity. Current-source browser proof; local/unpushed.
+
+### Active Card Filters — 16 December 2026
+
+Completed [228](../engineering/evidence/ui-rebuild/active-card-filters-228/README.md): removed duplicate filter chips, unified card/sheet state, active trigger tint/count and combined-filter card selection. Current-source browser review; local/unpushed.
+
+### Application-Wide Filter Indicators — 16 December 2026
+
+Completed [229](../engineering/evidence/ui-rebuild/all-filter-indicators-229/README.md):35shared table-filter compositions covered,31immediate reset baselines checked, five standalone filters moved into the sheet, staged/wrapped semantics preserved and representative browser checks passed. Local/unpushed; no database/API or hosting.

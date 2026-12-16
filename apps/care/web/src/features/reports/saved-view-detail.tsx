@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import {
   savedReportKindLabels,
   type SavedReportVersion,
@@ -58,6 +59,7 @@ export function SavedReportViewDetail({
             {!selected.archived && !row.versions.at(-1)!.archived && (
               <Button asChild variant="outline">
                 <WorkspaceLink href={savedReportHref(selected.selection)}>
+                  <ActionIcon intent="open" />
                   Open Report With Selection
                 </WorkspaceLink>
               </Button>

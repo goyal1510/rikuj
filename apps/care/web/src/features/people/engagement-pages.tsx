@@ -1,4 +1,5 @@
 "use client";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { useState } from "react";
 import { workforceFieldValue } from "./presentation";
 import { useRouter } from "next/navigation";
@@ -379,6 +380,7 @@ export function EngagementDetail({
                   engagement: publicId,
                 })}
               >
+                <ActionIcon intent="edit" />
                 Revise Engagement
               </WorkspaceLink>
             </Button>
@@ -393,6 +395,7 @@ export function EngagementDetail({
                     engagement: publicId,
                   })}
                 >
+                  <ActionIcon intent="history" />
                   Open Version History
                 </WorkspaceLink>
               </DropdownMenuItem>
@@ -408,6 +411,7 @@ export function EngagementDetail({
                       engagement: publicId,
                     })}
                   >
+                    <ActionIcon intent="create" />
                     New Payroll Work
                   </WorkspaceLink>
                 </DropdownMenuItem>

@@ -12,6 +12,7 @@ import {
   SheetTrigger,
 } from "@rikuj/ui/sheet";
 import { Button } from "@rikuj/ui/button";
+import { ActionIcon } from "@rikuj/ui/action-icon";
 import { FormField, FormActions } from "@rikuj/ui/form-layout";
 import { Input } from "@rikuj/ui/input";
 import { Textarea } from "@rikuj/ui/textarea";
@@ -65,7 +66,10 @@ export function HelpRequestEditor({ onSaved }: { onSaved: () => void }) {
       }}
     >
       <SheetTrigger asChild>
-        <Button>Request Support</Button>
+        <Button>
+          <ActionIcon intent="request" />
+          Request Support
+        </Button>
       </SheetTrigger>
       <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
         <SheetHeader>
