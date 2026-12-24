@@ -27,3 +27,7 @@ Migrations, package/lockfile creation, runtime implementation and local/hosted t
 ## Manual first-flow refinement
 
 [Manual-flow contract](manual-flow-contract.md) and its [structured definitions](manual-flow-contract.json) resolve nine first-flow design gaps. They refine the registry with typed view joins, patient-scoped contact/address actions, booking locks, attendance/queue identities, exact note signatures, options and auth/context transports. Physical tables/fields are unchanged. Optional AI remains deferred.
+
+## Server Views And Configurable Tables — 17 December 2026
+
+[Selected shared contract](server-view-contract.md) defines opaque immutable URL state, server queries, database-managed page/options/card definitions, personal defaults and named revisions. [Physical gap review](../database/platform/server-view-gap-review.md) is a proposed delta against existing owners, not applied structure. DEC-026 preserves cursor paging and adds explicit history/sharing/retention behaviour. Documentation only; no migration or application integration.

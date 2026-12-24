@@ -51,3 +51,7 @@ Drizzle date/timestamp mappings use lossless string mode with the tested postgre
 ## Initial manual-flow published choices
 
 The [structured manual contract](manual-flow-contract.json) selects 26 initial option families and their versioned values, labels, order and allowlisted presentation tokens. These are publication inputs, not seeded rows or client-authorised transitions. Database publication supplies presentation; server command preconditions control allowed state changes. User/page preferences do not extend capability or filter scope.
+
+## Configurable Options And View State — DEC-026
+
+[Server-view configuration](server-view-contract.md#6-database-configuration-and-options) adds explicit historical-choice versus new-selection behaviour, complete immutable applied state and separate personal/named-view storage. Options/labels/availability do not introduce executable clinical/workflow logic. [Physical additions remain proposed](../database/platform/server-view-gap-review.md); existing option/version provenance rules remain in force.

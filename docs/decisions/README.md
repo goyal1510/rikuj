@@ -1,6 +1,6 @@
 # Decision register
 
-Updated: 30 November 2026. This distinguishes actual user requirements from retained research proposals. This register is the decision index; individual ADRs will capture significant choices as they are resolved. No implementation decision is approved merely because a research document calls it a baseline proposal.
+Updated: 17 December 2026. This distinguishes actual user requirements from retained research proposals. This register is the decision index; individual ADRs will capture significant choices as they are resolved. No implementation decision is approved merely because a research document calls it a baseline proposal.
 
 | ID | Subject | State and basis | Remaining work / owner |
 | --- | --- | --- | --- |
@@ -28,8 +28,8 @@ Updated: 30 November 2026. This distinguishes actual user requirements from reta
 | DEC-022 | Toolchain, ports and single migration history | Selected exact package cohort and one future pnpm lockfile; injected domain ports; Initial Supabase application-history choice, now superseded by DEC-025; other toolchain/port choices remain | [Pins/evidence](../architecture/toolchain/README.md), [repo/tasks/history](../architecture/toolchain/repository-and-tasks.md); real install/build/engine/scanner tuple and current advisories remain preflight, no runtime files or migrations |
 | DEC-023 | Cross-application sign-in | User-required SSO; selected design direction by Codex: central identity entry with app-local sessions and independent application/resource authority; parent-domain shared credential cookie is not the suite default | [SSO contract](../architecture/execution/sso-and-client-sessions.md); provider feasibility/plan, exact clients/origins, session persistence, logout correlation and local proof pending. DEC-007 retains first-client login ownership with an explicit future cutover; no Auth app or database change |
 | DEC-024 | Rikuj staff-web visual direction and manual/AI coexistence | Confirmed direction by Jayant in the design discussion; explicitly requested saved on 1 December 2026: warm neutral/olive/sage visual system, structured scoped sidebar and utility tools, complete manual workflows with optional source-linked AI; mobile and separate audiences deferred | [Finalised design direction](../applications/web-design-coverage.md#finalised-direction-1-december-2026), [gallery](../applications/web-design-gallery.md). Generated field/status/action details and full-size states remain under review; no implementation, migrations or hosting |
-
 | DEC-025 | Drizzle migration ownership | Jayant selected maintained Drizzle schema → Kit generation/custom SQL → one locked migrator ledger; original local SQL frozen as provenance | [Decision and proof](025-drizzle-migration-ownership.md) |
+| DEC-026 | Server-side configurable views and opaque URL state | Direction selected by Jayant; immutable references, database configuration and typed server queries; detailed physical delta proposed | [Decision](026-server-views-and-configuration.md), [execution contract](../architecture/execution/server-view-contract.md), [physical gaps](../architecture/database/platform/server-view-gap-review.md). No migrations/runtime/hosting |
 
 ## How a pending decision becomes accepted
 

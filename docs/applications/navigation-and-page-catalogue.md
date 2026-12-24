@@ -326,3 +326,7 @@ Actionable summary cards and sheet fields use the same applied filter state. Sho
 ### Applied Table Filter Coverage
 
 Every current table-filter composition declares its active count and reset callback, including the report-table forwarding wrapper. The indicator represents changes from that queue's reset defaults plus selected grouping; staged draft values count only after Apply. Remaining standalone list filters now live in the shared sheet. Summary cards are filters only where an actual selection handler exists; descriptive cards are not converted into new behaviour. [Complete35-owner audit and checks](../engineering/evidence/ui-rebuild/all-filter-indicators-229/README.md).
+
+## Server-Side View-State Target — 17 December 2026
+
+[DEC-026 contract](../architecture/execution/server-view-contract.md) governs the future durable query/configuration layer: readable routes with opaque applied-state references; server-filtered/sorted/grouped/paged results; database-managed options/page definitions/cards and separate user defaults/named revisions. This is a selected target, not the browser-local staff UI's current runtime behaviour. The prior35-owner audit remains a rollout inventory, not proof of server integration. [Proposed physical reconciliation](../architecture/database/platform/server-view-gap-review.md).

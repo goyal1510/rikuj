@@ -89,3 +89,11 @@ The16December direct-main delivery checkpoint includes209–220source changes, t
 The [216evidence owner](../engineering/evidence/ui-rebuild/connected-regression-216/README.md) and217–220receipts remain dated proof. Local refs `refs/checkpoints/staff-ui-acceptance-2026-12-16` and `refs/checkpoints/staff-ui-complete-2026-12-16` preserve the earlier216acceptance; they do not include later refinements. The prior no-push/no-main-mutation statements describe those earlier increments. Jayant subsequently explicitly requested committing and pushing all local work directly to main, without a PR. No database/API, migration or hosting operation is included in this delivery.
 
 Local review: http://127.0.0.1:3191/my-day . Fake context and filters remain user-controlled; temporary verification viewport overrides were restored. Existing pending example work is retained for review; software acceptance does not complete those clinical/operating records.
+
+## Next Foundation Contract — 17 December 2026
+
+[Server queries, database-controlled configuration and opaque URL state](../architecture/execution/server-view-contract.md) are now documented under DEC-026 with a [proposed physical delta](../architecture/database/platform/server-view-gap-review.md). This does not change the accepted fake-data UI score or imply durable backend completion. Application/Drizzle/database files were not changed by this documentation task; actual integration and SV01–SV20 execution remain pending.
+
+## Continuation Handoff — 24 December 2026
+
+See [continuation-handoff-2026-12-24.md](continuation-handoff-2026-12-24.md) for the consolidated resume snapshot: completed fake-data UI baseline, 4 fake logins/roles/data flows, open 21 December question, `DEC-026` roadmap, and deferred product work.

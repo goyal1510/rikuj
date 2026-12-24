@@ -107,3 +107,7 @@ The 200-item bound is a request/interactive workload limit, not a permanent maxi
 ## Manual first-flow projections and transports
 
 The [manual contract](manual-flow-contract.md) owns exact nested views, bounded searches, note-version reads and own-session Auth/context transports. Use its query-shape bindings with the registry; do not substitute generic table projections or treat child restrictions as inherited access.
+
+## Opaque Applied-View Refinement — DEC-026
+
+The [server-view contract](server-view-contract.md) refines web URL persistence without replacing this domain/query boundary. Web table routes use an opaque view reference; sensitive search remains in protected bodies/server state. Cursor/keyset limits, current authorisation, domain-owned reads and public DTO boundaries remain. New state/share endpoint shapes are proposed adapters requiring catalogue/specification review before implementation, not additional deployed routes.

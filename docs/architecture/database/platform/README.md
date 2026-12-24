@@ -90,3 +90,7 @@ Edit the structured contract and canonical meaning owner deliberately, render wi
 ## Actual local structural delivery
 
 [Drizzle ownership decision](../../../decisions/025-drizzle-migration-ownership.md) and [native local proof](local-structure-verification.json) now document the implemented 438-table structural baseline. This specification remains the approved model; the common ID/audit layer now has [bounded local behaviour proof](common-guards-verification.json) and hosted native-mechanism parity; real bootstrap, remaining domain guards and positive policies are not complete. The later explicitly authorised [hosted structural verification](hosted-structure-verification.json) now passes against the same Drizzle history, with application writes disabled.
+
+## Proposed Server-View Delta — 17 December 2026
+
+[Physical gap review](server-view-gap-review.md) maps existing configuration/reference/preferences/metric owners to DEC-026, proposes exact supporting fields/owners and dependency/index/access checks. This review has not been merged into specification.json, generated chapters or Drizzle. The438-table/28-schema baseline count remains unchanged. No migrations or hosted queries were performed. [Behaviour contract](../../execution/server-view-contract.md).

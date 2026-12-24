@@ -1056,3 +1056,7 @@ Completed [228](../engineering/evidence/ui-rebuild/active-card-filters-228/READM
 ### Application-Wide Filter Indicators — 16 December 2026
 
 Completed [229](../engineering/evidence/ui-rebuild/all-filter-indicators-229/README.md):35shared table-filter compositions covered,31immediate reset baselines checked, five standalone filters moved into the sheet, staged/wrapped semantics preserved and representative browser checks passed. Local/unpushed; no database/API or hosting.
+
+### Server Views And Database Configuration — 17 December 2026
+
+V0 documentation complete: [execution contract](../architecture/execution/server-view-contract.md), [physical gap review](../architecture/database/platform/server-view-gap-review.md) and [DEC-026](../decisions/026-server-views-and-configuration.md). Current UI remains browser-local. No generated specification/Drizzle changes, migrations, database/API implementation or hosting. Next is V1 canonical physical reconciliation/review; V2 isolated substrate and V3 Patient Directory proof follow only under their execution scope. SV01–SV20 are acceptance designs, not executed tests.
