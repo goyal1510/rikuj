@@ -210,7 +210,7 @@ Exit: each selected release-scope journey has design, behaviour, integration and
 
 Use desktop 1280×720 and a larger desktop plus narrow 390px as initial scenarios; test intermediate sidebar breakpoints and browser zoom too. Device emulation does not equal native-app testing. New browser tooling is selected/validated in implementation, not claimed installed by this plan.
 
-Each completed task records: ID, changed paths, environment/command, exact scope/fixture, expected versus observed result, screenshot/report path, remaining limitations and decision references. Current evidence lives in `docs/engineering/`; visual results in root `design-qa.md`; only the checklist owns task status. Never overwrite historical source boards or turn a failed baseline into a pass by silently updating expected images.
+Each completed task records: ID, changed paths, environment/command, exact scope/fixture, expected versus observed result, screenshot/report path, remaining limitations and decision references. Current evidence lives in `docs/engineering/`; visual results in `docs/engineering/design-qa.md`; only the checklist owns task status. Never overwrite historical source boards or turn a failed baseline into a pass by silently updating expected images.
 
 ## 6. Review Gates And Stop Conditions
 

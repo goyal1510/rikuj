@@ -4,22 +4,22 @@ Date: 2 December 2026. Scope: the later authorised U2–U6local UI foundation go
 
 ## Current Local Runtime
 
-The app now has a warm shared shell, resizable/collapsible nested sidebar, organisation/clinic selectors, bottom account menu, page search/bell and one content H1. shadcn/TanStack compositions support directory/table, validated form, detail/history, worklist, manual exact-version note review, local attachments and the bounded hospital journey. [Proof](docs/engineering/evidence/ui-rebuild/README.md#autonomous-local-ui-goal--2-december-2026), [current preview](docs/engineering/evidence/ui-rebuild/goal-final-my-day.jpg), [coverage/integration overlay](docs/applications/web-design-coverage.md#local-runtime-and-integration-readiness--2-december-2026).
+The app now has a warm shared shell, resizable/collapsible nested sidebar, organisation/clinic selectors, bottom account menu, page search/bell and one content H1. shadcn/TanStack compositions support directory/table, validated form, detail/history, worklist, manual exact-version note review, local attachments and the bounded hospital journey. [Proof](evidence/ui-rebuild/README.md#autonomous-local-ui-goal--2-december-2026), [current preview](evidence/ui-rebuild/goal-final-my-day.jpg), [coverage/integration overlay](../applications/web-design-coverage.md#local-runtime-and-integration-readiness--2-december-2026).
 
 Desktop/narrow checks and normal/recovery interactions were witnessed. Existing source boards remain the visual reference; no broad claim of contrast/screen-reader/zoom/clinical/financial/security certification. Fake account selection and browser-local fictional records are presentation adapters only. The earlier blank/reset and component-reference evidence below remains historical; the current local app is not blank.
 
 ## Latest Scoped Control Review
 
-Short-badge/rectangular-picker/search-selection refinement: functional and rendered checks pass within U1; [current proof](docs/engineering/evidence/ui-rebuild/README.md#u1-follow-up--compact-badges-and-searchable-pickers). Previous component screenshots with a wrapped sentence badge and pill-shaped controls are superseded. This does not pass the pending whole-shell rebuild gate. Search filtering, single/multiple selection, deselection, empty state, focus return and390px popup bounds were witnessed; source is the earlier component reference plus Jayant's explicit overrides.
+Short-badge/rectangular-picker/search-selection refinement: functional and rendered checks pass within U1; [current proof](evidence/ui-rebuild/README.md#u1-follow-up--compact-badges-and-searchable-pickers). Previous component screenshots with a wrapped sentence badge and pill-shaped controls are superseded. This does not pass the pending whole-shell rebuild gate. Search filtering, single/multiple selection, deselection, empty state, focus return and390px popup bounds were witnessed; source is the earlier component reference plus Jayant's explicit overrides.
 
 ## Historical Visual Evidence
 
-- Source: [patient-access.png](docs/applications/assets/web-design/patient-access.png), 1672×941. My Day crop x29/y51, 792×378, normalised to 1280×611, plus 109px bottom comparison canvas. Original image is unaltered.
-- [Before comparison](docs/engineering/evidence/shell/header-before-comparison.png): source left/current-before right. Missing header title/search and old font/brand visible.
-- [Final full comparison](docs/engineering/evidence/shell/shared-shell-comparison.png): source left/actual built right; 2560×720 total, each panel1280×720. Built CSS viewport1280×720; browser DPR2, screenshot API normalises to CSS pixels. Hospital scope, same source-like names/counts, no open menus. Source date and immutable fixture references differ and are not design defects.
-- [Focused comparison](docs/engineering/evidence/shell/shared-shell-details.png): top source header, second built header; lower source/built sidebar and task-name regions paired. These were viewed together, not inferred from separate file paths.
-- [Font proof](docs/engineering/evidence/shell/font-comparison.jpg): source raster, Inter4.1 and Arial at matching nominal text-role sizes, browser1430×530; Inter face loaded before capture. Layout positions in this proof are test scaffolding, not another product page.
-- [Narrow screen](docs/engineering/evidence/shell/shared-shell-narrow.jpg):390×844. Temporary font-proof HTML/source crop were removed after capture.
+- Source: [patient-access.png](../applications/assets/web-design/patient-access.png), 1672×941. My Day crop x29/y51, 792×378, normalised to 1280×611, plus 109px bottom comparison canvas. Original image is unaltered.
+- [Before comparison](evidence/shell/header-before-comparison.png): source left/current-before right. Missing header title/search and old font/brand visible.
+- [Final full comparison](evidence/shell/shared-shell-comparison.png): source left/actual built right; 2560×720 total, each panel1280×720. Built CSS viewport1280×720; browser DPR2, screenshot API normalises to CSS pixels. Hospital scope, same source-like names/counts, no open menus. Source date and immutable fixture references differ and are not design defects.
+- [Focused comparison](evidence/shell/shared-shell-details.png): top source header, second built header; lower source/built sidebar and task-name regions paired. These were viewed together, not inferred from separate file paths.
+- [Font proof](evidence/shell/font-comparison.jpg): source raster, Inter4.1 and Arial at matching nominal text-role sizes, browser1430×530; Inter face loaded before capture. Layout positions in this proof are test scaffolding, not another product page.
+- [Narrow screen](evidence/shell/shared-shell-narrow.jpg):390×844. Temporary font-proof HTML/source crop were removed after capture.
 
 ## User overrides applied
 

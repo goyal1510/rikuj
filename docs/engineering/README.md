@@ -87,7 +87,7 @@ Hosted rollout of that common increment also passes: four forward migrations too
 
 ## Local staff shell and approved My Day — 1 December 2026
 
-Run `pnpm --filter @rikuj/care-web dev --port 3191` and open <http://127.0.0.1:3191/my-day>. The app now has a local interactive shell and illustrative My Day, not protected patient functionality. The saved [patient-access board](../applications/assets/web-design/patient-access.png) owns the composition: compact sidebar scope selectors, warm olive/sage tokens, two summary figures, Now/Next task timeline and a single Notes/Files/Assistance column. The earlier generic four-card dashboard was removed after visual review. [Visual review](../../design-qa.md) records the comparison and remaining source-asset quality limitation.
+Run `pnpm --filter @rikuj/care-web dev --port 3191` and open <http://127.0.0.1:3191/my-day>. The app now has a local interactive shell and illustrative My Day, not protected patient functionality. The saved [patient-access board](../applications/assets/web-design/patient-access.png) owns the composition: compact sidebar scope selectors, warm olive/sage tokens, two summary figures, Now/Next task timeline and a single Notes/Files/Assistance column. The earlier generic four-card dashboard was removed after visual review. [Visual review](design-qa.md) records the comparison and remaining source-asset quality limitation.
 
 `apps/care/web/src/config/navigation.ts` owns the 39 workspace destinations, titles, groups, routes and capability-display requirements. Thin organised route files compose app-local features; 38 destinations remain explicitly Coming soon. The separate login gate collects no credentials and does not simulate authentication. Capability filtering is presentation only; it grants no server access. Organisation/facility fixtures are display examples, not hosted records. Changing to a facility without the current module returns to My Day and removes stale module content.
 
@@ -107,7 +107,7 @@ Login ownership correction: `/login/page.tsx` composes `features/auth/sign-in-fo
 
 ### Login image fidelity correction — 1 December 2026
 
-The gallery’s final `entry-and-setup-refined.png` explicitly supersedes `remaining-01` and `remaining-02` login panels. Replaced the divergent split marketing/profile selection layout with its centred Welcome back/email/password composition, shared shadcn Inputs/Button, visibility toggle and conditional neutral error. [Source left / built right](evidence/shell/login-comparison.png); [current visual report](../../design-qa.md). No other screen advanced.
+The gallery’s final `entry-and-setup-refined.png` explicitly supersedes `remaining-01` and `remaining-02` login panels. Replaced the divergent split marketing/profile selection layout with its centred Welcome back/email/password composition, shared shadcn Inputs/Button, visibility toggle and conditional neutral error. [Source left / built right](evidence/shell/login-comparison.png); [current visual report](design-qa.md). No other screen advanced.
 
 Fake login remains browser-local: `neha@rikuj.example`, `anita@rikuj.example` or `arjun@rikuj.example`, password `rikuj`. These reserved-domain fixture accounts are not real credentials or Supabase Auth users. Profile picker instructions above are superseded. Recovery is not connected; no emails are sent. Browser proved invalid error, password visibility, successful Doctor fixture entry and narrow overflow check. Real Auth, hosted writes, MFA and context flow remain pending.
 
@@ -145,7 +145,7 @@ Jayant removed Notes, Files and Assistance from the current shell and deferred t
 
 ### Shared visual foundation — 1 December 2026
 
-Pinned Inter Variable4.1 is locally loaded through Next font; font file/license/hash/provenance are in `apps/care/web/public/fonts`. Family tokens belong to shared UI styles; root app owns loading. Shared `@rikuj/ui/icon` sets16px/1.75px physical strokes with10px/1.25px timeline markers; semantic symbols live in `config/icons.ts`. Central navigation titles now use Title Case; shared header owns the only workspace H1. Repeated placeholder/body headings are removed. Current source/built comparison and all limits: [visual report](../../design-qa.md).
+Pinned Inter Variable4.1 is locally loaded through Next font; font file/license/hash/provenance are in `apps/care/web/public/fonts`. Family tokens belong to shared UI styles; root app owns loading. Shared `@rikuj/ui/icon` sets16px/1.75px physical strokes with10px/1.25px timeline markers; semantic symbols live in `config/icons.ts`. Central navigation titles now use Title Case; shared header owns the only workspace H1. Repeated placeholder/body headings are removed. Current source/built comparison and all limits: [visual report](design-qa.md).
 
 `features/shell/workspace-search.tsx` searches only the visible page catalogue using shared Input/Card. Results are bounded to8, support click/Enter/Arrow keys/Escape, show no matches, and reset on organisation/clinic switch. No patient data search, new API, real permissions or hosted writes. Browser verified scope omission, keyboard focus, narrow overflow and one H1 on normal/nested routes.27 tests, type/lint/boundaries/build passed. Temporary font-comparison public files were removed; proof screenshots retained.
 

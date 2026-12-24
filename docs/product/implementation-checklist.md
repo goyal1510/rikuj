@@ -463,7 +463,7 @@ Hosted common-layer rollout completed on 1 December: migrations `0002_global_ide
 
 ## Local UI shell checkpoint — 1 December 2026
 
-P2.6 metadata/presentation is implemented: 39 centrally registered workspace routes, nested sidebar, organisation/facility selectors, catalogue capability display requirements and thin organised pages. My Day is an illustrative local view; 38 destinations are Coming soon. The earlier generic dashboard was replaced with the saved board’s summary/timeline/utility composition. [Engineering proof and limits](../engineering/README.md#local-staff-shell-and-approved-my-day--1-december-2026), [visual comparison](../../design-qa.md). P2.6 remains open for actual authenticated scope integration; client visibility is not permission enforcement. P2.5 form/table, real administrator bootstrap, field access and protected business flows remain open. No hosting or database changes in this UI increment.
+P2.6 metadata/presentation is implemented: 39 centrally registered workspace routes, nested sidebar, organisation/facility selectors, catalogue capability display requirements and thin organised pages. My Day is an illustrative local view; 38 destinations are Coming soon. The earlier generic dashboard was replaced with the saved board’s summary/timeline/utility composition. [Engineering proof and limits](../engineering/README.md#local-staff-shell-and-approved-my-day--1-december-2026), [visual comparison](../engineering/design-qa.md). P2.6 remains open for actual authenticated scope integration; client visibility is not permission enforcement. P2.5 form/table, real administrator bootstrap, field access and protected business flows remain open. No hosting or database changes in this UI increment.
 
 ### UI-first scope correction — 1 December 2026
 
@@ -471,7 +471,7 @@ Jayant requested fake login and fake data to settle the UI first. Local demo pro
 
 ### One-screen-at-a-time visual correction — login
 
-Current login now follows the gallery’s final refined entry image rather than the invented split composition. [Comparison evidence](../engineering/evidence/shell/login-comparison.png), [visual review](../../design-qa.md). Fake sign-in retained with reserved-domain fixture credentials. This increment stops at login for Jayant’s side-by-side review; MFA, recovery, context and other module screens are not marked implemented.
+Current login now follows the gallery’s final refined entry image rather than the invented split composition. [Comparison evidence](../engineering/evidence/shell/login-comparison.png), [visual review](../engineering/design-qa.md). Fake sign-in retained with reserved-domain fixture credentials. This increment stops at login for Jayant’s side-by-side review; MFA, recovery, context and other module screens are not marked implemented.
 
 ### Next entry screen implemented — working context
 
@@ -505,7 +505,7 @@ Jayant requires documenting fonts, text, Lucide icon choice/size/stroke, layout 
 
 ### Shared visual foundation executed
 
-Executed documented shared corrections under Jayant’s instruction: source/Inter/Arial font proof, pinned self-hosted Inter4.1, shared Lucide physical-stroke rendering, central symbol map, corrected wordmark scale, Title Case metadata and single-H1 header with bounded page search. Consolidated shell CSS; latest user removals preserved. [Current truthful visual proof/limits](../../design-qa.md).27 tests/type/lint/architecture/build pass. Patient Directory still Coming Soon; no further operational page/database/hosting work.
+Executed documented shared corrections under Jayant’s instruction: source/Inter/Arial font proof, pinned self-hosted Inter4.1, shared Lucide physical-stroke rendering, central symbol map, corrected wordmark scale, Title Case metadata and single-H1 header with bounded page search. Consolidated shell CSS; latest user removals preserved. [Current truthful visual proof/limits](../engineering/design-qa.md).27 tests/type/lint/architecture/build pass. Patient Directory still Coming Soon; no further operational page/database/hosting work.
 
 Staff UI continuation: People engagement queue, person-linked capture, explained immutable revisions and multi-clinic person snapshots are locally implemented. Site responsibility assignments, credentials, roster, attendance and pay remain distinct and unfinished. No database/API integration or hosting.
 
